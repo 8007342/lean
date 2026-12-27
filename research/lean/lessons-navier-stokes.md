@@ -37,7 +37,7 @@ For new results: look for a quantity whose equation has no source term in the gi
 The figure shows the contrast: a stretched tube in space doubles its vorticity, while a vortex in the plane only spreads out and its enstrophy halves each time t doubles.
 
 ## ns-clay-definitions
-The key idea is that a formal statement of an open problem needs tests: simple flows that must be solutions, and simple flows that must not be.
+The key idea is that a formal statement of a hard problem needs tests: simple flows that must be solutions, and simple flows that must not be.
 The trick is the example v = tc with pressure −c·x: it satisfies the equations with no force, so a definition that allows non-repeating pressure in a box would let a fluid at rest start moving by itself.
 In Lean the tests are short; the work was to choose them so that each one fails for a specific plausible mistake in the definition.
 For new results: when copying a statement into Lean, prove a few small consequences that a wrong definition would break, before trying the theorem itself.

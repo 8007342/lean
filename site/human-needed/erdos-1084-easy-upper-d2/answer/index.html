@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: Erdős 1084: easy upper bound in the plane · Human Needed</title><meta name="description" content="Step 3 of 3. Three questions: yes, no or not sure.">
+<title>Pairs of points: Erdős 1084: easy upper bound in the plane · Human Needed</title><meta name="description" content="Question 1 of 10. Is each pair of two different points counted once, and not once for each order?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#0b5cad;--ad:#7db8f7"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,65 +38,40 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/erdos-1084-easy-upper-d2/">1 The claim</a></li><li><a href="/human-needed/erdos-1084-easy-upper-d2/compare/">2 Compare</a></li><li><a href="/human-needed/erdos-1084-easy-upper-d2/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Erdős 1084: easy upper bound in the plane</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Does unitDistNum count each unordered pair at distance 1 exactly once?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. Is the condition “distances at least 1” expressed correctly?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Is f 2 n the quantity f₂(n) of Erdős’s problem 1084?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>Let <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the largest number of pairs at distance exactly 1 among <math><mi>n</mi></math> points in the plane whose distances are all at least 1. Then <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>3</mn><mi>n</mi></mrow></math> for every <span class="keep"><math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>.</span></p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The variables of the statement"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- It is easy to check that $f_2(n) &#x3C; 3n$. -/</span>
-<span class="h2">theorem</span><span class="h4"> erdos_1084.variants.easy_upper_d2</span> (hn : n ≠ <span class="h1">0</span>) : f <span class="h1">2</span> n &#x3C; <span class="h1">3</span> * n := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>
-<p><code>s.sym2</code> is the set of unordered pairs from <code>s</code>, including each point paired with itself. The filter keeps the pairs at distance exactly 1, so a point paired with itself, at distance 0, drops out. <code>#</code> counts.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of unitDistNum in Lean"><code><span class="h3">/-- The number of pairs of points of a finite set `s` in a metric space that are distance 1 apart.</span>
-<span class="h3">-/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> unitDistNum</span> {X : <span class="h2">Type</span>*} [MetricSpace X] (s : Finset X) : ℕ :=
-  #{p ∈ s.sym2 | dist p.out.<span class="h1">1</span> p.out.<span class="h1">2</span> = <span class="h1">1</span>}</code></pre>
-<p>Any two different points of <code>s</code> are at distance at least <span class="keep"><math><mi>ε</mi></math>.</span> <code>edist</code> is the distance, as a number from 0 to infinity.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Metric.IsSeparated' in Lean"><code><span class="h3">/-- A set `s` is `≥ ε`-separated if its elements are pairwise at distance greater or equal to</span>
-<span class="h3">`ε` from each other. -/</span>
-<span class="h2">def</span><span class="h4"> Metric.IsSeparated'</span> {X : <span class="h2">Type</span>*} [PseudoEMetricSpace X] (ε : ℝ≥<span class="h1">0</span>∞) (s : Set X) : <span class="h2">Prop</span> :=
-  s.Pairwise (ε ≤ edist · ·)</code></pre>
-<p>Allows <code>ℝ^ d</code> for <span class="keep"><math><mi>d</mi></math>-</span>dimensional Euclidean space, with the usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of notation-EuclideanSpace in Lean"><code><span class="h2">@[inherit_doc]</span><span class="h2"> scoped</span>[EuclideanGeometry] <span class="h2">notation</span><span class="h5"> "ℝ^"</span> n:<span class="h1">65</span> => EuclideanSpace ℝ (Fin n)</code></pre>
-<p>The supremum (<code>⨆</code>) of the number of unit distances, over all finite sets <code>s</code> with <math><mi>n</mi></math> points and distances at least 1.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of f in Lean"><code><span class="h3">/-- The maximal number of pairs of points which are distance 1 apart that a set of `n` 1-separated</span>
-<span class="h3">points in `ℝ^d` make. -/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> f</span> (d n : ℕ) : ℕ :=
-  ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' <span class="h1">1</span> (s : Set (ℝ^ d))), unitDistNum s</code></pre>
-<p><a href="/human-needed/erdos-1084-easy-upper-d2/compare/">All the explanations</a></p></details>
+<p class="kicker">Erdős 1084: easy upper bound in the plane. <strong>Question 1 of 10</strong>, a definition</p>
+<h1>Pairs of points</h1>
+<div class="far" aria-hidden="true"><i style="width:10%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>Take a finite set <math><mi>s</mi></math> of points, and look at <mark class="m-a"><b>a</b>&#8288;the pairs of two points of <span class="keep"><math><mi>s</mi></math>.</span></mark> A pair has no first and no second point.</p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>unitDistNum</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of unitDistNum in Lean"><code><span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> unitDistNum</span> {X : <span class="h2">Type</span>*} [MetricSpace X] (s : Finset X) : ℕ :=
+  #{<mark class="m-a"><b>a</b>p ∈ s.sym2</mark> | dist p.out.<span class="h1">1</span> p.out.<span class="h1">2</span> = <span class="h1">1</span>}</code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>s.sym2</code> is the set of all pairs from <math><mi>s</mi></math> without an order: the pair of <math><mi>x</mi></math> and <math><mi>y</mi></math> is the pair of <math><mi>y</mi></math> and <span class="keep"><math><mi>x</mi></math>.</span> The letter <math><mi>p</mi></math> stands for one pair. The brackets <code>{p ∈ … | …}</code> keep the pairs that pass the test after the bar.</p>
+<figure class="pic"><svg viewBox="0 0 320 153.28203230275508" role="img" aria-label="Six pairs: AB, AC and BC of two points, and AA, BB and CC of one point with itself."><g transform="translate(0 19)"><path class="line" d="M120 81.3 L200 81.3"/><path class="line" d="M120 81.3 L160 12"/><path class="line" d="M200 81.3 L160 12"/><g class="dot"><circle cx="120" cy="81.3" r="11"/></g><text x="120" y="65.3" text-anchor="middle" class="num">A</text><g class="dot"><circle cx="200" cy="81.3" r="11"/></g><text x="200" y="65.3" text-anchor="middle" class="num">B</text><g class="dot"><circle cx="160" cy="12" r="11"/></g><text x="160" y="-4" text-anchor="middle" class="num">C</text></g><rect class="in" x="4" y="115.28203230275508" width="44" height="32" rx="4"/><text x="26" y="136.3" text-anchor="middle" class="num">AB</text><rect class="in" x="57" y="115.28203230275508" width="44" height="32" rx="4"/><text x="79" y="136.3" text-anchor="middle" class="num">AC</text><rect class="in" x="110" y="115.28203230275508" width="44" height="32" rx="4"/><text x="132" y="136.3" text-anchor="middle" class="num">BC</text><rect class="out" x="163" y="115.28203230275508" width="44" height="32" rx="4"/><text x="185" y="136.3" text-anchor="middle" class="num">AA</text><rect class="out" x="216" y="115.28203230275508" width="44" height="32" rx="4"/><text x="238" y="136.3" text-anchor="middle" class="num">BB</text><rect class="out" x="269" y="115.28203230275508" width="44" height="32" rx="4"/><text x="291" y="136.3" text-anchor="middle" class="num">CC</text></svg>
+<figcaption>Three points A, B and C. Below are the 6 pairs in Lean’s set. BA is the same pair as AB. The dashed ones pair a point with itself, at distance 0, so the test “= 1” drops them.</figcaption></figure>
 
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Erd%C5%91s%201084%3A%20easy%20upper%20bound%20in%20the%20plane&amp;theorem=Erd%C5%91s%201084%3A%20easy%20upper%20bound%20in%20the%20plane%20(erdos-1084-easy-upper-d2)&amp;commit=063218684778309258a0967f2beb854ecd1cb74d&amp;hash=LeanBoard%2FStatements%2FErdos1084EasyUpperD2.lean%20b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7%0ALeanBoard%2FDefs%2FErdos1084.lean%20e629aad6cf244509db784b50ac0148a0f78bd73f4f288b1ebba5c9c010ba16de&amp;answers=1.%20Does%20unitDistNum%20count%20each%20unordered%20pair%20at%20distance%201%20exactly%20once%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20the%20condition%20%E2%80%9Cdistances%20at%20least%201%E2%80%9D%20expressed%20correctly%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20f%202%20n%20the%20quantity%20f%E2%82%82(n)%20of%20Erd%C5%91s%E2%80%99s%20problem%201084%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Erdős 1084: easy upper bound in the plane
-https://lean.tlatoani.net/human-needed/erdos-1084-easy-upper-d2/
-Commit: 063218684778309258a0967f2beb854ecd1cb74d
-Hash:
-LeanBoard/Statements/Erdos1084EasyUpperD2.lean b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7
-LeanBoard/Defs/Erdos1084.lean e629aad6cf244509db784b50ac0148a0f78bd73f4f288b1ebba5c9c010ba16de
-
-1. Does unitDistNum count each unordered pair at distance 1 exactly once?
-Yes / no / not sure: 
-
-2. Is the condition “distances at least 1” expressed correctly?
-Yes / no / not sure: 
-
-3. Is f 2 n the quantity f₂(n) of Erdős’s problem 1084?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/063218684778309258a0967f2beb854ecd1cb74d/lean/LeanBoard/Statements/Erdos1084EasyUpperD2.lean">Erdos1084EasyUpperD2.lean</a>, fingerprint <code title="b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7">b5c9107eb3eb…</code>; <a href="https://github.com/8007342/lean/blob/063218684778309258a0967f2beb854ecd1cb74d/lean/LeanBoard/Defs/Erdos1084.lean">Erdos1084.lean</a>, fingerprint <code title="e629aad6cf244509db784b50ac0148a0f78bd73f4f288b1ebba5c9c010ba16de">e629aad6cf24…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/erdos-1084-easy-upper-d2/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the largest number of pairs at distance exactly 1 among <math><mi>n</mi></math> points in the plane whose distances are all at least 1. Then <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>3</mn><mi>n</mi></mrow></math> for every <span class="keep"><math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>.</span></p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>s.sym2</code></dt><dd>The pairs of things from <span class="keep"><math><mi>s</mi></math>,</span> without an order. A thing paired with itself is one of them.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>noncomputable</code></dt><dd>Lean has no recipe that computes the value. It changes nothing in what the definition says.</dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>{x ∈ S | …}</code></dt><dd>Those <math><mi>x</mi></math> in <math><mi>S</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>#S</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>dist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> a real number.</dd></div></dl>
+</details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>s.sym2</code></p><p>This set also has each point paired with itself. For 3 points it holds 6 pairs, not 3.</p><p>A point has distance 0 from itself. So the test <code>= 1</code> after the bar drops these pairs.</p></div>
+<section class="ask"><h2>Is each pair of two different points counted once, and not once for each order?</h2>
+<div id="card" data-js hidden data-key="eb5b7e89324e1129" data-n="1" data-next="/human-needed/erdos-1084-easy-upper-d2/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/erdos-1084-easy-upper-d2/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/erdos-1084-easy-upper-d2/compare/">Back: compare</a> <a href="/human-needed/erdos-1084-easy-upper-d2/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/erdos-1084-easy-upper-d2/">the proof, explained</a>.</p></footer>
 </body></html>

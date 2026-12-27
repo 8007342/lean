@@ -58,10 +58,32 @@
 <div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
 <div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
 <div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
-<div><dt><code>(p : ℝ)</code>, with <math><mi>p</mi></math> a natural number</dt><dd>The same number, now seen as a real number. Other kinds of number work the same way.</dd></div></dl>
+<div><dt><code>(p : ℝ)</code>, with <math><mi>p</mi></math> a natural number</dt><dd>The same number, now seen as a real number. Other kinds of number work the same way.</dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>∫ x, f x</code></dt><dd>The integral of <math><mi>f</mi></math> over all <span class="keep"><math><mi>x</mi></math>.</span> If it does not exist, Lean gives 0.</dd></div>
+<div><dt><code>‖v‖</code></dt><dd>The size of <span class="keep"><math><mi>v</mi></math>:</span> the absolute value of a number, or the usual length of a vector. For a linear map it is the largest factor by which it stretches a vector.</dd></div>
+<div><dt><code>ContDiff ℝ m f</code></dt><dd><math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> that is every order. <code>ContDiffOn</code> asks it on one set only.</dd></div>
+<div><dt><code>Δ f x</code></dt><dd>The Laplacian of <math><mi>f</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the sum of the second derivatives in perpendicular directions.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>structure S … : Prop where</code></dt><dd>A list of conditions with a name. <code>Prop</code> says that <code>S</code> is a claim, and after <code>where</code> each line is one condition. All of them must hold.</dd></div>
+<div><dt><code>Set.Ici 0</code></dt><dd>All real numbers from 0 on, with 0.</dd></div>
+<div><dt><code>Set.univ</code></dt><dd>Everything of that kind: for a set of points, all points of the space.</dd></div>
+<div><dt><code>A ×ˢ B</code></dt><dd>All pairs with the first thing in <math><mi>A</mi></math> and the second in <span class="keep"><math><mi>B</mi></math>.</span></dd></div>
+<div><dt><code>∀ t ≥ 0, …</code></dt><dd>“For every <math><mi>t</mi></math> that is at least 0.” With <code>&gt; 0</code>, the number 0 itself is left out.</dd></div>
+<div><dt><code>∑ i, f i</code></dt><dd>The sum of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over every <math><mi>i</mi></math> that there is, here every coordinate.</dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>EuclideanSpace.single i 1</code></dt><dd>The unit vector in direction <span class="keep"><math><mi>i</mi></math>:</span> 1 in place <span class="keep"><math><mi>i</mi></math>,</span> and 0 elsewhere.</dd></div>
+<div><dt><code>c • v</code></dt><dd>The number <math><mi>c</mi></math> times the vector <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>fderiv ℝ f x</code></dt><dd>The derivative of <math><mi>f</mi></math> at the point <span class="keep"><math><mi>x</mi></math>:</span> a linear map. <code>fderiv ℝ f x v</code> is the derivative in the direction <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>deriv f t</code> and <code>derivWithin f S t</code></dt><dd>The derivative of <math><mi>f</mi></math> at <span class="keep"><math><mi>t</mi></math>,</span> for a function of one number. With <code>Within</code>, only points of the set <math><mi>S</mi></math> are looked at.</dd></div>
+<div><dt><code>gradient p x</code></dt><dd>The gradient of <math><mi>p</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the vector of its partial derivatives.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 <h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
 <h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
 <p>The statement uses three names that Lean does not know by itself. The definitions are part of what you check.</p>
 <p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
 <span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
@@ -76,6 +98,7 @@
   momentum : ∀ t > <span class="h1">0</span>, ∀ x, deriv (<span class="h2">fun</span> s => u s x) t + fderiv ℝ (u t) x (u t x) =
     ν • Δ (u t) x - gradient (p t) x
   incompressible : ∀ t ≥ <span class="h1">0</span>, ∀ x, divergence (u t) x = <span class="h1">0</span></code></pre>
+</details>
 <h2>Easy to miss</h2>
 <ul><li><math><mrow><mn>2</mn><mo>−</mo><mi>n</mi></mrow></math> is computed in the integers (<code>(n : ℤ)</code>), so it is <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math> in space. In the natural numbers it would be 0.</li>
 <li>If the energy is infinite, Lean writes 0 for both integrals, and the second part then says <span class="keep"><math><mrow><mn>0</mn><mo>=</mo><mn>0</mn></mrow></math>.</span></li></ul>
@@ -90,6 +113,6 @@
 <span class="h6">  sorry</span></code></pre>
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p>Files: <a href="https://github.com/8007342/lean/blob/990bb456d4b84741f06090821fa5faefd4659b01/lean/LeanBoard/Statements/NavierStokesScaling.lean">NavierStokesScaling.lean</a>, <a href="https://github.com/8007342/lean/blob/990bb456d4b84741f06090821fa5faefd4659b01/lean/LeanBoard/Defs/NavierStokes.lean">NavierStokes.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
-<p class="on"><a class="btn go" href="/human-needed/ns-scaling/answer/">Next: 3 questions</a> <a href="/human-needed/ns-scaling/">Back: the claim</a></p>
+<p class="on"><a class="btn go" href="/human-needed/ns-scaling/answer/">Next: 13 questions</a> <a href="/human-needed/ns-scaling/">Back: the claim</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-scaling/">the proof, explained</a>.</p></footer>
 </body></html>

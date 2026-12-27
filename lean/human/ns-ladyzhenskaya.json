@@ -1,0 +1,88 @@
+{
+ "id": "ns-ladyzhenskaya",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": { "from": "Space", "mark": { "a": "EuclideanSpace ℝ (Fin n)", "b": "(n : ℕ)" } },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. In the plane, the point $(3, 4)$ has length 5.",
+   "picture": { "type": "line", "set": "ℕ", "to": 9 },
+   "miss": [
+    { "words": "Fin n", "text": "Lean counts the coordinates from 0, not from 1.", "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`." },
+    { "common": "naturals-from-zero", "words": "(n : ℕ)", "here": "So $n = 0$ is allowed too. That space is a single point." }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?"
+  },
+  {
+   "kind": "piece",
+   "title": "One constant for all fields",
+   "math": "[[a|There is one real number $C$]] that works for [[b|every field $u$ on the plane]] in the claim.",
+   "lean": { "from": "statement", "mark": { "a": "∃ C : ℝ,", "b": "∀ u : Space 2 → Space 2," } },
+   "explain": "`∃` reads “there is”, and `∀` reads “for every”. `Space 2 → Space 2` is a field: it gives a vector in the plane at each point of the plane.",
+   "picture": { "type": "profile", "show": "ratio" },
+   "miss": [
+    { "words": "∃ C : ℝ, ∀ u", "text": "The order counts: $C$ comes first and $u$ after it.", "here": "So $C$ cannot depend on $u$. The other order would allow a new $C$ for each field." },
+    { "words": "∃ C : ℝ", "text": "Lean gives no value for $C$.", "here": "The theorem says only that some constant works." }
+   ],
+   "ask": "Is C chosen before u, so that the same C must work for every field?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which fields",
+   "math": "The field $u$ is [[a|once continuously differentiable,]] and [[b|it is 0 outside a bounded region.]]",
+   "lean": { "from": "statement", "mark": { "a": "ContDiff ℝ 1 u →", "b": "HasCompactSupport u →" } },
+   "explain": "`ContDiff ℝ 1 u` says that $u$ has a first derivative everywhere, and that it is continuous. `HasCompactSupport u` says that $u$ is 0 outside a closed and bounded region. Each arrow `→` reads “then”: it ends a condition.",
+   "picture": { "type": "profile", "show": "support" },
+   "miss": [],
+   "ask": "Is the claim only about fields with a continuous derivative that are exactly 0 outside a bounded region?"
+  },
+  {
+   "kind": "piece",
+   "title": "The powers",
+   "math": "[[a|$\\int |u|^4$]] is at most [[b|$C \\int |u|^2$]] times the integral of $|Du|^2$.",
+   "lean": { "from": "statement", "mark": { "a": "∫ x, ‖u x‖ ^ 4", "b": "C * (∫ x, ‖u x‖ ^ 2)" } },
+   "explain": "`‖u x‖` is the length of the vector $u(x)$, and `∫ x` is the integral over the whole plane. Take $u = ((1-|x|^2)^2, 0)$ in the unit disc and 0 outside. Then $\\int |u|^4 = \\pi/9 \\approx 0.35$ and $\\int |u|^2 = \\pi/5 \\approx 0.63$.",
+   "picture": { "type": "profile", "show": "powers" },
+   "miss": [
+    { "words": "∫ x, ‖u x‖ ^ 4", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "Here the functions are continuous and 0 outside a bounded region, so all three integrals exist." },
+    { "words": "‖u x‖ ^ 4", "text": "The power is taken at each point, before the integral.", "here": "It is the integral of $|u|^4$, not the fourth power of an integral." }
+   ],
+   "ask": "Is it the fourth power of |u| on the left, and the second power on the right?"
+  },
+  {
+   "kind": "piece",
+   "title": "The size of the derivative",
+   "math": "The last factor is [[a|$\\int |Du|^2$,]] where $|Du(x)|$ is the size of the derivative of $u$ at $x$.",
+   "lean": { "from": "statement", "mark": { "a": "∫ x, ‖fderiv ℝ u x‖ ^ 2" } },
+   "explain": "`fderiv ℝ u x` is the derivative of $u$ at $x$, a linear map. Its size `‖…‖` is the largest length that it gives to a vector of length 1. For $u = ((1-|x|^2)^2, 0)$ in the unit disc the integral is $4\\pi/3 \\approx 4.19$.",
+   "picture": { "type": "profile", "show": "slope" },
+   "miss": [
+    { "words": "‖fderiv ℝ u x‖", "text": "This size is the operator norm. Many texts take the root of the sum of the squares of all four partial derivatives.", "here": "In the plane that root is at most $\\sqrt2$ times the operator norm, and never smaller than it. So only the value of $C$ is touched." }
+   ],
+   "ask": "Is |Du| squared and added up over the plane, and is this way to measure Du acceptable here?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a constant $C$ such that, for every $C^1$ field $u$ on the plane that is 0 outside a bounded region,]] [[b|$\\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∃ C : ℝ, ∀ u : Space 2 → Space 2, ContDiff ℝ 1 u → HasCompactSupport u →", "b": "∫ x, ‖u x‖ ^ 4 ≤ C * (∫ x, ‖u x‖ ^ 2) * ∫ x, ‖fderiv ℝ u x‖ ^ 2" } },
+   "explain": "These are all the pieces together. The right side is a product of three things: $C$, and two integrals. For the field $((1-|x|^2)^2, 0)$ in the unit disc, the left side is about 0.35. The two integrals on the right multiply to about 2.63.",
+   "picture": { "type": "implies", "if": "u is C¹ on the plane, 0 far away", "then": "∫|u|⁴ ≤ C ∫|u|² ∫|Du|²", "not": "u is another kind of field" },
+   "miss": [
+    { "words": "≤", "text": "The first integral ends at the sign `≤`.", "here": "So the Lean reads: an integral is at most $C$ times an integral times an integral." }
+   ],
+   "ask": "Do our words say what the Lean says, with the same powers and one constant C for all fields?"
+  },
+  {
+   "kind": "source",
+   "title": "Ladyzhenskaya’s inequality",
+   "math": "In two dimensions: $\\|u\\|_{L^4} \\le C\\, \\|u\\|_{L^2}^{1/2}\\, \\|\\nabla u\\|_{L^2}^{1/2}$. The fourth power of both sides is the form in our Lean, with another $C$.",
+   "lean": { "from": "statement" },
+   "explain": "Wikipedia gives this form, for functions with real values that vanish at the boundary of a region. It says that Olga Ladyzhenskaya introduced the inequality for two variables in 1958. We have not read her paper. Our Lean is about fields on the whole plane that are 0 outside a bounded region. The wider class of functions with weak derivatives is not in it.",
+   "miss": [],
+   "ask": "Is this the inequality that you know under Ladyzhenskaya’s name for the plane, up to the value of C?",
+   "unsure": "If you do not know this inequality, “Not sure” is the right answer."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "id": "smooth-extension",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Where the values lie",
+   "math": "Let [[a|$F$ be a complete real normed space,]] let [[b|$f : \\mathbb{R} \\to F$ be a function and $a$ a real number.]]",
+   "lean": {"from": "statement", "mark": {"a": "{F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]", "b": "{f : ℝ → F} {a : ℝ}"}},
+   "explain": "The first two square brackets make $F$ a real vector space with a norm. `[CompleteSpace F]` says that every Cauchy sequence in $F$ has a limit in $F$. The real line and $\\mathbb{R}^n$ are such spaces.",
+   "noPicture": "The card is about the kind of space, not about one function.",
+   "miss": [
+    {"words": "{f : ℝ → F}", "text": "A function in Lean has a value at every real number.", "here": "So $f$ has values also from $a$ on. The conditions and the claim use only the values before $a$."}
+   ],
+   "ask": "Is F any complete real normed space, and is f a function of one real variable?"
+  },
+  {
+   "kind": "piece",
+   "title": "Smooth before a",
+   "math": "Let $f$ be [[a|smooth]] on [[b|$(-\\infty, a)$.]]",
+   "lean": {"from": "statement", "mark": {"a": "ContDiffOn ℝ ∞ f", "b": "ContDiffOn ℝ ∞ f [[(Iio a)]]"}},
+   "explain": "`Iio a` is the set of all real $x < a$, without $a$. `ContDiffOn ℝ ∞ f` on this set says that $f$ has continuous derivatives of every order there.",
+   "picture": {"type": "curve", "show": "before"},
+   "miss": [
+    {"words": "∞", "text": "For `ContDiffOn`, the sign `∞` means every finite order. It does not mean that a power series gives $f$.", "here": "So $f$ is assumed to be smooth, and not to be analytic."}
+   ],
+   "ask": "Is f smooth at every x < a, with nothing asked at a itself?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which derivatives have a limit",
+   "math": "[[a|For every $k = 0, 1, 2, \\dots$]] look at [[b|the $k$-th derivative $f^{(k)}$.]] Each of them has a limit at $a$ from below.",
+   "lean": {"from": "statement", "mark": {"a": "∀ k : ℕ", "b": "iteratedDeriv k f"}},
+   "explain": "`iteratedDeriv k f` is $f$ differentiated $k$ times. For $k = 0$ it is $f$ itself, and for $k = 1$ it is $f'$. Example with $a = 0$: for $x < 0$ let $f(x) = \\sqrt{-x}$. Then $f$ tends to 0, but $f'$ has no limit, so this $f$ is excluded.",
+   "picture": {"type": "curve", "show": "root"},
+   "miss": [
+    {"common": "naturals-from-zero", "words": "∀ k : ℕ", "here": "So $k = 0$ is included, and it asks that $f$ itself has a limit."},
+    {"common": "derivative-when-none-is-zero", "words": "iteratedDeriv k f", "here": "Only $x < a$ matters here, and there $f$ is smooth, so all these derivatives exist."}
+   ],
+   "ask": "Is a limit asked for every derivative, and also for f itself?"
+  },
+  {
+   "kind": "piece",
+   "title": "The limit from below",
+   "math": "There is [[a|some $l$ in $F$]] such that $f^{(k)}(x)$ [[c|tends to $l$]] as [[b|$x$ tends to $a$ from below.]]",
+   "lean": {"from": "statement", "mark": {"a": "∃ l", "b": "(𝓝[<] a)", "c": "(𝓝 l)"}},
+   "explain": "`Tendsto u A B` says that $u(x)$ goes to $B$ when $x$ goes to $A$. `𝓝[<] a` means close to $a$, only with $x < a$. `𝓝 l` means close to $l$. The limit $l$ may be different for each $k$, because `∃ l` stands after `∀ k`.",
+   "picture": {"type": "curve", "show": "limit"},
+   "miss": [],
+   "ask": "Is each limit taken only from the side x < a, and is it a point of F, so not infinite?"
+  },
+  {
+   "kind": "piece",
+   "title": "The smooth function g",
+   "math": "Then there is [[a|a function $g : \\mathbb{R} \\to F$]] that is [[b|smooth on the whole real line.]]",
+   "lean": {"from": "statement", "mark": {"a": "∃ g : ℝ → F", "b": "ContDiff ℝ ∞ g"}},
+   "explain": "`ContDiff ℝ ∞ g` has no set after it, so it speaks about every real number: before $a$, at $a$, and after $a$. `∃` reads “there is”. It does not say that there is only one such $g$.",
+   "picture": {"type": "curve", "show": "one"},
+   "miss": [],
+   "ask": "Is g smooth on the whole line, also at a and after it?"
+  },
+  {
+   "kind": "piece",
+   "title": "It continues f",
+   "math": "The function $g$ [[a|equals $f$]] [[b|at every $x < a$.]]",
+   "lean": {"from": "statement", "mark": {"a": "EqOn g f", "b": "EqOn g f [[(Iio a)]]"}},
+   "explain": "`EqOn g f S` says that $g(x) = f(x)$ for every $x$ in the set $S$. Here $S$ is `Iio a`, all real $x < a$. Nothing is said about how $g$ goes on after $a$.",
+   "picture": {"type": "curve", "show": "two"},
+   "miss": [
+    {"words": "EqOn g f (Iio a)", "text": "The number $a$ itself is not in `Iio a`.", "here": "So $g(a)$ may differ from $f(a)$. Example: $f = 0$ before $a$, $f = 1$ from $a$ on, and $g = 0$."}
+   ],
+   "ask": "Must g equal f at every x < a, and is nothing asked at a and beyond?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "Let $F$ be a complete real normed space and let $f : \\mathbb{R} \\to F$ be [[a|smooth on $(-\\infty, a)$.]] [[b|If $f^{(k)}(x)$ has a limit as $x \\to a$ from below, for every $k \\ge 0$,]] [[c|then some smooth $g : \\mathbb{R} \\to F$ equals $f$ on $(-\\infty, a)$.]]",
+   "lean": {"from": "statement", "mark": {"a": "(hf : ContDiffOn ℝ ∞ f (Iio a))", "b": "(h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[<] a) (𝓝 l))", "c": "∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a)"}},
+   "explain": "These are all the pieces together. The sign `∧` reads “and”: one and the same $g$ is smooth and equals $f$ before $a$. The two conditions stand before the last colon, and the claim after it.",
+   "picture": {"type": "implies", "if": "f is smooth before a, with all limits", "then": "a smooth g continues f past a", "not": "one limit is missing"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, with the same two conditions?"
+  },
+  {
+   "kind": "source",
+   "title": "A classical fact",
+   "math": "A smooth function on $(-\\infty, a)$ whose derivatives all have a limit at $a$ can be continued to a smooth function on the whole line.",
+   "lean": {"from": "statement"},
+   "explain": "This wording is ours, and we have no book to compare it with. The main step is known as Borel’s lemma: a smooth function can have any list of numbers as its derivatives at one point. For that lemma we read the article on Wikipedia, and not the original papers.",
+   "miss": [],
+   "ask": "Do you know this as a true and classical fact, in this form and with these conditions?",
+   "unsure": "If you have only met Borel’s lemma, or neither of the two, “Not sure” is a good answer."
+  }
+ ]
+}

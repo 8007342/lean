@@ -68,21 +68,25 @@ export function minutes(words, lines, r = guide().reading) {
 }
 export function lengthOf(t, plain, g = guide()) {
   const { claim, defs } = lean(t.id), n = (s) => s.trim().split(/\s+/).filter(Boolean).length, lines = (s) => s.split('\n').length;
-  const cards = cardsOf(t, g)?.flatMap((c) => [c.title, bare(c.math), c.explain, c.ask, ...c.miss.flatMap((w) => [w.text, w.here])]);
-  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...(cards ?? t.questions)];
+  const cards = cardsOf(t, g).flatMap((c) => [c.title, bare(c.math), c.explain, c.ask, ...c.miss.flatMap((w) => [w.text, w.here])]);
+  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...cards];
   return { words: texts.reduce((a, s) => a + n(s), 0), lines: lines(claim) + defs.reduce((a, d) => a + lines(d.body), 0) };
 }
 
-// The cards of a theorem, checked, or null when it has none: then its questions are those of the guide, on one page.
-const cardsOf = (t, g) => { const data = cardData(t.id); return data && checkCards(data, { id: t.id, code: lean(t.id), pieces: t.lines.map(([c]) => c), readings: g.definitions }); };
+// The cards of a theorem as written, and checked. Every statement with a checked proof needs them.
+const written = (t) => { const data = cardData(t.id); if (!data) throw new Error(`lean/human/${t.id}.json is missing: this statement needs its cards (openspec/changes/human-proof-cards/writing.md)`); return data; };
+const cardsOf = (t, g) => { const data = written(t); return checkCards(data, { id: t.id, code: lean(t.id), pieces: t.lines.map(([c]) => c), readings: g.definitions }); };
 
 // ---- the answer: a GitHub issue, or a text to send -----------------------------------------------------
 export const TEMPLATE = 'statement-review.yml';
 export const FIELDS = ['theorem', 'commit', 'hash', 'answers']; // ids in .github/ISSUE_TEMPLATE/statement-review.yml
 // site/human.js looks for "Yes / no / not sure:" and for "Anything else:", and writes the reader's choices there.
-const answers = (t) => t.questions.map((q, i) => `${i + 1}. ${q}\nYes / no / not sure: `).join('\n\n');
+const answers = (questions) => questions.map((q, i) => `${i + 1}. ${q}\nYes / no / not sure: `).join('\n\n');
+// An address is short, and a statement can have twenty cards. So it holds the number and the title of each card, and the address of the
+// pages. With the commit and the hashes that says which question was answered. The text to copy has the questions in full.
+const titles = (t) => `The cards of ${PAGE}${t.id}/\n\n${answers(written(t).cards.map((c) => c.title))}`;
 export function issueUrl(t, p, version) {
-  const q = { template: TEMPLATE, title: `Statement review: ${p.title}`, theorem: `${p.title} (${t.id})`, commit: version.commit, hash: version.hashes, answers: answers(t) };
+  const q = { template: TEMPLATE, title: `Statement review: ${p.title}`, theorem: `${p.title} (${t.id})`, commit: version.commit, hash: version.hashes, answers: titles(t) };
   return `${REPO}/issues/new?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
 }
 export const plainText = (t, p, version) => `Review of a Lean statement: ${p.title}
@@ -91,7 +95,7 @@ Commit: ${version.commit}
 Hash:
 ${version.hashes}
 
-${answers(t)}
+${answers(written(t).cards.map((c) => c.ask))}
 
 Anything else:
 
@@ -201,7 +205,7 @@ const steps = [['', 'The claim'], ['compare/', 'Compare'], ['answer/', 'Answer']
 // One entry with everything its three pages need. The version is looked up once: it asks git.
 function item(t, p, f, g) {
   const code = lean(t.id, f), n = lengthOf(t, p.plain, g), cards = cardsOf(t, g);
-  return { cards, t: cards ? { ...t, questions: cards.map((c) => c.ask) } : t, p: { ...p, title: t.title ?? p.title }, href: `${HOME}${t.id}/`, code, version: versionOf(code.files, f.lock), date: reviewOf(t.id, f)?.date, minutes: minutes(n.words, n.lines, g.reading) };
+  return { cards, t, p: { ...p, title: t.title ?? p.title }, href: `${HOME}${t.id}/`, code, version: versionOf(code.files, f.lock), date: reviewOf(t.id, f)?.date, minutes: minutes(n.words, n.lines, g.reading) };
 }
 
 function landing(items, f, g) {
@@ -209,7 +213,7 @@ function landing(items, f, g) {
   const byLevel = g.levels.map((l) => ({ ...l, all: waiting.filter((t) => t.level === l.id) })).filter((l) => l.all.length);
   const easy = waiting.filter((t) => t.level === 'school').length;
   const first = waiting[0] ?? order({ ...f, reviews: [] }, g).waiting[0];
-  const q = [...items.values()].map((x) => x.t.questions.length), [few, many] = [Math.min(...q), Math.max(...q)];
+  const q = [...items.values()].map((x) => x.cards.length), [few, many] = [Math.min(...q), Math.max(...q)];
   const times = [...items.values()].map((x) => x.minutes), usual = times.find((m) => times.filter((x) => x === m).length > times.length / 2);
   const reading = usual ? `Most are about ${usual} minutes of reading.` : `They are about ${Math.min(...times)} to ${Math.max(...times)} minutes of reading.`;
   const row = (t, text) => `<li id="${esc(t.id)}"><a href="${of(t).href}">${esc(of(t).p.title)}</a> <span class="small">${text}</span></li>`;
@@ -288,7 +292,7 @@ ${list(x.t.weak)}
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
 <h2>A first look at the Lean</h2>
 <p>You do not need this yet. The next steps explain it where it is used.</p>
-${signsFold(allCode(x), glossaryOf(x, g))}${definitionsFold(x, g, colour)}
+${signsFold(allCode(x), glossaryOf(g))}${definitionsFold(x, g, colour)}
 <p class="on">${go(`${x.href}compare/`, 'Next: compare it with Lean')}</p>`,
 });
 
@@ -304,8 +308,8 @@ const whole = ({ code }, colour) => `${code.context.map((c) => box(colour, c, 'T
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>`;
 
 const allCode = ({ code }) => [code.claim, ...code.defs.map((d) => d.code)].join('\n');
-// With cards there are more signs to explain, on all three steps.
-const glossaryOf = (x, g) => (x.cards ? { ...g, glossary: [...g.glossary, ...common().signs] } : g);
+// The signs of the guide, and those of the cards.
+const glossaryOf = (g) => ({ ...g, glossary: [...g.glossary, ...common().signs] });
 // The signs in this code, in a fold. `first` is the code whose signs come first. On a card no section is above the fold, so nothing in it
 // is a heading.
 function signsFold(code, g, { open = false, first = '', heading = true } = {}) {
@@ -318,7 +322,7 @@ const definitionsFold = (x, g, colour) => (x.code.defs.length ? `\n<details clas
 
 function comparePage(x, th, g, colour) {
   const { t, code, version } = x, school = t.level === 'school', cuts = cutPieces(code.claim, t.lines.map(([c]) => c), t.id);
-  const signs = signsFold(allCode(x), glossaryOf(x, g), { open: school });
+  const signs = signsFold(allCode(x), glossaryOf(g), { open: school });
   const lines = pieces(t.lines.map(([, r], i) => [`<code>${esc(cuts[i])}</code>`, inline(r)]));
   return stepPage(x, 1, th, {
     title: 'Compare: ', description: 'Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.', heading: 'Does the Lean say the same?',
@@ -326,34 +330,15 @@ function comparePage(x, th, g, colour) {
 <h2>Piece by piece</h2>
 <p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
 ${school ? `${signs}\n${lines}` : `${lines}\n${signs}`}
-${!code.defs.length ? '' : x.cards ? `<h2>Names defined for this statement</h2>\n<p>The questions in step 3 show these again, piece by piece.</p>${definitionsFold(x, g, colour)}\n` : `<h2>Names defined for this statement</h2>\n${definitions(x, g, colour)}`}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
+${code.defs.length ? `<h2>Names defined for this statement</h2>\n<p>The questions in step 3 show these again, piece by piece.</p>${definitionsFold(x, g, colour)}\n` : ''}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
 ${whole(x, colour)}
 <p>Files: ${code.files.map((f) => fileLink(f, version)).join(', ')}. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
-<p class="on">${go(`${x.href}answer/`, `Next: ${t.questions.length} questions`)} <a href="${x.href}">Back: the claim</a></p>`,
+<p class="on">${go(`${x.href}answer/`, `Next: ${x.cards.length} questions`)} <a href="${x.href}">Back: the claim</a></p>`,
   });
 }
 const fileLink = (file, version) => `<a href="${REPO}/blob/${version.commit}/lean/${file}">${esc(file.split('/').pop())}</a>`;
 
-// The fields are hidden until site/human.js serves them, and stand in no form: the page itself sends nothing.
-// [data-js] is shown and [data-nojs] hidden when the script runs.
-function answerPage(x, th, g, f, colour) {
-  const { t, code } = x, n = t.questions.length;
-  const choice = (i) => ['Yes', 'No', 'Not sure'].map((a) => `<label><input type="radio" name="q${i}" value="${a}"> ${a}</label>`).join('');
-  return stepPage(x, 2, th, {
-    title: 'Answer: ', description: `Step 3 of 3. ${upper(word(n))} questions: yes, no or not sure.`, heading: 'What do you think?', script: true,
-    body: `<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-${t.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q)}</legend><div class="choices" data-js hidden>${choice(i + 1)}</div></fieldset>`).join('\n')}
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>${inline(t.words)}</p>
-${whole(x, colour)}
-${code.defs.length ? definitions(x, g, colour) : ''}<p><a href="${x.href}compare/">All the explanations</a></p></details>
-
-${sendPart(x, g, f)}
-<p><a href="${x.href}compare/">Back: compare</a></p>`,
-  });
-}
+// [data-js] is shown and [data-nojs] hidden when site/human.js runs. The fields stand in no form: the page itself sends nothing.
 // How to send the answers. site/human.js writes them into the link and into the text to copy.
 const sendPart = ({ t, p, code, version }, g, f) => `<h2>Send your answers</h2>
 <p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
@@ -379,7 +364,7 @@ function cardPage(x, c, th, g, colour) {
   const { t, p, code } = x, next = cardHref(x, c.n + 1), last = c.n === c.of, source = c.kind === 'source';
   const definition = (d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.body, `The definition of ${d.name} in Lean`)}`;
   const lean = markLean(box(colour, c.text, c.lean.from === 'statement' ? 'The statement in Lean' : `The definition of ${c.lean.from} in Lean`), c.text, c.found);
-  const signs = signsFold([c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), glossaryOf(x, g), { first: c.found.map(([a, b]) => c.text.slice(a, b)).join('\n'), heading: false });
+  const signs = signsFold([c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), glossaryOf(g), { first: c.found.map(([a, b]) => c.text.slice(a, b)).join('\n'), heading: false });
   return stepPage(x, 2, th, {
     title: `${c.title}: `, description: `Question ${c.n} of ${c.of}. ${c.ask.replace(/`/g, '')}`, heading: c.title, script: true, kicker: `. <strong>Question ${c.n} of ${c.of}</strong>, ${KINDS[c.kind]}`,
     body: `<div class="far" aria-hidden="true"><i style="width:${Math.round((100 * c.n) / c.of)}%"></i></div>
@@ -438,8 +423,8 @@ ${pic ? `<figure class="scene">${pic}</figure>` : ''}
   });
 }
 
-/** [[path, html]]: the landing page, three pages for each statement with a checked proof, and the thanks. With cards, step 3 is
- *  one page for each card and one to send.
+/** [[path, html]]: the landing page, for each statement with a checked proof the claim, the comparison, one page for
+ *  each card and one to send, and the thanks.
  *  `f` and `g` can be given to see the pages with other reviews or another guide. */
 export function humanPages(colour, f = (known ??= facts()), g = guide()) {
   const th = themes(), all = proved(f);
@@ -449,5 +434,5 @@ export function humanPages(colour, f = (known ??= facts()), g = guide()) {
   const at = (path, html) => [`site${path}index.html`, html];
   return [at(HOME, landing(items, f, g)), at(`${HOME}thanks/`, thanksPage()),
     ...[...items.values()].flatMap((x) => [at(x.href, claimPage(x, th, g, colour)), at(`${x.href}compare/`, comparePage(x, th, g, colour)), 
-      ...(x.cards ? [...x.cards.map((c) => at(cardHref(x, c.n), cardPage(x, c, th, g, colour))), at(`${x.href}send/`, sendPage(x, th, g, f))] : [at(`${x.href}answer/`, answerPage(x, th, g, f, colour))])])];
+      ...x.cards.map((c) => at(cardHref(x, c.n), cardPage(x, c, th, g, colour))), at(`${x.href}send/`, sendPage(x, th, g, f))])];
 }
