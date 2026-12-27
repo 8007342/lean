@@ -56,9 +56,9 @@ If you were started to make the rendered pictures, this is your part. It does no
 `tasks.md`, steps a to d. Read `design/06-art.md`, `design/07-themes.md`, `design/08-interference.md`, `specs/proof-art/spec.md`, then
 `lean/art/README.md` and `plan/art-pipeline.md`. The list of work is `data/art-inventory.json`: every item with `"status": "missing"`.
 
-**Order.** First one hero for each of the 18 theorem pages that have no rendered picture, in the order of the path:
+**Order.** First one hero for each of the 19 theorem pages that have no rendered picture, in the order of the path:
 `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
-`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`,
+`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`, `ns-comes-to-rest`,
 `ns-plane-frictionless`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`,
 `ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`.
 Then the scenes of the same themes, then the two remakes, then the rest. Finish one theme before you open the next.
@@ -130,6 +130,6 @@ Say "not done" and "not checked" in plain words. A phase that is half done and h
 
 ## If you are stuck
 
-The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems, and `reduction-to-p` was added after that. The board grows: if a theorem has joined since, design 1.9
+The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems. The counts are kept up to date for each theorem added after that. The board grows: if a theorem has joined since, design 1.9
 says what it needs. If the data here and the repository disagree, the repository is right about what exists, and this
 change is right about what is wanted. Tell the coordinator about every such difference.

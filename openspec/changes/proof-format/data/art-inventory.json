@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (39: the 38 of the measured commit, and reduction-to-p) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and reduction-to-p",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (40: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -1669,6 +1669,89 @@
     "steps": 6,
     "have": 0,
     "missing": 6
+   }
+  },
+  "ns-comes-to-rest": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The long glass corridor of the water workshop, with rails in the floor for a small tea trolley.",
+   "time": "late-afternoon",
+   "light": "Low sun through a row of tall panes, even stripes of light on the floor.",
+   "colours": [
+    "tea amber",
+    "rail brass",
+    "pane green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic with the sleeves rolled up.",
+    "holds": "A long wooden stirring stick, just lifted out of the tea."
+   },
+   "macron": {
+    "arm": "A little brass metronome.",
+    "does": "Sits on the trolley and beats equal times."
+   },
+   "together": "Tlatoāni has stirred the tea once and walks beside the trolley. Mācron beats the time. At each beat the swirl is weaker by the same share, and the trolley rolls on at the same speed.",
+   "metaphor": "The swirl in the glass is the stirring, the flow without its mean. The trolley is the mean wind: friction inside the tea never slows it. The equal beats are the clock of the theorem.",
+   "may": [
+    "one tall tea glass with one swirl",
+    "a trolley on straight rails",
+    "the metronome",
+    "one stirring stick, out of the tea"
+   ],
+   "mayNot": [
+    "a round basin or floating leaves (ns-enstrophy-plane)",
+    "a honey jar or a spoon (ns-space-slow)",
+    "tea that spills or foams",
+    "a second stir while the glass comes to rest: nobody pushes from outside",
+    "a trolley that brakes or speeds up"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-slow",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "glass-corridor",
+    "time": "late-afternoon",
+    "object": "tea-glass-on-a-trolley",
+    "tlatoani": "stirring-stick",
+    "macron": "metronome"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The trolley rolls along the corridor with one tall tea glass on it. Fine streaks in the tea show a wide, weak swirl. Tlatoāni walks beside it and holds the stick up, dripping. Mācron sits next to the glass with its metronome.",
+     "purpose": "Left alone, the stirring fades, and the mean motion goes on.",
+     "mustBeTrue": "One glass, one swirl, a calm surface. The stick is out of the tea. The trolley stands on straight rails.",
+     "captionMust": "That the flow stays smooth is assumed."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The same trolley, seen from the side at two places of the corridor. In the first the tea swirls, in the second it is flat. The trolley is the same.",
+     "purpose": "Friction stops the differences and not the common motion.",
+     "mustBeTrue": "Two moments of one trolley, one glass in each. The second surface is flat. No stick in the glass."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact layers: the wave sin(2πy) at the times 0, T, 2T and 3T, with T = ln 2/(8π²ν). Beside it a bar with what is left: 1, 1/2, 1/4, 1/8.",
+     "purpose": "The same share goes away in the same time.",
+     "mustBeTrue": "Computed by the build from the formula in RestTest.lean. The height of the wave is multiplied by 1/√2 from one frame to the next."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
    }
   },
   "ns-plane-frictionless": {

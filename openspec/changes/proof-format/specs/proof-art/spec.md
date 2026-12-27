@@ -42,7 +42,7 @@ No two themes SHALL share the value of `signature.object`, `signature.place`, `s
 
 #### Scenario: Today's themes
 - **WHEN** the test runs on `data/art-inventory.json` of this change
-- **THEN** it passes for all 47 themes
+- **THEN** it passes for all 48 themes
 
 ### Requirement: A05 The rule of distance, by a person
 Before the rendered pictures of a family are released, a person who did not write their prompts SHALL sort the chosen pictures of the family and of all their neighbours, shown as shuffled thumbnails 200 px wide without names, to their pages. Every picture SHALL be sorted right. The result SHALL be recorded in `lean/art/distance-checks.json` with date and pictures. An agent's sorting SHALL NOT count.

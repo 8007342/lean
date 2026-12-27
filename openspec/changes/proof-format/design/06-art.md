@@ -151,7 +151,7 @@ be installed in the forge where this was designed. The implementer must say whic
 
 - GPU work runs only in the GPU window, one ticket at a time, through the queue (`plan/art-pipeline.md`). Everything else
   (block-outs, checks, finishing, pages) runs outside it and in parallel.
-- Estimate from the measured times (40 steps, about 7 minutes a candidate): 27 heroes × 4 + 56 scenes × 3 + 8 stations × 3 = 300
-  candidates, about 35 hours of GPU; 2 remakes, about 1 hour; 12 loops with 2 tries each, about 4 hours. Together about 40 hours of GPU
+- Estimate from the measured times (40 steps, about 7 minutes a candidate): 28 heroes × 4 + 57 scenes × 3 + 8 stations × 3 = 307
+  candidates, about 36 hours of GPU; 2 remakes, about 1 hour; 12 loops with 2 tries each, about 4 hours. Together about 41 hours of GPU
   windows, and 103 choices for the operator, in batches of one family.
 - The operator approved art "one window at a time" alternating with proofs. The plan in `tasks.md` keeps to that: one family for each window.

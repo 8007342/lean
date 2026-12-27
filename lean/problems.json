@@ -858,6 +858,42 @@
       }
     },
     {
+      "id": "ns-comes-to-rest",
+      "title": "Left alone, a flow with friction comes to rest",
+      "status": "statement",
+      "latex": "\\int_{[0,1)^n} |v(x,t) - m|^2\\,dx \\le e^{-8\\pi^2\\nu t} \\int_{[0,1)^n} |u_0(x) - m|^2\\,dx, \\qquad m = \\int_{[0,1)^n} u_0(y)\\,dy",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ComesToRest.lean",
+      "notes": "Every dimension, periodic flows, no outside force, every viscosity ν ≥ 0. The flow is assumed: it is smooth for the times from 0 to T, and the bound holds for these times. With ν = 0 the bound says only that the stirring does not grow. This is not the Clay problem, which asks whether a smooth flow exists for all times.",
+      "decl": "ClayNavierStokes.comes_to_rest",
+      "module": "ComesToRest",
+      "plain": "Stir a cup of tea and wait. The tea comes to rest. This theorem says so for the equations of a fluid, with a clock. Take a smooth flow that repeats in every direction, and that nobody pushes from outside. Take away its mean velocity, like a wind that blows the same everywhere. What is left is the stirring. Square it and add it up over one box. In equal times at least the same share of it goes away: first a half, then half of the rest, and so on. The more friction, the shorter these times. The wind itself never changes. The theorem holds for as long as the flow is smooth. Whether every flow in space stays smooth is not settled, and the theorem does not say it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+      "known": "Known mathematics. The proof has two old parts: the balance of the energy, and an inequality named after Henri Poincaré and Wilhelm Wirtinger. We do not know who put them together first. In Lean, the project theorem-b had this before us for small starts in space. The theorem does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A part of this was proved in Lean before us. The project theorem-b, by Konstantinos Tsantakos, had it by 2 September 2026. It is about flows in space that repeat. In other units, its rate is the same as ours. The start must be small there and have no mean velocity, and the viscosity must be above 0. In return, that theorem also says that the flow exists for all times. Ours assumes the flow, and it covers every start, every mean velocity and every dimension. For every smooth flow we found no formal proof on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
+        "links": [
+          {
+            "label": "theorem-b: the energy of a small flow fades",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean#L254",
+            "note": "Lean, by Konstantinos Tsantakos, Apache-2.0. The theorem is ns_full_global_flow_decay, for small starts in space without mean velocity. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row A. Where we looked, and what we could not open."
+          },
+          {
+            "label": "Poincaré’s inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_inequality",
+            "note": "The inequality behind the rate. Read in part."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-frictionless-short",
       "title": "In space, a smooth flow without friction stays smooth for a short time",
       "status": "statement",

@@ -1260,6 +1260,62 @@
    ]
   },
   {
+   "id": "ns-comes-to-rest",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations, and integrals over a box",
+   "words": "Let $n$ be a dimension, $\\nu \\ge 0$ and $T > 0$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations in $\\mathbb{R}^n$ without force, for $0 \\le t \\le T$, periodic with period 1 in each coordinate, with the start $u_0$. Let $m$ be the integral of $u_0$ over the unit box, which is its mean. Then for every $t$ from 0 to $T$, the integral of $|v(x,t) - m|^2$ over the box is at most $e^{-8\\pi^2\\nu t}$ times the integral of $|u_0(x) - m|^2$.",
+   "bridge": "“Comes to rest” means that the difference from the mean velocity shrinks at least as fast as $e^{-8\\pi^2\\nu t}$, measured by its squared integral over one box. It does not mean that the mean velocity becomes 0. “Left alone” means without outside force. With friction means $\\nu > 0$; the statement also allows $\\nu = 0$, where the factor is 1.",
+   "shows": "What is claimed for every $0 \\le t \\le T$, where $m = \\int_{[0,1)^n} u_0(y)\\,dy$",
+   "tex": "\\int_{[0,1)^n} |v(x,t) - m|^2\\,dx \\;\\le\\; e^{-8\\pi^2\\nu t} \\int_{[0,1)^n} |u_0(x) - m|^2\\,dx",
+   "lines": [
+    [
+     "theorem comes_to_rest {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T)",
+     "Let $\\nu \\ge 0$ be the viscosity, or friction, and let $T > 0$ be a time. The value $\\nu = 0$ is allowed."
+    ],
+    [
+     "{u₀ : Space n → Space n} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}",
+     "Let $u_0$ be a velocity field in $n$ dimensions, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) :",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with the start $u_0$."
+    ],
+    [
+     "∀ t ∈ Icc 0 T,",
+     "Then for every time $t$ from 0 to $T$, both included:"
+    ],
+    [
+     "(∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖v x t - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2) ≤",
+     "take the integral over the box $[0,1)^n$ of $|v(x,t) - m|^2$. The inner integral is $m$, the mean of the start $u_0$ over the box. This is at most"
+    ],
+    [
+     "Real.exp (-(8 * Real.pi ^ 2 * nu * t)) *",
+     "$e^{-8\\pi^2\\nu t}$ times"
+    ],
+    [
+     "∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2",
+     "the same integral at the start, $\\int |u_0(x) - m|^2\\,dx$."
+    ]
+   ],
+   "traps": [
+    "The mean that is taken away on the left side is the mean of the start $u_0$, not of $v$ at the time $t$. The two are equal, and the proof shows it. The statement does not say it.",
+    "The integral over the box is the mean, because the box has volume 1.",
+    "The bound is for the integral of the square. The speed itself, in this measure, has the factor $e^{-4\\pi^2\\nu t}$.",
+    "In $8\\pi^2$ a size of the box is hidden: it has side 1. For a box of side $L$ the rate is $8\\pi^2\\nu/L^2$. This is our own conversion, not proved in Lean.",
+    "Lean gives the value 0 to an integral that does not exist. Here $v$ and $u_0$ are smooth and the box is bounded, so the integrals exist.",
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same."
+   ],
+   "weak": [
+    "It assumes a smooth solution up to the time $T$. That one exists is not said. In space, whether it always does is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+    "It says nothing about single points: the speed at one point may still grow for a while.",
+    "With $\\nu = 0$ it says only that the stirring does not grow, and not that it fades.",
+    "It does not say that the rate is the best one. Our tests prove that in Lean, for every dimension from 2 on.",
+    "The flow repeats in a box without walls, and there is no outside force. A real cup has walls.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
