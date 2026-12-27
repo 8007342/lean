@@ -1,0 +1,226 @@
+{
+ "theme": "kings",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: in a league without draws there is always a king, a team that has beaten each other team, or has beaten a team that beat it. If no team has beaten all others, there are at least three kings.",
+ "standsFor": {
+  "the four posts": "the teams of the league on the page. A is far left, D far right, B near left, C near right",
+  "the six ribbons": "the games, one between every two teams",
+  "the white pennant on a ribbon": "it points to the loser, as the arrows on the page do",
+  "the post where Tlatoāni stands": "D. This team has won only once, and it is a king: from D to A, and from A to B and to C",
+  "the post where Mācron ties a ribbon": "C, the only team that is no king: it has no answer to B"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/Kings.lean",
+  "lean/LeanBoard/Defs/Kings.lean",
+  "lean/explain/kings.md",
+  "lean/figures/kings-league.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_kings.py",
+  "sha256": "8c5f4929494b6bda26c11a8c8958902fe4533491ccb2fc8c3d3a477a19d52323",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+  },
+  "run": "blender-python lean/art/tools/blockout_kings.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/kings/hero/layout.webp",
+    "sha256": "8ac11a7217614aaca73b5776b46f5bc2255cc9d1b31e1b5ab0ae4ae8884b67d2"
+   },
+   "layout-bare": {
+    "file": "lean/art/kings/hero/layout-bare.webp",
+    "sha256": "d3bef19f8748c92140b851761bb044b27e154e6972157459a77dd7a34991c210"
+   },
+   "overlay": {
+    "file": "lean/art/kings/hero/overlay.webp",
+    "sha256": "1f24fc617e2d975c18b06745cc4cb519c88ba6e58ab541fe54645666006a1da4"
+   },
+   "mask": {
+    "file": "lean/art/kings/hero/mask.webp",
+    "sha256": "0bca1fb5262a63d6ad34652fde35e8b536a57d577a64f1202f2ae268f6c44214"
+   }
+  }
+ },
+ "counts": {
+  "posts": 4,
+  "ribbons": 6,
+  "pennants": 6,
+  "kings": 3,
+  "champions": 0,
+  "draws": 0,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "posts": {
+   "A": [
+    -1.12,
+    0.92
+   ],
+   "D": [
+    0.92,
+    0.92
+   ],
+   "B": [
+    -1.32,
+    -0.72
+   ],
+   "C": [
+    1.12,
+    -0.72
+   ]
+  },
+  "games": [
+   {
+    "winner": "A",
+    "loser": "B",
+    "pennant_px": [
+     227.6,
+     637.4
+    ]
+   },
+   {
+    "winner": "A",
+    "loser": "C",
+    "pennant_px": [
+     992.7,
+     665.6
+    ]
+   },
+   {
+    "winner": "B",
+    "loser": "C",
+    "pennant_px": [
+     992.3,
+     746.6
+    ]
+   },
+   {
+    "winner": "B",
+    "loser": "D",
+    "pennant_px": [
+     901.5,
+     373.7
+    ]
+   },
+   {
+    "winner": "C",
+    "loser": "D",
+    "pennant_px": [
+     1084.9,
+     381.9
+    ]
+   },
+   {
+    "winner": "D",
+    "loser": "A",
+    "pennant_px": [
+     513.6,
+     305.4
+    ]
+   }
+  ],
+  "kings": [
+   "A",
+   "B",
+   "D"
+  ],
+  "tlatoaniAt": "D",
+  "macronAt": "C",
+  "post_px": {
+   "A": [
+    383.7,
+    358.2
+   ],
+   "D": [
+    1050.6,
+    358.8
+   ],
+   "B": [
+    197.2,
+    795.1
+   ],
+   "C": [
+    1197.0,
+    795.1
+   ]
+  },
+  "seen": {
+   "postA": 0.919,
+   "postD": 0.878,
+   "postB": 0.992,
+   "postC": 0.995,
+   "ribbonAB": 0.767,
+   "ribbonAC": 0.797,
+   "ribbonBC": 0.899,
+   "ribbonBD": 0.925,
+   "ribbonCD": 0.794,
+   "ribbonDA": 0.846,
+   "pennantAB": 0.877,
+   "pennantAC": 0.998,
+   "pennantBC": 0.992,
+   "pennantBD": 0.997,
+   "pennantCD": 0.923,
+   "pennantDA": 0.963
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Exactly four posts and six ribbons, one between every two posts",
+   "layout": "yes, read back from a flat render; 0.878 or more of each post and 0.767 or more of each ribbon is seen",
+   "painting": null
+  },
+  {
+   "what": "Each ribbon has a pennant at one end only",
+   "layout": "yes, six pennants, each near the loser and pointing to it; 0.877 or more of each is seen. The league is compared with the page. Its kings are computed: A, B and D, so three, never two",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. The painted lawn must be plain: painted posts, ribbons or flags beside the exact ones reject the candidate. One tail, three gills on each side.",
+ "overlay": {
+  "what": "4 posts, 6 ribbons and 6 pennants",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/kings/hero/overlay.webp -composite OUT",
+  "limits": "The clip of Mācron ends just beside the post C; if the painting moves it, reject it.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/kings/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the edge of a courtyard lawn on a bright, windy afternoon, with soft cloud shadows. The ground is one large, plain, empty green lawn. Behind it is a sandy path, a low cream wall with a brick red foot, and green plants in terracotta pots that bend a little in the wind. At the right, at the back of the lawn, stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right, and a loose chalk white tunic with teal stepped trim and a wide brick red sash. One hand is raised a little, as if it rested on something. At the right in front stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; one arm is raised and ends in a small grey clip. No posts, no poles, no fence, no ribbons, no ropes, no flags, no pennants and no lines on the lawn, no trees, no writing, no candle, no book, no crown.",
+   "negative_prompt": "posts, poles, fence, ribbons, ropes, flags, pennants, bunting, lines on the lawn, trees, throne, cup, medals, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/kings/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

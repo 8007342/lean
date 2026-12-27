@@ -1,0 +1,210 @@
+{
+ "theme": "bricks",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: a brick fills only boxes that are multiples of it exactly if of any two of its sides one divides the other. The brick of 1 by 2 by 3 is not of this kind, for 2 does not divide 3. It fills a box of 1 by 5 by 6, although neither 2 nor 3 divides 5.",
+ "standsFor": {
+  "the open chest": "a box of 1 by 5 by 6 cells",
+  "the two dark red bricks": "the far strip, 2 rows of 6 cells",
+  "the three light red bricks": "the near strip, 3 rows of 6 cells. They are turned by a quarter",
+  "the brick on the arm of Mācron": "the last one, just above its place",
+  "the ruler with five parts along the side": "the side of 5 cells. Neither 2 nor 3 divides 5"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/Bricks.lean",
+  "lean/explain/bricks.md",
+  "lean/figures/bricks-strips.html",
+  "tools/figures/bricks_lib.lua"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_bricks.py",
+  "sha256": "53cb153870195773648c24488e731a79a1abcb219e3659cedd3a125229afe5d1",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+  },
+  "run": "blender-python lean/art/tools/blockout_bricks.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/bricks/hero/layout.webp",
+    "sha256": "bb66729cbe49a168601ce2f8adf3480d74a5d37fc6042bf0cae395b3dbc0ecb9"
+   },
+   "layout-bare": {
+    "file": "lean/art/bricks/hero/layout-bare.webp",
+    "sha256": "620900317aed607c22c4c56124446f1cf14838f85f59cacb7d0360b605141ed5"
+   },
+   "overlay": {
+    "file": "lean/art/bricks/hero/overlay.webp",
+    "sha256": "6f0960e043e9012c3c4afbe734af5bcdc53d1166f36cf22dc82a59056b0a849e"
+   },
+   "mask": {
+    "file": "lean/art/bricks/hero/mask.webp",
+    "sha256": "523e783a2b5d7c0457fad29782033bbd5548afb1d3a5676aa181b7ef60db62b5"
+   }
+  }
+ },
+ "counts": {
+  "bricks": 5,
+  "inTheFarStrip": 2,
+  "inTheNearStrip": 3,
+  "laid": 4,
+  "onTheArm": 1,
+  "cells": 30,
+  "partsOfTheRuler": 5,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "chest": [
+   1,
+   5,
+   6
+  ],
+  "brick": [
+   1,
+   2,
+   3
+  ],
+  "bricks": [
+   {
+    "at": [
+     0,
+     0
+    ],
+    "rowsByColumns": [
+     2,
+     3
+    ],
+    "laid": true,
+    "px": [
+     642.4,
+     486.1
+    ],
+    "part_seen": 0.765
+   },
+   {
+    "at": [
+     0,
+     3
+    ],
+    "rowsByColumns": [
+     2,
+     3
+    ],
+    "laid": true,
+    "px": [
+     908.4,
+     474.7
+    ],
+    "part_seen": 0.626
+   },
+   {
+    "at": [
+     2,
+     0
+    ],
+    "rowsByColumns": [
+     3,
+     2
+    ],
+    "laid": true,
+    "px": [
+     580.1,
+     686.4
+    ],
+    "part_seen": 0.853
+   },
+   {
+    "at": [
+     2,
+     2
+    ],
+    "rowsByColumns": [
+     3,
+     2
+    ],
+    "laid": true,
+    "px": [
+     779.3,
+     686.1
+    ],
+    "part_seen": 0.855
+   },
+   {
+    "at": [
+     2,
+     4
+    ],
+    "rowsByColumns": [
+     3,
+     2
+    ],
+    "laid": false,
+    "px": [
+     982.4,
+     673.0
+    ],
+    "part_seen": 0.917
+   }
+  ],
+  "partsOfTheRuler": 5,
+  "leastRulerSeen": 0.974
+ },
+ "mustBeTrue": [
+  {
+   "what": "The chest has 5 by 6 cells and is one cell high",
+   "layout": "yes. The bricks are one cell high too, and the thin lines on the floor show the cells in the last gap",
+   "painting": null
+  },
+  {
+   "what": "The bricks lie as in lean/figures/bricks-strips.html: 2 in the strip of 2 by 6 and 3 in the strip of 3 by 6",
+   "layout": "yes: the same rule as in tools/figures/bricks_lib.lua. The program checks all 30 cells: no gap, no overlap. 0.626 or more of each brick is seen",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. The painted chest must be empty: painted bricks in it reject the candidate. The joint of the arm must touch the top of the last brick. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the 5 bricks, the 5 parts of the ruler, and the thin lines on the floor of the chest",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/bricks/hero/overlay.webp -composite OUT",
+  "limits": "The chest is painted. If the painting moves its rim, reject it: the bricks must fit without a gap. The shadow of the last brick is not in the overlay.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/bricks/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the shady arcade of a courtyard at siesta hour, with soft light from the left; behind tall openings between plain pillars lies bright sunshine. The floor is grey stone. In the middle stands one wide low brown wooden bench, and on it one open flat rectangular chest of pale wood with straight thick sides. The chest is empty: its floor is plain wood. Behind the chest at the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the left. It wears a brick red work shirt with rolled sleeves over teal stepped trim, and its hands are just above the corner of the chest. On the bench at the right of the chest stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; one arm is a bent grey tube that ends in a small square teal joint, with nothing under it. One green plant in a terracotta pot at the right. No bricks, no blocks, no boxes and nothing else in the chest, no ruler, no lines, no writing, no candle, no book, no crown.",
+   "negative_prompt": "bricks, blocks, boxes in the chest, tiles, slabs, crates, ruler, brick wall, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/bricks/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

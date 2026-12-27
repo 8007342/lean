@@ -167,3 +167,29 @@ def front(name, pts, y0, y1, color):
     n = len(pts)
     v = [(x, y0, z) for x, z in pts] + [(x, y1, z) for x, z in pts]
     return mesh(name, v, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], color)
+
+
+def waistcoat(color, pocket):
+    """A waistcoat over the tunic, open a little in front, with a small watch pocket and two buttons."""
+    n, v, f = 36, [], []
+    zs = (0.36, 0.46, 0.56, 0.66, 0.715)
+    for z in zs:
+        r = 0.25 - 0.12 * (z - 0.22) / 0.5 + 0.018
+        for i in range(n + 1):
+            a = math.radians(-90 + 8 + 344 * i / n)
+            v.append((r * math.cos(a), -0.01 + 0.86 * r * math.sin(a), z))
+    for k in range(len(zs) - 1):
+        f += [(k * (n + 1) + i, k * (n + 1) + i + 1, (k + 1) * (n + 1) + i + 1, (k + 1) * (n + 1) + i) for i in range(n)]
+    body = bpy.data.objects["tla-body"]
+    o = mesh("waistcoat", v, f, color)
+    m = o.modifiers.new("t", "SOLIDIFY")
+    m.thickness = 0.014
+    o.parent = body
+    F.rbox("watch-pocket", body, (0.10, -0.188, 0.45), (0.036, 0.012, 0.024), 0.008, pocket).rotation_euler = (math.radians(-12), 0, math.radians(26))
+    for i in range(2):
+        F.blob(f"vest-button{i}", body, (0.052, -0.213 + 0.03 * i, 0.42 + 0.11 * i), (0.014, 0.01, 0.014), (0.90, 0.72, 0.36))
+
+
+def bowl(name, loc, r, color):
+    """A shallow bowl, open above, as one object."""
+    return lathe(name, loc, [(0.0, 0.0), (0.45 * r, 0.0), (0.85 * r, 0.22 * r), (r, 0.5 * r), (0.93 * r, 0.5 * r), (0.8 * r, 0.27 * r), (0.4 * r, 0.12 * r), (0.0, 0.12 * r)], color, 40)

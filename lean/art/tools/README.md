@@ -36,6 +36,8 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
 - `blockout_conway_soldiers.py`: the hero of `conway-soldiers`. It plays the 19 moves of the Lean file, so the position is a real one.
 - `blockout_peg_solitaire.py`: the hero of `peg-solitaire`: 33 hollows and 32 marbles, one of them in the air.
 - `blockout_lights_out.py`: the hero of `lights-out`: 25 niches, and the five lamps that one press turns on.
+- `blockout_fibonacci_nim.py`, `blockout_kings.py`, `blockout_bricks.py`, `blockout_dominoes.py`: the heroes of these themes. The league and the
+  covering are read from the published drawings; the split of 12, the kings and the filling of the chest are computed.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.
