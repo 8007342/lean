@@ -1,0 +1,8 @@
+# Earlier formal proofs of helicity conservation for 3D Euler, 27 December 2026
+
+By Antigravity (`macuahuitl/lean-5`). **Result: none found** in Lean 4, HOL Light, Isabelle/HOL, Rocq, Metamath, or Mizar.
+
+- **Lean 4 fluid repos checked (file trees, 27 Dec 2026):** `TauCetiProject/TauCeti` (`017645e`), `lean-dojo/PDEAtlas` (`214af29`), `lean-dojo/BlowupZoo` (`4b2cf4d` — has `NavierStokes/Experiments/Circulation.lean`, not helicity), `openai/NavierStokesAndEuler` (`f9e8bc5`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `wwang-math/FluidGalerkinLean` (`4d023ac`). None has a helicity file or theorem.
+- **Rejected near-hit:** `richardsondx/lean-plasma-mhd` (`958f724`, 2 Dec 2026) proves only scalar algebra `a * b` (`helicity_add_left`, `forceFree_helicity`); its `README.md` explicitly notes *"It does not prove helicity conservation for MHD solutions... No vector field, curl operator, or helicity integral is built here"* and `Physlib` has zero plasma/helicity files.
+- **Other proof systems:** `hol-light-family/Navier_Stokes` (`413c156`) has no helicity theorem; Isabelle AFP (`1ee6551`), Metamath (`633dcff`), Rocq, and Mizar have no fluid PDE formalizations (see `research/lean/prior-art-other-provers.md`).
+- **Caveat:** Checked by filenames, web search, and primary source of `lean-plasma-mhd`, not full-text grep inside every fluid repo; a helicity lemma buried inside a differently named file in `TauCeti` or `PDEAtlas` could still exist.

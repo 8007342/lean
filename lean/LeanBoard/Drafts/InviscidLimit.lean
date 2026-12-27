@@ -24,13 +24,14 @@ namespace LeanBoard.Inviscid
 theorem globalPeriodic_to_nsOn {n : ℕ} {nu : ℝ} {u₀ : Space n → Space n}
     {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}
     (h : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) :
-    NSOn nu (Ici 0) v p := fun t ht =>
-  ⟨fun x => by simpa using h.navier_stokes x t ht,
-   fun x => h.div_free x t ht,
-   fun x => h.velocity_smooth (x, t) ⟨mem_univ _, ht⟩,
-   fun x => h.pressure_smooth (x, t) ⟨mem_univ _, ht⟩,
-   h.isOnePeriodic_velocity t ht,
-   h.isOnePeriodic_pressure t ht⟩
+    NSOn nu (Ici 0) v p := by
+  exact fun t ht =>
+    ⟨fun x => by simpa using h.navier_stokes x t ht,
+     fun x => h.div_free x t ht,
+     fun x => h.velocity_smooth (x, t) ⟨mem_univ _, ht⟩,
+     fun x => h.pressure_smooth (x, t) ⟨mem_univ _, ht⟩,
+     h.isOnePeriodic_velocity t ht,
+     h.isOnePeriodic_pressure t ht⟩
 
 /-! ### Milestones `V1`, `V3`, `V4`, `V5` -/
 
@@ -39,7 +40,7 @@ theorem globalPeriodic_to_nsOn {n : ℕ} {nu : ℝ} {u₀ : Space n → Space n}
 viscosity `nu ≥ 0` starting from the same velocity satisfies `∫_{box n} ‖v x t - v₀ x t‖² ≤ C * nu²`. -/
 theorem inviscid_l2_rate {n : ℕ} {T : ℝ} (hT : 0 < T)
     {v₀ : Space n → ℝ → Space n} {p₀ : Space n → ℝ → ℝ} (hv₀ : NSOn 0 (Icc 0 T) v₀ p₀) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ {nu : ℝ} (hnu : 0 ≤ nu) {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ},
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ {nu : ℝ}, 0 ≤ nu → ∀ {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ},
       NSOn nu (Icc 0 T) v p → (∀ x, v x 0 = v₀ x 0) →
       ∀ t ∈ Icc 0 T, (∫ x in box n, ‖v x t - v₀ x t‖ ^ 2) ≤ C * nu ^ 2 := by
   sorry
