@@ -25,3 +25,19 @@ Claude reviews and merges.
 ## 4. Measure
 - [ ] 4.1 Operator: go for one matched run, old against new (design section 5)
 - [ ] 4.2 Run it, publish the numbers whatever they are
+
+## Checks before merging into dev
+
+At `af5db3b0`, the offline `swarm.lua` and `centilean.lua` self-tests and the
+journal self-test and lint passed. Re-run them on the candidate after merging
+current `dev` into this branch.
+
+- Run `flutter analyze` and `flutter test`.
+- Run `npm ci && node --test scripts/*.test.mjs`.
+- Run `dart run scripts/export_problems.dart --no-lean` and verify that
+  `assets/problems.json` is consistent. With Lean available, also run
+  `lua scripts/check_proofs.lua --fast`, `lua scripts/check_proofs.lua --cheats`,
+  and the Lean-backed export.
+- After the export, run `node scripts/build-pages.mjs --check`.
+
+The matched live run in section 4 requires the operator's go-ahead.
