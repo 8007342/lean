@@ -99,7 +99,7 @@ again in the quality of the new one is decision D2.
 |---|---|---|---|---|---|
 | example-exists-prime-ge | A path of stepping stones across a meadow, outside the garden gate, running over the horizon. (dusk) | One white marker pebble: the number that the reader picks. | A small lamp on the right arm, lit cyan. | glowing-stones | erdos-889-v0-gt-1, smooth-extension, mertens-first |
 | ns-square-blowup | The potting corner at the edge of the quiet grounds: one pot, one tall wooden pole, a brick wall. (morning) | A notched measuring stick without digits. | A tiny watering can. | racing-vine | mertens-second, zeta-classical-zero-free, ns-space-short-time |
-| mertens-first | A straight stone staircase up the garden hill, seen from the side. (morning) | A knotted cord, to compare step and rail. | A stick of chalk. | stair-and-rail | mertens-second, mertens-third, fermat-margin-descent |
+| mertens-first | A straight stone staircase up the garden hill, seen from the side. (morning) | A knotted cord, to compare step and rail. | A stick of chalk. | stair-and-rail | mertens-second, mertens-third, fermat-margin |
 | mertens-second | A zigzag footpath up the same hill, further along, with a bench at every turn. The top is in haze. (golden-hour) | The walking staff, with a ribbon tied on for every turn passed. | A small flag on a stick. | path-with-flags | mertens-first, ns-square-blowup, ns-space-slow |
 | mertens-third | The sieve shed at the foot of the hill: a workbench under a tiled roof, open to the garden. (noon) | A wooden scoop. | A round hand sieve. | sieves-and-jars | erdos-835, erdos-889-v0-gt-1, mertens-first |
 | polya-vinogradov | The round threshing floor on a terrace of the hill: a flat circle of packed earth with a rim of rope. (afternoon) | A flat direction dial with marks and no letters. | A gripper that carries one wooden arrow. | arrow-walk | schur-fermat-mod-p, ns-space-spin, ns-clay-definitions |
@@ -129,7 +129,7 @@ again in the quality of the new one is decision D2.
 | loomis-whitney | A corner of the courtyard where three white boards meet: two walls and the floor. (lantern-evening) | A lantern on a pole. | A stick of charcoal. | body-and-three-shadows | erdos-269-infinite, mathlib-sperner, ns-sobolev-six |
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | ns-space-slow, ns-periodic-uniqueness, erdos-835 |
-| fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin-descent, mathlib-sperner, schur-fermat-mod-p |
+| fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
 | home | The main bench of the greenhouse. (sunny-day) | One small wooden block, tested with both hands. | The plain arm. | block-tower | journey, human-needed, loomis-whitney |
@@ -341,3 +341,6 @@ Coming, all art missing: ns-space-helicity, ns-plane-friction-to-zero, ns-space-
 | ns-space-same-at-every-height | motion | motion | M | the claim | What the condition means, and what it leaves out. |
 
 The scene of each item and what must be true in it are in the JSON. The implementer makes pictures from the JSON, not from this table.
+
+Note on neighbours: `mertens-first` and `fermat-right-triangle` name `fermat-margin` because of its picture `descent` (a staircase going
+down). The sorting test for these two must include that picture.

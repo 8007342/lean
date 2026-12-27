@@ -69,8 +69,8 @@ Rules for the text of a landmark, which the build checks:
   problem is written anywhere else in the path.** So when the facts change, one file changes.
 - The words "solved", "settled", "proved", "refuted" about a Millennium problem appear on a landmark only inside text taken from
   `lean/programme.json`, or with "not" directly before them. `scripts/claims.test.mjs` is extended to the path's files.
-- About flows the path never writes that nobody knows something, or names a famous open question, without naming the claim of November
-  2026 in the same text (the rule of `scripts/claims.test.mjs`). "Not settled" is always allowed and is what the path uses.
+- About flows the path keeps the rule of `scripts/claims.test.mjs` for every text: the phrases that the test forbids are not used.
+  "Not settled" is always allowed and is what the path uses.
 - For Fermat's Last Theorem: "It is not proved here. It was proved in 1995, and has complete Lean proofs elsewhere since 2026." The two
   stations are Fermat's own right-triangle theorem and a theorem of Schur. The path says what each has to do with it in one sentence.
 - Credits follow `plan/prior-art.md`: a landmark or station never says "first", and never "none found" unless section 0 of that plan was done.

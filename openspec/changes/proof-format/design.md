@@ -105,3 +105,9 @@ Each has a recommendation. The implementer goes on with the recommendation where
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.
 5. **The hard stations.** For the flow theorems a true picture from life is rare. Some steps should have a graph and no art, and say so.
 6. **The models.** Without sculpted models, identity rests on reference sheets, and drifts between pictures of one theme.
+
+## 7. Words used in the specs
+
+"The build" is `node scripts/build-pages.mjs`. "A theorem page" is `/p/<id>/` for an id of `lean/problems.json`. "Level" is the level
+of design 10.6. "The inventory" is `lean/art/inventory.json` (here `data/art-inventory.json`). "The path" is `/learn/` with
+`lean/journey.json` (here `data/journey.json`). Requirements are numbered P (pages), J (journey), A (art), R (reports).
