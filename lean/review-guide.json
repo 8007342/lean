@@ -976,6 +976,107 @@
    ]
   },
   {
+   "id": "ns-space-short-time",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space",
+   "words": "Let $\\nu > 0$. Let $u_0 : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a time $T > 0$, a velocity $v$ and a pressure $p$. Both are smooth on $\\mathbb{R}^3 \\times [0,T]$ and periodic in space with period 1 in each coordinate. They satisfy the Navier–Stokes equations without force for $0 \\le t \\le T$, and $v$ is $u_0$ at time 0.",
+   "bridge": "“For a short time” means that there is some $T > 0$. It may depend on the start and on the viscosity. The theorem names no size for it.",
+   "shows": "What $v$ and $p$ satisfy, for all $x \\in \\mathbb{R}^3$ and $0 \\le t \\le T$",
+   "tex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
+   "lines": [
+    [
+     "theorem ns3d_short_time {nu : ℝ} (hnu : 0 < nu)",
+     "Let $\\nu > 0$ be a real number: the viscosity, or friction."
+    ],
+    [
+     "{u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) :",
+     "Let $u_0$ be a flow in space that is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "∃ T > 0,",
+     "Then there is a time $T > 0$. It may depend on $\\nu$ and $u_0$."
+    ],
+    [
+     "∃ v p,",
+     "And there are a velocity $v$ and a pressure $p$."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T) nu u₀ v p",
+     "$(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with this viscosity and this start. `Icc 0 T` holds the times from 0 to $T$, with both ends."
+    ]
+   ],
+   "traps": [
+    "`PeriodicSolutionOn` is a definition made for this project. It is Clay’s definition with a set of times in the place of all times $t \\ge 0$. Lean proves that for all times $t \\ge 0$ the two say the same.",
+    "The time $T$ stands after $u_0$. So each start may have its own $T$, and $T$ may be very small.",
+    "At $t = 0$ and at $t = T$ the derivative in time is one-sided. Outside $[0,T]$ nothing is claimed.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It says nothing about all times. Whether every such flow stays smooth for ever is not settled, and this theorem does not answer it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+    "It does not say how long $T$ is, or how $T$ depends on the start.",
+    "The flow repeats in a box. Nothing is said about a flow in all of space that dies out far away, or about a fluid between walls.",
+    "There is no outside force, and the viscosity is above 0. Viscosity 0, the Euler equations, is not covered.",
+    "It does not say that the solution is the only one.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
+   "id": "ns-space-continuation",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space, and integrals over a box",
+   "words": "Let $\\nu > 0$ and $T > 0$. Let $(v,p)$ be a smooth periodic solution of the Navier–Stokes equations in space without force, for $0 \\le t < T$. Suppose that one number $E$ bounds the integral of $\\|\\nabla v(\\cdot,t)\\|^2$ over the unit box for all these $t$. Then there are a time $T' > T$ and a smooth periodic solution $(v',p')$ for $0 \\le t \\le T'$ with $v' = v$ for $0 \\le t < T$.",
+   "bridge": "“Steepness” is the gradient of the velocity, squared and integrated over one box. “Goes on” means that a solution on a longer interval has the same velocity before $T$. “Breaks down” means that there is no such solution.",
+   "shows": "The assumption, for all $0 \\le t < T$, and what follows from it",
+   "tex": "\\int_{[0,1)^3} \\|\\nabla v(x,t)\\|^2\\,dx \\le E \\quad\\Longrightarrow\\quad v \\text{ goes on smoothly up to some } T' > T",
+   "lines": [
+    [
+     "theorem ns3d_continuation {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)",
+     "Let $\\nu > 0$ be the viscosity, or friction, and let $T > 0$ be a time."
+    ],
+    [
+     "{u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}",
+     "Let $u_0$ be a flow in space, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t < T$, with the start $u_0$. `Ico 0 T` holds the times from 0 up to $T$, without $T$ itself."
+    ],
+    [
+     "(hbound : ∃ E : ℝ, ∀ t ∈ Ico 0 T, (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ (v · t) x‖ ^ 2) ≤ E) :",
+     "Assume also that there is one number $E$ for all these times: the integral of $\\|\\nabla v(x,t)\\|^2$ over the box $[0,1)^3$ is at most $E$."
+    ],
+    [
+     "∃ T' > T, ∃ v' p',",
+     "Then there are a later time $T' > T$, a velocity $v'$ and a pressure $p'$."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧",
+     "$(v',p')$ is a smooth periodic solution without force for $0 \\le t \\le T'$, with the same viscosity and the same start."
+    ],
+    [
+     "∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t",
+     "And before $T$ the new velocity is the old one, at every place."
+    ]
+   ],
+   "traps": [
+    "`‖fderiv ℝ (v · t) x‖` is the operator norm of the derivative: the largest stretch of a unit vector. Its square is at most the sum of the squares of the nine partial derivatives, and at least a third of it. So “bounded” means the same for both. We argue this here; it is not proved in Lean.",
+    "For these flows the integral of that sum is the integral of the squared vorticity, which is called the enstrophy. This is also not proved in Lean here.",
+    "Lean gives the value 0 to an integral that does not exist. Here $v$ is smooth and the box is bounded, so the integral exists.",
+    "Only the velocity stays the same before $T$. The pressures $p$ and $p'$ may differ by a number that depends on the time.",
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same."
+   ],
+   "weak": [
+    "It assumes the bound $E$ and does not prove it. Whether there always is one is not settled, and this theorem does not answer it.",
+    "It does not say that some flow breaks down. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+    "It does not say how far $T'$ lies beyond $T$.",
+    "The flow repeats in a box, there is no outside force, and the viscosity is above 0.",
+    "The largest value of the steepness at one point is not the matter here. It is the total over a box.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
    "id": "ns-clay-definitions",
    "subject": "Fluid dynamics",
    "level": "field",
@@ -1116,6 +1217,7 @@
   "ClayNavierStokes:NavierStokesExistenceAndSmoothness": "$(v,p)$ is a solution: for all $x$ and $t \\ge 0$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f$ and $\\operatorname{div} v = 0$; $v(x,0) = u_0(x)$; and $v$ and $p$ are smooth on $\\mathbb{R}^n \\times [0,\\infty)$. `derivWithin … (Set.Ici 0)` is the time derivative, one-sided at $t = 0$.",
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessRn": "Also, at each time $t \\ge 0$, $v$ is square-integrable (`MemLp … 2`), and one number $E$ bounds the integral of $|v|^2$ at all these times.",
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessPeriodic": "Also, $v$ and $p$ are periodic in space at every time $t \\ge 0$.",
+  "PeriodicSolutionOn:PeriodicSolutionOn": "$(v,p)$ is a smooth periodic solution without force for the times in the set $J$. At all $x$ and all $t$ in $J$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p$ and $\\operatorname{div} v = 0$. At time 0, $v = u_0$. Both $v$ and $p$ are smooth on $\\mathbb{R}^n \\times J$ and periodic in space at every time in $J$. `derivWithin … J` is the time derivative, one-sided at an end of $J$.",
   "Erdos889:v": "`(n + k).primeFactors` is the set of primes that divide $n+k$, each once. For $n + k = 0$ Lean takes the empty set, although every prime divides 0. `filter` keeps those $p$ that divide no $n+i$ with $i$ in `range k`, which is $0, 1, \\dots, k-1$. `card` counts them. For $k = 0$ nothing is excluded, so for $n > 0$, $v(n,0)$ is the number of primes that divide $n$; $v(0,0) = 0$.",
   "Erdos889:v₀": "The supremum of $v(n,k)$ over all natural $k$. It lives in `ℕ∞`, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.",
   "Erdos269:HasPrimeFactorsIn": "$n > 0$, and every prime that divides $n$ is in $P$. The number 1 qualifies.",

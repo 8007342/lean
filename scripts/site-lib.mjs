@@ -6,9 +6,9 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const REPO = 'https://github.com/8007342/lean';
 export const read = (p) => readFileSync(join(ROOT, p), 'utf8');
-// The files of a proof, below lean/LeanBoard/: the main file, its lemmas in Proofs/<module>/, and every other file of
+// All files of a proof, below lean/LeanBoard/: the main file, its lemmas in Proofs/<module>/, and every other file of
 // ours that these import, as Proofs/Sperner.lean does with Sperner/*.lean. Another theorem's proof is not a part.
-export function proofFiles(module) {
+function allFiles(module) {
   const base = 'lean/LeanBoard', dir = `Proofs/${module}`;
   const out = [`${dir}.lean`, ...(existsSync(join(ROOT, base, dir)) ? readdirSync(join(ROOT, base, dir)).filter((f) => f.endsWith('.lean')).sort().map((f) => `${dir}/${f}`) : [])];
   const own = out.length;
@@ -17,6 +17,24 @@ export function proofFiles(module) {
     if (!out.includes(f)) out.push(f);
   }
   return [...out.slice(0, own), ...out.slice(own).sort()].map((f) => `${base}/${f}`);
+}
+// The proof that a file of lemmas belongs to. LeanBoard/X/ holds the lemmas of Proofs/X.lean. Two proofs can share a folder with
+// another name, as those of LeanBoard/NS3D do: then a file belongs to the first of them, in the order of lean/problems.json.
+let owners;
+export function ownerOf(path) {
+  if (!owners) {
+    owners = { board: JSON.parse(read('lean/problems.json')).problems.map((p) => p.module).filter(Boolean), of: {} };
+    for (const m of owners.board) for (const f of allFiles(m)) owners.of[f] ??= m;
+  }
+  const [, , part, top] = path.replace(/\.lean$/, '').split('/');
+  return part === 'Proofs' ? top : owners.board.includes(part) ? part : owners.of[path] ?? part;
+}
+// The files that belong to a proof, and those that it takes from the proofs of other theorems: { module: [path, …] }.
+export const proofFiles = (module) => allFiles(module).filter((f) => ownerOf(f) === module);
+export function borrowed(module) {
+  const out = {};
+  for (const f of allFiles(module)) if (ownerOf(f) !== module) (out[ownerOf(f)] ??= []).push(f);
+  return out;
 }
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Not toLocaleDateString: a Node without British language data writes American dates, and then the pages differ between computers.
