@@ -46,13 +46,13 @@ write('l-tiles-shape', 310, 192, 'On the left the four ways in which an L-shaped
   'Left: one tile, turned in all four ways. Right: a board of 4 by 4. The cross marks the missing square. Can five tiles cover the rest?')
 
 local w, x, y, said, cells = 20, 40, 34, {}, {}; body = {}
-for k = 2, 14 do body[#body + 1] = L.text(x + w * (k - 2) + w / 2, 28, tostring(k), 'middle') end; body[#body + 1] = L.text(170, 12, 'n columns', 'middle'); body[#body + 1] = L.text(2, 28, 'm rows')
+for k = 2, 14 do body[#body + 1] = L.text(x + w * (k - 2) + w / 2, 28, tostring(k), 'middle') end; body[#body + 1] = L.text(170, 12, 'columns', 'middle'); body[#body + 1] = L.text(0, 28, 'rows')
 for m = 2, 8 do body[#body + 1] = L.text(34, y + w * (m - 1) - 5, tostring(m), 'end'); for k = m, 14 do local X, Y = x + w * (k - 2), y + w * (m - 2); cells[#cells + 1] = ('M%s %sh%dv%dh-%dz'):format(n(X + 1), n(Y + 1), w - 2, w - 2, w - 2)
   if always(m, k) then said[#said + 1] = m .. ' by ' .. k; body[#body + 1] = ('<circle cx="%s" cy="%s" r="5" style="fill:var(--ink);stroke:none"/>'):format(n(X + w / 2), n(Y + w / 2)) end end end
 body[#body + 1] = '<path d="' .. table.concat(cells) .. '" style="fill:none;stroke:var(--line)"/>'
 if only == 'l-tiles-table' then for m = 2, 8 do for k = m, 14 do local all = true; if m * k % 3 == 1 then for i = 0, m - 1 do for j = 0, k - 1 do if all and not search(m, k, { i, j }) then all = false end end end else all = false end; assert(all == always(m, k), m .. ' by ' .. k) end end end
 write('l-tiles-table', 310, 180, 'A table of the boards with 2 to 8 rows and up to 14 columns, for m at most n. These are covered whichever square is missing: ' .. table.concat(said, ', ') .. '. The others are not.', body,
-  'The boards with m rows and n columns, for m at most n. A dot: every missing square works. An empty box: some missing square does not.')
+  'The boards with 2 to 8 rows, and at least as many columns. A dot: every missing square works. An empty box: some missing square does not.')
 
 local hole = { 2, 5 }; local T = quarters(8, hole); assert(#T == 21 and covers(8, 8, hole, T)); local middle = { T[1] }
 l, r = board(8, 8, 8, 24, 17), board(8, 8, 166, 24, 17); local rest = {}; for i = 1, 3 do rest[i] = r.hole(T[1][i]) end
