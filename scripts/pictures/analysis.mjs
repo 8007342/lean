@@ -1,4 +1,4 @@
-// Pictures about functions: the zeros of zeta, a function that is continued, one that is zero far away, a harmonic one; and the order of
+// Pictures about functions: the zeros of zeta, a function that is continued, a harmonic one; and the order of
 // "there is" and "for every".
 import { and, cell, curve, dec, dot, near, refuse, ring, text, upTo } from './base.mjs';
 import { ZEROS_TO, zerosNear } from './zeta.mjs';
@@ -41,17 +41,6 @@ function continued({ show }) {
   return [320, show === 'limit' ? 182 : 162, { before: 'A curve that ends at a with an empty dot.', limit: 'A curve that comes closer to the height l from the left of a.', one: 'A smooth curve on the whole line.', two: 'One curve before a that goes on in two ways after a.' }[show], body, words];
 }
 
-export const bump = (r, R) => (Math.abs(r) < R ? (1 - (r / R) ** 2) ** 2 : 0), gauss = (r) => Math.exp(-r * r);
-function far({ radius: R, show }) {
-  if (!(typeof R === 'number' && R >= 1 && R <= 3)) refuse('bump')('"radius" must be a number from 1 to 3');
-  const wide = show === 'power', Y = (v) => 100 - v * 76, half = wide ? 146 : 70, X = (cx) => (x) => cx + (x / (R * 1.5)) * half, P = X(wide ? 160 : 78), Q = X(242), span = R * 1.5, u = (r) => bump(r, R), at = R / 2;
-  const axis = (cx, F) => `<path class="line" d="M${cx - half - 4} 100 H${cx + half + 4}"/>${[-R, 0, R].map((v) => `<path class="line" d="M${F(v)} 96 V104"/>${text(F(v), 120, String(v).replace('-', '−'))}`).join('')}`;
-  if (wide) return [320, 130, `|u| and its sixth power, for a field that is zero outside radius ${R}.`, `<path class="in" d="${curve((r) => u(r) ** 6, -span, span, P, Y)} Z"/><path class="line strong dash" d="${curve(u, -span, span, P, Y)}"/>` + axis(160, P) + text(P(R * 0.62), Y(0.62), '|u|', 'num', 'start') + text(160, 84, '|u|⁶', 'num'),
-    `|u| along a line through the centre is dashed, and |u|⁶ is the shaded shape. At distance ${near(at)} from the centre |u| is ${near(u(at))}, and |u|⁶ is ${near(u(at) ** 6)}. The integral adds up |u|⁶ over all of space.`];
-  return [320, 154, `On the left a field that is zero from distance ${R} on. On the right one that is never zero.`, axis(78, P) + axis(242, Q) + `<path class="line strong" d="${curve(u, -span, span, P, Y)}"/><path class="line strong" d="${curve(gauss, -span, span, Q, Y)}"/>` + text(78, 146, 'allowed', 'num') + text(242, 146, 'not allowed', 'num'),
-    `The length |u| along a line through the centre. On the left it is exactly 0 from distance ${R} on. On the right it is e^(−|x|²). At distance ${R} that is still ${near(gauss(R))}, and it is 0 nowhere.`];
-}
-
 /** Second derivatives of x₁² − x₂² at a point, from its values. */
 export const saddleAt = ([p, q], h = 0.5) => { const f = (x, y) => x * x - y * y; return [(f(p + h, q) + f(p - h, q) - 2 * f(p, q)) / (h * h), (f(p, q + h) + f(p, q - h) - 2 * f(p, q)) / (h * h)]; };
 function saddle({ at }) {
@@ -76,7 +65,6 @@ function oneforall({ letter, over, examples }, lean) {
 export const analysis = {
   zeros: { needs: ['T', 'show'], shows: Object.keys(ZEROS), about: (p) => ZEROS[p.show], draw: strip },
   curve: { needs: ['show'], shows: Object.keys(CURVES), about: (p) => [CURVES[p.show]], draw: continued },
-  bump: { needs: ['radius', 'show'], shows: ['support', 'power'], about: (p) => [p.show === 'power' ? '‖u x‖ ^ 6' : 'HasCompactSupport u'], draw: far },
   saddle: { needs: ['at'], about: () => ['Δ f x = 0'], draw: saddle },
   oneforall: { needs: ['letter', 'over', 'examples'], draw: oneforall },
 };

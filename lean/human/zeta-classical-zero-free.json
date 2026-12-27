@@ -1,0 +1,71 @@
+{
+ "id": "zeta-classical-zero-free",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "One constant for all heights",
+   "math": "There is [[a|one real number $c > 0$]] that serves [[b|every complex number $s$.]]",
+   "lean": {"from":"statement","mark":{"a":"∃ c : ℝ, 0 < c ∧","b":"∀ s : ℂ,"}},
+   "explain": "`∃` reads “there is”, `∧` reads “and”, and `∀` reads “for every”. As $c$ comes before $s$, it cannot depend on $s$. The theorem does not give a value for $c$.",
+   "picture": {"type":"region","show":"widths","at":[3,10,100,1000]},
+   "miss": [],
+   "ask": "Is c positive and chosen before s, so that one c serves all heights?"
+  },
+  {
+   "kind": "piece",
+   "title": "How high",
+   "math": "Take $s$ with [[a|$|\\operatorname{Im} s| \\ge 3$.]]",
+   "lean": {"from":"statement","mark":{"a":"3 ≤ |s.im| →"}},
+   "explain": "`s.im` is the imaginary part of $s$, its height. The bars take the absolute value. So this holds for $s = 1 + 3i$ and for $s = 1 - 3i$, and not for $s = 1 + 2i$. The arrow reads “then”.",
+   "picture": {"type":"region","show":"height"},
+   "miss": [
+    {"common":"arrow-one-way","words":"3 ≤ |s.im| →","here":"So nothing is claimed for heights between $-3$ and 3."}
+   ],
+   "ask": "Are all heights from 3 up and from −3 down included, and no others?"
+  },
+  {
+   "kind": "piece",
+   "title": "How far to the left",
+   "math": "Take $s$ with [[a|$\\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|}$.]]",
+   "lean": {"from":"statement","mark":{"a":"1 - c / Real.log |s.im| ≤ s.re →"}},
+   "explain": "`s.re` is the real part of $s$, and `Real.log` is the logarithm with base $e$. The region holds this edge and all that is to the right of it. If $c$ were 1, the edge at height 10 would lie about 0.43 to the left of 1.",
+   "picture": {"type":"region","show":"edge"},
+   "miss": [
+    {"words":"c / Real.log |s.im|","text":"In Lean, dividing by 0 gives 0. The logarithm of 1 is 0.","here":"The height is at least 3, and $\\log 3$ is about 1.1. So the logarithm is never 0 here."}
+   ],
+   "ask": "Is c divided by the first power of the logarithm, and does the edge itself belong to the region?"
+  },
+  {
+   "kind": "piece",
+   "title": "Zeta is not zero",
+   "math": "Then [[a|$\\zeta(s)$]] [[b|is not 0.]]",
+   "lean": {"from":"statement","mark":{"a":"riemannZeta s","b":"≠ 0"}},
+   "explain": "`riemannZeta` is the Riemann zeta function. Where $\\operatorname{Re} s > 1$, it is the sum of $1/n^s$ over $n = 1, 2, 3, \\dots$. The region also reaches further to the left. There `riemannZeta` is the continued function, not the sum.",
+   "picture": {"type":"implies","if":"s lies in this region","then":"ζ(s) is not 0","not":"s lies outside it"},
+   "miss": [
+    {"words":"riemannZeta s","text":"Lean gives zeta a value also at $s = 1$, where mathematics has a pole and no value.","here":"The imaginary part of $s = 1$ is 0, so the condition on the height leaves it out."}
+   ],
+   "ask": "Is this the zeta function continued beyond Re s > 1, and not only the sum of 1/nˢ?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a constant $c > 0$ such that for every complex $s$]] with [[b|$|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|}$,]] [[c|$\\zeta(s) \\ne 0$.]]",
+   "lean": {"from":"statement","mark":{"a":"∃ c : ℝ, 0 < c ∧ ∀ s : ℂ,","b":"3 ≤ |s.im| → 1 - c / Real.log |s.im| ≤ s.re →","c":"riemannZeta s ≠ 0"}},
+   "explain": "These are all the pieces together. The theorem does not say that there are zeros outside the region. It says nothing about them.",
+   "picture": {"type":"implies","if":"s lies in this region","then":"ζ(s) is not 0","not":"s lies outside it"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean?"
+  },
+  {
+   "kind": "source",
+   "title": "The theorem of 1899",
+   "math": "C.-J. de la Vallée-Poussin, 1899: there is $c > 0$ with $\\zeta(s) \\ne 0$ for $\\operatorname{Re} s \\ge 1 - c/\\log |\\operatorname{Im} s|$, if $|\\operatorname{Im} s|$ is large enough.",
+   "lean": {"from":"statement"},
+   "explain": "We wrote this statement ourselves. We know the theorem from a paper by F. Broucke and Sz. Gy. Révész. They say that $|\\operatorname{Im} s|$ must be “sufficiently large”. Our Lean says “at least 3” instead. We have not read the original of 1899.",
+   "miss": [],
+   "ask": "Is it fair to call this his theorem, with heights from 3 on and no value for c?",
+   "unsure": "If you do not know his theorem, “Not sure” is the right answer."
+  }
+ ]
+}

@@ -31,7 +31,7 @@
    "math": "The field $u$ is [[a|once continuously differentiable]] and [[b|zero outside some bounded region.]]",
    "lean": {"from": "statement", "mark": {"a": "ContDiff ℝ 1 u →", "b": "HasCompactSupport u →"}},
    "explain": "`ContDiff ℝ 1 u` says that $u$ has a derivative at every point, and that this derivative is continuous. `HasCompactSupport u` says that some closed bounded region has $u = 0$ everywhere outside it. The region may be different for each $u$.",
-   "picture": {"type": "bump", "radius": 2, "show": "support"},
+   "picture": {"type": "profile", "show": "support"},
    "miss": [
     {"words": "HasCompactSupport u", "text": "This is stronger than “$u$ tends to 0 far away”.", "here": "The field $e^{-|x|^2}(1,0,0)$ is never zero, so the Lean says nothing about it."}
    ],
@@ -43,7 +43,7 @@
    "math": "On the left stands [[a|$\\int |u(x)|^6\\,dx$]] over the whole space.",
    "lean": {"from": "statement", "mark": {"a": "∫ x, ‖u x‖ ^ 6"}},
    "explain": "`‖u x‖` is the length of the vector $u(x)$. The sixth power is taken at each point, and the integral after it. `∫ x` with no region named is the integral over all points $x$ of space.",
-   "picture": {"type": "bump", "radius": 2, "show": "power"},
+   "picture": {"type": "profile", "show": "powers"},
    "miss": [
     {"words": "∫ x, ‖u x‖ ^ 6", "text": "Lean gives an integral that does not exist the value 0.", "here": "That does not happen here: $|u|^6$ is continuous and zero outside a bounded region."}
    ],

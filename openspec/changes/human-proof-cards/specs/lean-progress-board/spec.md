@@ -1,8 +1,8 @@
 ## ADDED Requirements
 
 ### Requirement: Human Proof cards
-For each theorem with a file `lean/human/<id>.json`, step 3 of Human Needed SHALL be a walk through cards, one page each, from the definitions
-through the pieces of the statement to the whole claim. Each card SHALL ask one question and hold everything needed to answer it.
+For each statement with a checked proof, step 3 of Human Needed SHALL be a walk through the cards of `lean/human/<id>.json`, one page each, from the
+definitions through the pieces of the statement to the whole claim. Each card SHALL ask one question and hold everything needed to answer it.
 
 #### Scenario: A reader has forgotten the page before
 - **WHEN** a reader opens any card directly
@@ -11,6 +11,14 @@ through the pieces of the statement to the whole claim. Each card SHALL ask one 
 #### Scenario: Nothing is left out
 - **WHEN** a line of the statement or a body of a pinned definition is on no card
 - **THEN** the build stops and names it
+
+#### Scenario: A statement without cards
+- **WHEN** a statement with a checked proof has no file `lean/human/<id>.json`
+- **THEN** the build stops and names the file
+
+#### Scenario: A card without a picture
+- **WHEN** a card other than the one for the source has neither a picture nor a reason in `noPicture`
+- **THEN** the build stops and names the card
 
 #### Scenario: The Lean text changes
 - **WHEN** a marked piece no longer occurs in the Lean source

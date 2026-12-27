@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardData, longest } from './human-cards.mjs';
 import { TYPES, cardPicture } from './human-pictures.mjs';
-import { bend, bump, gauss, saddleAt, wave } from './pictures/analysis.mjs';
+import { bend, saddleAt, wave } from './pictures/analysis.mjs';
 import { grid, largest } from './pictures/geometry.mjs';
 import { ZEROS_TO, zeros, zerosNear, zeta } from './pictures/zeta.mjs';
 import { guide, lean } from './site-review.mjs';
@@ -54,7 +54,7 @@ test('the box, its shadows, a length and the largest stretch', () => {
 });
 test('the functions in the pictures do what the captions say', () => {
   assert.equal(bend(0), 0); assert.equal(bend(-1), 0); for (const h of [0.02, 0.01]) for (const k of [1, 2, 5]) near(bend(h) / h ** k, 0, 1e-9); // flat at a: every difference quotient goes to 0
-  assert.ok(bend(1) > 0.5 && wave(0) === 1); assert.equal(bump(2, 2), 0); assert.equal(bump(5, 2), 0); near((bump(2, 2) - bump(1.999, 2)) / 0.001, 0, 0.01); assert.ok(gauss(5) > 0);
+  assert.ok(bend(1) > 0.5 && wave(0) === 1);
   assert.deepEqual(saddleAt([1, 1]), [2, -2]); assert.deepEqual(saddleAt([-2, 1]), [2, -2]);
   assert.match(caption({ type: 'curve', show: 'root' }, claim('smooth-extension')), /it is −5 at −0\.01 and −50 at −0\.0001/);
 });
@@ -83,7 +83,7 @@ test('each picture on a card is about its Lean, and its caption has short senten
 });
 test('each type is explained in the design, has its fields, and a card takes two pictures at most', () => {
   const design = read('openspec/changes/human-proof-cards/design.md');
-  for (const [type, t] of Object.entries(TYPES)) { assert.ok(design.includes(`\n| \`${type}\` |`), `${type} has no row in design.md`); assert.ok(t.needs.length && t.draw.call, type); for (const s of t.shows ?? []) assert.match(design, new RegExp(`\\| \`${type}\` .*\`${s}\``), `${type}: ${s}`); }
+  for (const [type, t] of Object.entries(TYPES)) { assert.ok(design.includes(`\n| \`${type}\` |`), `${type} has no row in design.md`); assert.ok(Array.isArray(t.needs) && t.draw.call, type); for (const s of t.shows ?? []) assert.match(design, new RegExp(`\\| \`${type}\` .*\`${s}\``), `${type}: ${s}`); }
   const p = { type: 'implies', if: 'a', then: 'b', not: 'c' }; assert.equal(cardPicture([p, p], '').split('<figure').length, 3); assert.throws(() => cardPicture([p, p, p], ''), /3 pictures, and 2 is the most/);
   assert.throws(() => cardPicture({ type: 'curve', show: 'xy' }, ''), /"show" is xy, not one of before/);
 });

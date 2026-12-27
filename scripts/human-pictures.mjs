@@ -8,11 +8,13 @@
 //   draw    (p, lean) => [width, height, text alternative, svg, caption]; it refuses what it cannot show
 import { analysis } from './pictures/analysis.mjs';
 import { draw } from './pictures/base.mjs';
+import { finite } from './pictures/finite.mjs';
 import { geometry } from './pictures/geometry.mjs';
+import { flows } from './pictures/flows.mjs';
 import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 
