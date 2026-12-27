@@ -266,3 +266,13 @@ Also: bold marks in page texts are bold now (19 pages showed their stars), and n
 - The first search for "nearby starts" covered four projects and missed four close relatives. **Search wide before the page is written, not after.**
 - Next: row O, "spin can grow without end and nothing breaks" (`work/4149-grow`, Claude proves, Antigravity attacks); a reader's test of five more
   pages (`work/4150-read`, Antigravity); swarm 2.3 (Codex).
+
+### 11:00 UTC: 48 theorems
+
+Live (`main` 0979d017, 827 pages compared, 0 differ): without friction, spin can grow without end, and still nothing breaks (proved by Claude, attacked by
+Antigravity, sound). Also 25 hard sentences on ten pages, found by Antigravity as a first-time reader (`research/lean/reader-test.md`) and mended.
+
+- **Check a reader's proposal before you take it.** Three of the first 15 were wrong in the mathematics.
+- **Open the named paper before the page is written.** The paper of 2010 credits the growing spin to Yudovich, whom our notes had missed.
+- A sentence with numbers must count everything: the front page explained 34 of 47 theorems. A test adds them up now.
+- Next: Antigravity's proposal for the next theorem (`work/4157-next`); Codex has swarm 2.3.

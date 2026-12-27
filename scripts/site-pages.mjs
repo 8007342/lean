@@ -85,7 +85,7 @@ ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">
 
 // ---------------------------------------------------------------------------------------------
 export function millennium(m, t, prog) {
-  // Known theorems of ours about the same subject, each with what it does not say. Only those that Lean's full check accepted.
+  // Known theorems of ours about the same subject, each with what its title leaves out (may be empty) and what it does not say. Only those that Lean's full check accepted.
   const ours = (m.ours ?? []).map(([id, says, not]) => [get().problems.find((p) => p.id === id), says, not]).filter(([p]) => p && status(p).id === 'checked');
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif(t)}</div><div>
@@ -94,10 +94,10 @@ export function millennium(m, t, prog) {
 <p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${day(m.asOf ?? prog.asOf)}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
 <h2 id="question">The question</h2><p class="lead">${esc(m.question)}</p>
 <h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
-<h2 id="accepted">What is accepted</h2><p>${esc(m.accepted)}</p>
+<h2 id="accepted">What is accepted</h2>${[m.accepted].flat().map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">${esc(prog.clayRules)}</p>
-${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.</p>
-<ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>. ${esc(says)} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
+${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.${m.oursAbout ? ` ${esc(m.oursAbout)}` : ''}</p>
+<ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>.${says ? ` ${esc(says)}` : ''} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
 ` : ''}<h2 id="lean">The statement in Lean</h2><p>${esc(m.lean)}</p>
 <h2 id="plan">What we plan to contribute</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
@@ -260,7 +260,7 @@ ${paras([
 <h3>What we got wrong</h3>
 ${ul([
     'We first blamed the memory limit for the failed check. The cause was our own script, which replayed everything at once.',
-    'Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts.',
+    'Our rule for giving up on a lemma also counted failures that were our own fault. One proof was right, but our compiled files were out of date, so the check refused it. After 20 failures, most of them of this kind, the rule held that lemma back. A failure of our tools should not count as a failed attempt.',
     'Our first test of the loaded Lean made it look slower than a new one. It reloads when the list of imports changes, and our test changed it for almost every file.'])}
 <p><strong>Tested since, and not shown:</strong> that a better search makes anyone prove faster. In blind runs on 23 December, four theorems took 234 seconds with it and 238 without, and none of those who had it used it. A loaded Lean does save time: writing is now the slow part. <a href="/findings/#proving">The runs, with our wrong predictions</a>.</p>
 <p><strong>Not tested yet:</strong> whether CentiLEAN’s own rules help. No run has compared the same lemmas with and without them.</p>
