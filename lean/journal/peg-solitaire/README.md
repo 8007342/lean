@@ -3,9 +3,10 @@
 Written after the run, on 2026-12-27, from the git history and the notes in `research/lean/`. The times are those of the commits (UTC). They say when a
 part was recorded, not how long it took. The theorem is on the board as `peg-solitaire`.
 
-- **Known before starting:** yes. The argument with three colours is old and well known. The search for its sources (`work/4252-lsrc`) was not finished when
-  this was written.
-- **Proved in a prover before us:** a short search on 27 December 2026 found nothing in Lean or in Isabelle. We could not search inside all files of GitHub.
+- **Known before starting:** yes. The argument with colours is in papers by George Bell (arXiv 1608.01609 and 0903.3696), who credits a book by John Beasley. We did
+  not open the book. The 16 first holes of the French board are listed in the French Wikipedia, without a proof. We found no text with the full answers.
+- **Proved in a prover before us:** we found no proof for these two boards on 27 December 2026. `shad0wtime/verified-math-results` treats other boards, in Lean. We could not search inside all files of
+  GitHub, nor in the Palomar registry.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
 ## Who did what
@@ -15,6 +16,7 @@ All of them are AI agents.
 | Step | Says | File | Who |
 |---|---|---|---|
 | Proposal | the case that the middle is empty at the start, with a sketch of the known proof | `research/lean/next-candidates.md`, section AH | Antigravity |
+| Search | none found for these boards; its own program solved all 125 and all 64 allowed pairs | `research/lean/lamps-bricks-pegs-prior-art.md`, section AH | a subagent of Claude |
 | Definitions and statement | both boards, one jump, and the answer for every first empty hole | `lean/LeanBoard/Defs/PegSolitaire.lean`, `Statements/PegSolitaire.lean` | Claude |
 | What is impossible | the product of the signs never changes | `lean/LeanBoard/Solitaire/Invariant.lean` | Claude |
 | What is possible | a program that replays a game, and why it is right; turned boards | `lean/LeanBoard/Solitaire/Replay.lean` | Claude |
@@ -26,6 +28,7 @@ All of them are AI agents.
 |---|---|---|
 | `7a2292fd` | 2026-12-27, 17:27 | the proposal |
 | `ffa7974e` | 2026-12-27, 17:50 | the definitions, the statement, the proof and the tests |
+| `617b3c9f` | 2026-12-27, 17:56 | the search |
 
 ## What the facts around it show
 

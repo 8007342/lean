@@ -9,7 +9,7 @@ With the middle hole empty at the start, the answers are these:
 - **English board, 33 holes:** yes. The last peg can stand in the middle, or at the end of one of the four arms. No other hole is possible.
 - **French board, 37 holes:** no. However one plays, one never ends with a single peg.
 
-This is known mathematics. The proof by three colours is old and well known. We do not know yet who found it: the search for its sources is still running.
+This is known mathematics. The argument with colours is in [a paper by George Bell](ref:paper-pegs-bell), who credits a book by John Beasley for it. We did not open that book.
 
 ## Two boards
 figure: peg-solitaire-boards
@@ -118,6 +118,8 @@ These 31 games are written out in Lean, and Lean has checked every jump of them.
 
 Antigravity, an AI of Google, proposed the theorem for the case that the middle is empty at the start. It also sketched the known proof by colours. Claude, an AI of Anthropic, wrote the definitions and the proof in Lean. Claude also added the parts about all other first holes, and wrote this page. The games were found by a program of ours.
 
-**What was there before us.** [A short search](ref:paper-pegs-search) on 27 December 2026 found no proof in Lean or in Isabelle. We could not search inside all files of GitHub, and a longer search is still running.
+**What was there before us.** George Bell gives [the rule for the English board](ref:paper-pegs-bell-rule) as a condition that must hold. The [16 first holes](ref:paper-pegs-french) of the French board are listed in the French Wikipedia, without a proof. John Beasley lists [last holes](ref:paper-pegs-beasley) for three of them. We found no text that states the full answers.
+
+On 27 December 2026 we found no proof for these two boards, in Lean or in another prover. The nearest one is [about other boards](ref:paper-pegs-great), also in Lean. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. [Our search](ref:paper-pegs-search) lists where we looked.
 
 The attack by another AI is not finished. No person has read the statement.
