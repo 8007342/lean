@@ -402,3 +402,12 @@ painted already.
 - `ns-space-continuation/scene-1`: along the channel: boat, gate, Tlatoāni (asserted). Tlatoāni stands on the path, not at the edge, because there the gate post hid the face.
 - `ns-space-continuation/scene-2`: one red band, two chalk bands, the third just being drawn; water below all, no top of the wall (asserted). The chalk stick is painted, so its tip must meet the end of the
   third band. The caption must say that the theorem does not claim that a breakdown happens.
+
+## 27 December 2026: the fourth four smaller pictures (host `memo`)
+
+- `ns-space-spin/scene-1`: one pinwheel, three rings of string round its hub, each more than twice as wide as the one inside it (asserted). Mācron stands beside the widest ring and holds it. Tlatoāni holds the
+  ball with the rest of the string. The three sizes are examples: the proof uses every scale.
+- `ns-space-spin/scene-2`: three sharp pinwheels, a ribbon that hangs straight down, and the clouds of the hero at the same distance (asserted). Not "the danger is over": that is not settled.
+- `ns-space-slow/scene-1`: the honey pan is lower, one feather (asserted). The caption needs the condition "below a certain size".
+- `ns-space-slow/scene-2`: the jar holds more than a hundred times the honey of the thimble (asserted). Only the thimble is in the exact layer, the jar is painted. The ratio in the picture is not the ratio of
+  any bound.
