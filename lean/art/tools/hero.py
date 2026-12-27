@@ -1,4 +1,4 @@
-"""What the heroes have in common: the camera, the draft, the exact layers, the counts and the limits.
+"""What the heroes, the stations and the scenes have in common: the camera, the draft, the exact layers, the counts and the limits.
 
     import hero
     hero.run(NAME, build, cam=(loc, target, lens), light=(x, y, z))
@@ -19,13 +19,17 @@ import exact
 import scene as S
 
 
+SCENE = (1200, 750)
+
+
 def on_picture(p):
     """Where a point is in the picture, from (0, 0) below on the left to (1, 1). Only after the shot."""
     q = world_to_camera_view(bpy.context.scene, bpy.context.scene.camera, Vector(p))
     return q.x, q.y
 
 
-def run(name, build, cam, light, after=None):
+def run(name, build, cam, light, after=None, size=(1600, 1000)):
+    S.W, S.H = size                                         # a hero or a station; a scene is SCENE
     os.makedirs(C.OUT, exist_ok=True)
     got = build()
     bpy.context.scene.display.light_direction = Vector(light).normalized()

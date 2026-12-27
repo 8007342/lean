@@ -179,3 +179,15 @@ What must be true is answered in each `record.json`, point by point. All answers
 They are in the inventory with `"kind": "scene"` or `"kind": "station"` and `"status": "missing"`. Yours are all whose theme does not begin with `ns-`. Begin with `p-in-np`, `peg-solitaire`, `prime-polynomial`,
 `reduction-to-p`, `reduction-to-np` and `zeta-zero-free-region`, where your blocks and cameras can be used again; then the eight stations of `journey`; then the others.
 Push them in groups of about four; I check them together.
+
+## 27 December 2026, `mertens-second` again, and the first four scenes (lenovinha)
+
+1. `mertens-second`, hero: **a new camera, from the side.** All stretches are equally wide, and one looks from far away. The program measures the climbs in the finished picture: 215, 143, 86, 62, 39 and 33 pixels,
+   and compares them with 1/2, 1/3, 1/5, 1/7, 1/11 and 1/13. The path is no longer a zigzag, for from the side one could not see it.
+2. `reduction-to-np`, hero: the blue cap is gone.
+3. `prime-polynomial`, `scene-1`: the stones are the places 1, 5 and 681 of n*n + 1, with the values 2, 2 * 13 and 2 * 13 * 17837. So the stripes are true prime factors.
+4. `p-in-np`, `scene-2`: **every pigeonhole that one can see is inside the cord.** One outside would say that NP has more. Between the cord and the curtain there is bare wall.
+5. `reduction-to-p`, `scene-1`: three presses, two holes each. `reduction-to-np`, `scene-1`: the short ribbon is whole, the long one is cut at the mark.
+   In these two and in `prime-polynomial` only Mācron is there, because they are close views.
+
+Files of the scenes: `lean/art/<theme>/scene-<n>/`, 1200 by 750 pixels.

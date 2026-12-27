@@ -45,8 +45,6 @@ def build():
     C.tla((1.12, 0.66, 0), 1.40, facing=-16, tail=66)
     Y.look_down(-2)
     print("hands left", Y.reach(-1, (RIGHT - 0.05, YR + 0.03, z + 0.05)))
-    body = bpy.data.objects["tla-head"]
-    F.blob("cap", body, (0, 0.02, 0.175), (0.275, 0.245, 0.15), (0.30, 0.42, 0.48))
     C.mac((MARK, 0.27, h), 0.60, facing=0, aim_r=(74, -4, 0), aim_l=(74, -4, 0))
     a, b = Y.world("mac-hand_r"), Y.world("mac-hand_l")
     piv, steel = Vector((MARK, YR + 0.085, z + 0.004)), (0.74, 0.77, 0.81)
