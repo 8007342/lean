@@ -369,6 +369,11 @@ test('the source card on early trouble names the earlier Lean proof for flows th
   assert.match(explain, /For flows that repeat, a Lean proof was there before ours: Toromi, by Adam Hyland, .* viscosity 1 and mean velocity 0\..* Tau Ceti/);
 });
 
+test('the source card on coming to rest names the earlier Lean proof for flows in space, and what it rests on', () => {
+  const { explain } = JSON.parse(read('lean/human/ns-comes-to-rest.json')).cards.at(-1);
+  assert.match(explain, /For flows in space, a Lean proof was there before ours: A pulso, by Adam Hyland, of 26 December 2026\. .* viscosity 1 and mean velocity 0\..* balance of the energy in his project Toromi, of 10 December 2026\..* theorem-b/);
+});
+
 /** Must the source card name a Lean proof by others? Yes if our own page says that one exists, or that one was there before ours. */
 const earlier = (e) => ['exists', 'stronger'].includes(e?.formal) || /\bbefore (?:us|ours)\b/.test(e?.text ?? '');
 /** Does a sentence of the text speak of a Lean proof by others? “The Lean asks for more” and “our Lean” do not. */

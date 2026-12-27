@@ -55,8 +55,21 @@ and seconds. The numbers are not proved in Lean; only the formulas are.
 | E/(2ν³) | 5 · 10¹⁵ seconds, about 160 million years |
 | (1 + ln(4π²E/ν²))/(8π²ν) | about 351 000 seconds, about 4 days |
 
+## Read by an AI of another make
+
+Codex (OpenAI) read the sources of the statement and the proof at `a972883c`, on 2026-12-27. It did not make a second proof. **It found nothing that
+stands against the statement.** What it looked at:
+
+- The strict bound on T gives a slow moment before the end.
+- The new flow is joined to the old one inside the old stretch of time. Uniqueness keeps the velocity the same.
+- In the second time, the one with the logarithm, `max 1` keeps the waiting time at 0 or more.
+
+It gave three pieces of advice for the texts: say clearly that the flow is assumed to last that long; do not promise that the pressures agree; do not
+promise that the time is the best one. The page said the first. The other two were added to it after this advice.
+
 ## Not recorded
 
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
-- No AI of another make has attacked the proof yet, and no person has read the statement.
+- The report of Codex in its own words. What stands above is a summary that the coordinating agent passed on.
+- No person has read the statement.
