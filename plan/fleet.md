@@ -241,3 +241,19 @@ Antigravity: two, `research/lean/closure-np-attack.md` and `certificate-attack.m
 are connected: they share a picture, the certificate, and we know of no theorem that connects them. It would add one line to the menu of every page. To decide: the title,
 the words in the menu, and whether it goes live. Codex is asked to check it against the papers first.
 **In work:** the greatest spin in the plane never grows (`work/4114-spin`, proved by Antigravity; review and trusted pair by Claude on `work/4137-mspn`).
+
+## The second half of the night (27 December 2026, 10:17 UTC)
+
+**45 theorems are live** (`main` d1170d8d, 766 pages compared, 0 differ). New, both proved by Antigravity and attacked by Claude: in the plane the
+greatest spin never grows; without friction the film of a flow can run backwards.
+
+- **Next release, `work/4148-pair`:** friction gives time its direction (proved by Claude, attacked by Antigravity, sound); nearby starts stay near for a
+  while (proved by Antigravity, attacked by Claude, it stands). Cards are done; the page texts are on `work/4147-aent`.
+- **Waits for the operator:** `work/4136-join`, the page on flows and P vs NP, with Codex's five corrections. Codex has not read the changed text.
+- **Codex** can push again; swarm task 2.5 is on `work/4044-swrm` (64be3920) and is not merged. 2.3 is next.
+
+What we learned:
+- **A test whose flow stands still in time is too weak.** Two proofs had one; a wrong theorem would have passed. Test with a flow that moves.
+- **Let another AI read a page as a first-time visitor.** Three hard sentences were found and mended within half an hour.
+- **Guess no pronouns.** Our pages said "he" about living people without knowing. Use the name, "the file" or "they".
+- `msg_send` hangs while a long `msg_recv` waits in the same lane. Wait only for a short time.

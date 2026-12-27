@@ -18,7 +18,7 @@ All of them are AI agents.
 | Proof | the film run backwards solves the equations, in every dimension | `lean/LeanBoard/EulerReverse/TimeReversal.lean` | Antigravity |
 | Test | sliding layers, without friction and with it | `lean/LeanBoard/EulerReverse/Test.lean` | Antigravity |
 | Attack | no gap; two weak tests, both closed | `research/lean/film-backwards-attack.md`, `lean/LeanBoard/EulerReverse/Attack.lean` | Claude |
-| The contrast | with friction only a steady wind runs both ways | `lean/LeanBoard/EulerReverse/Friction.lean` | Claude |
+| The contrast, now on the board as `ns-friction-arrow` | with friction only a steady wind runs both ways | `lean/LeanBoard/EulerReverse/Friction.lean` | Claude |
 | Attack on the contrast | no gap | `research/lean/arrow-attack.md` | Antigravity |
 | Board | the statement and the short proof around it | `Statements/FilmBackwards.lean`, `Proofs/FilmBackwards.lean` | Claude; the texts and the wider search by a subagent of Claude |
 

@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 53 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 55 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -84,7 +84,7 @@ again in the quality of the new one is decision D2.
 | `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
-| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
+| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
 | `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
@@ -118,6 +118,8 @@ again in the quality of the new one is decision D2.
 | ns-space-certificate | A long tiled trough on the terrace of the water workshop, with a brass rail above the water. (blue-hour) | The cord that draws the lamp along the rail. | A wire hoop on a handle. | lamp-on-a-rail-and-paper-boat | ns-space-trouble-early, ns-plane-friction-to-zero, ns-space-slow |
 | ns-plane-max-spin | A shallow warm pool in the bath house, with a floor of small square tiles. (snowy-noon) | A slate with one chalk line: the highest reading so far. | A long thermometer. | warm-patch-in-a-pool | ns-enstrophy-plane, ns-space-spin, ns-plane-global |
 | ns-film-backwards | A dark room beside the bath house, with a white wall and a lantern that throws pictures on it. (film-night) | A strip of film against the light, with three pictures on it. | A small crank. | film-strip-and-lantern | ns-comes-to-rest, ns-plane-frictionless, ns-space-helicity |
+| ns-friction-arrow | A bare hill top with a row of windsocks, above the bath house. (steady-wind-day) | A closed film can under one arm. | A small wind vane. | row-of-windsocks | ns-film-backwards, ns-comes-to-rest, ns-plane-max-spin |
+| ns-start-decides | A small weather hut on a slope, with a wide window. (front-coming-in) | A weather map drawn on glass, against the window. | A small wind meter with three cups. | two-glass-weather-maps | ns-periodic-uniqueness, ns-plane-frictionless, ns-friction-arrow |
 | ns-plane-frictionless | The garden pond, frozen flat, with a smooth curling stone and curved traces on the ice. (winter-morning) | A second curling stone, by its handle. | A small ice brush. | curling-stone-on-ice | ns-space-frictionless-short, ns-plane-global, liouville-space |
 | ns-space-frictionless-short | The window sill of the workshop in winter, with a snow globe on it and frost on the pane. (winter-dusk) | The snow globe, in both hands, just set down. | A padded mitten. | two-snow-globes | ns-space-short-time, ns-plane-frictionless, ns-space-slow |
 | ns-clay-definitions | The tile bench of the water workshop: a wooden box with four equal compartments, and five test tiles on a tray. (noon) | A tray with five plain test tiles. | A rubber stamp without letters. | four-compartment-box | ns-periodic-uniqueness, polya-vinogradov, mathlib-sperner |
@@ -155,17 +157,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 33 |
+| hero | 30 | 2 | 35 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 46 |
-| scene | 0 | 0 | 62 |
+| motion | 0 | 0 | 48 |
+| scene | 0 | 0 | 64 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 103. Loops missing: 12. Stepped pictures missing: 46. Small step graphs missing on the 45 pages of the board: 167 of 214 steps.
+Rendered pictures missing: 107. Loops missing: 12. Stepped pictures missing: 48. Small step graphs missing on the 47 pages of the board: 177 of 226 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-24: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
+26: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -257,6 +259,12 @@ Rendered pictures missing: 103. Loops missing: 12. Stepped pictures missing: 46.
 | ns-film-backwards | hero | hero | M | top | The same film, in both directions. |
 | ns-film-backwards | scene-1 | scene | M | step 4 | The velocity has to turn as well. |
 | ns-film-backwards | motion | motion | M | step 4 | Both directions obey the equations. |
+| ns-friction-arrow | hero | hero | M | top | The only flow that can run both ways. |
+| ns-friction-arrow | scene-1 | scene | M | step 3 | Friction uses up what is stirred. |
+| ns-friction-arrow | motion | motion | M | step 3 | Backwards the rule is broken at once. |
+| ns-start-decides | hero | hero | M | top | Two starts that are almost the same. |
+| ns-start-decides | scene-1 | scene | M | step 4 | The distance grows with time. |
+| ns-start-decides | motion | motion | M | step 4 | A smaller error takes longer. |
 | ns-plane-frictionless | hero | hero | M | top | In the plane a smooth flow can go on for ever, even without friction. |
 | ns-plane-frictionless | scene-1 | scene | M | step 2 | The flow carries its spin along: the value does not change on the way. |
 | ns-plane-frictionless | scene-2 | scene | M | step 4 | Fast growth, but no infinity: a double exponential is steep and has a value at every time. |
