@@ -66,6 +66,7 @@
 <div><dt><code>S.filter (fun p =&gt; …)</code></dt><dd>Those <math><mi>p</mi></math> in <math><mi>S</mi></math> for which the test after <code>=&gt;</code> is true.</dd></div>
 <div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div></dl>
 </details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>range k</code></p><p><code>range k</code> starts at 0 and stops before <span class="keep"><math><mi>k</mi></math>.</span> For example, <code>range 3</code> holds 0, 1 and 2.</p><p>So Lean tests <math><mi>n</mi></math> itself, and it does not test <span class="keep"><math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>.</span></p></div>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∀ i ∈ range k</code></p><p>If a list is empty, “for every <math><mi>i</mi></math> in the list” is true, whatever is asked of <span class="keep"><math><mi>i</mi></math>.</span></p><p><code>range 0</code> is empty. So for <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> and <math><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow></math> Lean counts every prime that divides <span class="keep"><math><mi>n</mi></math>.</span></p></div>
 <section class="ask"><h2>Are these the same numbers on both sides: with n, and without n + k?</h2>

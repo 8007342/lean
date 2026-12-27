@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { declarations, named, math } from './proof-page.mjs';
 import { ROOT, REPO, read, esc, day, shell, picture, themes, motif, accentStyle } from './site-lib.mjs';
+import { checkAll, exampleNote, examples } from './human-examples.mjs';
 import { around, KINDS, LEVELS, bare, cardData, checkCards, common, markLean, markMath } from './human-cards.mjs';
 
 const PAGE = 'https://lean.tlatoani.net/human-needed/';
@@ -69,7 +70,7 @@ export function minutes(words, lines, r = guide().reading) {
 export function lengthOf(t, plain, g = guide()) {
   const { claim, defs } = lean(t.id), n = (s) => s.trim().split(/\s+/).filter(Boolean).length, lines = (s) => s.split('\n').length;
   const cards = cardsOf(t, g).flatMap((c) => [c.title, bare(c.math), c.explain, c.ask, ...c.miss.flatMap((w) => [w.text, w.here])]);
-  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...cards];
+  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, examples()[t.id]?.words ?? '', ...cards];
   return { words: texts.reduce((a, s) => a + n(s), 0), lines: lines(claim) + defs.reduce((a, d) => a + lines(d.body), 0) };
 }
 
@@ -386,6 +387,7 @@ ${same ? `<div id="offer" class="note" hidden><p id="offered"></p>
 ${source && p.sourceUrl ? `<p><a href="${esc(p.sourceUrl)}">The Lean file in that collection</a></p>\n` : ''}${near.length ? `<div class="uses"><p class="cap">Defined for this theorem</p>${near.map((d) => `<p class="name"><code>${esc(d.name)}</code></p>${definition(d)}`).join('\n')}</div>\n` : ''}${c.pic}
 ${folded.map((d) => `<details class="signs"><summary>The definition of <code>${esc(d.name)}</code></summary>${definition(d)}</details>`).join('\n')}
 ${c.kind === 'whole' || source ? '' : `<details class="signs"><summary>The whole claim in words</summary><p>${inline(t.words)}</p></details>\n`}${signs}
+${c.kind === 'whole' ? exampleNote(t.id, [code.claim, ...code.defs.map((d) => d.body)].join('\n')) : ''}
 ${c.miss.map(warning).join('\n')}
 <section class="ask"><h2>${inline(c.ask)}</h2>
 ${c.unsure ? `<p>${inline(c.unsure)}</p>\n` : ''}<div id="card" data-js hidden data-key="${cardKey(x)}" data-n="${c.n}" data-next="${esc(next)}"${same ? ` data-same="${same}" data-id="${esc(t.id)}" data-title="${esc(p.title)}"` : ''}>
@@ -445,6 +447,7 @@ export function humanPages(colour, f = (known ??= facts()), g = guide()) {
   const th = themes(), all = proved(f);
   const missing = all.filter((p) => !g.theorems.some((t) => t.id === p.id));
   if (missing.length) throw new Error(`lean/review-guide.json: no entry for ${missing.map((p) => p.id).join(', ')}`);
+  checkAll(g.theorems.map((t) => t.id));
   const items = new Map(g.theorems.flatMap((t) => { const p = all.find((q) => q.id === t.id); return p ? [[t.id, item(t, p, f, g)]] : []; }));
   const at = (path, html) => [`site${path}index.html`, html], times = new Map();
   for (const x of items.values()) for (const c of x.cards) { c.seen = seen(c, g); times.set(c.seen, (times.get(c.seen) ?? 0) + 1); }

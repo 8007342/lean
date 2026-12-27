@@ -68,7 +68,10 @@
 <div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
-
+<section class="like"><h2>Is there anything like this?</h2>
+<p>This needs no test. The only condition is T ≥ 2, and there are such numbers, for example T = 14.</p>
+<p class="small">An AI decided this, not a person. It does not tell you if the Lean means what the mathematics says.</p></section>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>≤ C * Real.log T</code></p><p>“At most” does not say that there is one.</p><p>The theorem does not say that there are any zeros, near this height or elsewhere. A window with none is allowed too.</p></div>
 <section class="ask"><h2>Do our words say no more and no less than the Lean, with the same set in both places?</h2>
 <div id="card" data-js hidden data-key="982fac2c60c890b9" data-n="8" data-next="/human-needed/zeta-zeros-near-height/answer/9/">
 <p id="said" class="note" hidden></p>

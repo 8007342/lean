@@ -160,7 +160,7 @@ export function around(html, text, found) {
 
 // node scripts/human-cards.mjs [<file.json> …]     checks these files, or all in lean/human/, and says all that is wrong
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const args = process.argv.slice(2), files = args.length ? args : readdirSync(join(ROOT, 'lean/human')).filter((f) => f !== 'common.json').map((f) => join(ROOT, 'lean/human', f));
+  const args = process.argv.slice(2), files = args.length ? args : readdirSync(join(ROOT, 'lean/human')).filter((f) => !['common.json', 'examples.json'].includes(f)).map((f) => join(ROOT, 'lean/human', f));
   import('./site-review.mjs').then(({ guide, lean }) => { // later, because that file needs this one
     const g = guide();
     for (const f of files) try {

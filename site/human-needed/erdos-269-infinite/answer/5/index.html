@@ -75,6 +75,7 @@
 <div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∑' n</code></p><p>The comment above this definition in the source writes the sum from <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math>.</span> The Lean itself starts at 0.</p><p>So the number in Lean is not the number in the problem.</p></div>
 <section class="ask"><h2>Is Lean’s sum exactly the sum of the problem plus 1, so that one is irrational just when the other is?</h2>
 <div id="card" data-js hidden data-key="bf4ac9c6c345e676" data-n="5" data-next="/human-needed/erdos-269-infinite/answer/6/">

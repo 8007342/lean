@@ -75,6 +75,26 @@ Two levels, each with a sign and a word, not only a colour:
 A warning belongs to a card and names the words it is about. The common ones live once in `lean/human/common.json`, with a tiny example that Lean itself
 evaluates in a test, so that a warning about Lean cannot be wrong unnoticed. The card adds one sentence: why it matters here.
 
+### Is there anything like this?
+
+A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it easily. For every
+statement `research/lean/vacuity.md` has the answer, found by an AI, with small tests in Lean. Readers see it in two places, from one file
+`lean/human/examples.json` (section 5):
+
+- **On the card of the whole claim**, after the picture and the closed folds and before the warnings: the question "Is there anything like this?", the
+  example, and a link to the test. The warnings stay right above the question.
+- **On the theorem page**, in "How far to trust it", between what Lean checked and what a person checked: the same words. The page says that this is a
+  check by AI and Lean and not by a person, and that it does not show that the statement means what its title says.
+
+| `kind` | When | The words |
+|---|---|---|
+| `tested` | Lean has checked an example | "Yes: take …" |
+| `trivial` | Only a trivial example is possible | "Only …", and why. Today one statement: only constants meet all conditions of `liouville-space` |
+| `none` | No condition that could be empty | Why no test is needed, in a sentence. There is no link |
+
+The note is plain: no green, no tick, no sign of a warning. It must not argue for "yes" (`writing.md`, rule 1), so it ends with what it does not show.
+A picture stands in it only where a type of section 4 draws **this** example. The fading shear flow and the vortex have none: the flows that we draw are other ones.
+
 ## 4. Pictures
 
 Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`, with the types in `scripts/pictures/`), with a few starting numbers in the data. Every other
@@ -97,6 +117,8 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `triangulation` | `show`: `corners`, `complex`, `fill`, `colours`, `rule`, `full`, `count`; `side`, or `colours` as one text of digits for each row from the top | A triangle cut into small ones. Colours that break Sperner's rule are refused |
 | `shadows` | `sides` (three), `show`: `pairs`, `left`, `right`, `both` | A box and its three shadows, the volume squared and the product of the areas |
 | `length` | `coords` (three) | A vector as the diagonal of a box, with its length |
+| `cube` | | The box of side 1 in space, with a neighbour. Which faces, edges and corners belong to it is computed from the interval in the Lean: `Ico`, `Icc`, `Ioc` or `Ioo` |
+| `brackets` | `C` | One example field, and three places for the third power with their values. All three look alike: the reader finds the one in the Lean |
 | `stretch` | `matrix` (2 × 2) | The circle of vectors of length 1 and its image, with the longest vector |
 | `zeros` | `T`, `show`: `zeta`, `right`, `window`, `finite`, `count` | The critical strip near height T with the zeros of ζ, which the build computes |
 | `curve` | `show`: `before`, `root`, `limit`, `one`, `two` | A function up to a, its limit there, √(−x) which is excluded, and smooth functions that continue it |
@@ -111,7 +133,7 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `character` | `show`: `values`, `stretch`, `sum`, `product` (with `q`, `order` 2 or 4), or `sizes` (with `at`) | A character modulo a prime, its sums over a stretch, and the bound for C = 1 |
 | `remainders` | `show`: `primes`, `add`, `nonzero`, `equation`, and its numbers | Remainders modulo p, and which primes have a solution of xⁿ + yⁿ = zⁿ |
 | `region` | `show`: `widths` (with `at`), `height`, `edge`; optional `c` | The region without zeros, to scale. The power of the logarithm and the least height come from the Lean |
-| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows |
+| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `steep`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows. `steep`: a fast uniform wind and a slow shear at one scale, each with its speed and the size of its derivative, computed from the field that is drawn |
 | `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up. For a set of times the caption names it: a time in `J`, or from 0 to `T` with or without the end |
 | `step` | | The derivative of v along u: v at a point, and a step further |
 | `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
@@ -180,6 +202,21 @@ A warning, one of the two forms:
 statement. `"level": "changes"` makes it red (section 3); without it, or with `"easy"`, it is yellow. `lean/human/common.json` has the `traps`, each with a
 `text` and an `example`, and the `signs`: more rows for "What do the signs mean?". A test sends the examples to the warm Lean, and is skipped with a message
 where there is none. It also fails for a trap that no card uses, and for a common sign on a card (such as `∣` or `𝓝`) that has no reading.
+
+**The examples: `lean/human/examples.json`.** One entry for each statement, and the build stops if one is missing or too many:
+
+```json
+"fermat-right-triangle": {
+  "kind": "tested",
+  "words": "Yes: take x = 2, y = 1 and z = 3. Then x⁴ − y⁴ is 15 and z² is 9, so they differ.",
+  "tests": [{ "file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : (2 : ℤ) ^ 4 - 1 ^ 4 ≠ 3 ^ 2" }],
+  "picture": { "type": "grid", "to": 2 } }
+```
+
+`words` is plain text without `$` and `` ` ``, at most three sentences of at most 25 words. `at` is the beginning of a `theorem` or an `example` in that file, long enough to
+occur once. An `example` has no name in Lean, so its beginning takes that place. The link goes to its line, in the last commit of that file. `picture` is optional, and is
+checked against all the Lean that the statement rests on. A test compares `kind` with the table in `research/lean/vacuity.md`. The build does not run these Lean files: that is
+`lake build` with the names in `vacuity.md`.
 
 **What the build does by itself.** It finds the definitions: those that the marked Lean uses stand open on the card, all others that the Lean rests on are closed.
 Their readings come from `definitions` in `lean/review-guide.json`, and a missing one stops the build. It lists the signs, those of the marked piece first. The card for the source
