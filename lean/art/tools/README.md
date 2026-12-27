@@ -24,6 +24,9 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
   chosen picture is `lean/art/<problem>/layout.webp`; the prompts and seeds are in `lean/art/candidates.json`.
 - `blockout_fermat_right_triangle.py`: the hero of `fermat-right-triangle`: five right triangles and one tile at one scale. It measures the meshes,
   checks with rays that every corner is seen, and writes `counts.json`. Words, seeds and counts: `lean/art/fermat-right-triangle/hero/record.json`.
+- `blockout_schur_fermat.py` and `blockout_sperner.py`: the heroes of `schur-fermat-mod-p` (11 marks, three pegs, one thread) and `mathlib-sperner`
+  (the mosaic of `mathlib-sperner/layout.json`). They use `exact.py`, which counts each thing on the render and writes the exact layers: `-bare.png` to
+  paint from, `-overlay.png` to lay over the painting, and `-mask.png`. How to use them: `overlay` in `lean/art/<theme>/hero/record.json`.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.
