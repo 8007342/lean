@@ -184,7 +184,7 @@ checks and stops. This is the final format, after the pilot and a try on five fi
 | `title` | yes | The heading of the card and its name on the end page: a few words, not a question |
 | `math` | yes | The mathematics, with marks `[[a\|…]]`. A full stop or comma after the marked words belongs inside the mark, else it can begin a line |
 | `lean.from` | yes | `statement`, or the name of a definition. **The Lean is never copied into the data**: the card shows the whole text from the Lean file |
-| `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters (`a`, `b`, `c`) |
+| `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters. There are three, `a`, `b` and `c`, because only these have a colour; a letter may stand twice |
 | `explain` | yes | How to read the marked Lean |
 | `picture` | but for `source` | Section 4 |
 | `noPicture` | instead of `picture` | Why no picture shows the marked part honestly, in a sentence. The reader does not see it |
