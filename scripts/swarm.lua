@@ -115,20 +115,32 @@ local function ready(p, given)
   return true
 end
 
+local function ranks()
+  return centilean.ranks(centilean.view(centilean.snapshot()))
+end
+
+local function needed(p, held, live)
+  if not held then
+    local _, current_held, current_live = ranks()
+    held, live = current_held, current_live
+  end
+  local name = name_of(p)
+  return live[name] and not held[name] and not solved(p)
+end
+
 local function choose(me, w)
   local mine, all = count_history(read(DIR .. "/attempts.jsonl"), me)
   -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
   -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
-  local order, held = centilean.ranks(centilean.view(centilean.snapshot()))
+  local order, held, live = ranks()
   local best, rank, later
   for i, p in ipairs(current()) do
     local n = name_of(p)
-    if held[n] and not solved(p) then goto skip end
+    if not needed(p, held, live) then goto skip end
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
     if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
-    if m < w.attempts and not solved(p) and not ready(p) then goto skip end
-    if m < w.attempts and not solved(p) then
+    if m < w.attempts and ready(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
       local r = { others < w.after and 1 or 0, order[n] and order[n].pos or math.huge, m, active(p, me), i }
@@ -189,18 +201,25 @@ local function join_stream(file)
     .. "finish: (map(.choices[0]?.finish_reason // empty)|last // \"\"), tokens: (map(.usage.completion_tokens? // empty)|last // 0)}' 2>/dev/null"))
 end
 
--- A question to a model. The answer is streamed, so that closing the connection stops the model, also
--- through the link to another host. Stops as soon as someone else has solved the lemma, which also frees the model.
--- Returns text, tokens, reason; text is nil when there was no answer, with reason "solved" or "service".
+-- Poll the same scheduler gate while curl is running. Closing curl frees the model.
+local function model_request(p, cmd)
+  if not needed(p) then return false, 77 end
+  local gate = "lua " .. q(path("scripts/swarm.lua")) .. " needed " .. q(p)
+  local _, rc = run("( " .. cmd .. " & pid=$!\n"
+    .. "while kill -0 $pid 2>/dev/null; do if ! " .. gate
+    .. "; then kill $pid 2>/dev/null; wait $pid 2>/dev/null; exit 77; fi; sleep 1; done; wait $pid )")
+  return rc ~= 77 and needed(p), rc
+end
+
+-- Returns text, tokens, reason. A held goal drops any reply already in flight.
 local function ask(me, w, messages, p)
   local t = TMP .. "/chat/" .. me
   write(t .. ".msgs", messages)
   run("jq -n --arg m " .. q(w.model) .. " --slurpfile x " .. q(t .. ".msgs") .. " --argjson e " .. q(w.extra)
     .. " '{model:$m, messages:$x[0], temperature:" .. w.temperature .. ", max_tokens:" .. w.max_tokens .. ", stream:true, stream_options:{include_usage:true}} + $e' > " .. q(t .. ".req"))
-  local _, rc = run("curl -sSN -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
-    .. " > " .. q(t .. ".reply") .. " 2> " .. q(t .. ".err") .. " & pid=$!\n"
-    .. "while kill -0 $pid 2>/dev/null; do if [ -e " .. q(TMP .. "/solved/" .. key(p) .. ".lean") .. " ]; then kill $pid; wait $pid 2>/dev/null; exit 77; fi; sleep 1; done; wait $pid")
-  if solved(p) then return nil, 0, "solved" end
+  local live, rc = model_request(p, "curl -sSN -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
+    .. " > " .. q(t .. ".reply") .. " 2> " .. q(t .. ".err"))
+  if not live then return nil, 0, "dropped" end
   write(t .. ".answer", join_stream(t .. ".reply"))
   local reason = run("jq -j .finish " .. q(t .. ".answer"))
   if rc ~= 0 or reason == "" then return nil, 0, "service", busy(read(t .. ".headers") or "") end
@@ -237,7 +256,7 @@ local AUTOMATIC = { "  decide +kernel", "  intros\n  simp_all", "  intros\n  gri
 
 -- Keeps the first accepted proof of a lemma; the other workers see the file and drop the lemma.
 local function accept(me, p, whole)
-  if solved(p) then return "dropped" end
+  if not needed(p) then return "dropped" end
   write(TMP .. "/solved/" .. me .. ".part", whole)
   assert(os.rename(path(TMP .. "/solved/" .. me .. ".part"), path(TMP .. "/solved/" .. key(p) .. ".lean")))
   return "proved"
@@ -289,11 +308,12 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
     if rc ~= 0 and rc ~= 1 then return nil end
     return verdicts(out, TMP:gsub("^lean/", "") .. "/check/" .. relative, ranges)
   end
+  if not needed(p) then return "dropped", nil, 0, 0 end
   local first = try({ "  skip" })
   if not first or not first[1].state then return "failed", nil, 0, 0 end
   local open, seen, tokens, rounds = { { body = "", state = first[1].state, score = 0 } }, { [first[1].state] = true }, 0, 0
   while #open > 0 and rounds < w.rounds and os.time() < stop do
-    if solved(p) then return "dropped", nil, rounds, tokens end
+    if not needed(p) then return "dropped", nil, rounds, tokens end
     table.sort(open, function(x, y) return x.score > y.score end)
     local node = table.remove(open, 1); rounds = rounds + 1
     local t, counts, order = TMP .. "/chat/" .. me, {}, {}
@@ -301,7 +321,8 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
     for _ = 1, STEP_TRIES do
       run("jq -n --arg m " .. q(w.model) .. " --rawfile s " .. q(t .. ".state") .. " '{model:$m, prompt:$s, temperature:" .. w.temperature
         .. ", max_tokens:" .. w.max_tokens .. "}' > " .. q(t .. ".req"))
-      local _, rc = run("curl -sS -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req") .. " > " .. q(t .. ".reply"))
+      local live, rc = model_request(p, "curl -sS -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req") .. " > " .. q(t .. ".reply"))
+      if not live then return "dropped", nil, rounds, tokens end
       local _, bad = run("jq -e '.choices[0].text' " .. q(t .. ".reply") .. " >/dev/null 2>&1")
       if rc ~= 0 or bad ~= 0 then return "service", nil, rounds, tokens, busy(read(t .. ".headers") or "") end
       tokens = tokens + (tonumber((run("jq -j '.usage.completion_tokens // 0' " .. q(t .. ".reply")))) or 0)
@@ -315,6 +336,7 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
     end
     local bodies = {}
     for i, tactic in ipairs(order) do bodies[i] = node.body .. "  " .. tactic:gsub("\n", "\n  ") .. "\n" end
+    if not needed(p) then return "dropped", nil, rounds, tokens end
     local found = #bodies > 0 and try(bodies) or {}
     for i, v in ipairs(found) do
       if v.errors == 0 then
@@ -486,6 +508,7 @@ local function worker(me, minutes, commit)
     end
     waiting = false
     if try == "later" then run("sleep 20"); goto next end
+    if not needed(p) then goto next end
     write(TMP .. "/active/" .. me, key(p))
     local name = name_of(p)
     local file, rc = lemma_text(p, commit); assert(rc == 0 and file, "no such file: " .. p)
@@ -508,7 +531,7 @@ local function worker(me, minutes, commit)
       messages = add(me, system and add(me, "[]", "system", system) or "[]", "user", task)
     end
     for round = 1, w.style == "steps" and 0 or w.rounds do
-      if solved(p) then result = "dropped"; break end
+      if not needed(p) then result = "dropped"; break end
       rounds = round
       local body, err, helpers, text
       if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
@@ -517,7 +540,8 @@ local function worker(me, minutes, commit)
         if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. try .. ".txt") or read(TMP .. "/replay/" .. me) or "", 0, "stop"
         else text, n, reason, pause = ask(me, w, messages, p) end
         tokens = tokens + n
-        if not text then result = reason == "solved" and "dropped" or "service"; break end
+        if not text then result = reason == "dropped" and "dropped" or "service"; break end
+        if not needed(p) then result = "dropped"; break end
         if reason == "length" then cut = cut + 1 end
         body, err, helpers = proof_of(text, decl)
         local bad = body and refused((helpers or "") .. "\n" .. body)
@@ -548,6 +572,7 @@ local function worker(me, minutes, commit)
       end
     end
     write(TMP .. "/active/" .. me, "")
+    if (result == "failed" or result == "service") and not needed(p) then result = "dropped" end
     if result == "service" and pause then
       print(me, name, "no room for the model right now, waiting " .. pause .. " s")
       run("sleep " .. pause)
@@ -625,6 +650,7 @@ function commands.start()
   end
   commands.report()
 end
+function commands.needed() os.exit(needed(arg[2]) and 0 or 1) end
 function commands.worker() worker(arg[2], tonumber(arg[3]), arg[4]) end
 function commands.report()
   local f = q(DIR .. "/attempts.jsonl")
@@ -684,6 +710,9 @@ commands["self-test"] = function()
   check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
   sketch.self_test(check)
   check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("x.lean", "\nimport LeanBoard.Proofs.Nope.Missing\n") and ready("x.lean", "\nimport LeanBoard.Defs.Erdos269\n"))
+  check("worker gate holds an unreachable gap and admits a live goal",
+    not needed("lean/.lake/sub/Fixture/Held.lean", {}, {})
+    and needed("lean/.lake/sub/Fixture/Live.lean", {}, { ["Fixture/Live"] = true }))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   local listed = parse_lemmas("# Open lemmas\nA/First.lean\n\nB/Second.lean\n")
   check("lemma lists preserve order and skip comments and empty lines",
