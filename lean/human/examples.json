@@ -221,6 +221,56 @@
     }
    ]
   },
+  "ns-space-helicity": {
+   "kind": "tested",
+   "words": "Yes: take the start (sin 2πx₃, cos 2πx₃, sin 2πx₁). From it there is a flow without friction for a short time. This flow changes, and its helicity is 2π, not 0.",
+   "tests": [
+    {
+     "file": "LeanBoard/Helicity/ChangingTest.lean",
+     "at": "theorem changing_flow"
+    },
+    {
+     "file": "LeanBoard/Helicity/ChangingTest.lean",
+     "at": "theorem helicity_mixed"
+    },
+    {
+     "file": "LeanBoard/Helicity/Test.lean",
+     "at": "theorem helicity_twist"
+    }
+   ]
+  },
+  "ns-plane-friction-to-zero": {
+   "kind": "tested",
+   "words": "Yes: take the layers that start as (sin 2πx₂, 0). With friction they become slower, so for ν > 0 and t > 0 the flows differ. The total of the squares is exactly (1 − e^(−4π²νt))²/2.",
+   "tests": [
+    {
+     "file": "LeanBoard/Inviscid/Test.lean",
+     "at": "theorem layers_solution"
+    },
+    {
+     "file": "LeanBoard/Inviscid/Test.lean",
+     "at": "theorem distance (hij : i ≠ j) {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {v"
+    },
+    {
+     "file": "LeanBoard/Inviscid/Test.lean",
+     "at": "theorem plane_rate"
+    }
+   ]
+  },
+  "ns-space-friction-to-zero": {
+   "kind": "tested",
+   "words": "Yes: take the layers that start as (sin 2πx₂, 0, 0). With friction they become slower, so for ν > 0 and t > 0 the flows differ.",
+   "tests": [
+    {
+     "file": "LeanBoard/Inviscid/Test.lean",
+     "at": "theorem layers_solution"
+    },
+    {
+     "file": "LeanBoard/Inviscid/Test.lean",
+     "at": "theorem space_rate"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."
