@@ -177,10 +177,15 @@ def four():
     for i in range(9):
         y = 0.62 + 0.25 * i
         S.box(f"stair{i}", (0.25 + 0.02 * i, y, slope * max(0, y - 0.8) + 0.03), (0.92, 0.30, 0.20), (0.82, 0.80, 0.75) if i % 2 else (0.75, 0.73, 0.69), bevel=0.02)
-    fx, fy = 0.55, 4.1
-    z = slope * (fy - 0.8) + 0.05
-    S.cyl("round-floor", (fx, fy, z - 0.45), 1.30, 1.1, (0.80, 0.76, 0.68), verts=72)
-    C.torus("round-rim", (fx, fy, z + 0.10), 1.27, 0.05, (0.68, 0.64, 0.58))
+    fx, fy, lean = 0.55, 4.1, math.atan(slope)              # the round floor lies in the slope, and grass grows over its lower edge
+    o = S.cyl("round-floor", up(fx, fy, 0.0), 1.30, 0.08, (0.80, 0.76, 0.68), verts=72)
+    o.rotation_euler = (lean, 0, 0)
+    C.torus("round-rim", up(fx, fy, 0.03), 1.27, 0.045, (0.68, 0.64, 0.58), rot=(math.degrees(lean), 0, 0))
+    for i in range(44):
+        a = math.radians(200 + 140 * i / 43)
+        x, y = fx + 1.33 * math.cos(a), fy + 1.33 * math.sin(a) * math.cos(lean)
+        h = 0.20 + 0.07 * math.sin(5 * i)
+        S.capsule(f"blade{i}", up(x, y, -0.04), up(x + 0.05 * math.sin(3 * i), y, h), 0.030, (0.45, 0.60, 0.34) if i % 2 else (0.50, 0.65, 0.37))
     x, y = -1.85, 0.55                                      # the sieve shed
     S.box("shed", (x, y + 0.35, 0.62), (1.30, 0.8, 1.24), (0.68, 0.48, 0.31), bevel=0.01)
     for i in range(6):

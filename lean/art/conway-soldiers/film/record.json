@@ -1,0 +1,66 @@
+{
+ "theme": "conway-soldiers",
+ "item": "film",
+ "date": "2026-12-27",
+ "status": "first film, for review; not chosen; not canon",
+ "says": "One way to row 4: the 19 jumps of the Lean proof, one after the other.",
+ "standsFor": {
+  "the light ring": "the peg that will jump next",
+  "the tray": "the pegs that were taken away",
+  "the tones of the tiles": "the weights of the proof for the goal (0, 5)"
+ },
+ "source": [
+  "lean/LeanBoard/Soldiers/Moves.lean",
+  "lean/LeanBoard/Statements/ConwaySoldiers.lean"
+ ],
+ "programs": {
+  "film_conway_soldiers.py": "337e3e172b4ebc68467bbc5604520d27cc979b6e565c4684ad60a73aa0b8ea65",
+  "film.py": "099de85dcddfb6fa3ec990e25969892e87e33f4e4093ba64a7b3e648090c4e96",
+  "film_encode.py": "d4caeec7e2468afac44553b90dfaa3b1ba1f7b110415b8d9e7c30244f5d83640",
+  "film.js": "eab6a87c072cd876b29974eafbc67637fd11f667ff1026f6aaa5b332107a4d02",
+  "blockout_conway_soldiers.py": "71654d3571114d4d938f95819f649685313145773f89fc9d0b6cddc2bdd37fe4"
+ },
+ "run": [
+  "blender-python lean/art/tools/film_conway_soldiers.py FRAMES_DIR --frames 0 725",
+  "python3 lean/art/tools/film_encode.py FRAMES_DIR lean/art/conway-soldiers/film"
+ ],
+ "files": {
+  "film-960.av1.mp4": {
+   "file": "lean/art/conway-soldiers/film/film-960.av1.mp4",
+   "sha256": "82ba9736ccfd204db7f8abbe835c8bb6e52e15fa493e644a52be05f0af5643a0"
+  },
+  "film-960.h264.mp4": {
+   "file": "lean/art/conway-soldiers/film/film-960.h264.mp4",
+   "sha256": "a7691a6f2584c500a580ed34cd42e1cf7644399b84c81ce7e71cb0af8a1a4260"
+  },
+  "poster.webp": {
+   "file": "lean/art/conway-soldiers/film/poster.webp",
+   "sha256": "28bdd7de5ab532dbc0615ee7d2f1a2d4a3a63bb22bf5d19ac56d41b7319f8ffc"
+  },
+  "last.webp": {
+   "file": "lean/art/conway-soldiers/film/last.webp",
+   "sha256": "387c1eaf67ccf9b480a09cf9840199e8ba36a60bc248b417f2bf49f6c469dac2"
+  },
+  "figure.html": {
+   "file": "lean/art/conway-soldiers/film/figure.html",
+   "sha256": "affa98b448bad1269aa635a68185149325b37138f75224d7f8b1d696b61fcc21"
+  },
+  "film.json": {
+   "file": "lean/art/conway-soldiers/film/film.json",
+   "sha256": "f0f1654da7dea69723e8d7a52cb39ee904fac3aa5dcf19da891c5fbba87ee6a4"
+  }
+ },
+ "checked": [
+  "Each of the 726 pictures: 44 pegs in all, at most one of them moves, and no figure moves while a peg moves.",
+  "After each jump the position is the one of the list in the Lean file; at the end it is the position of the hero.",
+  "Two wrong films, one with a peg that does not leave and one with a jump to the wrong tile, were refused by the check.",
+  "At the 20 stops the finished film was compared with the rendered pictures (SSIM 0.9963 and 0.9953).",
+  "The buttons were tried in Chromium, with and without the wish for less motion.",
+  "Orchestrator, 27 December 2026: the 19 jumps replayed from Moves.lean with another program, same list and same end. With film.js loading the whole film first, the stops 59, 89, 59, 149 and 725 were exact in Chromium and in WebKit at the width of a telephone (428 pixels)."
+ ],
+ "limits": [
+  "Not tried on a real telephone, nor in Safari or Firefox.",
+  "The board shows four rows of the army, as in the hero. Most of the pegs never move."
+ ],
+ "licence": "CC BY-SA 4.0"
+}

@@ -169,19 +169,32 @@ def build():
     print("hands left", [Y.reach(s, (hx + s * 0.13, hy + 0.36, 0.33)) for s in (-1, 1)])
     for s in (-1, 1):
         S.capsule(f"handle{s}", (hx + s * (r - 0.01), hy + 0.03, 0.205), Y.world(f"tla-hand{s}") + Vector((0, 0.02, -0.03)), 0.014, (0.55, 0.36, 0.20))
-    return T, last, names
+    holding = ["the-pot", "carrier"] + [o.name for o in bpy.data.objects if o.name.startswith(("sprout", "the-pot-"))] + ["handle-1", "handle1"]
+    for s in (-1, 1):                                       # his hands and forearms stay objects of their own, for they stand in front of the slabs
+        arm = [o for o in bpy.data.objects if o.name.startswith((f"tla-palm{s}", f"tla-finger{s}", f"tla-forearm{s}"))]
+        assert len(arm) >= 2, arm
+        bpy.ops.object.select_all(action="DESELECT")
+        for o in arm:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = arm[0]
+        bpy.ops.object.convert(target="MESH")
+        bpy.ops.object.join()
+        bpy.context.view_layer.objects.active.name = f"holding{s}"
+        holding.append(f"holding{s}")
+    return T, last, names, holding
 
 
 if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
-    T, last, names = build()
+    T, last, names, holding = build()
     bpy.context.scene.display.light_direction = Vector((-0.5, -0.1, 0.85)).normalized()
     C.shot(NAME, (0.0, -3.6, 4.5), (0.0, 0.46, 0.05), 47)
     if "--draft" in sys.argv:
         sys.exit(0)
     laid = [n for i, n in enumerate(names) if i != last]
-    got = exact.layers(C.OUT, NAME, names, laid, laid, [([f"kerb{n}" for n in range(4)], (CX - N * U / 2 - 0.01, CX + N * U / 2 + 0.01, CY - N * U / 2 - 0.01, CY + N * U / 2 + 0.01))])
-    out = {"size_px": [S.W, S.H], "slabs": len(T), "laid": len(laid), "inTheClamp": 1, "potOn": HOLE,
+    front = ["bed", "clamp", "clamp-low"] + holding            # all that stands in front of the slabs, and the ground in the gaps
+    got = exact.layers(C.OUT, NAME, names + front, names + front, laid, [([f"kerb{n}" for n in range(4)], (CX - N * U / 2 - 0.01, CX + N * U / 2 + 0.01, CY - N * U / 2 - 0.01, CY + N * U / 2 + 0.01))])
+    out = {"size_px": [S.W, S.H], "slabs": len(T), "laid": len(laid), "inTheClamp": 1, "inTheLayerToo": front, "potOn": HOLE,
            "tiles": [{"squares": squares(t), "laid": i != last, "px": got[f"tile{i}"]["centre_px"], "part_seen": got[f"tile{i}"]["part_seen"]} for i, t in enumerate(T)]}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(out, f, indent=1)

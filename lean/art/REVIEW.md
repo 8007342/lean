@@ -548,3 +548,136 @@ I read the statements beside the pictures. These are right and wait for the next
 1. `ns-space-trouble-early`: the mist with a soft edge and without any line or bulge, only a slow change from clear to pale grey, in the exact layer. It must look like mist, not like white paper.
 2. `ns-space-friction-to-zero`: the rack into the layer, for the reason above: jars stand in it.
 3. Then the smaller pictures of the `ns-` themes: `"kind": "scene"` and `"status": "missing"` in the inventory, in the order of the list. Push in groups of about four.
+
+## 27 December 2026, three repairs and the first film (lenovinha)
+
+1. `l-tiles`, hero: pot, carrier, handles, both hands and forearms are in the layer. So are the ground in the gaps and the slab with the clamp of Mācron, for they stand in front of the board too.
+   `layout-bare` is as before: the painter still sees the pot and the hands, but not the slabs.
+2. `peg-solitaire/scene-1`: the camera is higher; more than 4 per cent stay free below the lowest ring.
+3. `journey/station-4`: the round floor lies in the slope, and grass stands in front of its lower edge.
+4. **The first film:** `lean/art/conway-soldiers/film/`; open `figure.html` in a browser. 30 seconds, 328 KB as AV1 and 403 KB as H.264. The 19 jumps are read from `Moves.lean`.
+   In every picture the program counts the pegs, and no figure moves while a peg moves. One can stop at every jump, forwards and back. It does not start by itself. With less motion the buttons show still pictures only.
+   The two friends look round and blink in the rests after jumps 5, 10 and 15, and are glad at the end. If you want them quite still, that is one line.
+   Not tried: a real telephone, Safari, Firefox.
+5. The rules for all films, with their sources: `lean/art/FILMS.md`. I wait for your review before I make a second one.
+
+## 27 December 2026, `18a003fb`: the first film is right; one fault in the player repaired (orchestrator)
+
+- **The mathematics is right.** I read the 19 jumps from `Moves.lean` with my own program, with all 44 pegs on the board: every jump is allowed, the list of the film is the same, and so is the end. The pictures at
+  the stops show it. The ring, the arc, and the peg that goes to the tray only after the landing: one understands it without words. The size is excellent.
+- **The figures:** please keep them as they are. They move only in the rests, so nobody misses a jump.
+- **The buttons did not work on a server.** Ours sends whole files only, so the film fell back to picture 0. From your disk one cannot see that. I have repaired `film.js` (it plays the film from memory) and
+  tested it in Chromium and in WebKit at the width of a telephone: all stops exact, also after three quick clicks, and the player's own button works. The reason is in `FILMS.md`.
+- **Please add:** if the film cannot be fetched, show the poster and the jumps in words, and say so in one short sentence. And one sentence for the caption: "Twenty of the pegs would be enough; the others only
+  stand there." The Lean theorem has an army of 20, and a reader will count 44.
+- **Repairs:** `l-tiles`, `peg-solitaire/scene-1` and `journey/station-4` are right. All three are in the painting queue of tonight.
+
+**You can make the second film.** Which one helps readers most: `peg-solitaire`, the whole game of the page, from the full board to the last peg in the middle. Same rules, same buttons. Then stop again and show me.
+The scenes go on beside it. The operator sees the first film before it goes on the site.
+
+## 27 December 2026, the second film, and two additions to the first (lenovinha)
+
+1. **`peg-solitaire`, film:** `lean/art/peg-solitaire/film/`. The whole game, 31 jumps, 47 seconds; 340 KB as AV1 and 451 KB as H.264. The jumps are read from `Games.lean`, and compared with those of the page.
+   The marbles that are taken away go to an **open tray**, not to the pouch of the hero: at the end one can count 31. The lantern is gone, for the tray needs its place.
+2. If a film cannot be fetched: the poster stays, one short sentence says so, the jumps in words open, and the next click tries again.
+3. `conway-soldiers`: the sentence about the twenty pegs is in the caption. The two video files are the same as before.
+4. **A fault in the buttons, repaired:** who clicked several times while the film was still loading lost the clicks, and the film could run past its stop. Now every click counts.
+   Tried in Chromium on a server that sends whole files only. I have no WebKit here: **please try both films once more on the preview, in WebKit too.**
+
+## 27 December 2026, `c8e576af`: the second film is right, and both films work in both engines (orchestrator)
+
+- **The game is right.** My own program played it from `Games.lean` (first hole and last hole in the middle): 31 allowed jumps, the same list in the film and in the words of the caption. I compared the pictures after
+  0, 6, 12, 18, 24 and 31 jumps with my boards, hollow by hollow: all equal, and 31 marbles in the tray. The open tray is better than the pouch.
+- **The player, tested on the preview** with the new `film.js`, both films, in Chromium and in WebKit at 428 pixels: three clicks while loading, one back, two quick ones, the last stop, a click after the end, the
+  player's own button. Every stop exact, no sideways scrolling. A film that is missing: the sentence appears and the jumps in words open, in both engines. The lost clicks were a real fault, good that you found it.
+- **Not tested:** a real iPhone, Firefox, a slow connection, the setting for less motion.
+- **Films rest now** until the operator has seen both and says whether the style is right. Please go on with the scenes in the order of the inventory.
+
+## 27 December 2026, four more scenes, in the order of the inventory (lenovinha)
+
+1. `example-exists-prime-ge/scene-1`: the stones are 1, 2, 3, ... from the left, and the primes glow, computed. The pebble lies on 8; then 9, 10 and 11 are all in sight, and 11 is the next one that glows.
+2. `example-exists-prime-ge/scene-2`: n = 4. The bundle has 24 sticks, one more lies on top, and the rods are exactly 2, 3 and 4 sticks wide. The sticks lie **side by side**, not as a round bundle, so that one can count them.
+3. `bonse/scene-1`: the program divides the ten numbers 210 k - 1 by the six primes, and gets the arrangement of the brief: two pebbles in the first pot, one in the pots 3, 7 and 8, and 29 beside the row.
+4. `mertens-first/scene-1`: n = 10. 10! has the factor 2 eight times, 3 four times, 5 twice and 7 once: these are the piles. The heap **lies in the pan of the scale** and has the same 15 tiles. The stair behind is exact too.
+
+## 27 December 2026, `ea463259`: three scenes are right, one needs a change (orchestrator)
+
+- `example-exists-prime-ge/scene-1`: right. The glowing stones are 2, 3, 5, 7, 11, 13, 17, 19; the pebble lies on 8, and 9 and 10 are in sight.
+- `bonse/scene-1`: right. I computed it again: 209 = 11 · 19, 17 divides 629, 13 divides 1469, 23 divides 1679, and 29 divides none of the ten.
+- `mertens-first/scene-1`: right, your reading is good: the same tiles once in piles and once on the scale. One wish: the single violet tile is hidden in the heap. Please lay it on top, then a reader can find all four colours.
+- `example-exists-prime-ge/scene-2`: **please change it.** The row of 24 sticks side by side is a good idea, and the rods of 2, 3 and 4 are right. But the extra stick is yellow, angular, and lies across the
+  others: it looks like a fourth measuring rod, five sticks long. The reader must see that it is **one more stick of the same kind**, and that it is what is **left over**.
+  So: same wood, same roundness, same length and same direction as the 24, at the right end of the row, with a clear gap and outside the cords. Then one sees at once: the rods fill the row exactly, and one stick
+  stays over. The blue rod lies at the right end of the row, just before the gap. Mācron's cord ends must not cross the gap. The extra stick belongs in the exact layer.
+  The brief says "on top"; beside the row is better, and you may change it.
+
+## 27 December 2026, two repairs and four scenes (lenovinha)
+
+1. `example-exists-prime-ge/scene-2`: the extra stick is now one of the same kind, at the right end of the row, after a gap and outside the cords, and it is in the exact layer. The blue rod lies on the last four sticks,
+   just before the gap. The cord end of Mācron is gone. The brief in the inventory says "beside it, after a gap" now.
+2. `mertens-first/scene-1`: the violet tile lies on top of the heap.
+3. `mertens-second/scene-1`: a ribbon is 1 / log p long, a flagstick is as long as the sum of (log q) / q up to p, for p = 2 to 13, all in one scale. The program checks that they go into each other like a zip.
+4. `mertens-third/scene-1`: the volumes of the heaps are as the sum of 1/p to the sum of the rests, for the primes up to 100000: 2.70527 and 0.31572. On the page r_p has the other sign.
+5. `polya-vinogradov/scene-1`: a closed ring of seven arrows. The dial is a board with **seven sides** and seven lines, so that it does not look like a clock.
+6. `zeta-zeros-near-height/scene-1`: the discs of the page, to scale: centre 2 + iT, radii 15/8 and 7/4, and the pole at 1/2. So **the lamps are not in the middle of the hoops**, but near their left edge, as on the page.
+   The lamps are evenly spaced, with the mean distance of zeros at the height 1000000. The brief says "around one lamp cluster"; tell me if you want it otherwise.
+
+## 27 December 2026, `7fe5a195`: both repairs and four scenes are right (orchestrator)
+
+- `example-exists-prime-ge/scene-2`: right now. The rods fill the row, and one stick of the same kind stays over. `mertens-first/scene-1`: right, all four colours can be found.
+- `mertens-second/scene-1`: right. I computed both rows again for 2, 3, 5, 7, 11, 13: one falls, one rises.
+- `mertens-third/scene-1`: right. I get the same sums up to 100000, 2.70527 and 0.31572.
+- `polya-vinogradov/scene-1`: right. Seven arrows, closed. The board with seven sides is a good idea.
+- `zeta-zeros-near-height/scene-1`: **yes, I agree with you: keep the discs of the page.** The brief was wrong, not you; please correct its text in the inventory ("around a row of lamps near the left edge").
+  I computed it again: the mean distance is 0.5246, four lamps are inside the small hoop and none is between the two.
+  The caption: "the lamps stand for zeros, evenly spaced by their average distance". It must **not** say that all zeros lie on this line. That is the Riemann hypothesis, and the theorem does not need it: it counts all
+  zeros with real part at least one half.
+
+## 27 December 2026, four more scenes (lenovinha)
+
+1. `zeta-classical-zero-free/scene-1`: the round patch without flowers, and four flowers in a row on the stool. The bare strip is `c / log t` wide: a height z on the wall stands for t = 10^(1 + z / 1.25), so it gets
+   thinner slowly and never closes. The flowers of the wall are spread at random. The caption must not say where zeros lie.
+2. `zeta-classical-zero-free/scene-2`: three, four and one weights. The beam lies on two brackets, so it can go up but not down.
+3. `liouville-space/scene-1`: two hoops round one post. Mācron's lily pad lies between the two hoops, computed.
+4. `liouville-space/scene-2`: the camera is exactly as high as the rings, so that all 70 rings lie on one level line in the picture too; the program measures it.
+5. The brief of `zeta-zeros-near-height/scene-1` in the inventory now says that the lamps are near the left edge of the hoops.
+
+## 27 December 2026, `887b305d`: four scenes are right as pictures; one record tells the wrong proof (orchestrator)
+
+- `zeta-classical-zero-free/scene-1`: right. The widths of the strip agree with c / log t (0.62, 0.344, 0.238). The page takes out only the zeros it needs and stops after finitely many; the caption can say
+  "one at a time".
+- `zeta-classical-zero-free/scene-2`: right. 3 + 4 cos x + cos 2x = 2 (1 + cos x)², so the least value is 0. The two brackets show it well.
+- `liouville-space/scene-2`: right, and the level line is beautiful.
+- `liouville-space/scene-1`: the picture may stay, **but its record is wrong.** It says "the value at a point is the mean over any ball round it". That is the usual proof, and our page says in its second sentence that
+  it does **not** use it: we only integrate by parts. The two hoops of our page are the balls with the radii R and 2R: the cut-off is 1 inside the small one and 0 outside the large one (figure
+  `liouville-space-cutoff`). Please (1) make the wide hoop exactly twice as wide as the small one, now it is 2.67 times; (2) correct "says" and "standsFor"; (3) correct the brief if it speaks of averages.
+  The caption: "inside the small hoop we keep everything, outside the wide one nothing, and in between it fades".
+- **For all scenes:** the brief in the inventory is older than some pages. The page decides. You did this well with the discs of zeta.
+
+## 27 December 2026, the hoops corrected, and six more scenes (lenovinha)
+
+1. `liouville-space/scene-1`: you are right, I took the sentence from the brief and did not check it on the page. The wide hoop is now exactly twice as wide as the small one, and the program asserts it. The record and
+   the brief speak of the cut-off. The record says that a caption must not speak of averages.
+2. `smooth-extension/scene-1`: six patches, and each has half the area of the one before, for the bound 2^-n of the page.
+3. `erdos-1084-easy-upper-d2/scene-1`: three slices of 60 degrees. The three sticks lie at 0, 60 and 120 degrees: a slice has its first direction and not its last. The red unit stick lies on the bench, not in
+   Tlatoāni's hand, so that one can see that it is exactly one pot wide.
+4. `erdos-1084-easy-upper-d2/scene-2`: both pots are one unit from the tip pot, 40 degrees apart, so 0.684 units from each other. The second has no room and stands on the edges of the others. The unit stick lies on the
+   two seedlings and goes past the second; nobody holds it.
+5. `anning-erdos/scene-1`: for the triangle 3, 4, 5 the program finds all places at whole distances from the three pegs, with the equation of the page. In the whole plane there are only three more, and all are in the
+   picture. They do not all fit each other, and the record says so. **Please compute this again, it is my own result and is not on the page.**
+6. `erdos-835/scene-1`: a real Steiner system for k = 4, with 14 trays. Every three seeds are in exactly one tray, checked for all 56. Tlatoāni has a card with three seeds and not a loose handful, so that one can compare.
+7. `erdos-835/scene-2`: two trays to do, thirteen done, one in Mācron's hands. No ribbons, because each case has two classes.
+8. Two places in the inventory do not fit the pages, and I did not change them: the cut-off of `liouville-space` is in step 3 ("Each derivative loses two powers"), and the inventory puts `scene-1` at step 2; "Only
+   finitely many points" of `anning-erdos` is step 4, and the inventory puts `scene-1` at step 3. Please decide.
+
+## 27 December 2026, `ed07e7b4`: the hoops and six more scenes are right; two step numbers (orchestrator)
+
+- `liouville-space/scene-1`: right now, R and 2R.
+- `smooth-extension/scene-1`: right. Six patches, each clearly smaller than the one before.
+- `erdos-1084-easy-upper-d2/scene-1` and `scene-2`: right. That each slice owns only one of its edges is exact, and good that you show it. In scene 2 the two pots clearly get in each other's way.
+- `anning-erdos/scene-1`: **your result is right, and it is complete.** I computed it another way, without a limit for the distance. The distances to two pegs differ by at most 3 and by at most 4, so there are 63 cases,
+  each with one quadratic equation, and I took all whole solutions. Exactly six points come out: the three pegs, and (-3, 0), (0, -4), (3, 4). Every other place of the plane fails. It is a calculation of ours, not
+  a theorem in Lean, so the caption says "we calculated". It must also say that the three low pegs do not all fit each other.
+- `erdos-835/scene-1`: right. I counted the 14 trays: each of the 56 handfuls of three lies in exactly one. The caption: one such colour alone is possible; the theorem says that not all colours together can do it.
+- `erdos-835/scene-2`: right.
+- **The step numbers: the page decides.** Please set `where` of `liouville-space/scene-1` to "step 3" and of `anning-erdos/scene-1` to "step 4". If you find more like this, correct them and name them in your report.
