@@ -49,6 +49,7 @@
 - [x] 2b.31 Cards and pictures for the kings of a league: `games`, `twoways`, `champion`, `crowns`, `without`, `nextking`
 - [x] 2b.32 Cards and pictures for the knight's tours: `jumps`, `opentour`, `looptour`, `whichboards`, `pieces`, `gluing`, `tourends`
 - [x] 2b.33 Cards and pictures for the L-shaped tiles: `lblock`, `lturns`, `ltiling`, `lholes`, `ltable`, `lfive`, `lquarters`
+- [x] 2b.34 Cards and pictures for peg solitaire: `pboard`, `pline`, `pjump`, `preach`, `pwhole`, `pfive`, `pthree`, `pany`, `psixteen`, `pfrench`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

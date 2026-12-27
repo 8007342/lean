@@ -1,0 +1,349 @@
+{
+ "id": "peg-solitaire",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The English board",
+   "math": "A hole is a pair: its row and its column. [[a|The numbers go from 0 to 6.]] [[b|The row is 2, 3 or 4,]] [[c|or the column is.]]",
+   "lean": {
+    "from": "english",
+    "mark": {
+     "a": [
+      "Finset (ℕ × ℕ)",
+      "Finset.range 7 ×ˢ Finset.range 7"
+     ],
+     "b": "(2 ≤ h.1 ∧ h.1 ≤ 4)",
+     "c": "∨ (2 ≤ h.2 ∧ h.2 ≤ 4)"
+    }
+   },
+   "explain": "This definition is ours. `Finset.range 7` is the set of the numbers 0 to 6. `filter` keeps the holes $h$ that meet the condition. `h.1` is the row and `h.2` is the column.",
+   "picture": {
+    "type": "pboard",
+    "show": "english"
+   },
+   "miss": [
+    {
+     "words": "Finset.range 7",
+     "text": "It counts from 0.",
+     "here": "So the middle hole is $(3, 3)$, and not $(4, 4)$."
+    }
+   ],
+   "ask": "Is this the board in the shape of a cross that you know, with 33 holes?"
+  },
+  {
+   "kind": "definition",
+   "title": "The French board",
+   "math": "The French board is [[a|the English board]] together with [[b|four more holes.]]",
+   "lean": {
+    "from": "french",
+    "mark": {
+     "a": [
+      "Finset (ℕ × ℕ)",
+      "english"
+     ],
+     "b": "∪ {(1, 1), (1, 5), (5, 1), (5, 5)}"
+    }
+   },
+   "explain": "This definition is ours too. The sign `∪` puts two sets together.",
+   "picture": {
+    "type": "pboard",
+    "show": "french"
+   },
+   "miss": [
+    {
+     "words": "(1, 1)",
+     "text": "Row 1 and column 1 are the second ones.",
+     "here": "The count begins with 0. So these holes are not in the corners of the 7 by 7 square."
+    }
+   ],
+   "ask": "Is this the French board with 37 holes?"
+  },
+  {
+   "kind": "definition",
+   "title": "Three holes in a line",
+   "math": "Three holes $a$, $b$, $c$ lie next to each other, in this order. [[a|Either all are in one row,]] to the right or to the left. [[b|Or all are in one column,]] down or up.",
+   "lean": {
+    "from": "InLine",
+    "mark": {
+     "a": "(b.1 = a.1 ∧ c.1 = a.1 ∧ (b.2 = a.2 + 1 ∧ c.2 = a.2 + 2 ∨ a.2 = b.2 + 1 ∧ a.2 = c.2 + 2))",
+     "b": "(b.2 = a.2 ∧ c.2 = a.2 ∧ (b.1 = a.1 + 1 ∧ c.1 = a.1 + 2 ∨ a.1 = b.1 + 1 ∧ a.1 = c.1 + 2))"
+    }
+   },
+   "explain": "This definition is ours too. In each half, the part with `b.2 = a.2 + 1` or `b.1 = a.1 + 1` counts upwards. The part after `∨`, which reads “or”, counts downwards.",
+   "picture": {
+    "type": "pline"
+   },
+   "miss": [
+    {
+     "words": "b.1 = a.1 ∧ c.1 = a.1",
+     "text": "Diagonal lines are left out.",
+     "here": "The row stays the same, or the column does."
+    }
+   ],
+   "ask": "Are these the four directions in which a peg may jump?"
+  },
+  {
+   "kind": "definition",
+   "title": "One jump",
+   "math": "$P$ is the set of holes with a peg before the jump, and $Q$ is that set after it. [[a|There are pegs in $a$ and in its neighbour $b$.]] [[b|The hole $c$ behind is on the board and empty.]] [[c|After the jump, $c$ has a peg, and $a$ and $b$ are empty.]]",
+   "lean": {
+    "from": "Jump",
+    "mark": {
+     "a": [
+      "∃ a b c, InLine a b c",
+      "a ∈ P ∧ b ∈ P"
+     ],
+     "b": "c ∈ B ∧ c ∉ P",
+     "c": "Q = insert c ((P.erase a).erase b)"
+    }
+   },
+   "explain": "This definition is ours too. $B$ is the board. `erase` takes a hole out of the set, and `insert` puts one in. All other pegs stay where they are.",
+   "picture": {
+    "type": "pjump"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": ".erase b",
+     "text": "The peg that was jumped over is taken away.",
+     "here": "So each jump costs exactly one peg."
+    },
+    {
+     "words": "c ∈ B",
+     "text": "A peg may not jump off the board.",
+     "here": "The hole behind must be one of the holes of the board."
+    }
+   ],
+   "ask": "Is this one jump of peg solitaire, with the peg in between taken away?"
+  },
+  {
+   "kind": "definition",
+   "title": "Many jumps",
+   "math": "When can one come from the pegs $P$ to other pegs? [[a|$P$ itself can be reached.]] [[b|If $Q$ can be reached, and one jump leads from $Q$ to $R$, then $R$ can be reached too.]]",
+   "lean": {
+    "from": "Reach",
+    "mark": {
+     "a": [
+      "(B P : Finset (ℕ × ℕ))",
+      "start : Reach B P P"
+     ],
+     "b": "jump {Q R : Finset (ℕ × ℕ)} : Reach B P Q → Jump B Q R → Reach B P R"
+    }
+   },
+   "explain": "This definition is ours too. `inductive` means that nothing else counts: only what these two rules give, used again and again.",
+   "picture": {
+    "type": "preach"
+   },
+   "miss": [
+    {
+     "words": "start",
+     "text": "No jump at all counts too.",
+     "here": "This does no harm here. The full board with one empty hole has many pegs, so the game still has to be played."
+    }
+   ],
+   "ask": "Does this say: reached from P by jumps, one after the other?"
+  },
+  {
+   "kind": "definition",
+   "title": "Ending with a single peg",
+   "math": "[[a|At the start all holes of the board have a peg, and only $s$ is empty.]] [[b|By jumps one can come to a single peg, and it stands in $q$.]]",
+   "lean": {
+    "from": "CanEnd",
+    "mark": {
+     "a": [
+      "(B : Finset (ℕ × ℕ)) (s q : ℕ × ℕ) : Prop",
+      "(B.erase s)"
+     ],
+     "b": [
+      "[[Reach]] B (B.erase s)",
+      "{q}"
+     ]
+    }
+   },
+   "explain": "This definition is ours too. `B.erase s` is the board without the hole $s$. `{q}` is the set with the single member $q$.",
+   "picture": {
+    "type": "pwhole"
+   },
+   "miss": [
+    {
+     "words": "CanEnd",
+     "text": "“Can” means that there is a way to play.",
+     "here": "Most ways to play may still fail. It does not say that a good way is easy to find."
+    }
+   ],
+   "ask": "Does it say that one can play so that a single peg is left, in the hole q?"
+  },
+  {
+   "kind": "piece",
+   "title": "English board, middle empty",
+   "math": "On the English board, [[a|let the middle hole $(3, 3)$ be empty at the start.]] Then the last peg can stand in $q$ [[b|exactly if $q$ is one of these five holes.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "CanEnd english (3, 3) q",
+     "b": "↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ))"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. So two things are claimed: each of the five holes is possible, and no other hole is.",
+   "picture": {
+    "type": "pfive"
+   },
+   "miss": [
+    {
+     "words": "(0, 3)",
+     "text": "The other four holes are the ends of the arms.",
+     "here": "Each is the middle one of the three holes at the edge."
+    }
+   ],
+   "ask": "Is it claimed that the last peg can stand in these five holes, and in no other?"
+  },
+  {
+   "kind": "piece",
+   "title": "French board, middle empty",
+   "math": "On the French board, [[a|let the middle hole be empty at the start.]] Then [[b|there is no hole $q$]] in which a single last peg can stand.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[CanEnd french (3, 3) q)]] ∧",
+     "b": "[[¬ ∃ q,]] CanEnd french (3, 3) q"
+    }
+   },
+   "explain": "The signs `¬ ∃` read “there is no”.",
+   "picture": {
+    "type": "pthree"
+   },
+   "miss": [
+    {
+     "words": "(3, 3)",
+     "text": "This is only about the middle as the first empty hole.",
+     "here": "For other first holes on the same board, see the card after the next one."
+    }
+   ],
+   "ask": "Is it claimed that one can never end with a single peg if the middle is empty at the start?"
+  },
+  {
+   "kind": "piece",
+   "title": "English board, any first hole",
+   "math": "Take [[a|any first empty hole $s$ and any hole $q$ of the English board.]] [[b|The last peg can stand in $q$ exactly if]] [[c|the two rows leave the same remainder after division by 3, and the two columns too.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ s ∈ english, ∀ q ∈ english,",
+     "b": "CanEnd english s q ↔",
+     "c": "s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3"
+    }
+   },
+   "explain": "`s.1 % 3` is the remainder of the row of $s$ after division by 3. With numbers from 0 to 6, equal remainders mean: the rows differ by 0, 3 or 6.",
+   "picture": {
+    "type": "pany"
+   },
+   "miss": [
+    {
+     "words": "s.1 % 3 = q.1 % 3",
+     "text": "The hole $q = s$ always meets the condition.",
+     "here": "So it is claimed too that one can always end in the hole that was empty at the start."
+    }
+   ],
+   "ask": "Is this claimed for every first empty hole of the English board?"
+  },
+  {
+   "kind": "piece",
+   "title": "French board, which first holes work",
+   "math": "Take [[a|any first empty hole $s$ of the French board.]] [[b|One can end with a single peg somewhere]] exactly if this holds. [[c|One of the two numbers of $s$ is a multiple of 3, and the other is not.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[∀ s ∈ french,]] ((∃ q,",
+     "b": "(∃ q, CanEnd french s q)",
+     "c": "(3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2)))"
+    }
+   },
+   "explain": "`3 ∣ s.1` reads “3 divides the row of $s$”. The numbers 0, 3 and 6 are multiples of 3.",
+   "picture": {
+    "type": "psixteen"
+   },
+   "miss": [
+    {
+     "words": "3 ∣ s.1",
+     "text": "0 is a multiple of 3 too.",
+     "here": "So the first row and the first column count like those with the numbers 3 and 6."
+    }
+   ],
+   "ask": "Is it claimed that these first holes work, and that the others of this board do not?"
+  },
+  {
+   "kind": "piece",
+   "title": "French board, where the last peg stands",
+   "math": "Take [[a|a first empty hole $s$ of the French board that works.]] [[b|The last peg can stand in $q$ exactly if]] [[c|the two rows add up to a multiple of 3, and the two columns too.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "∀ s ∈ french, ∀ q ∈ french,",
+      "(3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) →"
+     ],
+     "b": "CanEnd french s q ↔",
+     "c": "3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2"
+    }
+   },
+   "explain": "The arrow `→` reads “if …, then …”. Before it stands the condition of the card before this one.",
+   "picture": {
+    "type": "pfrench"
+   },
+   "miss": [
+    {
+     "words": "→",
+     "text": "Nothing is said here about the other first holes.",
+     "here": "For them the part before says that no single peg can be left at all."
+    },
+    {
+     "words": "s.1 + q.1",
+     "text": "Here the rows are added. On the English board they were compared.",
+     "here": "So on this board $q = s$ never meets the condition."
+    }
+   ],
+   "ask": "Is it claimed that the last peg can stand in exactly these holes, if s is a first hole that works?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "With the middle empty: [[a|five last holes on the English board, and none on the French one.]] With any hole empty: [[b|the answer for the English board,]] and [[c|the first and the last holes that work on the French board.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(∀ q, CanEnd english (3, 3) q ↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ)))",
+      "(¬ ∃ q, CanEnd french (3, 3) q)"
+     ],
+     "b": "(∀ s ∈ english, ∀ q ∈ english, (CanEnd english s q ↔ s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3))",
+     "c": [
+      "(∀ s ∈ french, ((∃ q, CanEnd french s q) ↔ (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2)))",
+      "∀ s ∈ french, ∀ q ∈ french, (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) → (CanEnd french s q ↔ 3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2)"
+     ]
+    }
+   },
+   "explain": "These are all five parts together. The sign `∧` between them reads “and”: all five are claimed.",
+   "noPicture": "All five parts have their own pictures on the cards before this one.",
+   "miss": [
+    {
+     "words": "(3, 3)",
+     "text": "The middle hole is also one of the holes of the later parts.",
+     "here": "It has parts of its own because most games begin with the middle empty."
+    }
+   ],
+   "ask": "Do our words say what the five parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Peg solitaire",
+   "math": "We know in which holes the last peg can stand in peg solitaire, on the English and on the French board.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. The argument is in papers by George Bell, who credits a book by John Beasley. The 16 first holes of the French board are listed in the French Wikipedia. We found no text that states the full answers. On 27 December 2026 we found no proof for these two boards, in Lean or in another proof system. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem for a game that starts with the middle empty. Claude, an AI of another make, wrote the definitions on these cards, and proved the theorem in Lean. Claude also added the parts about all other first holes. A program of ours found the games, and Lean replayed every jump.",
+   "miss": [],
+   "ask": "Do you know this fact about peg solitaire?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

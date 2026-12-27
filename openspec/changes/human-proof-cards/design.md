@@ -283,6 +283,16 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `ltable` | | A table of small boards: always covered, or not |
 | `lfive` | | 5 by 5 with two different missing squares |
 | `lquarters` | | 8 by 8 cut into quarters, with the tile in the middle |
+| `pboard` | `show`: `english`, `french` | A board of peg solitaire, with the numbers of its rows and columns |
+| `pline` | | The four ways to put three holes in a line |
+| `pjump` | | One jump, before and after |
+| `preach` | | The start of a game and its first three jumps, board by board |
+| `pwhole` | | A whole game with 31 jumps, from the Lean files |
+| `pfive` | | The five last holes on the English board, with the middle empty at the start |
+| `pany` | | The last holes on the English board for one other first hole |
+| `pfrench` | | The last holes on the French board for one first hole |
+| `pthree` | | The French board with three colours, as numbers |
+| `psixteen` | | The first empty holes of the French board that work |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
