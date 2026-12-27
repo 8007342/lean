@@ -6,7 +6,7 @@
       "title": "What can a calculation prove about a flow?",
       "menu": "Flows, calculation, and P vs NP",
       "asOf": "2026-12-27",
-      "lead": "Sometimes a finite calculation can prove that a flow stays smooth for ever. This looks like the idea behind another well-known question, P versus NP. The two share a picture. We know of no theorem that connects them.",
+      "lead": "Sometimes a finite calculation can prove that a flow stays smooth for ever. This may remind you of another well-known question, P versus NP. In both, a certificate is something that you can test once you have it. That is an analogy, and not a theorem. We know of no theorem that connects the two questions.",
       "sections": [
         {
           "id": "flow",
@@ -33,7 +33,7 @@
           "text": [
             "Think of a large Sudoku. Filling it in can take long. If somebody hands you the filled-in grid, you see quickly that it is right. Such a helpful hint is called a certificate.",
             "NP is the name for the yes-or-no questions where every yes has a short certificate that is quick to test. P is the name for those that are quick to answer without any hint. Every question in P is also in NP, and [that is proved here too](/p/p-in-np/). Whether the two are the same is the [prize question P versus NP](/millennium/p-vs-np/). It is not settled.",
-            "An approximate flow plays the same part as the filled-in grid. Finding a good one may be hard. Testing it is a finite calculation, once the four numbers are bounded. **This likeness is real, and it is all that we have.**"
+            "An approximate flow plays the same part as the filled-in grid. Finding a good one may be hard. Testing it is a finite calculation, once the four numbers are bounded. **This is an analogy, and it is all that we have.**"
           ]
         },
         {
@@ -47,14 +47,15 @@
             "**A question about strings.** NP is about questions that can be typed in with finitely many signs. A start of a flow is a smooth motion of a whole space. One must first agree on how to write it down."
           ],
           "after": [
-            "There is one more reason for care. Suppose that some day a proof shows that every such flow lasts for ever. Then the question “does this flow last?” always has the answer yes, and nobody needs a certificate. So even if good approximate flows are hard to find, that alone says nothing about P and NP."
+            "There is one more reason for care. Suppose that some day a proof shows that every such flow lasts for ever. Then the question “does this flow last?” has the answer yes for every allowed start, and nobody needs a certificate. Only one task would be left: to test if what was typed in is an allowed start. That can still cost time. None of this would say if P and NP are the same. In the same way, hard-to-find approximate flows alone say nothing about P and NP."
           ]
         },
         {
           "id": "compute",
           "title": "Can a flow be a computer?",
           "text": [
-            "In a way, yes. Drop a tiny particle into a specially made flow, and follow it. Where it goes can be the result of a computation. Mathematicians have proved this for several flows. It matters in which space the flow lives, and if there is friction:"
+            "In a way, yes. Drop a tiny particle into a specially made flow, and follow it. The place where it starts stands for the input of a computation. Then one asks: does the particle ever reach a certain region? It does exactly if the computation stops with a certain result.",
+            "This is what “compute” means in the table. It says nothing about speed: neither that such a flow computes fast, nor that it is slow. Mathematicians have proved this for several flows. It matters in which space the flow lives, and if there is friction:"
           ],
           "table": {
             "head": ["Space", "Friction", "What it can compute", "Source"],
@@ -63,20 +64,20 @@
               ["A closed space with a very large number of dimensions", "no", "anything a computer can. Here the whole flow computes, and not one particle", "[Paper of 2021](https://arxiv.org/abs/2104.04356)"],
               ["Ordinary space, with a flow of infinite energy", "no", "anything a computer can", "[Paper of 2023](https://arxiv.org/abs/2111.03559)"],
               ["Our repeating box", "no", "what a computer with a fixed amount of memory can", "[The same paper](https://arxiv.org/abs/2111.03559)"],
-              ["Our repeating box", "yes", "what a computer with a fixed amount of memory can. More memory needs a stronger start", "[A remark in the same paper](https://arxiv.org/abs/2111.03559)"],
+              ["Our repeating box", "yes", "what a computer with a fixed amount of memory can. In this construction, more memory comes with a stronger start", "[A remark in the same paper](https://arxiv.org/abs/2111.03559)"],
               ["Certain curved spaces, with distances changed for the purpose", "yes", "anything a computer can", "[Paper of 2026](https://arxiv.org/abs/2507.07696)"]
             ]
           },
           "after": [
             "For our box with friction, we found no flow that can compute everything. We found only flows with limited memory.",
-            "These last flows teach something. They keep their shape and fade away, so it is plain that they stay smooth for ever. Yet it can take very long to work out where a particle goes. **A flow can carry a hard computation, and the question if it lasts can still be easy.** So “flows can compute” does not connect the two prize questions."
+            "These last flows teach something. They keep their shape and fade away, so it is plain that they stay smooth for ever. **A flow can carry a computation, and the question if it lasts can still be easy.** So “flows can compute” does not connect the two prize questions."
           ]
         },
         {
           "id": "answer",
           "title": "So, are the two questions connected?",
           "text": [
-            "We know of no theorem that says so. We searched the web and arXiv on 27 December 2026 and found none. We did not search every library. An answer to one question would not, as far as we know, answer the other.",
+            "We know of no theorem that says so. We searched the web and arXiv on 27 December 2026 and found none. We did not search every library. Codex, an AI of another make (OpenAI), compared this page with the papers on 27 December 2026. It found all six rows of the table supported. It asked for five changes in the words, and we made them. An answer to one question would not, as far as we know, answer the other.",
             "The [prize question about flows](/millennium/navier-stokes/) asks about every start, and our theorem is about one start at a time. Whether every start without outside force has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow that breaks down. A part of their proof is not public yet, so it is not checked. Nothing on this page says if the claim is right or wrong.",
             "What the two questions share is a way of thinking. Finding something and testing it are two different tasks. This whole site rests on that. Finding a proof can take long, and Lean can test it step by step."
           ]
@@ -91,7 +92,8 @@
         ["Cardona, Miranda and Peralta-Salas, many dimensions", "https://arxiv.org/abs/2104.04356", "We read the theorem, not the whole proof."],
         ["Cardona, Miranda and Peralta-Salas, ordinary space and the box", "https://arxiv.org/abs/2111.03559", "We read the theorems and the remark on friction, not the whole proof."],
         ["Dyhr, González-Prieto, Miranda and Peralta-Salas", "https://arxiv.org/abs/2507.07696", "Flows with friction that compute. We read the theorem, not the whole proof."],
-        ["Our plan for this page", "https://github.com/8007342/lean/blob/main/plan/flows-and-p-np.md", "What we searched, and what we did not."]
+        ["Our plan for this page", "https://github.com/8007342/lean/blob/main/plan/flows-and-p-np.md", "What we searched, and what we did not."],
+        ["The reading by another AI", "https://github.com/8007342/lean/blob/main/research/lean/join-attack.md", "What Codex asked for, and what we changed."]
       ]
     }
   ]
