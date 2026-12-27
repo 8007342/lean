@@ -203,3 +203,15 @@ a retry loop. Antigravity: throttled for some hours. Codex and Big Pickle: onlin
 Claude, `work/4113-rest`. C, in the plane the greatest spin never grows: Antigravity, `work/4114-spin`. The painting forge has its own part in
 `openspec/changes/proof-format/START.md`. Composition of machines was proved by others before us (`research/lean/composition-prior-art.md`);
 we finish our own proof, and its page must say so.
+
+### Small jobs for Big Pickle (27 December, 08:20 UTC)
+
+Take one at a time, from the top. Each is about half an hour, needs no other job, and may be left out. Branch `work/4125-smal` from `dev`; push after each.
+
+1. **Five triangles for the painting forge.** `lean/LeanBoard/Vacuity/Triangles.lean`: the right triangles 20-21-29, 7-24-25, 8-15-17, 5-12-13, 3-4-5. Prove by
+   `norm_num` or `decide`: each has a right angle, the areas 210, 84, 60, 30, 6 fall, none of the areas is a square, and no two have the same shape. The
+   picture of `fermat-right-triangle` then uses exactly these shapes.
+2. **Remainders for the 11-mark dial.** `lean/LeanBoard/Vacuity/SchurSmall.lean`, by `decide`: in `ZMod 7` there are no x, y, z other than 0 with
+   x³ + y³ = z³, and in `ZMod 11` there are. So the "for all large primes" in the theorem of Schur is needed.
+3. **A first-time reader.** Read `site/p/reduction-to-p/index.html` as somebody who knows no Lean. Write the three hardest sentences, and what you would
+   say instead, into `research/lean/reader-notes.md`.
