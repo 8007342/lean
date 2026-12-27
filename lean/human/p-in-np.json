@@ -42,7 +42,7 @@
      "b": "Computability.encodingBoolBool.encode [[f]]"
     }
    },
-   "explain": "A stack is a pile: only the top symbol can be seen or taken off. The machine has finitely many stacks, a finite program and a finite memory. `TM2` is the name of this kind of machine in Mathlib, the public library of Lean. `Nonempty` says that such a machine exists.",
+   "explain": "A stack is a pile: only the top symbol can be seen or taken off. The machine has finitely many stacks, each as tall as needed, a finite program and a finite internal state. `TM2` is the name of this kind of machine in Mathlib, the public library of Lean. `Nonempty` says that such a machine exists.",
    "picture": {
     "type": "stacks",
     "input": "1011"
@@ -64,7 +64,7 @@
   {
    "kind": "definition",
    "title": "Input and output",
-   "math": "The machine starts with [[a|the string itself]] on its first stack. It ends with [[b|one bit, the answer,]] on its last stack.",
+   "math": "The machine starts with [[a|the string itself]] on its input stack. It ends with [[b|one bit, the answer,]] on its output stack.",
    "lean": {
     "from": "IsPolyTime",
     "mark": {
@@ -72,7 +72,7 @@
      "b": "Computability.encodingBoolBool.encode"
     }
    },
-   "explain": "Lean must be told how the input and the answer are written on the stacks. `encodingList Bool` writes a string as it is, bit by bit. `encodingBoolBool` writes the answer as one bit. All other stacks are empty at the start and at the end.",
+   "explain": "Lean must be told how the input and the answer are written on the stacks. `encodingList Bool` writes a string as it is, bit by bit. `encodingBoolBool` writes the answer as one bit. One stack may serve for both. All other stacks are empty at the start and at the end.",
    "picture": {
     "type": "stacks",
     "input": "011"
@@ -112,12 +112,12 @@
      "here": "So “quick” is a rough word here. A machine with $n^{100}$ steps would be useless in practice."
     }
    ],
-   "ask": "Is it clear that one polynomial must bound the steps for all inputs, whatever their length is?"
+   "ask": "Must one and the same polynomial bound the steps for every input, whatever its length?"
   },
   {
    "kind": "definition",
    "title": "A question about two strings",
-   "math": "$R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
+   "math": "The checker $R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
    "lean": {
     "from": "IsPolyTimeVerifier",
     "mark": {
@@ -166,7 +166,7 @@
      "here": "In the definition of NP the length of $w$ is limited. So there the time is also a polynomial in the length of $x$."
     }
    ],
-   "ask": "Is the time counted in the length of both strings together, for every pair?"
+   "ask": "Is the time counted in the sum of both lengths, for every pair of strings?"
   },
   {
    "kind": "definition",
@@ -229,7 +229,7 @@
      "b": "∃ [[p : Polynomial ℕ]]"
     }
    },
-   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The numbers in $p$ are 0, 1, 2 and so on: that is the ℕ.",
+   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The coefficients of $p$ are natural numbers, 0, 1, 2 and so on: that is the ℕ.",
    "picture": {
     "type": "limit",
     "x": "1011",
@@ -315,7 +315,7 @@
      "a": "P ⊆ NP"
     }
    },
-   "explain": "The sign ⊆ reads “is contained in”. Why it holds: if a machine finds the answer alone, a checker can use that machine and ignore the certificate.",
+   "explain": "The sign ⊆ reads “is contained in”: every member of P is also a member of NP. A member is a whole decision problem, not one string.",
    "picture": {
     "type": "inside"
    },
@@ -349,7 +349,7 @@
     {
      "words": "P ⊆ NP",
      "text": "This is the easy direction.",
-     "here": "The other direction, NP ⊆ P, would mean that P and NP are equal. The theorem says nothing about it."
+     "here": "Only together with the other direction, NP ⊆ P, would it say that P and NP are equal. The theorem says nothing about that direction."
     }
    ],
    "ask": "Do our words say what the Lean says, in this one direction only?"
@@ -361,7 +361,7 @@
    "lean": {
     "from": "statement"
    },
-   "explain": "Stephen Cook’s text on P versus NP for the Clay Mathematics Institute says this on its second page, and calls it trivial. He uses Turing machines with a tape, and any finite set of symbols. Our statement uses machines with stacks, and bits. The definitions here were written for this project, by an AI agent.",
+   "explain": "Stephen Cook’s text on P versus NP for the Clay Mathematics Institute says this on its second page, and calls it trivial. He uses Turing machines with a tape, and any finite set of symbols. Our statement uses machines with stacks, and bits. One step of ours may do several stack operations, up to a fixed number. The definitions here were written for this project, by an AI agent.",
    "miss": [],
    "ask": "Are these the classes P and NP that you know, and is this the easy inclusion between them?",
    "unsure": "If you have not met P and NP before, “Not sure” is the right answer."

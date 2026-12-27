@@ -613,8 +613,8 @@
    "know": "what P and NP are",
    "words": "Take a yes-or-no question about finite strings of bits. Suppose that one machine answers it, in a number of steps that is bounded by a polynomial in the length of the input. Then there are a polynomial $p$ and a second machine, the checker, with the same kind of bound. For every input $x$, the answer is yes exactly when the checker accepts $x$ together with some string $w$ of length at most $p(|x|)$.",
    "bridge": "P is the class of questions that are quick to answer. NP is the class of questions for which a yes is quick to check with a hint, the certificate $w$. “Quick” means: at most a polynomial number of steps. The title says “inside”, and the sign ⊆ allows that the two are equal.",
-   "shows": "The claim, written out for a question $L$ in P",
-   "tex": "\\exists\\, p, R:\\quad L(x) = \\text{yes} \\iff \\exists\\, w,\\ |w| \\le p(|x|) \\text{ and } R(x,w) = \\text{yes}",
+   "shows": "The claim for a question $L$ in P: there are a polynomial $p$ and a checker $R$ that runs in polynomial time, such that …",
+   "tex": "\\text{for all } x:\\quad L(x) = \\text{yes} \\iff \\exists\\, w,\\ |w| \\le p(|x|) \\text{ and } R(x,w) = \\text{yes}",
    "lines": [
     [
      "theorem P_subset_NP :",
@@ -1455,7 +1455,7 @@
   "Erdos1084:f": "The supremum (`⨆`) of the number of unit distances, over all finite sets `s` with $n$ points and distances at least 1.",
   "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy.",
   "Vorticity:vorticity": "$\\partial_1 v_2 - \\partial_2 v_1$: the derivative of the second coordinate of $v$ in the first direction, minus that of the first coordinate in the second direction. If $v$ has no derivative, this is 0.",
-  "Curl:curl": "The curl, or vorticity, of a flow in space: $(\\partial_2 v_3 - \\partial_3 v_2,\\ \\partial_3 v_1 - \\partial_1 v_3,\\ \\partial_1 v_2 - \\partial_2 v_1)$. Lean counts the coordinates 0, 1, 2. `!₂[a, b, c]` is the point with these coordinates. If $v$ has no derivative, this is 0.",
+  "Curl:curl": "The curl, or vorticity, of a flow in space: ($\\partial_2 v_3 - \\partial_3 v_2$, $\\partial_3 v_1 - \\partial_1 v_3$, $\\partial_1 v_2 - \\partial_2 v_1$). Lean counts the coordinates 0, 1, 2. `!₂[a, b, c]` is the point with these coordinates. If $v$ has no derivative, this is 0.",
   "PNP:DecisionProblem": "A decision problem: a rule that gives an answer, yes (`true`) or no (`false`), to every finite string of bits.",
   "PNP:IsPolyTime": "There is one machine with finitely many stacks, and one polynomial. For every input the machine stops with the right answer. The number of its steps is at most the polynomial of the length of the input.",
   "PNP:IsPolyTimeVerifier": "The same for a question about two strings $x$ and $w$. They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.",

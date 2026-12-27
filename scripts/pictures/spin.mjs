@@ -29,7 +29,7 @@ function paddle({ axes }, lean) {
     const e = [0, 1, 2].map((i) => (i === k - 1 ? 1 : 0)), f = rotation(e), w = curl(f, [0.3, -0.2, 0.5]), o = [76 + side * 164, 116], P = (x) => seen(x, o, 38), [i, j] = [k % 3, (k + 1) % 3];
     const on = (t, r = 1) => [0, 1, 2].map((m) => (m === i ? r * Math.cos(t) : m === j ? r * Math.sin(t) : 0)), unit = (m, r) => [0, 1, 2].map((q) => (q === m ? r : 0));
     const wheel = lineTo(upTo(48).map((t) => P(on((t * Math.PI) / 24))), 'in', 'Z') + upTo(4).map((t) => { const p = on((t * Math.PI) / 2 + 0.5), v = f(p); return lineTo([P(unit(0, 0)), P(p)], 'line') + arrow(P(p), P(p.map((c, m) => c + 0.62 * v[m])), 'line'); }).join('');
-    const axis = upTo(3).map((m) => { const r = m === 1 ? 1.5 : m === 0 ? 1.9 : 2.5, [x, y] = P(unit(m, r + (m === 0 ? 0.32 : 0.24))); return lineTo([P(unit(m, 0)), P(unit(m, r))], 'line dash') + text(n1(x), n1(y + 4), `x${'₁₂₃'[m]}`); }).join('');
+    const axis = upTo(3).map((m) => { const r = m === 1 ? 1.5 : m === 0 ? 2.4 : 2.5, [x, y] = P(unit(m, r + (m === 0 ? 0.32 : 0.24))); return lineTo([P(unit(m, 0)), P(unit(m, r))], 'line dash') + text(n1(x), n1(y + 4), `x${'₁₂₃'[m]}`); }).join('');
     return { name: ['first', 'second', 'third'][k - 1], w: `(${w.map(whole).join(', ')})`, body: axis + wheel + arrow(P(unit(0, 0)), P(w), 'line strong') + text(o[0], 184, `curl = (${w.map(whole).join(', ')})`, 'num') };
   });
   return [320, 194, `Two paddle wheels on three axes. One turns about the ${all[0].name} axis, with curl ${all[0].w}. The other turns about the ${all[1].name} axis, with curl ${all[1].w}.`, all.map((a) => a.body).join(''),
@@ -61,7 +61,7 @@ function totals(p, lean) {
       + ends.map((t, j) => text(x0 + 58, 166 + j * 18, `up to ${t}: ${dec(totalOf[k](t), 2)}`)).join('');
   }).join('');
   return [320, 208, `Two curves that rise without bound near T = 1. The total under the left one comes near 2. The total under the right one passes every number.`, body,
-    `Two examples with T = 1. Both curves become as high as you like near T. The total under the left one stays below 2, so this b is allowed. The total under the right one grows past every number, so this b is not allowed. Each line below gives the total up to one time. The numbers are rounded.`];
+    `Two examples with T = 1. Both curves become as high as you like near T. The total under the left one stays below 2, so this b is allowed. The total under the right one grows past every number, so this b is not allowed. The lines under each curve give its total up to three times. The numbers are rounded.`];
 }
 
 export const spin = { paddle: { needs: ['axes'], draw: paddle }, roof: { needs: [], draw: roof }, totals: { needs: [], draw: totals } };
