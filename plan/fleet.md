@@ -227,3 +227,7 @@ on `work/4127-cprf`. The operator is away for some hours. Releases follow the st
 **Found before the release:** Toromi (Adam Hyland, 10 December 2026) has "trouble only early" and the certificate, with its converse, in Lean for repeating flows of
 viscosity 1. Our page said "none found": corrected on `work/4129-corr`, the card on `work/4130-ccor`. The certificate theorem for every viscosity is proved
 (`work/4127-cprf`); its page will say "known". **Lesson:** a project that a search note only lists is not read. Open its main theorems before a page says "none found".
+
+**State, 09:25 UTC.** Live: `cbae6922`, the credit for Toromi and 35 source cards. Ready on `work/4124-intg` (42 theorems, all site checks pass): it waits only for
+Codex's verdict on `PNP/ClosureNP.lean`. Ready on `work/4133-cint` (43 theorems, on top of it): `ns-space-certificate`, kernel-checked, with its page and 27 cards; it
+waits for an attack by Codex or Antigravity (`research/lean/certificate-attack.md`). Codex's swarm work is saved in a bundle at `64be3920`, not pushed yet.
