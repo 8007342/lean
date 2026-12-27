@@ -253,6 +253,10 @@ test('a proof on the line of its statement is read, and a comment about the file
   const src = '/-!\n# File\n\ntheorem of Borel says so.\n-/\nlemma a (x : Nat) : x = x := by simp\n\nlemma b : 1 = 1 := by\n  rfl\n';
   assert.deepEqual(declarations(src).map((d) => [d.name, d.at, d.split, d.end]), [['a', 5, 6, 6], ['b', 7, 8, 9]]);
 });
+test('an instance without a name gets a number, with or without arguments', () => {
+  const src = 'instance : Inhabited Nat := ⟨0⟩\n\ninstance (n : Nat) : Decidable (n = 0) := by\n  infer_instance\n\ninstance named (n : Nat) : Decidable (n = 1) := by\n  infer_instance\n';
+  assert.deepEqual(declarations(src).map((d) => d.name), ['instance-1', 'instance-2', 'named']);
+});
 test('every declaration has one home, with its whole code', () => {
   for (const x of proofPages) for (const d of x.decls) {
     assert.equal(count(x.html, ` id="decl-${d.name}"`), 1, `${x.id}: ${d.name}`);

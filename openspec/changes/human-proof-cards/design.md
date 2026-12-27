@@ -269,6 +269,13 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `crowns` | | A league with exactly three kings, with the number of wins of each team |
 | `without` | | A draw, and a league without end: two cases without a king |
 | `nextking` | | How the proof finds three kings, one after the other |
+| `jumps` | | The squares that a knight reaches from the middle of 5 by 5 |
+| `opentour` | | A tour of 5 by 5 from the Lean files, drawn as a line |
+| `looptour` | | A closed tour of 6 by 6 from the Lean files, with the move back to the start |
+| `whichboards` | | A table of small boards: those with a closed tour, and those without |
+| `pieces` | | The board of 3 by 4 without two squares, and the three pieces that are left |
+| `gluing` | | Two closed tours side by side, before and after the exchange of two steps |
+| `tourends` | | The tour of 5 by 5 on a board in two colours, with its two ends |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
