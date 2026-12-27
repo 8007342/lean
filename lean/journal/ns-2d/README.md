@@ -8,7 +8,9 @@ say when a part was recorded, not how long it took. The theorem is `ns2d_global_
 - **Not the prize problem:** that one is about three dimensions. Nothing here is a step towards it.
 - **Formal proofs elsewhere:** on 2026-12-26 we found none for smooth flows (`research/lean/ns-2d-prior-art.md`). That search missed Tau Ceti.
   Since 2026-12-10 it has a Lean proof for flows in the whole plane, in an averaged sense, which keep the smoothness in space of their start.
-  We found it on 2026-12-27 (`research/lean/prior-art-2026-12-27.md`). For flows that repeat we still know no other proof.
+  We found it on 2026-12-27 (`research/lean/prior-art-2026-12-27.md`). It also
+  missed a proof in open-math-agents, of 19 December 2026. It is for flows in space that are the same at every height, and the plane is a special case
+  (`research/lean/height-claude-prior-art.md`).
   Another close one is Weinan Wang's Lean proof that weak solutions exist in the plane, in bounded regions (arXiv 2609.33033).
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
