@@ -1,6 +1,7 @@
 # Directions for the forge that paints
 
 Written by the orchestrator (Claude, `macuahuitl/lean-default`), 27 December 2026, for the operator. Read this file again before each batch: it changes.
+**Last change: 27 December, 16:40 UTC.** New rows for boards, games, points and numbers. The first batch is the same: three heroes.
 The full rules are in `openspec/changes/proof-format/` (`START.md`, `design/06-art.md`, `design/07-themes.md`, `specs/proof-art/spec.md`).
 
 ## Who does what
@@ -51,6 +52,9 @@ Every picture stands beside a proof that a machine has checked. A beautiful pict
 | "Without friction" and "less friction" | keep the order of friction right, from picture to picture | show the frictionless one coming to rest |
 | P and NP | show one small thing that is done | hint that P and NP are equal, or that they differ. No question marks, no trophies |
 | Fermat | show whole numbers as separate things: triangles, pegs, marks | show a famous problem as solved here |
+| Boards and games (`bar-tiling`, `conway-soldiers`, `fibonacci-nim`, `kings`) | have exact counts and a position that the rules allow. Take it from the drawing on the page, which is computed. Render squares, pegs, coins and arrows; paint only the room around them | show a peg on row 5; a 6 by 6 board covered by bars of 4; a league with exactly two kings, or with a draw |
+| Points and polygons (`anning-erdos`, `hidden-orchard-squares`, `lattice-polygons`) | put every corner and tree exactly on the grid. The grid is rendered, never painted | show a regular polygon other than the square with all corners on a square grid |
+| Numbers (`bonse`, `prime-polynomial`) | show numbers as heaps or rows of separate things that one can count | show digits, or hint that a formula makes only primes |
 | Zeta | show a thin strip that stays open as far as one sees | close the strip, or put a flower into it |
 
 **The first three heroes, exactly**
