@@ -292,3 +292,14 @@ The scenes go on beside it. The operator sees the first film before it goes on t
   So: same wood, same roundness, same length and same direction as the 24, at the right end of the row, with a clear gap and outside the cords. Then one sees at once: the rods fill the row exactly, and one stick
   stays over. The blue rod lies at the right end of the row, just before the gap. Mācron's cord ends must not cross the gap. The extra stick belongs in the exact layer.
   The brief says "on top"; beside the row is better, and you may change it.
+
+## 27 December 2026, two repairs and four scenes (lenovinha)
+
+1. `example-exists-prime-ge/scene-2`: the extra stick is now one of the same kind, at the right end of the row, after a gap and outside the cords, and it is in the exact layer. The blue rod lies on the last four sticks,
+   just before the gap. The cord end of Mācron is gone. The brief in the inventory says "beside it, after a gap" now.
+2. `mertens-first/scene-1`: the violet tile lies on top of the heap.
+3. `mertens-second/scene-1`: a ribbon is 1 / log p long, a flagstick is as long as the sum of (log q) / q up to p, for p = 2 to 13, all in one scale. The program checks that they go into each other like a zip.
+4. `mertens-third/scene-1`: the volumes of the heaps are as the sum of 1/p to the sum of the rests, for the primes up to 100000: 2.70527 and 0.31572. On the page r_p has the other sign.
+5. `polya-vinogradov/scene-1`: a closed ring of seven arrows. The dial is a board with **seven sides** and seven lines, so that it does not look like a clock.
+6. `zeta-zeros-near-height/scene-1`: the discs of the page, to scale: centre 2 + iT, radii 15/8 and 7/4, and the pole at 1/2. So **the lamps are not in the middle of the hoops**, but near their left edge, as on the page.
+   The lamps are evenly spaced, with the mean distance of zeros at the height 1000000. The brief says "around one lamp cluster"; tell me if you want it otherwise.

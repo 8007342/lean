@@ -70,10 +70,13 @@ def build():
     o = Y.lathe("pan", (0, 0, 0), [(0, 0), (0.22, 0.0), (0.36, 0.06), (0.39, 0.11), (0.365, 0.11), (0.33, 0.07), (0.2, 0.02), (0, 0.02)], (0.80, 0.64, 0.36), 48)
     o.location, o.scale = (sx, sy, pan), (1, 0.82, 1)
     colors, heap = [i for i, e in enumerate(ex.values()) for _ in range(e)], []
-    for i in range(15):                                     # the same 15 tiles as one heap: 7 below, 5 above them, 3 on top
-        ring, j, m = (0, i, 7) if i < 7 else (1, i - 7, 5) if i < 12 else (2, i - 12, 3)
-        a, r = 2 * math.pi * j / m + 0.5 * ring, (0.205, 0.125, 0.055)[ring]
-        S.box(f"heap{i}", (sx + r * math.cos(a), sy + 0.82 * r * math.sin(a), pan + 0.085 + 0.080 * ring + 0.01 * (j % 2)), (0.16, 0.16, 0.05), TILE[colors[(7 * i) % 15]], rot=(14 * math.sin(a), -14 * math.cos(a), 31 * i), bevel=0.008)
+    order = [colors[(7 * i) % 15] for i in range(15)]
+    k = order.index(3)
+    order[k], order[14] = order[14], 3                      # the only violet tile lies on top, so that one finds all four colours
+    for i in range(15):                                     # the same 15 tiles as one heap: 7 below, then 5, 2 and 1
+        ring, j, m = (0, i, 7) if i < 7 else (1, i - 7, 5) if i < 12 else (2, i - 12, 2) if i < 14 else (3, 0, 1)
+        a, r = 2 * math.pi * j / m + 0.5 * ring, (0.205, 0.125, 0.055, 0.0)[ring]
+        S.box(f"heap{i}", (sx + r * math.cos(a), sy + 0.82 * r * math.sin(a), pan + 0.085 + 0.080 * ring + 0.01 * (j % 2)), (0.16, 0.16, 0.05), TILE[order[i]], rot=(14 * math.sin(a), -14 * math.cos(a), 31 * i), bevel=0.008)
         heap.append(f"heap{i}")
     x = -1.42 + 0.47
     C.mac((x + 0.02, -0.02, 0), 0.62, facing=2, aim_r=(20, 14, 0), aim_l=(60, 10, 0))
