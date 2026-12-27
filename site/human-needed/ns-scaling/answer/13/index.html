@@ -50,7 +50,7 @@
     {p : ℝ → Space n → ℝ} (h : IsSolution ν u p) :
     IsSolution ν (<span class="h2">fun</span> t x => l • u (l ^ <span class="h1">2</span> * t) (l • x)) (<span class="h2">fun</span> t x => l ^ <span class="h1">2</span> * p (l ^ <span class="h1">2</span> * t) (l • x)) ∧
     ∀ t ≥ <span class="h1">0</span>, ∫ x, ‖l • u (l ^ <span class="h1">2</span> * t) (l • x)‖ ^ <span class="h1">2</span> = l ^ (<span class="h1">2</span> - (n : ℤ)) * ∫ x, ‖u (l ^ <span class="h1">2</span> * t) x‖ ^ <span class="h1">2</span></code></pre></div>
-<p>We wrote the statement and the definition of a solution for this project. We believe that the law is classical, but we have not compared it with a certain book or paper. The definition is not Clay’s: it has no force, and it asks nothing about the energy or about values far away.</p>
+<p>We wrote the statement and the definition of a solution for this project. We believe that the law is classical, but we have not compared it with a certain book or paper. The definition is not Clay’s: it has no force, and it asks nothing about the energy or about values far away. The project BlowupZoo has a Lean proof in three dimensions, also with an outside force. Ours covers every dimension, but no force.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NavierStokesScaling.lean">Our Lean file with this statement</a></p>
 
 <details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
