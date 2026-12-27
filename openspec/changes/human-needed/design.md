@@ -59,7 +59,8 @@ Rules:
   Human Needed page.
 - **The easy one** is the first statement that still waits, by level (school, degree, field) and then in the order
   of `lean/review-guide.json`. If it is not of level school, the button says "Start with one".
-- 25 × 3 + 2 = 77 pages today. Each is about 20 KB of menu plus its own text.
+- 25 × 3 + 2 = 77 pages today. The menu was about 20 KB of each and grew with every theorem. Since 2026-12-27 a page
+  names only the theorems of its own group (requirement "A menu that does not grow").
 
 ## 3. Wireframes
 
@@ -729,7 +730,7 @@ There are no definitions and no traps, so those two headings are not there.
 | `/review/#how`, `#list`, `#read-lean`, `#limits`, `#next`, `#theorems` | The top of the landing page |
 | Badges, menu, home, findings, proof pages | The new address in the generator, so no page uses the redirect |
 | Issues sent before | Their `/review/#<id>` links work as above. New ones carry `/human-needed/<id>/` |
-| Search engines | 301 moves the old address. Titles and descriptions as in section 5. The menu's own search box searches theorem names only and does not change |
+| Search engines | 301 moves the old address. Titles and descriptions as in section 5. The menu's own search box searches theorem names only |
 
 `_redirects` (written by hand):
 
