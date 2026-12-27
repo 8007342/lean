@@ -64,10 +64,12 @@ export function exampleNote(id, lean, all = examples()) {
 ${text(x)}
 ${x.picture ? `${cardPicture(x.picture, lean)}\n` : ''}<p class="small">${x.tests.length ? `An AI wrote this check, and Lean accepted it: ${links(x)}.` : 'An AI decided this, not a person.'} It does not tell you if the Lean means what the mathematics says.</p></section>`;
 }
+// A letter of mathematics that stands alone, such as n or ν. The words “a” and “A” do not count.
+const LETTER = /(?<![\p{L}’'])(?![aA])\p{L}(?![\p{L}’'])/u;
 /** The same words on the theorem page, or '' where nothing is known yet. */
 export function exampleRow(id, all = examples()) {
   if (!all[id]) return '';
   const x = checkExample(id, all[id]);
-  return `${text(x, ' The letters are those of <a href="#statement">the statement</a>.')}
+  return `${text(x, LETTER.test(x.words) ? ' The letters are those of <a href="#statement">the statement</a>.' : '')}
 <p class="small">${x.tests.length ? `This is a check by AI and Lean, not by a person: ${links(x)} in Lean.` : 'An AI decided this, not a person.'} It does not show that the statement means what its title says.</p>`;
 }

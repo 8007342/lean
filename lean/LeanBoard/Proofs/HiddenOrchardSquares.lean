@@ -8,6 +8,10 @@ number. The Chinese remainder theorem finds a place `(x, y)` for the square such
 of its coordinates. Divide them by this prime, and you have a nearer tree on the same line. Claude (Anthropic)
 attacked the proof; the hostile tests are in `LeanBoard/Orchard/Attack.lean`. `LeanBoard/Orchard/Cube.lean` has more:
 a bound for how far out the square is, and hidden cubes in every number of directions.
+
+The mathematics is a textbook theorem: T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, as
+cited in arXiv 1710.04554. We found no earlier Lean proof on 27 December 2026
+(`research/lean/orchard-anning-prior-art.md`).
 -/
 
 namespace Orchard

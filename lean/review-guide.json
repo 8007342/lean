@@ -475,6 +475,48 @@
    ]
   },
   {
+   "id": "anning-erdos",
+   "subject": "Discrete geometry",
+   "level": "school",
+   "know": "points, lines and distances in the plane",
+   "words": "Let $S$ be an infinite set of points in the plane. Suppose that the distance $|p-q|$ is a whole number for all $p$ and $q$ in $S$. Then there are two different points $a$ and $b$ of the plane with this property: every point of $S$ is on the straight line through them.",
+   "tex": "S \\subseteq \\mathbb{R}^2 \\text{ infinite},\\quad |p-q| \\in \\mathbb{Z}\\ \\ (p,q \\in S) \\quad\\Longrightarrow\\quad \\exists\\, a \\ne b:\\ S \\subseteq \\{a + t(b-a) : t \\in \\mathbb{R}\\}",
+   "lines": [
+    [
+     "theorem erdos_ulam_problem.variants.anning_erdos",
+     "The name, as in the source."
+    ],
+    [
+     "(S : Set (EuclideanSpace ℝ (Fin 2))) (hinf : S.Infinite)",
+     "Let $S$ be a set of points in the plane, and let it be infinite."
+    ],
+    [
+     "(hd : ∀ p ∈ S, ∀ q ∈ S, ∃ n : ℤ, dist p q = (n : ℝ)) :",
+     "Suppose that for all $p$ and $q$ in $S$ the distance $|p-q|$ is a whole number $n$."
+    ],
+    [
+     "∃ a b : EuclideanSpace ℝ (Fin 2), a ≠ b ∧",
+     "Then there are two points $a$ and $b$ of the plane, different from each other, such that:"
+    ],
+    [
+     "S ⊆ {x | ∃ t : ℝ, x = a + t • (b - a)}",
+     "every point of $S$ has the form $a + t(b-a)$ with a real number $t$. So it is on the line through $a$ and $b$."
+    ]
+   ],
+   "traps": [
+    "`EuclideanSpace ℝ (Fin 2)` is the plane with the usual distance, the root of the sum of two squares. The type `ℝ × ℝ` has another distance in Lean.",
+    "`ℤ` also has numbers below 0. A distance is never below 0, so nothing changes.",
+    "The points `p` and `q` may be the same. Then the distance is 0, a whole number, so the condition asks nothing.",
+    "`a ≠ b` is needed. For $a = b$ the set on the right would be one point."
+   ],
+   "weak": [
+    "Known since 1945, and proved in Lean before us.",
+    "It says nothing about finite sets. Our bound for them is another theorem, `card_le`.",
+    "It does not say that every point of the line belongs to $S$.",
+    "The statement is copied from Google DeepMind’s formal-conjectures. We did not write it."
+   ]
+  },
+  {
    "id": "liouville-space",
    "subject": "Analysis, harmonic functions",
    "level": "degree",
@@ -604,6 +646,42 @@
     "The lemma is Emanuel Sperner’s, from 1928. The version for the standard simplex was proved in Lean elsewhere on 2 December 2026. Ours follows from it by a change of coordinates, so it is not a new theorem.",
     "It counts the faces but does not say where they are. It also leaves out the finer count with orientation.",
     "The usual rule says: a vertex on the face of some corners has the colour of one of them. Ours looks different. We proved in Lean, in a separate file, that they are the same."
+   ]
+  },
+  {
+   "id": "hidden-orchard-squares",
+   "subject": "Elementary number theory",
+   "level": "school",
+   "know": "whole numbers, fractions, and straight lines through a point",
+   "words": "For every $k \\ge 0$ there are whole numbers $x \\ge 1$ and $y \\ge 1$ with the following property. For all $i$ and $j$ from $0$ to $k-1$ there are whole numbers $a$ and $b$ with $0 < a < x+i$ and $0 < b < y+j$. And the points $(a,b)$ and $(x+i,\\,y+j)$ are on one line through $(0,0)$.",
+   "bridge": "A tree “is hidden” if a nearer tree $(a,b)$ is on the same line from $(0,0)$. That is $a/b = (x+i)/(y+j)$, and the Lean says it without fractions: $a\\,(y+j) = b\\,(x+i)$.",
+   "shows": "A tree, and a nearer one on the same line",
+   "tex": "\\forall k\\ \\exists\\, x,y \\ge 1\\ \\forall\\, i,j < k\\ \\exists\\, a,b:\\quad 0 < a < x+i,\\quad 0 < b < y+j,\\quad \\frac{a}{b} = \\frac{x+i}{y+j}",
+   "lines": [
+    [
+     "theorem hidden_orchard_squares (k : ℕ) :",
+     "Let $k$ be a whole number, 0 or more."
+    ],
+    [
+     "∃ x y : ℕ, 0 < x ∧ 0 < y ∧ ∀ i < k, ∀ j < k,",
+     "Then there are whole numbers $x \\ge 1$ and $y \\ge 1$ such that for all $i$ and $j$ from $0$ to $k-1$:"
+    ],
+    [
+     "∃ a b : ℕ, 0 < a ∧ a < x + i ∧ 0 < b ∧ b < y + j ∧ a * (y + j) = b * (x + i)",
+     "there are whole numbers $a$ and $b$ with $0 < a < x+i$, $0 < b < y+j$ and $a(y+j) = b(x+i)$. So the tree $(a,b)$ is nearer and on the same line."
+    ]
+   ],
+   "traps": [
+    "`i` and `j` start at 0. So the trees of the square are $(x,y)$ to $(x+k-1,\\,y+k-1)$.",
+    "The numbers $a$ and $b$ may be different for each tree of the square.",
+    "The same $x$ and $y$ must serve for all trees of the square. The order of the words says so.",
+    "One of `a < x + i` and `b < y + j` would be enough, because of the equation. Both are asked, and that does no harm."
+   ],
+   "weak": [
+    "For $k = 0$ there are no trees, so it says nothing.",
+    "It does not say how far away the square is. A bound is another theorem, `hidden_square_with_bound`.",
+    "The trees are points. With thick trunks more would be hidden, and that is another question.",
+    "The mathematics is a textbook theorem."
    ]
   },
   {

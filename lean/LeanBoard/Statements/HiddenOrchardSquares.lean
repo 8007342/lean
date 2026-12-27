@@ -5,7 +5,10 @@ import Mathlib
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics: it follows from the Chinese remainder theorem. Stated for this project.
-Prior art: to be filled in from the search on `work/4170-osrc`.
+Prior art: a textbook theorem, T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, as cited by
+Goins, Harris, Kubik and Mbirika, arXiv 1710.04554. F. Herzog and B. M. Stewart studied such patterns in
+1971. We did not open these two older works. In Lean: none found on 27 December 2026
+(`research/lean/orchard-anning-prior-art.md`).
 -/
 
 namespace Orchard

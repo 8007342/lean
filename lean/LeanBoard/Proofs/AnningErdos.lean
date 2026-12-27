@@ -7,7 +7,8 @@ The proof is by Claude (Anthropic), after a plan by Antigravity (Google). It is 
 more than is asked here: if three of the points are not on one line, and the second and third are at the distances `a`
 and `b` from the first, there are at most `2 (2a + 1) (2b + 1)` points (`card_le`). No curves are needed, only two
 linear equations and one quadratic equation. The words of the statement are from google-deepmind/formal-conjectures. An
-earlier Lean proof is cited there, PALOMAR-2026-11-09-000002. We could not read it.
+earlier Lean proof is cited there, PALOMAR-2026-11-09-000002. We could not open that entry. The proof behind it is public,
+`zblore/fc-anning-erdos` of 7 November 2026, by the same idea. We read it only after ours was written.
 -/
 
 namespace ErdosUlamProblem
