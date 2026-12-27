@@ -1,0 +1,177 @@
+import LeanBoard.Defs.PNP
+
+namespace ComplexityClasses
+
+/-- One machine computes `f` in polynomial time, from strings of bits to strings of bits. -/
+def IsPolyTimeStringFunction (f : List Bool → List Bool) : Prop :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingList Bool).encode
+    (Computability.encodingList Bool).encode
+    f)
+
+/-- Polynomial-time many-one reducibility on binary decision problems. -/
+def PolyTimeManyOneReduces (A B : DecisionProblem) : Prop :=
+  ∃ f : List Bool → List Bool,
+    IsPolyTimeStringFunction f ∧
+    ∀ x, A x = true ↔ B (f x) = true
+
+private def stmtPushBound {K : Type} {Γ : K → Type} {Λ σ : Type} :
+    Turing.TM2.Stmt Γ Λ σ → ℕ
+  | .push _ _ q => stmtPushBound q + 1
+  | .peek _ _ q => stmtPushBound q
+  | .pop _ _ q => stmtPushBound q
+  | .load _ q => stmtPushBound q
+  | .branch _ q₁ q₂ => max (stmtPushBound q₁) (stmtPushBound q₂)
+  | .goto _ => 0
+  | .halt => 0
+
+private theorem stepAux_stack_length_le {K : Type} {Γ : K → Type} {Λ σ : Type}
+    [DecidableEq K] (stmt : Turing.TM2.Stmt Γ Λ σ) (state : σ)
+    (S : ∀ k, List (Γ k)) (k : K) :
+    ((Turing.TM2.stepAux stmt state S).stk k).length ≤
+      (S k).length + stmtPushBound stmt := by
+  induction stmt generalizing state S with
+  | push i f q ih =>
+      have h := ih state (Function.update S i (f state :: S i))
+      by_cases hk : k = i
+      · subst k
+        simp [Turing.TM2.stepAux, stmtPushBound, Function.update] at h ⊢
+        omega
+      · have hsame : Function.update S i (f state :: S i) k = S k := by
+          simp [Function.update, hk]
+        simp [Turing.TM2.stepAux, stmtPushBound, hsame] at h ⊢
+        omega
+  | peek i f q ih =>
+      simpa [Turing.TM2.stepAux, stmtPushBound] using
+        ih (f state (S i).head?) S
+  | pop i f q ih =>
+      have h := ih (f state (S i).head?)
+        (Function.update S i (S i).tail)
+      have hpop : (Function.update S i (S i).tail k).length ≤ (S k).length := by
+        by_cases hk : k = i
+        · subst k
+          simp [Function.update]
+        · simp [Function.update, hk]
+      have hsize := Nat.add_le_add_right hpop (stmtPushBound q)
+      simpa [Turing.TM2.stepAux, stmtPushBound] using h.trans hsize
+  | load f q ih =>
+      simpa [Turing.TM2.stepAux, stmtPushBound] using ih (f state) S
+  | branch f q₁ q₂ ih₁ ih₂ =>
+      by_cases hbranch : f state
+      · have h := ih₁ state S
+        have hmax :
+            (S k).length + stmtPushBound q₁ ≤
+              (S k).length + max (stmtPushBound q₁) (stmtPushBound q₂) :=
+          Nat.add_le_add_left
+            (Nat.le_max_left (stmtPushBound q₁) (stmtPushBound q₂)) (S k).length
+        simpa [Turing.TM2.stepAux, stmtPushBound, hbranch] using h.trans hmax
+      · have h := ih₂ state S
+        have hmax :
+            (S k).length + stmtPushBound q₂ ≤
+              (S k).length + max (stmtPushBound q₁) (stmtPushBound q₂) :=
+          Nat.add_le_add_left
+            (Nat.le_max_right (stmtPushBound q₁) (stmtPushBound q₂)) (S k).length
+        simpa [Turing.TM2.stepAux, stmtPushBound, hbranch] using h.trans hmax
+  | goto f =>
+      simp [Turing.TM2.stepAux, stmtPushBound]
+  | halt =>
+      simp [Turing.TM2.stepAux, stmtPushBound]
+
+def machinePushBound (tm : Turing.FinTM2) : ℕ := by
+  letI : Fintype tm.Λ := tm.ΛFin
+  exact ∑ label : tm.Λ, stmtPushBound (tm.m label)
+
+private theorem stmtPushBound_le_machinePushBound (tm : Turing.FinTM2) (label : tm.Λ) :
+    stmtPushBound (tm.m label) ≤ machinePushBound tm := by
+  letI : Fintype tm.Λ := tm.ΛFin
+  change stmtPushBound (tm.m label) ≤ ∑ l : tm.Λ, stmtPushBound (tm.m l)
+  exact Finset.single_le_sum
+    (fun l _ => Nat.zero_le (stmtPushBound (tm.m l))) (Finset.mem_univ label)
+
+private theorem step_stack_length_le (tm : Turing.FinTM2) {a b : tm.Cfg}
+    (hstep : tm.step a = some b) (k : tm.K) :
+    (b.stk k).length ≤ (a.stk k).length + machinePushBound tm := by
+  cases a with
+  | mk l state S =>
+      cases l with
+      | none =>
+          simp [Turing.FinTM2.step, Turing.TM2.step] at hstep
+      | some label =>
+          simp only [Turing.FinTM2.step, Turing.TM2.step] at hstep
+          injection hstep with hcfg
+          subst b
+          exact (stepAux_stack_length_le (tm.m label) state S k).trans
+            (Nat.add_le_add_left (stmtPushBound_le_machinePushBound tm label) _)
+
+private def optionStep (tm : Turing.FinTM2) : Option tm.Cfg → Option tm.Cfg
+  | none => none
+  | some cfg => tm.step cfg
+
+private def optionStackLength (tm : Turing.FinTM2) (k : tm.K) :
+    Option tm.Cfg → ℕ
+  | none => 0
+  | some cfg => (cfg.stk k).length
+
+private theorem optionStackLength_step (tm : Turing.FinTM2) (k : tm.K)
+    (cfg : Option tm.Cfg) :
+    optionStackLength tm k (optionStep tm cfg) ≤
+      optionStackLength tm k cfg + machinePushBound tm := by
+  cases cfg with
+  | none =>
+      simp [optionStep, optionStackLength]
+  | some cfg =>
+      change optionStackLength tm k (tm.step cfg) ≤
+        (cfg.stk k).length + machinePushBound tm
+      cases hstep : tm.step cfg with
+      | none =>
+          simp [optionStackLength, hstep]
+      | some next =>
+          simpa [optionStackLength, hstep] using
+            step_stack_length_le tm hstep k
+
+private theorem optionIterStackLength_le (tm : Turing.FinTM2) (k : tm.K) :
+    ∀ n cfg,
+      optionStackLength tm k ((optionStep tm)^[n] cfg) ≤
+        optionStackLength tm k cfg + machinePushBound tm * n := by
+  intro n
+  induction n with
+  | zero =>
+      intro cfg
+      simp
+  | succ n ih =>
+      intro cfg
+      rw [Function.iterate_succ_apply']
+      calc
+        optionStackLength tm k (optionStep tm ((optionStep tm)^[n] cfg)) ≤
+            optionStackLength tm k ((optionStep tm)^[n] cfg) + machinePushBound tm :=
+          optionStackLength_step tm k _
+        _ ≤ (optionStackLength tm k cfg + machinePushBound tm * n) + machinePushBound tm :=
+          Nat.add_le_add_right (ih cfg) _
+        _ = optionStackLength tm k cfg + machinePushBound tm * (n + 1) := by
+          simp [Nat.mul_add, Nat.add_assoc]
+
+/-- Every stack grows by at most a fixed number of symbols per TM2 step. -/
+theorem stack_length_le_after_steps (tm : Turing.FinTM2)
+    {start final : tm.Cfg} {m : ℕ}
+    (h : StateTransition.EvalsToInTime tm.step start (some final) m) (k : tm.K) :
+    (final.stk k).length ≤ (start.stk k).length + machinePushBound tm * h.steps := by
+  have hiter := optionIterStackLength_le tm k h.steps (some start)
+  have hevals :
+      (optionStep tm)^[h.steps] (some start) = some final := by
+    have hoption : optionStep tm = flip bind tm.step := by
+      funext cfg
+      cases cfg <;> rfl
+    rw [hoption]
+    exact h.toEvalsTo.evals_in_steps
+  rw [hevals] at hiter
+  simpa [optionStackLength] using hiter
+
+/-- A run bounded by `m` steps grows each stack by at most `machinePushBound tm * m`. -/
+theorem stack_length_le_of_evalsToInTime (tm : Turing.FinTM2)
+    {start final : tm.Cfg} {m : ℕ}
+    (h : StateTransition.EvalsToInTime tm.step start (some final) m) (k : tm.K) :
+    (final.stk k).length ≤ (start.stk k).length + machinePushBound tm * m :=
+  (stack_length_le_after_steps tm h k).trans
+    (Nat.add_le_add_left (Nat.mul_le_mul_left _ h.steps_le_m) _)
+
+end ComplexityClasses

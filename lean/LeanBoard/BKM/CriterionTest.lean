@@ -1,12 +1,16 @@
 import LeanBoard.BKM.Criterion
+import LeanBoard.Euler2D.SpaceTest
 import LeanBoard.NS3D.ContinuationTest
 
 /-!
-# A test of the criterion: an exact flow that spins
+# Two tests of the criterion: an exact flow that spins, and a flow without friction that changes
 
 The layers `e^(-4π²νt) (sin 2πy, 0, 0)` slide over each other. This is an exact solution for every viscosity `ν ≥ 0`,
 without friction it is steady, and its spin `(0, 0, -2π e^(-4π²νt) cos 2πy)` is not zero. It meets all conditions of the
 criterion.
+
+The second flow starts from `(sin 2πy, sin 4πx, 0)` with viscosity 0. No formula for it is known here, but it exists for
+a short time, it must change, and its spin is bounded. So the criterion is also tested on a flow that is not steady.
 -/
 
 open Set MeasureTheory ClayNavierStokes LeanBoard.NS3D LeanBoard.NS3D.ContinuationTest
@@ -129,5 +133,57 @@ example {nu T : ℝ} (hnu : 0 ≤ nu) : ∫⁻ t in Ico 0 T, ⨆ x, ‖curl (lay
     exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
   · rw [← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (curl_layers_le hnu ht.1 x)
+
+/-! ### A flow without friction that changes -/
+
+/-- The spin of a smooth periodic solution on a closed stretch of time is bounded. -/
+theorem exists_curl_bound {nu T : ℝ} (hT : 0 < T) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
+    {p : Space 3 → ℝ → ℝ} (h : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) :
+    ∃ W : ℝ, ∀ t ∈ Icc 0 T, ∀ x, ‖curl (v · t) x‖ ≤ W := by
+  have hs : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => v z.1 z.2) (univ ×ˢ Icc 0 T) := h.velocity_smooth
+  have hD : ∀ i a, ContinuousOn (fun z : Space 3 × ℝ => fderiv ℝ (v · z.2) z.1 (EuclideanSpace.single i 1) a)
+      (univ ×ˢ Icc 0 T) := fun i a =>
+    (EuclideanSpace.proj (𝕜 := ℝ) a).continuous.comp_continuousOn (D_joint (uniqueDiffOn_Icc hT) hs i).continuousOn
+  have hc : ContinuousOn (fun z : Space 3 × ℝ => curl (v · z.2) z.1) (univ ×ˢ Icc 0 T) := by
+    refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.2 fun i => ?_)
+    fin_cases i
+    exacts [(hD 1 2).sub (hD 2 1), (hD 2 0).sub (hD 0 2), (hD 0 1).sub (hD 1 0)]
+  have hK : IsCompact (cube 3 ×ˢ Icc 0 T) := isCompact_cube.prod isCompact_Icc
+  obtain ⟨W, hW⟩ := hK.exists_bound_of_continuousOn (hc.mono (prod_mono_left (subset_univ _)))
+  refine ⟨W, fun t ht x => ?_⟩
+  have hp : IsOnePeriodic (curl (v · t)) := fun x i => by
+    simp only [curl, (h.isOnePeriodic_velocity t ht).fderiv x i]
+  obtain ⟨m, hm⟩ := exists_add_int_mem_box x
+  rw [← hp.add_int m x]
+  exact hW (_, t) ⟨box_subset_cube hm, ht⟩
+
+/-- **All conditions of the criterion hold together for a flow without friction that changes** before the time `T`. The
+last line is the condition in the form of the textbook. -/
+theorem changing_flow : ∃ T > 0, ∃ v p, PeriodicSolutionOn (Ico 0 T) 0 Euler2D.Test.cross3 v p ∧
+    (∃ t ∈ Ico 0 T, ∃ x, v x t ≠ v x 0) ∧ (∃ W : ℝ, ∀ t ∈ Ico 0 T, ∀ x, ‖curl (v · t) x‖ ≤ W) ∧
+    ∫⁻ t in Ico 0 T, ⨆ x, ‖curl (v · t) x‖ₑ ≠ ⊤ := by
+  obtain ⟨T, hT, v, p, h, -⟩ := Euler2D.Test.cross3_short
+  have hn := (periodicSolutionOn_Icc.1 h).nsOn
+  have h2 : 0 < T / 2 := by linarith
+  -- on the first half the flow changes too
+  obtain ⟨t, ht, x, hx⟩ := Euler2D.Test.cross3_moves h2 (periodicSolutionOn_Icc.2 ((hn.mono (uniqueDiffOn_Icc h2)
+    (Icc_subset_Icc_right (by linarith))).toLocal h.initial_condition))
+  obtain ⟨W, hW⟩ := exists_curl_bound hT h
+  refine ⟨T, hT, v, p, periodicSolutionOn_Ico.2 ((hn.mono (uniqueDiffOn_Ico 0 T) Ico_subset_Icc_self).toHalfOpen
+    h.initial_condition), ⟨t, ⟨ht.1, by linarith [ht.2]⟩, x, by rwa [h.initial_condition]⟩,
+    ⟨W, fun t ht => hW t (Ico_subset_Icc_self ht)⟩, ?_⟩
+  refine ne_top_of_le_ne_top ?_ (setLIntegral_mono' (g := fun _ => ENNReal.ofReal W) measurableSet_Ico
+    fun t ht => iSup_le fun x => ?_)
+  · rw [setLIntegral_const, Real.volume_Ico]
+    exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
+  · rw [← ofReal_norm]
+    exact ENNReal.ofReal_le_ofReal (hW t (Ico_subset_Icc_self ht) x)
+
+/-- So the criterion carries this changing flow beyond `T`. -/
+theorem changing_flow_continues : ∃ T > 0, ∃ v p, PeriodicSolutionOn (Ico 0 T) 0 Euler2D.Test.cross3 v p ∧
+    (∃ t ∈ Ico 0 T, ∃ x, v x t ≠ v x 0) ∧ ∃ T' > T, ∃ v' p',
+      PeriodicSolutionOn (Icc 0 T') 0 Euler2D.Test.cross3 v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t := by
+  obtain ⟨T, hT, v, p, h, hne, -, hω⟩ := changing_flow
+  exact ⟨T, hT, v, p, h, hne, beale_kato_majda_integral le_rfl hT h hω⟩
 
 end LeanBoard.BKM.CriterionTest

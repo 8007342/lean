@@ -7,7 +7,7 @@
 
 ## 1. Statement
 
-`beale_kato_majda`: a smooth periodic solution for `0 ≤ t < T`, viscosity `nu ≥ 0`, and a function `b`, integrable on `[0, T)`, with
+`beale_kato_majda`: a smooth periodic solution without outside force for `0 ≤ t < T`, viscosity `nu ≥ 0`, and a function `b`, integrable on `[0, T)`, with
 `‖curl (v · t) x‖ ≤ b t` for all `x`. Then there is a smooth periodic solution up to some `T' > T` with the same velocity before `T`.
 
 - `nu = 0` is Euler, `nu > 0` is Navier–Stokes. One statement, one proof.
@@ -56,4 +56,4 @@ cases. For `nu > 0` Frohman was first, and the page must say so. No "first" clai
 | **K3** | `third_bounded` | `Bounded.lean` | **proved** |
 | **K4** | `local_of_third` | `Local.lean` | **proved** |
 | End | `beale_kato_majda`; also `beale_kato_majda_integral` (textbook form, `∫⁻ ⨆ ‖curl‖ₑ ≠ ⊤`) and `continues_of_bounded_spin` | `Criterion.lean` | **proved** |
-| Tests | `curl` of every rigid rotation and of a gradient; an exact flow with spin, for every `nu ≥ 0` | `CurlTest.lean`, `CriterionTest.lean` | **proved** |
+| Tests | `curl` of every rigid rotation and of a gradient; an exact flow with spin, for every `nu ≥ 0`; a flow with `nu = 0` that changes (`changing_flow`) | `CurlTest.lean`, `CriterionTest.lean` | **proved** |

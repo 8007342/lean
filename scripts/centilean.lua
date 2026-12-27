@@ -173,13 +173,14 @@ function M.snapshot(opts)
     local id = line:match('"id"%s*:%s*"([^"]+)"')
     local parent = line:match('"parent"%s*:%s*"([^"]+)"')
     local entries = line:match('"gaps"%s*:%s*%[([^%]]*)%]')
-    if id and parent and entries and not plan_index[id] then
+    if id and parent and entries then
       local gaps = {}
       for gap in entries:gmatch('"([^"]+)"') do gaps[#gaps + 1] = gap end
-      snap.sketches[#snap.sketches + 1] = {
+      local pos = plan_index[id] or (#snap.sketches + 1)
+      snap.sketches[pos] = {
         id = id, parent = parent, gaps = gaps, dropped = line:match('"dropped"%s*:%s*true') ~= nil,
       }
-      plan_index[id] = #snap.sketches
+      plan_index[id] = pos
     end
   end
   for line in (read(TMP .. "/sketches.txt") or ""):gmatch("[^\n]+") do
@@ -192,7 +193,7 @@ function M.snapshot(opts)
       end
       local pos = plan_index[sid] or (#snap.sketches + 1)
       snap.sketches[pos] = { id = sid, parent = name_of(parent), gaps = gaps,
-        dropped = exists(TMP .. "/sketch/" .. sid .. ".failed") }
+        dropped = (plan_index[sid] and snap.sketches[pos].dropped) or exists(TMP .. "/sketch/" .. sid .. ".failed") }
     end
   end
   for line in (read(DIR .. "/attempts.jsonl") or ""):gmatch("[^\n]+") do
