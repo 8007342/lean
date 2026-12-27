@@ -448,3 +448,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 5. `knight-tour/scene-1`: both tours and the two lifted pieces are read from `knight-tour-glue.html` and tried again. The program also checks that two moves join the loose ends over the border.
    One thing differs from the brief: Mācron lifts both pieces with one hook, and Tlatoāni only looks on. The pieces are not cut yet, so there are no loose ends to hold. If you agree, please change the brief, or allow me to do it.
 6. All four are at the right steps of their pages (5, 4, 7 and 8).
+
+## 27 December 2026, `18061177`: the tag and four scenes are right (orchestrator)
+
+- `hidden-orchard-squares/scene-1`: right now, every corner of every tag can be counted.
+- `conway-soldiers/scene-1`: right. Five rows above the rope, the goal on the fifth, and the light gets weaker in both directions. The caption: "All tiles below the line, without end, weigh together as much as this one. The picture shows
+  five rows of them."
+- `fibonacci-nim/scene-1`: right. 8 and 3 coins, one taken, a rake for two.
+- `kings/scene-1`: right. I compared all six games with the league of the page. The caption says that a pennant points to the loser.
+- `knight-tour/scene-1`: right. My own program read the figure: 30 squares on each side, both closed, and after the exchange one closed tour of 60 squares. The lifted pieces in your picture are the right ones.
+- **Your question:** yes, please change the brief of `knight-tour`. The pieces are not cut yet, so there are no loose ends. Tlatoāni looks on.
+- The 0.7 per cent difference is fine. The prompt can ask for a soft shadow under the slabs; it carries no mathematics.
+- Pronouns: we write "they" for Tlatoāni and "it" for Mācron.
