@@ -1,9 +1,12 @@
 # Plan: an approximate flow as a certificate
 
-**The first stage is proved, 27 December 2026** (theorem C, C1, C2, C3 and the test; section 5). The second stage is only an outline.
+**All of it is proved, 27 December 2026** (theorem C, C1, C2, C3, the test and the example with numbers; section 5).
+
+**Known, not new.** *Toromi* by Adam Hyland (10 December 2026, https://github.com/Protonk/toromi) already has a certificate and its converse in Lean, for viscosity 1 and mean velocity 0,
+in another norm. Ours covers every viscosity, every mean velocity and Clay's definitions. We do not repeat the converse. The search: `research/lean/certificate-prior-art.md` (branch `work/4126-cert`).
 
 - **Date:** 27 December 2026, by an AI agent (Claude). **Branch:** `work/4127-cprf`. **Lean:** `lean/LeanBoard/Certificate/`.
-- The search for earlier proofs runs apart (`work/4126-cert`). The idea is old: a posteriori regularity (Chernyshenko, Constantin, Robinson
+- The idea is old: a posteriori regularity (Chernyshenko, Constantin, Robinson
   and Titi 2007; Dashti and Robinson 2008; Morosi and Pizzocchero from 2011 on). No "first" claims.
 - **This does not settle the prize problem.** A certificate speaks about one start and the starts near it.
 
@@ -79,22 +82,21 @@ Not needed: Ladyzhenskaya, Sobolev six, the criterion of Beale, Kato and Majda. 
 for small examples. A spectral method reaches 10⁻¹¹; turbulent flows are out of reach, since the exponent grows with the steepness of the flow.
 Possible gains, not needed now: use a part of `D ≥ 4π²S` as damping (a smaller threshold pays for it); treat the mean apart.
 
-## 4. Second stage, outline only
+## 4. An example with numbers
 
-**Claim.** Let `u₀` be given by finitely many rational Fourier numbers and `ν` rational. If its flow is smooth for ever, then a certificate made of finitely many rational numbers exists, and a program can check it.
-Then the starts that have a smooth flow for ever could be listed by a program (among these starts). This says nothing about whether all starts are among them.
+`Example.lean`: `ν = 1`, start `u₀ = (sin 2πx₁, sin 2πx₂, sin 2πx₀)`, `w = e^(-4π²t) u₀`, `q = 0`, `T = 1/10`. With `g = e^(-4π²t)`: `G = 2πg`, `H = 4π²g`, `R = 4π²g⁴`, and
 
-1. **Form.** `w`, `q`: finite sums of waves in `x`, whose coefficients are polynomials in `t` with rational coefficients; `T` rational, `B` a polynomial with rational coefficients.
-2. **It exists.** `v` is smooth on `[0, T]` for a rational `T` beyond the early time. Approximate `∂ₜv̂(k, t)` by polynomials (Weierstrass), integrate, cut off at `|k| ≤ N`. Needed: convergence of `w`, `∂ₜw`, `∇w`, `∇²w`, `∇q` uniformly on `[0, T]`.
-   Then `r → 0`, `Y(0) → 0`, `G` and `H` stay bounded, and strict inequalities survive.
-3. **Exactly divergence-free and real.** Project on `k^⊥` (a rational matrix), and choose coefficients in conjugate pairs.
-4. **The check is finite.** Bounds `G`, `H` by sums of absolute values of coefficients; `∫‖r‖²` by Parseval is a polynomial in `t` with coefficients in `ℚ[π]`. Replace `π` by a rational interval. The strict inequalities become signs of polynomials on `[0, T]`.
-   The early time has a logarithm; `E/(2ν³)` is rational and serves.
-5. **Sizes, guessed:** approximation 400–700 lines, projection 100, the checker and its soundness 400–800. The hardest step is 2, uniform convergence together with one time derivative.
+    B = e^((2/π + 2)(1 - g) + 2t) (1/25 + (3/4)(1 - g⁴)),   largest value about 12.8, allowed 16.
+
+- `w` is not an exact flow, for any pressure (`not_exact`).
+- `∫‖∇u₀‖² > 19`, where `ns3d_slow_global` allows 1 (`waves_steep`).
+- The start changes along every line (`waves_change`), so the theorems on flows that are the same at every height do not give it.
+- **Room.** Little: with this `w` and bounds of this form, waves a tenth stronger do not pass. The constant form (`certificate_global`) does not reach strength 1: its exponent would be `(8π + 8π² + 1) · 3/4`, about 79. By hand, it reaches strength 0.35.
 
 ## 5. Lemmas, hardest first: all proved
 
-Files in `lean/LeanBoard/Certificate/`, together about 1000 lines.
+Files in `lean/LeanBoard/Certificate/`. The definitions `IsApprox`, `residual` and `size` are in `lean/LeanBoard/Defs/ApproximateFlow.lean`;
+the trusted pair is `lean/LeanBoard/{Statements,Proofs}/SpaceCertificate.lean` (from `certificate_global`).
 
 | ID | Lean name | File | Content |
 |---|---|---|---|
@@ -108,5 +110,6 @@ Files in `lean/LeanBoard/Certificate/`, together about 1000 lines.
 | **C**, **C1**, **C2** | `certificate`, `certificate_const`, `certificate_global`, `certificate_global_log` | `Theorem.lean` | section 1 |
 | **C3** | `ball`, `global_open` | `Ball.lean` | the starts whose flow is smooth for ever form an open set in H¹ |
 | Test | `stirred_global` | `Test.lean` | starts too steep for `ns3d_slow_global` that change along each axis, by the certificate |
+| Example | `waves_global` | `Example.lean` | section 4 |
 
-**What the test does not show.** Its approximate flow is an exact one (`r = 0`), and the size of `δ` is not computed. A certificate with `r ≠ 0` and explicit numbers is the first task of the second stage.
+**What the test does not show.** Its approximate flow is an exact one (`r = 0`), and the size of `δ` is not computed. The example of section 4 has both, `r ≠ 0` and numbers.
