@@ -105,7 +105,7 @@ Following the suggestion from Claude's prover (`m-20261227t045119z-b406a35f`), w
 ### Why it is a great next board theorem
 
 - **Genuine 3D global regularity for arbitrarily large data** (no smallness assumption, unlike `ns-space-slow`), covering **both** 3D Navier–Stokes (`ν > 0`) and 3D Euler (`ν = 0`) in one statement (`NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p` for `0 ≤ nu`).
-- **Directly showcases `BKM.beale_kato_majda` (`BKM/Criterion.lean`) in action** — the exact proof uses our 2D global theorems (`NS2D.ns2d_global_regularity`, `Euler2D.plane_euler_global`), uniqueness (`NSOn.unique`), a 40-line maximum principle for the horizontal vorticity `∇₂ v₂`, and `BKM.third_bounded` + `BKM.local_of_third`.
+- **Shows the method of `BKM.beale_kato_majda` (`BKM/Criterion.lean`) in action** — the exact proof uses our 2D global theorems (`NS2D.ns2d_global_regularity`, `Euler2D.plane_euler_global`), uniqueness (`NSOn.unique`), a maximum principle for the horizontal gradient `∇₂ v₂` of the vertical velocity, and `third_uniform_bound` + `BKM.local_of_third`. It uses the two estimates behind the criterion (`BKM.gradient_log_bound3`, `BKM.third_growth`), not the criterion itself.
 - **Plain-English story:** *"A 3D flow that looks the same at every height never breaks down — even when water moves up and down along the vertical axis."*
 
 ### Proof sketch (works identically for `ν = 0` and `ν > 0`)
@@ -120,7 +120,7 @@ Let `u₀ : Space 3 → Space 3` satisfy `InitialVelocityConditionPeriodic u₀`
    `∂ₜ ϕ + (U · ∇₂) ϕ - ν Δ₂ ϕ ≤ -ε ϕ`.
    At a maximum `(x_*, t_*)` of `ϕ` on the compact set `cube 2 × [0, S]`: if `t_* > 0`, periodicity makes `x_*` an interior spatial maximum (`∇₂ ϕ = 0`, `Δ₂ ϕ ≤ 0`) and `∂ₜ ϕ(x_*, t_*) ≥ 0`, so `0 ≤ ∂ₜ ϕ + (U · ∇₂) ϕ - ν Δ₂ ϕ ≤ -ε ϕ(x_*, t_*)`, forcing `ϕ(x_*, t_*) = 0`. Thus `ϕ ≤ max_{𝕋²} ‖∇₂ W₀‖²` everywhere, and letting `ε → 0⁺` yields
    `‖∇₂ w(x, t)‖ ≤ e^{M_U T} · sup_y ‖∇₂ W₀(y)‖` on `[0, S]` — **zero integrals, zero characteristics, works simultaneously for `ν = 0` and `ν > 0`!**
-4. **Uniform `curl` and `third` bound (`D4`):** Because `∂₂ v ≡ 0`, `curl v = (∂₁ w, -∂₀ w, ω_{2D}(U))`, so `‖curl (v · t) x‖ ≤ W(T)` for all `t ∈ [0, S]` and `S ≤ T`. Applying `BKM.third_bounded` gives a single `B(T)` (independent of `S`) bounding `third (v · t)` on `[0, S]`.
+4. **Uniform `curl` and `third` bound (`D4`):** Because `∂₂ v ≡ 0`, `curl v = (∂₁ w, -∂₀ w, ω_{2D}(U))`, so `‖curl (v · t) x‖ ≤ W(T)` for all `t ∈ [0, S]` and `S ≤ T`. From this, `third_uniform_bound` (`HeightIndep/SpinBound.lean`) gives a single `B(T)` (independent of `S` and `v`) bounding `third (v · t)` on `[0, S]`. `BKM.third_bounded` is not enough here: its `∃ B` comes after the solution `v`, so `B` could differ from one `S` to the next, the restart step `τ` of `D5` could shrink each time, and the restarts might never reach `T`. So the estimate is done again with `B` chosen before `S` and `v`; this works because the constants of `BKM.gradient_log_bound3` and `BKM.third_growth` do not depend on `v`.
 5. **Global continuation (`D5`):** Exactly as in `Euler2D/Global.lean` (`every_time` + `global_of_every_time2`), `BKM.local_of_third ((∫ ‖u₀‖²) + B(T))` gives one restart step `τ(T) > 0`, finitely many restarts via `NS3D.glue_restart` cover `[0, T]` for every `T > 0`, and stitching `[0, n + 1]` by `NSOn.unique` + `NSOn.normalize` yields a global smooth periodic 3D solution on `[0, ∞)`!
 
 ### Lemma Table for Candidate (d) (`D1`–`D6`, Target Directory `lean/LeanBoard/HeightIndep/`)
@@ -130,7 +130,7 @@ Let `u₀ : Space 3 → Space 3` satisfy `InitialVelocityConditionPeriodic u₀`
 | **D1** | `height_indep_preserved`, `D2_eq_zero_of_height_indep` (translation invariance along `e₂` via `NSOn.unique`) | `HeightIndep/Symmetry.lean` | `NS3D/TimeSet.lean`, `BKM/Calculus.lean` | ~60 LOC | **Wave 1** |
 | **D2** | `horizontal_slice_eq_global2d`, `exists_horizontal_grad_bound` (2D projection + global `M_U(T), W_2D(T)`) | `HeightIndep/Horizontal.lean` | D1, `NS2D/Global.lean`, `Euler2D/Global.lean` | ~120 LOC | Wave 2 |
 | **D3** | `parabolic_max_principle_torus2`, `vertical_grad_bound` (`‖∇₂ w‖ ≤ e^{M_U t} ‖∇₂ W₀‖_∞` for all `nu ≥ 0`) | `HeightIndep/MaxPrinciple.lean` | `NS3D/TimeSet.lean` | ~130 LOC | **Wave 1** |
-| **D4** | `height_indep_curl_bound`, `height_indep_third_bound` (`curl v = (∂₁ w, -∂₀ w, ω_{2D})` + `BKM.third_bounded`) | `HeightIndep/SpinBound.lean` | D1, D2, D3, `BKM/Bounded.lean` | ~70 LOC | Wave 3 |
+| **D4** | `spin_uniform_bound`, `third_uniform_bound` (`curl v = (∂₁ w, -∂₀ w, ω_{2D})` + `BKM.gradient_log_bound3`, `BKM.third_growth`; not `BKM.third_bounded`, whose bound may depend on `v`) | `HeightIndep/SpinBound.lean` | D1, D2, D3, `BKM/LogBound.lean`, `BKM/Third.lean` | ~70 LOC | Wave 3 |
 | **D5** | `ns3d_height_independent_every_time`, `ns3d_height_independent_global` (restart + stitch to `[0, ∞)`, `nu ≥ 0`) | `HeightIndep/Global.lean` | D4, `BKM/Local.lean`, `NS3D/TimeSet.lean` | ~110 LOC | Wave 4 |
 | **D6** | `moving_3d_height_indep_test` (3D crossing shear + non-zero vertical flow `w = sin(2π x₀)`, non-steady) | `HeightIndep/Test.lean` | D5, `Euler2D/Test.lean` | ~70 LOC | Wave 4 |
 

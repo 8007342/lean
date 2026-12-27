@@ -41,7 +41,7 @@ times. `spin_uniform_bound` chooses `W` after `T`, and before `S`, `v` and `p`. 
 **The plan had a gap here, the proof does not.** Section 6, step 4 of the plan says that `BKM.third_bounded` gives one bound
 `B(T)` for all `S ≤ T`. Its statement does not: `∃ B` comes after `v`, so `B` could differ from solution to solution, and the
 restarts could get shorter and shorter. `third_uniform_bound` in `SpinBound.lean` proves the uniform bound anew, with `B`
-before `S` and `v`. The text of the plan should name that theorem.
+before `S` and `v`. The plan is corrected.
 
 ## Does the final statement say what the sentence says?
 
