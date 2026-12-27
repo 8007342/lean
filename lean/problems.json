@@ -2239,11 +2239,16 @@
       "plain": "Cover a board of squares with bars of k squares in a line, flat or upright, without gaps and overlaps. This works exactly if k divides one of the two sides. A board with 6 rows and 6 columns has 36 squares, and 36 is divisible by 4. But bars of 4 cannot cover it.",
       "known": "N. G. de Bruijn and D. A. Klarner proved more general facts, both in 1969. We could not open their papers, and know them from a text by F. Ardila and R. Stanley.",
       "elsewhere": {
-        "formal": "part",
+        "formal": "exists",
         "searched": "2026-12-27",
-        "text": "For some boards it follows from a Lean proof in open-math-agents, after a paper by Aggarwal and Ram. That proof counts the tilings if one side is k, or between k and 2k. It does not state our theorem. For all boards we found no formal proof, in Lean or elsewhere. We did not search all of GitHub.",
+        "text": "The hard half was proved in Lean before us, for every board. It is in the project formal-papers by Google DeepMind, public since 4 December 2026. That theorem is wider than ours: it allows many kinds of rectangles as tiles, and not only bars. The easy half is not stated there on its own. It follows from lemmas in the same file, which put tiled boards side by side. We worked that out on paper. We first wrote here that we had found no proof for all boards. That was wrong: we had not searched that project. We read the statement and did not build it. An earlier find in open-math-agents counts the tilings of some boards.",
         "made": "Antigravity, an AI of Google, proposed it and proved it with roots of unity, as in the known papers. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definition and a second proof that only counts colours. Antigravity attacked these and found no gap.",
         "links": [
+          {
+            "label": "The hard half in Lean, in formal-papers",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/BoardTiling/RectTiling.lean#L786",
+            "note": "For every board, and for many rectangles as tiles. Public since 4 December 2026. We read the statement and did not build it."
+          },
           {
             "label": "Ardila and Stanley: Tilings",
             "url": "https://arxiv.org/abs/math/0501170",
@@ -2262,7 +2267,7 @@
           {
             "label": "Counting some tilings, in open-math-agents",
             "url": "https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean",
-            "note": "The nearest Lean statement that we found. Its proof is in the same project. We read the statement and built nothing."
+            "note": "Only for boards with one side of k squares, or between k and 2k. Its proof is in the same project. We read the statement and built nothing."
           },
           {
             "label": "Our search",

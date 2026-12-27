@@ -4,7 +4,7 @@ Take a board of squares, with $a$ rows and $b$ columns. Take bars that cover $k$
 
 **Exactly if $k$ divides one of the two sides.** It is not enough that $k$ divides the number of squares. A board with 6 rows and 6 columns has 36 squares, and $36 = 9 \cdot 4$. But nine bars of 4 squares cannot cover it, however one mixes flat and upright ones.
 
-This is known mathematics. [N. G. de Bruijn](ref:paper-bars-bruijn) and [D. A. Klarner](ref:paper-bars-klarner) proved more general facts, both in 1969. We could not open their papers, and know them from [a later text](ref:paper-bars-ardila). In Lean, [another project](ref:paper-bars-oma) counts the tilings of some boards. The theorem follows from that count if one side is between $k$ and $2k$. We found no Lean proof of the full theorem on 27 December 2026. [Our search](ref:paper-bars-search) says where we looked.
+This is known mathematics. [N. G. de Bruijn](ref:paper-bars-bruijn) and [D. A. Klarner](ref:paper-bars-klarner) proved more general facts, both in 1969. We could not open their papers, and know them from [a later text](ref:paper-bars-ardila). The hard half was proved in Lean before us, for all boards, [in Google DeepMind's project formal-papers](ref:paper-bars-paperlib). It is public since 4 December 2026. This page first said that we had found no such proof. That was wrong: we had not searched that project. [Our search](ref:paper-bars-search) says where we looked.
 
 There are two proofs here. The one with colours is easier to see, so it comes first. The board uses the other one, with roots of unity.
 
@@ -63,7 +63,8 @@ The definition also allows $k = 0$. A bar without squares covers nothing. So suc
 ## What it does not say
 
 - **It does not count the tilings.** It only says if there is one.
-- **It is about bars.** For other rectangles, such as 2 by 3, the rule is longer. Ardila and Stanley give it.
+- **It is about bars.** For other rectangles, such as 2 by 3, the rule is longer. Ardila and Stanley give it. The earlier Lean proof covers a part of that rule as well.
+- **It is not the first Lean proof of the hard half.** That one is older, and wider than ours.
 - **It is about whole boards.** A board with some squares missing is another question.
 
 [Our tests](ref:paper-bars-tests) prove the mixed tiling and the board with 36 squares. They also show that the theorem would be false if bars could overlap or stick out.
