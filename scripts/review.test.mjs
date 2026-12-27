@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { reviewBadge, reviewCount, reviewOf, filesOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, signsIn, formulaParts, TEMPLATE, FIELDS } from './site-review.mjs';
+import { easyOnes, reviewBadge, reviewCount, reviewOf, filesOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, signsIn, formulaParts, TEMPLATE, FIELDS } from './site-review.mjs';
 import { ROOT, esc, read, set, themes, programme } from './site-lib.mjs';
 import { cardData } from './human-cards.mjs';
 
@@ -142,8 +142,8 @@ test('the landing page is short, honest, and lists every statement once', () => 
   assert.ok(count(front.slice(0, front.indexOf('have been read by a person.'))) <= 120, 'introduction, to the count');
   const seen = plain(closed(front)), before = plain(front.slice(0, front.indexOf('class="btn go"')));
   assert.doesNotMatch(seen, /We start with known facts.*Nothing here is new mathematics/, 'the closed parts are left out');
-  // The titles of the statements that anybody can read are in the open list, so the room grows with them: 440 words for the first 51.
-  if (!reviewCount().read) assert.ok(count(closed(front)) <= 440 + 8 * (proved.length - 51), `${count(closed(front))} words`);
+  // The titles of the statements that anybody can read are in the open list, so the room grows with them: about 21 words for each.
+  if (!reviewCount().read) assert.ok(count(closed(front)) <= 350 + 21 * easyOnes(), `${count(closed(front))} words`);
   for (const s of ['already known', 'We start with known facts to test our method', 'AI wrote the proofs', 'Lean cannot tell us whether a translation still says what we mean', 'free account on GitHub']) assert.ok(before.includes(s), s);
   assert.match(plain(front), /Nothing here is new mathematics\./); assert.match(plain(front), /These pages do not track you\. Your choices stay in the open tab until you send them yourself\. When you close the tab, they are gone\./);
   for (const p of proved) { assert.equal(front.split(` id="${p.id}"><a href="/human-needed/${p.id}/">`).length - 1, 1, p.id); }
