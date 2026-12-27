@@ -14,11 +14,13 @@ namespace ComplexityClasses
 
 open Turing.TM2.Stmt
 
+/-- The symbols of the larger machine: those of `tm` on its stacks, and `Γ'` on the new ones. -/
 def embedAlphabet {K' : Type} (tm : Turing.FinTM2) (Γ' : K' → Type) :
     tm.K ⊕ K' → Type
   | .inl k => tm.Γ k
   | .inr k => Γ' k
 
+/-- A program line of `tm`, written for the larger machine. It leaves the new stacks and the new memory alone. -/
 def embedStmt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
     (tm : Turing.FinTM2) :
     Turing.TM2.Stmt tm.Γ tm.Λ tm.σ →
@@ -34,6 +36,8 @@ def embedStmt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
   | .goto f => .goto (fun s => .inl (f s.1))
   | .halt => .halt
 
+/-- The larger machine: `tm` with more stacks `K'`, more labels `Λ'` and more memory `σ'`. It starts at the new label `main'`,
+with the input on the new stack `k₀'`. Its output is on the output stack of `tm`. -/
 def embedTM {K' : Type} [DecidableEq K'] [Fintype K'] {Γ' : K' → Type}
     {Λ' σ' : Type} [Fintype Λ'] [Fintype σ'] (tm : Turing.FinTM2)
     (k₀' : K') [Fintype (Γ' k₀')] (main' : Λ') (initialState' : σ')
@@ -67,6 +71,7 @@ def embedStacks {K' : Type} {Γ' : K' → Type} {tm : Turing.FinTM2}
   | .inl k => S k
   | .inr k => T k
 
+/-- The configuration `c` of `tm` as one of the larger machine, with `T` on the new stacks. -/
 def embedCfg {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
     {tm : Turing.FinTM2} (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
     (s' : σ') (T : ∀ k, List (Γ' k)) :
@@ -153,6 +158,7 @@ theorem embedTM_stepAux {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
   | halt =>
       rfl
 
+/-- One step of `tm` is one step of the larger machine. -/
 theorem embedTM_step {K' : Type} [DecidableEq K'] [Fintype K']
     {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
     (tm : Turing.FinTM2) (k₀' : K')
@@ -210,6 +216,7 @@ private theorem iterate_bind_map {α β : Type} (f : α → Option α)
               exact congrArg (Option.map e)
                 (Function.iterate_succ_apply' (flip bind f) n x).symm
 
+/-- A run of `tm` in at most `m` steps is a run of the larger machine in at most `m` steps. -/
 def embedTM_evalsToInTime {K' : Type} [DecidableEq K'] [Fintype K']
     {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
     (tm : Turing.FinTM2) (k₀' : K') [Fintype (Γ' k₀')] (main' : Λ')
@@ -243,6 +250,7 @@ def embedTM_evalsToInTime {K' : Type} [DecidableEq K'] [Fintype K']
     Option.map (fun c' => embedCfg (Λ' := Λ') (σ' := σ') c' s' T) b at hiter
   exact hiter
 
+/-- The three new labels: move the first string away, throw the second away, bring the first back. -/
 inductive PairPhase
   | moveLeft
   | discardRight
@@ -272,6 +280,7 @@ def pairSymbolIsRight : Option (Bool ⊕ Bool) → Bool
 def pairPhaseAfterLeft (w : List Bool) : PairPhase :=
   if w.isEmpty then .restore else .discardRight
 
+/-- The program at the three new labels. After the last one, `tm` starts. -/
 def pairProgram (tm : Turing.FinTM2) (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) :
     PairPhase → Turing.TM2.Stmt (embedAlphabet tm pairStackAlphabet)
       (tm.Λ ⊕ PairPhase) (tm.σ × Option (Bool ⊕ Bool))
@@ -303,6 +312,7 @@ def pairProgram (tm : Turing.FinTM2) (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) :
           (.load (fun s => (s.1, none))
             (.goto (fun s => .inl tm.main)))
 
+/-- The machine that skips the second string and then runs `tm`. -/
 def pairTM (tm : Turing.FinTM2) (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) :
     Turing.FinTM2 := by
   letI : Fintype (pairStackAlphabet false) := by
@@ -364,6 +374,7 @@ def evalsToInTimeOneStep {α : Type} (f : α → Option α) (a b : α)
   change f a = some b
   exact h
 
+/-- The first part: `x` goes from the input to the spare stack, and lies there in reversed order. -/
 def pairMoveLeftRun (tm : Turing.FinTM2)
     (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool)
     (s : tm.σ) (remembered : Option (Bool ⊕ Bool))
@@ -461,6 +472,7 @@ private theorem pairStacks_emptyRight {tm : Turing.FinTM2}
   | inl k => simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
   | inr k => cases k <;> simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
 
+/-- The second part: `w` is thrown away. -/
 def pairDiscardRightRun (tm : Turing.FinTM2)
     (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (w : List Bool)
     (s : tm.σ) (remembered : Option (Bool ⊕ Bool))
@@ -554,6 +566,7 @@ private theorem pairStacks_restore {tm : Turing.FinTM2}
   | inr k =>
       cases k <;> simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
 
+/-- The third part: `x` goes to the input stack of `tm`. That turns the order round again. -/
 def pairRestoreRun (tm : Turing.FinTM2)
     (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (aux : List Bool)
     (s : tm.σ) (remembered : Option (Bool ⊕ Bool))
@@ -628,7 +641,7 @@ def pairRestoreRun (tm : Turing.FinTM2)
       simpa [next, nextStacks, List.length, List.reverse_cons, List.map_append,
         Function.update] using htrans
 
-/-- Runs the pair wrapper from its encoded input to the embedded initial configuration. -/
+/-- The three parts together take at most `2 * (|x| + |w|) + 3` steps. Then `tm` stands at its start with the input `x`. -/
 def pairWrapperRun (tm : Turing.FinTM2)
     (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool) :
     StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
@@ -817,6 +830,7 @@ private theorem pairEmbed_haltList (tm : Turing.FinTM2)
           simp [Turing.haltList, embedCfg, embedStacks, pairExtraStacks,
             pairTM, embedTM] <;> rfl
 
+/-- If `tm` answers `x` in `m` steps, the larger machine gives the same answer for `(x, w)` in at most `2 * (|x| + |w|) + 3 + m`. -/
 def pairTM_outputsInTime (tm : Turing.FinTM2)
     (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool)
     (out : List (tm.Γ tm.k₁)) {m : ℕ}
