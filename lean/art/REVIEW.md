@@ -309,3 +309,31 @@ In all four the bare layout leaves out what carries the mathematics: empty hands
   nearly from the side, so it looks flat there; it is the same whirl.
 - `ns-ladyzhenskaya`: two mounds with the same sand, the narrow one half as wide, four times as high and eight times as steep. Tlatoāni stands behind the low mound. The files `layout.webp` and
   `candidate-1.webp` of the old workbench picture are untouched. What I doubt: the colour of the painted sand must meet the colour of the mounds; if it does not, tell me the colour and I change the layer.
+
+## 27 December 2026, 21:00 UTC: the second painting window (orchestrator)
+
+Twenty heroes have candidates now, on `work/4275-pick`; the operator chooses. What was seen in each painting is in `record.json`. **What the paintings taught us:**
+
+- **The rims work.** No tile or stone sticks out any more.
+- **Whatever stands in front of the exact layer must be in the layer too.** In `l-tiles` the pot stands inside the board. The layer has a hole in the shape of the *layout's* pot, but the painter puts the pot a
+  little beside it. So the pot was cut, and a torn brown patch stayed above it. All four are rejected.
+- **"Ice" makes rings of water.** With "matt stone floor" in the prompt they are gone. The same will help for honey, glass and wet ground: name the look, not the matter.
+- **A shape in the layout stays a shape in the painting.** The mist of `ns-space-trouble-early` has scalloped edges in the layout, and the painter drew waves, or left the place white. All four are rejected.
+- Keep the mathematics out of the lowest 3 per cent. The painter often leaves a strip there, and we cut it off. In `peg-solitaire` this would have cut the last row, so there we did not cut.
+- **`ns-plane-global` works now**: the computed waves, a dry floor, no gap at the rim. `ns-plane-frictionless` works without a new layer.
+
+## 27 December 2026, `ce5dc5b0`: all flow layouts are right (orchestrator)
+
+I read the statements beside the pictures. These are right and wait for the next window: `ns-space-certificate`, `ns-film-backwards` (version of `3855c4c7`), `ns-friction-arrow`, `ns-mirror-walls`,
+`ns-plane-friction-to-zero`, `ns-start-decides`, `ns-spin-grows-smooth`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`, `ns-space-helicity`, `ns-space-same-height`, `ns-ladyzhenskaya`.
+
+- `ns-plane-friction-to-zero`: the caption speaks of the *average* distance, not of every point.
+- `ns-start-decides`: maps before the chest are better than before the window. Caption: "close", and that the bound grows with time.
+- `ns-space-helicity`: I followed the ribbon in front of the left cylinder: it rises to the right, so it is right-handed. Right.
+- `ns-space-frictionless-short`: agreed, "the harder the shake, the shorter the time" does not go into the caption.
+
+**Please make, in this order:**
+
+1. `ns-space-trouble-early`: the mist with a soft edge and without any line or bulge, only a slow change from clear to pale grey, in the exact layer. It must look like mist, not like white paper.
+2. `ns-space-friction-to-zero`: the rack into the layer, for the reason above: jars stand in it.
+3. Then the smaller pictures of the `ns-` themes: `"kind": "scene"` and `"status": "missing"` in the inventory, in the order of the list. Push in groups of about four.
