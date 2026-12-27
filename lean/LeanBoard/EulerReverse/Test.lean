@@ -135,7 +135,7 @@ private lemma shearVel_div (nu : ℝ) (x : Space 2) (t : ℝ) : divergence (shea
   simp only [LeanBoard.BKM.D, (shearVel_fderiv nu t x).fderiv, Fin.sum_univ_two]
   simp
 
-private lemma shear_periodicOn (nu : ℝ) {T : ℝ} (hT : 0 < T) :
+theorem shear_periodicOn (nu : ℝ) {T : ℝ} (hT : 0 < T) :
     PeriodicSolutionOn (Icc 0 T) nu shearStart (shearVel nu) shearPres where
   navier_stokes x t ht := by
     rw [shearVel_dt_Icc nu hT ht x, (shearVel_fderiv nu t x).fderiv, shearVel_laplacian]
@@ -182,7 +182,8 @@ theorem reversed_shear_not_ns {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) :
       have := (((hasDerivAt_const (0 : ℝ) T).sub (hasDerivAt_id 0)).const_mul (4 * Real.pi ^ 2 * nu)).fun_neg
       simpa using this
     have hsc : HasDerivAt (fun s : ℝ => -(Real.exp (-(4 * Real.pi ^ 2 * nu * (T - s))) * Real.sin (2 * Real.pi * x 1)))
-        (-(4 * Real.pi ^ 2 * nu * (Real.exp (-(4 * Real.pi ^ 2 * nu * (T - 0))) * Real.sin (2 * Real.pi * x 1)))) 0 := by
+        (-(4 * Real.pi ^ 2 * nu *
+          (Real.exp (-(4 * Real.pi ^ 2 * nu * (T - 0))) * Real.sin (2 * Real.pi * x 1)))) 0 := by
       refine (hlin.exp.mul_const (Real.sin (2 * Real.pi * x 1))).fun_neg.congr_deriv ?_; ring
     have hd : HasDerivAt (fun s => -shearVel nu x (T - s)) (-(4 * Real.pi ^ 2 * nu) • shearVel nu x T) 0 := by
       have e : (fun s => -shearVel nu x (T - s)) = fun s =>
