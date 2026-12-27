@@ -16,9 +16,11 @@ The approximate flow $w$ must be smooth, repeat like $u_0$, and have no divergen
 
 - $G$, at least the size of the first derivative of $w$, at every place and time up to $T$;
 - $H$, at least the size of the second derivative;
-- $R$, at least the integral of $|r|^2$ over one box, at every time. Here $r$ is what $w$ misses in the equation:
-$$r = \partial_t w + (w\cdot\nabla)w - \nu\Delta w + \nabla q;$$
+- $R$, at least the integral of $|r|^2$ over one box, at every time;
 - $Y_0$, the distance at the start.
+
+Here $r$ is what $w$ misses in the equation:
+$$r = \partial_t w + (w\cdot\nabla)w - \nu\Delta w + \nabla q.$$
 
 We measure the distance between two flows by the integral over one box of the squared difference, plus the same for all first derivatives. Its square root is called the $H^1$ distance.
 

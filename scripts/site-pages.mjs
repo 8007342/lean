@@ -59,7 +59,7 @@ ${reviewCall(problems)}</section>
 <li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
 <li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
 <li><strong>Record.</strong> Plans, dead ends and costs are kept, so that anyone can follow the work or continue it.</li>
-</ol></div><div>${picture('home', '(min-width:60rem) 30rem, 100vw', true) ? `<figure class="scene">${picture('home', '(min-width:60rem) 30rem, 100vw', true)}<figcaption>Tlatoāni checks each block before it goes in. Mācron builds with it.</figcaption></figure>` : scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
+</ol></div><div>${picture('home', '(min-width:60rem) 30rem, 100vw', true) ? `<figure class="scene">${picture('home', '(min-width:60rem) 30rem, 100vw', true)}<figcaption>The two characters in our pictures. The pink axolotl is Tlatoāni, who tests each block before it goes in. The small robot is Mācron, who shows where the next one goes. A block stands for one step of a proof.</figcaption></figure>` : scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
 <section class="two"><div><h2>What works today</h2>
 ${ul([
     `${checked.length} theorems are checked by the Lean kernel here, the last time on ${day(checked[0].check.checkedAt)}.`,
@@ -73,7 +73,7 @@ ${ul([
     'We have not shown that the better search makes proving faster. <a href="/findings/#proving">When we offered it, no agent used it</a>.',
     'Local models have not yet contributed to a proof that is shown here. Large cloud models wrote nearly all of them.',
     'One trial says that several agents are quicker than one and cost more. One trial is not enough.',
-    'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a>, our proposal for recording a search, explains why.'])}
+    'No page says how likely it is that a proof will be found. We have <a href="/centilean/#chance">too few finished searches</a> to work that out. That page is about CentiLEAN, our proposal for writing down how far a search for a proof has come.'])}
 </div></section>
 <section id="problems"><h2>All problems</h2>
 ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">${esc(g.blurb)}</p><div class="cards">${cards(g)}</div>`).join('\n')}

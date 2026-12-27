@@ -7,7 +7,7 @@ The theorem says that $H$ does not change while the flow stays smooth.
 This is known mathematics, by [Jean-Jacques Moreau](ref:paper-moreau) in 1961 and [Keith Moffatt](ref:paper-moffatt) in 1969. It is outside Clay’s prize problem, which asks for friction.
 
 ## What the number has to do with links
-Think of a flow that spins only inside two thin closed rings. [Moffatt](ref:paper-moffatt) showed that its helicity is a whole number times the strengths of the two rings. The whole number depends on how the rings are linked. It is $0$ if they are not.
+Think of a flow that spins only inside two thin closed rings. [Moffatt](ref:paper-moffatt) showed that its helicity is a whole number times the strengths of the two rings, multiplied together. The strength of a ring says how fast the fluid circles round it. It is also called the circulation. The whole number says how often one ring goes through the other. It has a plus or a minus, for the direction. If the rings are not linked, it is $0$.
 
 Without friction the flow carries [the lines of spin](ref:lines-of-spin) along. It bends and stretches them, but it cannot pull one through another. So links stay links, and it makes sense that the number stays the same.
 
@@ -28,7 +28,9 @@ lean: integral_adv_curl
 
 Now put in Euler’s equation, $\partial_t v = -(v\cdot\nabla)v - \nabla p$. There are two terms to look at.
 
-The first one splits. The transport $(v\cdot\nabla)v$ is $\operatorname{curl} v\times v$ plus the gradient of $\tfrac12|v|^2$. The cross product is at right angles to $\operatorname{curl} v$, so it gives $0$ at every point. A gradient is left, and the pressure term is a gradient too.
+The first one is the transport. A rule from vector calculus splits it into two parts:
+$$(v\cdot\nabla)v = \operatorname{curl} v\times v + \nabla\big(\tfrac12|v|^2\big).$$
+The sign $\times$ is the cross product. The cross product of two arrows is at right angles to both of them. We multiply it by $\operatorname{curl} v$, with the dot product. The dot product of two arrows at right angles is $0$. So the first part gives $0$ at every point. A gradient is left, and the pressure term is a gradient too.
 
 ## Gradients give nothing either
 lean: divergence_curl
@@ -40,7 +42,7 @@ So every term is gone, and $H'(t) = 0$.
 ## The law, with friction and without
 lean: curl_curl, helicity_law, helicity_conserved
 
-The Lean proof keeps the viscosity $\nu$ in the equation. For every $\nu \ge 0$ it shows
+The theorem is about a flow without friction. The Lean proof does a little more: it lets the flow have friction, and puts in $\nu = 0$ only at the end. Friction adds the term $\nu\Delta v$ to the equation. For a flow without divergence, $\Delta v = -\operatorname{curl}(\operatorname{curl} v)$, so friction too can be written with the curl. The proof shows
 $$H'(t) = -2\nu\int \operatorname{curl} v\cdot\operatorname{curl}(\operatorname{curl} v)\,dx .$$
 For $\nu = 0$ the right side is $0$. A function whose derivative is $0$ on an interval is constant there, and this is the theorem.
 
