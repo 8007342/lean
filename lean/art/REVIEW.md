@@ -438,3 +438,13 @@ painted already.
   Nothing about a breakdown, neither yes nor no.
 - `ns-space-certificate/scene-1`: the trough runs away from the viewer, so its width can be compared with the three hoops. The widest hoop has less than four fifths of the inner width (asserted).
 - `ns-plane-max-spin/scene-1`: **no exact layer.** The patch is nearer to the finger than in the hero, a little weaker and a little wider (asserted). One picture cannot show the drift, so the caption must say it.
+
+## 27 December 2026: the sixth four smaller pictures, and the jar of `ns-space-trouble-early` (host `memo`)
+
+- `ns-space-trouble-early/scene-1`, repaired: the block is pale stone, one and a half times as wide as the glass, and lower. It is now in the exact layer with the jar that stands on it.
+- `ns-film-backwards/scene-1`: opposite order, each wave turned about a thin line (asserted). A plain sine upside down looks like the same sine moved along, so this wave has a sharp crest and a flat trough.
+  The caption must say that the wave shows the velocity, not the height of water.
+- `ns-friction-arrow/scene-1`: three bowls; streaks and dip get less, and the third has none (asserted). Mācron stands at the still one.
+- `ns-start-decides/scene-1`: on each pair the smallest distance is larger than the largest one on the pair before (asserted). No wind meter in the picture. Not "the distance always grows".
+- `ns-spin-grows-smooth/scene-1`: the strips move by t sin 2πy at three times t, as in the formula. Same length everywhere, thinnest stripes on the third table (asserted).
+- I compared these four briefs with their pages. They agree, so I changed no brief.
