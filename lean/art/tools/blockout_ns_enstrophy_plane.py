@@ -53,16 +53,17 @@ def garden():
 
 def basin():
     S.cyl("foot", (0, 0, 0.06), R + RIM + 0.06, 0.12, STONE_D, verts=96)
-    S.cyl("drum", (0, 0, (TOP - 0.06) / 2), R + RIM - 0.05, TOP - 0.06, STONE, verts=96)
-    C.torus("rim", (0, 0, TOP - 0.04), R + RIM / 2, 0.045, STONE).scale = (1, 1, 1)
-    bpy.ops.mesh.primitive_torus_add(location=(0, 0, 0))   # replaced below: the flat rim is a ring of stones
-    bpy.data.objects.remove(bpy.context.active_object, do_unlink=True)
+    solid = WATER_Z - DEPTH - 0.03                # the solid part ends under the bed, so that nothing covers the tiles
+    S.cyl("drum", (0, 0, solid / 2), R + RIM - 0.05, solid, STONE, verts=96)
+    C.torus("rim", (0, 0, TOP - 0.04), R + RIM / 2, 0.045, STONE)
     n = 28
     for k in range(n):
         a0, a1 = 2 * math.pi * (k + 0.03) / n, 2 * math.pi * (k + 0.97) / n
         arc = [a0 + (a1 - a0) * i / 5 for i in range(6)]
         pts = [((R + RIM) * math.cos(a), (R + RIM) * math.sin(a), TOP - 0.02) for a in arc] + [(R * math.cos(a), R * math.sin(a), TOP - 0.02) for a in reversed(arc)]
         C.poly(f"rimstone{k}", pts, STONE if k % 2 else (0.72, 0.71, 0.69), 0.05)
+        low = [(x * f, y * f, (solid + TOP - 0.03) / 2) for (x, y, _), f in zip(pts, [(R + RIM - 0.05) / (R + RIM)] * 6 + [1] * 6)]
+        C.poly(f"wallstone{k}", low, STONE, TOP - 0.03 - solid)     # the wall round the water, hollow inside
     S.cyl("bed", (0, 0, WATER_Z - DEPTH - 0.02), R + 0.01, 0.04, GROUT, verts=96)
     t = 0.115                                    # square tiles, seen through the water; those at the edge are cut by the circle
     count = 0
@@ -177,7 +178,17 @@ def measure(leaves, tiles):
         hit, _, _, _, ob, _ = sc.ray_cast(deps, o, (p - o).normalized())
         v = world_to_camera_view(sc, cam, p)
         out.append({"ring": r, "px": [round(v.x * S.W, 1), round((1 - v.y) * S.H, 1)], "seen": bool(hit and ob.name == name), "by": ob.name if hit else None})
-    return {"rings": len(RINGS), "leavesOnRings": [n for _, n in RINGS], "leaves": out, "tiles": tiles, "whirls": 1, "paddleWheels": 1,
+    # tiles seen through the water: a ray to the middle of every tile
+    hits, blockers = 0, {}
+    for ob in [x for x in bpy.data.objects if x.name.startswith("tile")]:
+        c = sum((v.co for v in ob.data.vertices), Vector()) / len(ob.data.vertices)
+        hit, _, _, _, got, _ = sc.ray_cast(deps, o, (c - o).normalized())
+        if hit and got.name == ob.name:
+            hits += 1
+        else:
+            key = got.name.rstrip("0123456789.") if hit else "nothing"
+            blockers[key] = blockers.get(key, 0) + 1
+    return {"tilesSeen": hits, "tilesHiddenBy": blockers, "rings": len(RINGS), "leavesOnRings": [n for _, n in RINGS], "leaves": out, "tiles": tiles, "whirls": 1, "paddleWheels": 1,
             "waterDepthToFinger": round(DEPTH / 0.05, 2), "size_px": [S.W, S.H]}
 
 
@@ -191,6 +202,7 @@ if __name__ == "__main__":
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
     hidden = [(x["ring"], x["by"]) for x in got["leaves"] if not x["seen"]]
-    print("hidden:", hidden, "tiles:", tiles)
+    print("hidden:", hidden, "tiles:", tiles, "seen:", got["tilesSeen"], got["tilesHiddenBy"])
+    assert got["tilesSeen"] >= 0.6 * tiles, "the tiles show through everywhere"
     assert not hidden, "every leaf is seen"
     print("ok:blockout", NAME)
