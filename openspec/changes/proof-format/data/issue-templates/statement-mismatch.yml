@@ -1,0 +1,70 @@
+# Draft for .github/ISSUE_TEMPLATE/statement-mismatch.yml. The pages /p/<id>/ fill these fields in through the address
+# (scripts/proof-report.mjs, FIELDS). Keep the ids the same: a test checks it. Design: openspec/changes/proof-format/design/05-bugs.md.
+name: This statement does not match
+description: The Lean statement of a theorem on https://lean.tlatoani.net does not say what the page says in words or in mathematics.
+title: "Statement does not match: "
+labels: ["statement-mismatch"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This is the most useful report we can get: Lean checks proofs, and only a person can see that a statement says the wrong thing.
+
+        **This issue is public, and so is your GitHub name.** The first three fields were filled in by the page. Only one field below is needed from you. Each further one makes the report stronger, and none is required.
+  - type: input
+    id: theorem
+    attributes:
+      label: Theorem
+      description: Filled in by the page.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page
+      description: "Filled in by the page: the claim, a step, or a definition, with its address."
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: "Filled in by the page: the commit, and the hash of the statement and its definitions. A report is about exactly this text."
+      render: text
+  - type: textarea
+    id: differs
+    attributes:
+      label: What differs?
+      description: "Say what the words or the mathematics claim, and what the Lean says instead. One or two sentences are enough. If the page has marks (a, b, c), name the mark."
+      placeholder: "The page says “a prime above n”. The Lean says n ≤ p, so p = n is allowed."
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: "Stronger: a value where the two differ (optional)"
+      description: "Numbers, a function or a set for which the Lean statement and the mathematics give different answers. One example is enough."
+      placeholder: "n = 7: the Lean accepts p = 7. “Above 7” would not."
+  - type: textarea
+    id: lean
+    attributes:
+      label: "Stronger still: a few lines of Lean that show it (optional)"
+      description: "For example an `example` that Lean accepts and that should be false, or the other way round. Say which versions of Lean and Mathlib you used, if you know."
+      render: lean
+  - type: textarea
+    id: fix
+    attributes:
+      label: "Strongest: a proposed fix (optional)"
+      description: "The statement, the words or the formula as you think they should be. If you propose a new Lean statement, say whether Lean accepts it and whether you tried the proof. We never change a statement to make a proof work, so a new statement means a new proof."
+      render: lean
+  - type: dropdown
+    id: sure
+    attributes:
+      label: How sure are you?
+      options:
+        - I am sure
+        - I think so
+        - I am not sure, please look
+  - type: input
+    id: credit
+    attributes:
+      label: May our public record name you, and how?
+      description: Leave this empty if you do not want to be named there.

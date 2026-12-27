@@ -55,3 +55,5 @@ The locked statement uses the definition from Clay’s problem, with $0$ for the
 Close theorems in Lean were there before ours, [by Matei Coiculescu](ref:paper-coiculescu-plane) and [by Jianuo Xu](ref:paper-xu-plane). They treat the whole plane, not flows that repeat.
 
 In space the same claim fails, if a proof of November 2026 is right: [some smooth flow breaks down](ref:paper-euler-breakdown).
+
+[Another theorem here](ref:paper-ns-plane-friction-to-zero) says how close a flow with little friction stays to this one.

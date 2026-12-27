@@ -10,6 +10,12 @@
 
 ---
 
+
+> **Added on 27 December 2026, after the proof.** The table below does not name Tau Ceti, which proved the limit in Lean before us for flows in all of
+> space that do not repeat: `NavierStokesHsSolution.lean` (8 December 2026, the rate) and `NavierStokesHsSolution/Existence.lean` (15 December
+> 2026, one time for all viscosities, and the limit). For flows that repeat we still found none. See
+> `lean/journal/ns-plane-friction-to-zero/README.md`.
+
 ## 1. Three-Way Comparison
 
 | Criterion | (a) Vanishing Viscosity / Inviscid Limit (`ν → 0⁺`) | (b) Ladyzhenskaya–Prodi–Serrin Criterion (`3 < p ≤ ∞`) | (c) 3D Leray–Hopf Global Weak Solutions on `𝕋³` |
@@ -74,7 +80,7 @@ The constant `C := M_lap * T * exp (K * T)` depends **only on `(v₀, T)`** — 
 
 ## 4. Lemma Table (`V1`–`V7`, Target Directory `lean/LeanBoard/Inviscid/`)
 
-Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (added in the next commit on `work/4096-next`).
+Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (compiles cleanly with `lake build LeanBoard.Drafts.InviscidLimit`; `V2`, `V6a`, `V6b` assembled without `sorry` from `V1`, `V3`, `V4`, `V5`).
 
 | ID | Lean declarations | Target file | Deps | Est. size | Parallel wave |
 |---|---|---|---|---|---|
@@ -95,3 +101,44 @@ Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (added in the next co
 3. **Avoid `Compactness.lean` proof duplication in `V3`:** Inside `NS3D/Compactness.lean`, `diagonal_limit_modes3_of_Hm` already extracts the limit from `hHm : ∀ m, ∃ M, ...`; factoring a small helper that takes `M : ℕ → ℝ` directly (or exporting `sobolevNormSq3 m (v t) ≤ M m` from `diagonal_limit_modes3_of_Hm_explicit`) keeps `V3` under 120 LOC with zero copied diagonalization proofs.
 4. **No `Real.rpow` pain in `V5`:** Using `H⁴` instead of `H³` turns `L²–H^m` interpolation into plain square-root Cauchy–Schwarz (`(∑ a_n b_n)² ≤ (∑ a_n²)(∑ b_n²)` via `Real.tsum_mul_le_sqrt_mul_sqrt` or finite-sum `Finset.sum_mul_sq_le_sq_mul_sq` + `tendsto_of_tendsto_of_tendsto_of_le_of_le`), avoiding all `rpow` measurability/positivity side conditions.
 5. **No hidden non-zero force:** Every statement uses `PeriodicSolutionOn` / `NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p` (unforced, matching our other board theorems) and says "without force" in docstrings.
+
+---
+
+## 6. Next Fluid Target After Vanishing Viscosity: Candidate (d) — Height-Independent (2.5D) Flows in Space (`ν ≥ 0`)
+
+Following the suggestion from Claude's prover (`m-20261227t045119z-b406a35f`), we also lay out **Candidate (d)**: *every smooth periodic 3D start that does not depend on height `x₂` stays smooth forever, both with friction (`ν > 0`) and without friction (`ν = 0`)*. Known mathematics (Ladyzhenskaya 1968, Ukhovskii–Yudovich 1968, Majda–Bertozzi Ch. 2.3).
+
+### Why it is a great next board theorem
+
+- **Genuine 3D global regularity for arbitrarily large data** (no smallness assumption, unlike `ns-space-slow`), covering **both** 3D Navier–Stokes (`ν > 0`) and 3D Euler (`ν = 0`) in one statement (`NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p` for `0 ≤ nu`).
+- **Directly showcases `BKM.beale_kato_majda` (`BKM/Criterion.lean`) in action** — the exact proof uses our 2D global theorems (`NS2D.ns2d_global_regularity`, `Euler2D.plane_euler_global`), uniqueness (`NSOn.unique`), a 40-line maximum principle for the horizontal vorticity `∇₂ v₂`, and `BKM.third_bounded` + `BKM.local_of_third`.
+- **Plain-English story:** *"A 3D flow that looks the same at every height never breaks down — even when water moves up and down along the vertical axis."*
+
+### Proof sketch (works identically for `ν = 0` and `ν > 0`)
+
+Let `u₀ : Space 3 → Space 3` satisfy `InitialVelocityConditionPeriodic u₀` and `∀ x (h : ℝ), u₀ (x + h • e₂) = u₀ x` (height-independent), and let `0 ≤ nu`.
+
+1. **Symmetry preserved (`D1`):** For any smooth periodic 3D solution `(v, p)` on `[0, S]` starting from `u₀` and any `h : ℝ`, the shifted flow `(x, t) ↦ (v (x + h • e₂) t, p (x + h • e₂) t)` solves the exact same equation with the same start `u₀`. By `NSOn.unique` (`0 ≤ nu`), `v (x + h • e₂) t = v x t` on `[0, S]`, so **`∂₂ v ≡ 0`**.
+2. **Horizontal slice equals the global 2D solution (`D2`):** Since `∂₂ v ≡ 0`, the horizontal velocity `U(x₀, x₁, t) = (v₀, v₁)(x₀, x₁, 0, t)` solves the 2D periodic NS/Euler equation on `[0, S]` from `U₀`. By 2D uniqueness, `U` coincides with the global 2D solution (`NS2D.ns2d_global_regularity` for `nu > 0`; `Euler2D.plane_euler_global` for `nu = 0`). Hence on any fixed horizon `[0, T]`, both `‖∇₂ U‖_{L^∞} ≤ M_U(T)` and `|ω_{2D}(U)| ≤ W_2D(T)` hold for every `S ≤ T`, with constants independent of `S`.
+3. **Maximum principle for `g := ∇₂ w` (`D3`):** The vertical velocity `w(x₀, x₁, t) = v₂(x₀, x₁, 0, t)` satisfies the linear advection-diffusion / transport equation `∂ₜ w + (U · ∇₂) w = ν Δ₂ w`. Differentiating in `x₀, x₁` gives
+   `∂ₜ g + (U · ∇₂) g - ν Δ₂ g = -(∇₂ U)ᵀ g`.
+   For any `ε > 0`, set `ϕ(x, t) := e^{-(2 M_U + ε) t} ‖g(x, t)‖²` on `𝕋² × [0, S]`. A direct calculation gives
+   `∂ₜ ϕ + (U · ∇₂) ϕ - ν Δ₂ ϕ ≤ -ε ϕ`.
+   At a maximum `(x_*, t_*)` of `ϕ` on the compact set `cube 2 × [0, S]`: if `t_* > 0`, periodicity makes `x_*` an interior spatial maximum (`∇₂ ϕ = 0`, `Δ₂ ϕ ≤ 0`) and `∂ₜ ϕ(x_*, t_*) ≥ 0`, so `0 ≤ ∂ₜ ϕ + (U · ∇₂) ϕ - ν Δ₂ ϕ ≤ -ε ϕ(x_*, t_*)`, forcing `ϕ(x_*, t_*) = 0`. Thus `ϕ ≤ max_{𝕋²} ‖∇₂ W₀‖²` everywhere, and letting `ε → 0⁺` yields
+   `‖∇₂ w(x, t)‖ ≤ e^{M_U T} · sup_y ‖∇₂ W₀(y)‖` on `[0, S]` — **zero integrals, zero characteristics, works simultaneously for `ν = 0` and `ν > 0`!**
+4. **Uniform `curl` and `third` bound (`D4`):** Because `∂₂ v ≡ 0`, `curl v = (∂₁ w, -∂₀ w, ω_{2D}(U))`, so `‖curl (v · t) x‖ ≤ W(T)` for all `t ∈ [0, S]` and `S ≤ T`. Applying `BKM.third_bounded` gives a single `B(T)` (independent of `S`) bounding `third (v · t)` on `[0, S]`.
+5. **Global continuation (`D5`):** Exactly as in `Euler2D/Global.lean` (`every_time` + `global_of_every_time2`), `BKM.local_of_third ((∫ ‖u₀‖²) + B(T))` gives one restart step `τ(T) > 0`, finitely many restarts via `NS3D.glue_restart` cover `[0, T]` for every `T > 0`, and stitching `[0, n + 1]` by `NSOn.unique` + `NSOn.normalize` yields a global smooth periodic 3D solution on `[0, ∞)`!
+
+### Lemma Table for Candidate (d) (`D1`–`D6`, Target Directory `lean/LeanBoard/HeightIndep/`)
+
+| ID | Lean declarations | Target file | Deps | Est. size | Parallel wave |
+|---|---|---|---|---|---|
+| **D1** | `height_indep_preserved`, `D2_eq_zero_of_height_indep` (translation invariance along `e₂` via `NSOn.unique`) | `HeightIndep/Symmetry.lean` | `NS3D/TimeSet.lean`, `BKM/Calculus.lean` | ~60 LOC | **Wave 1** |
+| **D2** | `horizontal_slice_eq_global2d`, `exists_horizontal_grad_bound` (2D projection + global `M_U(T), W_2D(T)`) | `HeightIndep/Horizontal.lean` | D1, `NS2D/Global.lean`, `Euler2D/Global.lean` | ~120 LOC | Wave 2 |
+| **D3** | `parabolic_max_principle_torus2`, `vertical_grad_bound` (`‖∇₂ w‖ ≤ e^{M_U t} ‖∇₂ W₀‖_∞` for all `nu ≥ 0`) | `HeightIndep/MaxPrinciple.lean` | `NS3D/TimeSet.lean` | ~130 LOC | **Wave 1** |
+| **D4** | `height_indep_curl_bound`, `height_indep_third_bound` (`curl v = (∂₁ w, -∂₀ w, ω_{2D})` + `BKM.third_bounded`) | `HeightIndep/SpinBound.lean` | D1, D2, D3, `BKM/Bounded.lean` | ~70 LOC | Wave 3 |
+| **D5** | `ns3d_height_independent_every_time`, `ns3d_height_independent_global` (restart + stitch to `[0, ∞)`, `nu ≥ 0`) | `HeightIndep/Global.lean` | D4, `BKM/Local.lean`, `NS3D/TimeSet.lean` | ~110 LOC | Wave 4 |
+| **D6** | `moving_3d_height_indep_test` (3D crossing shear + non-zero vertical flow `w = sin(2π x₀)`, non-steady) | `HeightIndep/Test.lean` | D5, `Euler2D/Test.lean` | ~70 LOC | Wave 4 |
+
+**Estimated total:** ~560 LOC, **low risk**, 2 Wave-1 modules (`D1`, `D3`) completely independent and ready to start immediately.
+
