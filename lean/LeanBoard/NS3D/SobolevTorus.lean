@@ -123,7 +123,7 @@ private lemma ennreal_add_sq_le (a b : ℝ≥0∞) : (a + b) ^ 2 ≤ 2 * (a ^ 2 
     _ ≤ a ^ 2 + b ^ 2 + (a ^ 2 + b ^ 2) := by gcongr; exact ennreal_two_mul_le a b
     _ = _ := by ring
 
-private lemma ennreal_tsum_mul_sq_le {ι : Type*} (f h : ι → ℝ≥0∞) :
+lemma ennreal_tsum_mul_sq_le {ι : Type*} (f h : ι → ℝ≥0∞) :
     (∑' i, f i * h i) ^ 2 ≤ (∑' i, f i) * ∑' i, f i * h i ^ 2 := by
   have h1 : 2 * (∑' i, f i * h i) ^ 2 ≤ 2 * ((∑' i, f i) * ∑' i, f i * h i ^ 2) := by
     calc 2 * (∑' i, f i * h i) ^ 2 = ∑' i, ∑' j, f i * f j * (2 * (h i * h j)) := by
@@ -142,7 +142,7 @@ private lemma ennreal_tsum_mul_sq_le {ι : Type*} (f h : ι → ℝ≥0∞) :
           ring
   exact (ENNReal.mul_le_mul_iff_right (by norm_num) (by norm_num)).1 h1
 
-private lemma ennreal_young {G : Type*} [AddCommGroup G] (f g : G → ℝ≥0∞) :
+lemma ennreal_young {G : Type*} [AddCommGroup G] (f g : G → ℝ≥0∞) :
     ∑' k, (∑' m, f m * g (k - m)) ^ 2 ≤ (∑' m, f m) ^ 2 * ∑' k, g k ^ 2 := by
   calc ∑' k, (∑' m, f m * g (k - m)) ^ 2
       ≤ ∑' k, (∑' m, f m) * ∑' m, f m * g (k - m) ^ 2 :=
@@ -305,9 +305,9 @@ private lemma enorm_int_le_eJ3 (n : Freq3) (j : Fin 3) : ‖((n j : ℤ) : ℂ)�
   · change (n 1 : ℝ) ^ 2 ≤ _; nlinarith [sq_nonneg (n 0 : ℝ), sq_nonneg (n 2 : ℝ)]
   · change (n 2 : ℝ) ^ 2 ≤ _; nlinarith [sq_nonneg (n 0 : ℝ), sq_nonneg (n 1 : ℝ)]
 
-private noncomputable def eP3 : ℝ≥0∞ := ‖(2 * Real.pi * Complex.I : ℂ)‖ₑ * 3
+noncomputable def eP3 : ℝ≥0∞ := ‖(2 * Real.pi * Complex.I : ℂ)‖ₑ * 3
 
-private lemma enorm_advectMode3_le (u w : Mode3) (k : Freq3) (j : Fin 3) :
+lemma enorm_advectMode3_le (u w : Mode3) (k : Freq3) (j : Fin 3) :
     ‖advectMode3 u w k j‖ₑ ≤ eP3 * ∑' m, eA3 u m * (eJ3 (k - m) * eA3 w (k - m)) := by
   unfold advectMode3 eP3
   rw [eNorm_mul, mul_assoc ‖(2 * Real.pi * Complex.I : ℂ)‖ₑ]
@@ -328,14 +328,14 @@ private lemma enorm_advectMode3_le (u w : Mode3) (k : Freq3) (j : Fin 3) :
   refine (mul_le_mul' h1 (enorm_apply_le_eA3 w (k - m) j)).trans_eq ?_
   ring
 
-private lemma eA3_sq_eq (u : Mode3) (k : Freq3) :
+lemma eA3_sq_eq (u : Mode3) (k : Freq3) :
     eA3 u k ^ 2 = ‖u k 0‖ₑ ^ 2 + ‖u k 1‖ₑ ^ 2 + ‖u k 2‖ₑ ^ 2 := by
   rw [eA3_sq, vecNormSq3, ENNReal.ofReal_add (by positivity) (by positivity),
     ENNReal.ofReal_add (by positivity) (by positivity),
     ENNReal.ofReal_pow (norm_nonneg _), ENNReal.ofReal_pow (norm_nonneg _),
     ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm, ofReal_norm, ofReal_norm]
 
-private lemma weighted_conv_le3 (r : ℕ) (a b : Freq3 → ℝ≥0∞) :
+lemma weighted_conv_le3 (r : ℕ) (a b : Freq3 → ℝ≥0∞) :
     ∑' k, (eJ3 k ^ r * ∑' m, a m * b (k - m)) ^ 2 ≤ (4 ^ r) ^ 2 * 2 *
       ((∑' k, b k) ^ 2 * ∑' k, (eJ3 k ^ r * a k) ^ 2 + (∑' k, a k) ^ 2 * ∑' k, (eJ3 k ^ r * b k) ^ 2) := by
   have hk : ∀ k, (eJ3 k ^ r * ∑' m, a m * b (k - m)) ^ 2 ≤ (4 ^ r) ^ 2 * 2 *

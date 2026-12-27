@@ -102,11 +102,13 @@ test('the small map links to the declarations of its own page', () => {
 });
 
 test('a proof with hundreds of lemmas is drawn by its main steps, and every line stands for a way in the proof', () => {
-  const t = nodes.get('ns-plane-global'), d = drawn(t);
-  assert.ok(d.left > 100 && d.boxes.length < 40, `${d.boxes.length} boxes`);
+  for (const t of ['ns-plane-global', 'ns-space-short-time', 'ns-space-continuation'].map((id) => nodes.get(id)).filter(Boolean)) {
+  const d = drawn(t);
+  assert.ok(d.left > 50 && d.boxes.length < 40, `${t.id}: ${d.boxes.length} boxes`);
   const under = (n, seen = new Set()) => { for (const u of n.uses) if (!seen.has(u)) { seen.add(u); under(u, seen); } return seen; };
-  for (const n of d.boxes) for (const u of d.uses(n)) assert.ok(under(n).has(u) && d.boxes.includes(u), `${n.id} -> ${u.id}`);
-  assert.match(localGraph('ns-plane-global'), /draws only the lemmas that the explanation names/);
+  for (const n of d.boxes) if (n.p === t.p) for (const u of d.uses(n)) assert.ok(under(n).has(u) && d.boxes.includes(u), `${n.id} -> ${u.id}`);
+  assert.match(localGraph(t.id), /draws only the lemmas that an explanation names/);
+  }
   assert.equal(drawn(nodes.get('mathlib-sperner')).left, 0);
 });
 

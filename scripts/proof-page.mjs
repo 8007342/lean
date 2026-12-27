@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import temml from 'temml';
-import { ROOT, read, esc, proofFiles } from './site-lib.mjs';
+import { ROOT, read, esc, borrowed, get, proofFiles } from './site-lib.mjs';
 import { scene } from './characters.mjs';
 
 export const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
@@ -47,14 +47,18 @@ export function declarations(src) {
     while (end < L.length && (L[end] === '' || /^[\s|]/.test(L[end]))) end++;
     while (L[end - 1] === '') end--;
     const kind = m[1];
-    const name = kind === 'notation' ? `notation-${m[2].match(/=>\s*(\S+)/)[1]}` : m[2].match(/^[^\s({[:]+/)[0].replace(/^\w+\.variants\./, '');
-    const d = { kind, name, start, at: i, end };
+    // An instance needs no name in Lean. Here it is called instance-1, instance-2, … in the order of the file.
+    const nameless = kind === 'instance' && /^\s*:/.test(m[2]);
+    const name = nameless ? `instance-${out.filter((d) => d.nameless).length + 1}` : kind === 'notation' ? `notation-${m[2].match(/=>\s*(\S+)/)[1]}` : m[2].match(/^[^\s({[:]+/)[0].replace(/^\w+\.variants\./, '');
+    const d = { kind, name, start, at: i, end, ...(nameless && { nameless }) };
     if (kind === 'theorem' || kind === 'lemma') {
       let s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
       // A proof on the line of its statement cannot be folded: all of it is shown with the statement.
       if (s < 0 && / := \S/.test(L[end - 1])) s = end - i - 1;
       // A proof by pattern matching starts at its first `| case =>` line.
       if (s < 0) { const c = L.slice(i, end).findIndex((l) => /^\s*\|.*=>/.test(l)); if (c > 0) s = c - 1; }
+      // Else the proof starts at the first `:=` outside brackets, in the middle of a line: `:= fun x => by`. That line stays with the statement.
+      if (s < 0) { let depth = 0; s = L.slice(i, end).findIndex((l) => [...l.matchAll(/[([{⟨]|[)\]}⟩]|:=/g)].some(([c]) => { if (c === ':=') return depth === 0; depth += /[([{⟨]/.test(c) ? 1 : -1; return false; })); }
       if (s < 0) throw new Error(`${name}: cannot see where its proof starts`);
       d.split = i + s + 1;
     }
@@ -83,7 +87,7 @@ export function distinct(files) {
 }
 // A very long proof would make a page that a telephone cannot load. Then the declarations that no step shows stand there
 // with their statements only, and so do those of the steps whose proofs are LONG. Each such proof is a link to its file. The length is in characters of Lean.
-export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 150000;
+export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 60000;
 
 // Every Lean file of a problem, in the order of the page.
 function leanFiles(module) {
@@ -342,7 +346,19 @@ ${this.prose(this.intro)}
 <div class="target" id="${f.role === 'stmt' ? 'file-statement-' : f.role === 'defs' ? 'file-defs-' : 'lean-'}${f.id}"><p class="small"><a href="/blob/${f.sha}.txt">The whole file as plain text</a></p>
 ${parts.join('\n')}</div></details>`;
     };
-    return `<p>Everything the steps do not show is here, file by file${this.long ? '. This proof is very long, so most of its lemmas stand on this page without their proofs. Each file has them in full.' : ', in the order Lean reads it.'}</p>\n${this.files.map(one).join('\n')}`;
+    return `<p>Everything the steps do not show is here, file by file${this.long ? '. This proof is very long, so most of its lemmas stand on this page without their proofs. Each file has them in full.' : ', in the order Lean reads it.'}</p>\n${this.files.map(one).join('\n')}${this.others()}`;
+  }
+
+  // The files that this proof takes from the proofs of other theorems stand on their pages, not here.
+  others() {
+    const modules = JSON.parse(read('lean/problems.json')).problems;
+    const list = this.module ? Object.entries(borrowed(this.module)) : [];
+    if (!list.length) return '';
+    return `\n<p id="other-files">This proof also rests on lemmas that stand on other pages:</p>\n<ul>${list.map(([m, files]) => {
+      const p = get().problems.find((x) => x.id === modules.find((y) => y.module === m)?.id);
+      if (!p) throw new Error(`${this.p.id}: ${files[0]} belongs to no problem of lean/problems.json`);
+      return `<li>${plural(files.length, 'file')} of <a href="/p/${p.id}/#lean">${esc(p.title)}</a>: ${files.map((f) => `<code>${esc(f.replace('lean/LeanBoard/', ''))}</code>`).join(', ')}</li>`;
+    }).join('\n')}</ul>`;
   }
 
   // Call last: it writes a preview for everything the page has asked for, and for what those ask for in turn.

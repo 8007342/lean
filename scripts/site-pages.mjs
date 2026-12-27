@@ -2,7 +2,7 @@
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
 import { centileanTop, centileanAround } from './site-measures.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, REPO, ELSEWHERE } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
@@ -85,20 +85,24 @@ ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">
 
 // ---------------------------------------------------------------------------------------------
 export function millennium(m, t, prog) {
+  // Known theorems of ours about the same subject, each with what it does not say. Only those that Lean's full check accepted.
+  const ours = (m.ours ?? []).map(([id, says, not]) => [get().problems.find((p) => p.id === id), says, not]).filter(([p]) => p && status(p).id === 'checked');
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif(t)}</div><div>
 <p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
 <h1>${esc(m.title)}</h1></div></div>
-<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${DATE}. This field moves fast. The page has no check marks, because nothing here was checked by us.</p>
+<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${day(m.asOf ?? prog.asOf)}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
 <h2 id="question">The question</h2><p class="lead">${esc(m.question)}</p>
 <h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
 <h2 id="accepted">What is accepted</h2><p>${esc(m.accepted)}</p>
 <p class="small">${esc(prog.clayRules)}</p>
-<h2 id="lean">The statement in Lean</h2><p>${esc(m.lean)}</p>
+${ours.length ? `<h2 id="ours">Known theorems about the same equations, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.</p>
+<ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>. ${esc(says)} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
+` : ''}<h2 id="lean">The statement in Lean</h2><p>${esc(m.lean)}</p>
 <h2 id="plan">What we plan to contribute</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
 <h2 id="sources">Sources</h2>
-<p class="small">All read on ${DATE}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
+<p class="small">All read on ${day(m.asOf ?? prog.asOf)}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
 <ul>${m.sources.map(([title, url]) => `<li><a href="${esc(url)}">${esc(title)}</a></li>`).join('')}</ul>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${DATE}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
