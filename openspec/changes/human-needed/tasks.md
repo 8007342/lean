@@ -62,3 +62,5 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 - [x] 6.10 The corrections of `research/lean/words-audit.md` (Antigravity; the three discrepancies checked against the Lean by Claude): `ns-clay-definitions`
   (no force and pressure 0 in (2), dimension 3 in (3), t ≥ 0 in the definition), `erdos-889-v0-gt-1` (n + k = 0 has no prime factors in Lean),
   `polya-vinogradov` (M, N natural numbers in the formula), and the small notes on `fermat-right-triangle`, `smooth-extension`, `ns-square-blowup`
+- [x] 6.11 The menu names only the theorems of the page's own group; the others are links to `/problems/`, which a script opens in place. Search finds all.
+  Test: a page does not grow with the theorems of other groups

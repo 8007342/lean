@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T12:38:52Z",
+  "checkedAt": "2026-12-27T13:33:11Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -45,6 +45,7 @@
     "LeanBoard/Defs/PNP.lean": "324f632177bbccee51c3916475d15d39393c2b59126b14fd793270ab1410324f",
     "LeanBoard/Defs/PeriodicSolutionOn.lean": "ebdfe6cebc0852dda6fc3b9a7f7ee6cfa33c6a9bd014e4db776e99095caac50a",
     "LeanBoard/Defs/Reductions.lean": "35125d7120c18cbd1f6b2b62a55335dcc522e30da87255c0c9ed5ecba73a19ca",
+    "LeanBoard/Defs/RegularPolygon.lean": "48e5e3c69c99ec3853bacea782f545d05a6583de343c2471ee46839a66fb5364",
     "LeanBoard/Defs/Vorticity.lean": "4f96771711bf41d92e8a682976336e2cb32082f523605f94bc6fe0e02ea2977e",
     "LeanBoard/Drafts/BKM.lean": "e5f2f760919b00be50119604935c6d8f9014f1e894eb64c8768653a04c4bf25f",
     "LeanBoard/Drafts/Euler2D.lean": "9c5926a852ebc5bdedab729e94c7643dcfabd42853006a663cf6745ce782b9b5",
@@ -169,11 +170,16 @@
     "LeanBoard/PNP/FirstWord.lean": "9642af995367617ab550a68a03c7d36fcf6a40d3ed2e710d99efdfe00553f4aa",
     "LeanBoard/PNP/Hardness.lean": "56ef7ebab8a1c74715ba063771a9a8fa051ca8790fe08250e60d9e8f11898af0",
     "LeanBoard/PNP/Inclusion.lean": "33eddd6f43dae80bed7a8041d6fd4d29a66b9a92c1ce57cc0eb7fd044a821558",
+    "LeanBoard/PNP/Intersection.lean": "b522bc1cac112cb6d1488b9ec4aa3b2e4f61f62121ec952715f7b690d2444250",
     "LeanBoard/PNP/ReductionExample.lean": "4e8ba6945a09f995be73fe44a18ed46e3aac15f5a48d08e2b180d58bb1e2fd8c",
     "LeanBoard/PNP/Reductions.lean": "1371f5773912b41244ee5bdad1fdfaa9feec1622076527fb6ec632274bc9b8d1",
+    "LeanBoard/PNP/Scan.lean": "54fccd6827c75a91e9b546dbf05c42e87eba05da520809bc91da0749940bc857",
     "LeanBoard/PNP/TableMachine.lean": "7b31e4a8a0ceecba2c35dc028a6a5c21cc652969ed26632cc7f8735f2d7554d4",
     "LeanBoard/PNP/Test.lean": "766eaf891264fd7015f0c166a51618f757edf74f3df6a698ffab21ab9936b6c0",
     "LeanBoard/PNP/Trim.lean": "9bcdd5dc5988c5f25608069c93f60dddd04a9f889c132b48bf4b16de1979122f",
+    "LeanBoard/PNP/Union.lean": "fc160c31aeed024bb44fb86b5fad5be781db0c7d5f81603237ddba16d87f9c36",
+    "LeanBoard/PNP/UnionAttack.lean": "15f50ac4bf6e032d4941143efccda9fd23faeae34c9e4020766d965a34ecc131",
+    "LeanBoard/PNP/UnionTest.lean": "2a271b54ac515e80b3a8ad1f1cf28a113fa8e2b3fd30c1f323d57df1fcc800e8",
     "LeanBoard/PNP/Wrapper.lean": "0547523e56b02a240d60901c8c59a1e2dd71e9314bdb75490478cf0e9a1e90ea",
     "LeanBoard/PlaneSpin/Attack.lean": "ee7e3ced9017b1c6c56c1c7cd8bca41c0eef1910f20c4d532c9a58e333d96d64",
     "LeanBoard/PlaneSpin/EnstrophyAttack.lean": "2ee2d691e4281bdbed149e81e3997f150b3cb0d77376b90cee7e8612634fab80",
@@ -244,6 +250,7 @@
     "LeanBoard/Proofs/HelicityConserved.lean": "2c88ccefd45fd5d6149c795f9067e1f87a2d1891f5f4acfaed2d8f0df07218ad",
     "LeanBoard/Proofs/HiddenOrchardSquares.lean": "0579eb21b34dcf6ea95a33b33433cc6432c286e89b647b4dd4570609758e4a2c",
     "LeanBoard/Proofs/Ladyzhenskaya.lean": "f8141a0254cae3115d3a29ad5018f7ca33f5f00128cf01d77e03a227a09f46b7",
+    "LeanBoard/Proofs/LatticePolygons.lean": "644b793e6823fb0ba0f9404c9405b3bf94601b6eedcddd87c832f03a8e4c5cad",
     "LeanBoard/Proofs/LiouvilleSpace.lean": "fc60738977b9d530611527ef275ba1780017d29dd162403e6dfa357e8204b13f",
     "LeanBoard/Proofs/LiouvilleSpace/Basic.lean": "3750ffae79a1072dce1df477285656d2f99b404d6c0c0b2cb0cf828b57b9df08",
     "LeanBoard/Proofs/LiouvilleSpace/Caccioppoli.lean": "ed93aa655e3449bf77b98ad3d30e78051f5e7662b22483fa6edfba4ec42d5e83",
@@ -260,6 +267,7 @@
     "LeanBoard/Proofs/MertensSecond/Tail.lean": "3ba77493c55209621d96e0c5e79381073351653be2b16e2ebae8511883ef7b23",
     "LeanBoard/Proofs/MertensThird.lean": "f219ac1d652bbda0fc82525316cd121ba522a9e1d6a1745c7e22384acd0aaccf",
     "LeanBoard/Proofs/MirrorWalls.lean": "d157a87d8ecb6e6aceab6394d44974a5543794618c239b8b68ec06cfaa393c45",
+    "LeanBoard/Proofs/NPUnion.lean": "681404e87eda59d44103ffd82449151732b13310af74ecd70e48d751ac44e8e1",
     "LeanBoard/Proofs/NS2D.lean": "85f5f51a8f254ce836e7529444923f6f0d2fb429af0fa6f471874d7dcd2c3dcb",
     "LeanBoard/Proofs/NS3DContinuation.lean": "c137485fe90b4dfef557b592fae2bfbfe92947976cfbce4653bcdcd142d0f358",
     "LeanBoard/Proofs/NS3DSameHeight.lean": "82a37ada8547bb8fce165d5de694ad75434fe7d9459d421141283f8e05db1386",
@@ -308,6 +316,11 @@
     "LeanBoard/Proofs/ZetaZeros/Count.lean": "05a444ec5ae41ecb9fbb1f1f7bd49e904f526a2bbd63856ff7e726276acc638e",
     "LeanBoard/Proofs/ZetaZeros/Growth.lean": "2b84f11e5b9b5273f6c7f6926744fd45c1a4d16e8800b424769e70a58dd9977c",
     "LeanBoard/Proofs/ZetaZeros/Term.lean": "10b94820075968ca0870f157f653e6d1c102da072701688ead5c4e29742016a9",
+    "LeanBoard/Scherrer/Attack.lean": "04621e22e7a75fd73c3c9260a10c7f6906774fde45ecd7b60f5c07430d4abebe",
+    "LeanBoard/Scherrer/Niven.lean": "f42b40d6efbff83e6948884487b721eaea825b278a88a9177e0cabe46bcf9b73",
+    "LeanBoard/Scherrer/Polygon.lean": "67825e2cbacc457adb80e5767889087b12c45971b1f392cfc8c46b08ac21782e",
+    "LeanBoard/Scherrer/Regular.lean": "0c6a7fa75c52c5c020070a6fb43701d3fb64fe659a0da5ab6361b55b2f74e0c4",
+    "LeanBoard/Scherrer/Test.lean": "4075e1c189b1baa622de5699d0a979335f74e977e973761e36a1b6a36a9c3cd8",
     "LeanBoard/Sperner/Facet.lean": "a814f8ee87cdc725de6241b7b99cc609775df8ea80a22e498a383dcc238f85df",
     "LeanBoard/Sperner/Incidence.lean": "69f425b65eb16a43bc199f099bdbd2c1c03bb6f5364a73493af5d28d3e5d8296",
     "LeanBoard/Sperner/Parity.lean": "d74583df33c6b694f927517224bed5ccfeb3b1528ee5e8815b48e8099eba1b27",
@@ -339,12 +352,14 @@
     "LeanBoard/Statements/HelicityConserved.lean": "3543297be4e47714a47a9cd82fbddc18f5c337dac27501683892fc716ec13b93",
     "LeanBoard/Statements/HiddenOrchardSquares.lean": "dabe3a81cb790351b515eff2632ec83a0d1afbad5162a462fcd7810098670037",
     "LeanBoard/Statements/Ladyzhenskaya.lean": "54b11901ddfcce2385b4d45b3d5332ad830657de0b48a970231b40ee8652678b",
+    "LeanBoard/Statements/LatticePolygons.lean": "1b5cf6dff2a5ebf68c08d65f54566463972c41a8fcdcdfc2c335eaa294e91319",
     "LeanBoard/Statements/LiouvilleSpace.lean": "81f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf",
     "LeanBoard/Statements/LoomisWhitney.lean": "2299359c27c3bb75bf921c35d65eb7134fd5cc4d29db7f35f5152e8cbeba3ce1",
     "LeanBoard/Statements/MertensFirst.lean": "cf41764cd9630aa0c17ecd8ec1eb8c06b86943902813bc04345138108345f273",
     "LeanBoard/Statements/MertensSecond.lean": "531614c481c7dbd31651875420e0c92c6efb45613a014791006c95fc7d33e827",
     "LeanBoard/Statements/MertensThird.lean": "a08898b7494abdb6e0926b93767328f6862c47d9418961884f821d9b67806c9d",
     "LeanBoard/Statements/MirrorWalls.lean": "18c613e0bcd5332c8dd0cec2cae7e10213cbb7b389393812622f06b5a04d5c5b",
+    "LeanBoard/Statements/NPUnion.lean": "100ab0eaab4a2275f68f95760d261c4367885f63210fb470d6d1158ca32cdbac",
     "LeanBoard/Statements/NS2D.lean": "5ed08bc59d03ded3ae2e7398f96b4618890506bd9c058e482ba8bbb11012779b",
     "LeanBoard/Statements/NS3DContinuation.lean": "9c046dcea80890b4c4de0399fc43d5c49ec88b4d4bfde161843427a44022780a",
     "LeanBoard/Statements/NS3DSameHeight.lean": "5f4ce1e5c9d99e35ade2f6a060d4442eeaddf17ea6814be26be3e261db5c411e",
@@ -374,7 +389,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "864fbc206f93057b204ca6245fde9daa6c9bc17bb58af7a242fa32a4ad23c9fe"
+    "statements.lock": "3f3130ea1a31236129818919e10363d3383b3a9cf76bee9dd231a4f629b79bd3"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -643,6 +658,13 @@
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
     },
+    "np-union": {
+      "decl": "ComplexityClasses.np_union_inter",
+      "module": "NPUnion",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
     "mertens-first": {
       "decl": "Mertens.mertens_first",
       "module": "MertensFirst",
@@ -660,6 +682,13 @@
     "hidden-orchard-squares": {
       "decl": "Orchard.hidden_orchard_squares",
       "module": "HiddenOrchardSquares",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "lattice-polygons": {
+      "decl": "LatticePolygons.lattice_polygons",
+      "module": "LatticePolygons",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""

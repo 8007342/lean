@@ -313,7 +313,7 @@ async function main() {
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
     for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
-    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph|problems)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));

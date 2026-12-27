@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the last corner to the first: Only squares live on graph paper · Human Needed</title><meta name="description" content="Question 4 of 9. Is the side from the last corner back to the first counted, like all others?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#8a3324;--ad:#f2b09c"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">53 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 53 known theorems</p><ol><li><span>Statement in Lean</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 53</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:53"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">7 of 7 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/lattice-polygons/">1 The claim</a></li><li><a href="/human-needed/lattice-polygons/compare/">2 Compare</a></li><li><a href="/human-needed/lattice-polygons/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Only squares live on graph paper. <strong>Question 4 of 9</strong>, a definition</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">From the last corner to the first</h1>
+<div class="far" aria-hidden="true"><i style="width:44%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>The corner after <math><msub><mi>v</mi><mi>k</mi></msub></math> is <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;<span class="keep"><math><msub><mi>v</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></math>.</span><span class="vh"> (end of a) </span></mark> After the last corner, <span class="keep"><math><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></math>,</span> comes the first one, <span class="keep"><math><msub><mi>v</mi><mn>0</mn></msub></math>.</span></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>IsRegularPolygon</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsRegularPolygon in Lean"><code><span class="h2">def</span><span class="h4"> IsRegularPolygon</span> {n : ℕ} [NeZero n] (v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)) : <span class="h2">Prop</span> :=
+<span class="h1">  3</span> ≤ n ∧ (∀ j k, v j = v k → j = k) ∧ (∃ c, ∃ r : ℝ, ∀ k, dist (v k) c = r) ∧ ∃ s : ℝ, ∀ k, dist (v k) <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(v (k + </mark><span class="h1"><mark class="m-a">1</mark></span><mark class="m-a">))<span class="vh"> (end of a) </span></mark> = s</code></pre></div>
+<p><strong>How to read the marked part.</strong> The numbers <math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> of <code>Fin n</code> are like the hours of a clock. After the last one the count begins again. So the definition also asks for the side that closes the polygon.</p>
+<figure class="pic"><svg viewBox="0 0 320 180" role="img" aria-label="Five corners v 0 to v 4 and the five sides between them. The side from the last corner v 4 back to the first corner v 0 is drawn thick."><path class="line" d="M100.0 36.0 L41.0 78.8 L63.6 148.2 L136.4 148.2 L159.0 78.8"/><path class="line strong" d="M159.0 78.8 L100.0 36.0"/><g class="dot"><circle cx="100.0" cy="36.0" r="4"/></g><g class="dot"><circle cx="41.0" cy="78.8" r="4"/></g><g class="dot"><circle cx="63.6" cy="148.2" r="4"/></g><g class="dot"><circle cx="136.4" cy="148.2" r="4"/></g><g class="dot"><circle cx="159.0" cy="78.8" r="4"/></g><text x="100.0" y="27.0" text-anchor="middle" class="num">v 0</text><text x="24.9" y="79.5" text-anchor="middle" class="num">v 1</text><text x="53.6" y="164.5" text-anchor="middle" class="num">v 2</text><text x="146.4" y="164.5" text-anchor="middle" class="num">v 3</text><text x="175.1" y="79.5" text-anchor="middle" class="num">v 4</text><text x="198" y="44" text-anchor="start">k = 0:</text><text x="246" y="44" text-anchor="start">v 0 to v 1</text><text x="198" y="68" text-anchor="start">k = 1:</text><text x="246" y="68" text-anchor="start">v 1 to v 2</text><text x="198" y="92" text-anchor="start">k = 2:</text><text x="246" y="92" text-anchor="start">v 2 to v 3</text><text x="198" y="116" text-anchor="start">k = 3:</text><text x="246" y="116" text-anchor="start">v 3 to v 4</text><text x="198" y="140" text-anchor="start">k = 4:</text><text x="246" y="140" text-anchor="start" class="num">v 4 to v 0</text></svg>
+<figcaption>An example with five corners. After the last corner v 4 comes v 0 again. So the thick side, which closes the figure, counts too.</figcaption></figure>
+<figure class="pic"><svg viewBox="0 0 320 184" role="img" aria-label="A star with five points. Its corners v 0 to v 4 follow each other along the five long lines."><circle class="off" cx="160" cy="98" r="66.0"/><path class="line strong" d="M160.0 32.0 L121.2 151.4 L222.8 77.6 L97.2 77.6 L198.8 151.4 Z"/><g class="dot"><circle cx="160.0" cy="32.0" r="4"/></g><g class="dot"><circle cx="121.2" cy="151.4" r="4"/></g><g class="dot"><circle cx="222.8" cy="77.6" r="4"/></g><g class="dot"><circle cx="97.2" cy="77.6" r="4"/></g><g class="dot"><circle cx="198.8" cy="151.4" r="4"/></g><text x="160.0" y="23.0" text-anchor="middle" class="num">v 0</text><text x="111.2" y="167.7" text-anchor="middle" class="num">v 1</text><text x="238.9" y="78.3" text-anchor="middle" class="num">v 2</text><text x="81.1" y="78.3" text-anchor="middle" class="num">v 3</text><text x="208.8" y="167.7" text-anchor="middle" class="num">v 4</text></svg>
+<figcaption>A star that passes. Follow its long lines from v 0 to v 1 and so on. The five corners are different, on one circle, and all steps are equally long.</figcaption></figure>
+
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> be the corners of a regular polygon in the plane, with <span class="keep"><math><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow></math>.</span> Suppose that both coordinates of every corner are fractions. Then <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>:</span> the polygon is a square.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>dist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> a real number.</dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>k + 1</code></p><p>In <code>Fin n</code> the sum <code>k + 1</code> goes round.</p><p>For <math><mrow><mi>n</mi><mo>=</mo><mn>5</mn></mrow></math> and <math><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math> it is 0, and not 5.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>v (k + 1)</code></p><p>Regular stars pass too.</p><p>The corner that comes next need not be the nearest one. So the theorem also speaks of stars.</p></div>
+<section class="ask"><h2>Is the side from the last corner back to the first counted, like all others?</h2>
+<div id="card" data-js hidden data-key="9d3ef7abc4ebb16b" data-n="4" data-next="/human-needed/lattice-polygons/answer/5/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/lattice-polygons/answer/5/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/lattice-polygons/answer/3/">Back</a> <a href="/human-needed/lattice-polygons/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/lattice-polygons/">the proof, explained</a>.</p></footer>
+</body></html>
