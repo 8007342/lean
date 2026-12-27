@@ -35,11 +35,14 @@ import { soldiers } from './pictures/soldiers.mjs';
 import { kings } from './pictures/kings.mjs';
 import { knight } from './pictures/knight.mjs';
 import { ltiles } from './pictures/ltiles.mjs';
+import { solitaire } from './pictures/solitaire.mjs';
+import { lamps } from './pictures/lamps.mjs';
+import { bricks } from './pictures/bricks.mjs';
 import { nim } from './pictures/nim.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles, ...solitaire, ...lamps, ...bricks };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

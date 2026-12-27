@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many positions: Lights Out · Human Needed</title><meta name="description" content="Question 13 of 15. Is it claimed that exactly so many positions can be switched off?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#7a5c00;--ad:#f0d264"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">64 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 64 known theorems</p><ol><li><span>Statement in Lean</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 64</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:64"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">13 of 13 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/lights-out/">1 The claim</a></li><li><a href="/human-needed/lights-out/compare/">2 Compare</a></li><li><a href="/human-needed/lights-out/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Lights Out. <strong>Question 13 of 15</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">How many positions</h1>
+<div class="far" aria-hidden="true"><i style="width:87%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>On the board with 4 rows <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;exactly 4,096 positions can be switched off.<span class="vh"> (end of a) </span></mark> On the board with 5 rows <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;it is exactly 8,388,608.<span class="vh"> (end of b) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean, the lines around the marks"><code><span class="h2">theorem</span><span class="h4"> lights_out</span> :
+<span class="gap">… 3 lines left out …</span>
+    (∀ b, CanSwitchOff (board <span class="h1">5</span>) b ↔ ∀ Q ∈ patterns5, EvenIn b Q) ∧
+    <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>Nat.card {b // CanSwitchOff (board </mark><span class="h1"><mark class="m-a">4</mark></span><mark class="m-a">) b} = </mark><span class="h1"><mark class="m-a">4096<span class="vh"> (end of a) </span></mark></span> ∧
+    <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>Nat.card {b // CanSwitchOff (board </mark><span class="h1"><mark class="m-b">5</mark></span><mark class="m-b">) b} = </mark><span class="h1"><mark class="m-b">8388608<span class="vh"> (end of b) </span></mark></span></code></pre>
+<details class="full"><summary>Show all 7 lines</summary><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> lights_out</span> :
+    (∀ (V : <span class="h2">Type</span>) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], CanSwitchOff G <span class="h2">fun</span> _ => <span class="h1">true</span>) ∧
+    (∀ b, CanSwitchOff (board <span class="h1">3</span>) b) ∧
+    (∀ b, CanSwitchOff (board <span class="h1">4</span>) b ↔ ∀ Q ∈ patterns4, EvenIn b Q) ∧
+    (∀ b, CanSwitchOff (board <span class="h1">5</span>) b ↔ ∀ Q ∈ patterns5, EvenIn b Q) ∧
+    <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>Nat.card {b // CanSwitchOff (board </mark><span class="h1"><mark class="m-a">4</mark></span><mark class="m-a">) b} = </mark><span class="h1"><mark class="m-a">4096<span class="vh"> (end of a) </span></mark></span> ∧
+    <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>Nat.card {b // CanSwitchOff (board </mark><span class="h1"><mark class="m-b">5</mark></span><mark class="m-b">) b} = </mark><span class="h1"><mark class="m-b">8388608<span class="vh"> (end of b) </span></mark></span></code></pre></details></div>
+<p><strong>How to read the marked part.</strong> <code>Nat.card</code> counts. The curly brackets hold all positions <math><mi>b</mi></math> that can be switched off.</p>
+<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>CanSwitchOff</code></p><p>There is a list of presses after which no lamp is lit.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CanSwitchOff in Lean"><code><span class="h2">def</span><span class="h4"> CanSwitchOff</span> (G : SimpleGraph V) [DecidableRel G.Adj] (b : V → Bool) : <span class="h2">Prop</span> :=
+  ∃ l : List V, play G b l = <span class="h2">fun</span> _ => <span class="h1">false</span></code></pre>
+<p class="name"><code>board</code></p><p>The square board with <math><mi>n</mi></math> rows of <math><mi>n</mi></math> lamps. Neighbours stand next to each other in one row or in one column.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of board in Lean"><code><span class="h2">def</span><span class="h4"> board</span> (n : ℕ) : SimpleGraph (Fin n × Fin n) <span class="h2">where</span>
+  Adj p q := (p.<span class="h1">1</span> = q.<span class="h1">1</span> ∧ (p.<span class="h1">2</span>.val + <span class="h1">1</span> = q.<span class="h1">2</span>.val ∨ q.<span class="h1">2</span>.val + <span class="h1">1</span> = p.<span class="h1">2</span>.val)) ∨
+    (p.<span class="h1">2</span> = q.<span class="h1">2</span> ∧ (p.<span class="h1">1</span>.val + <span class="h1">1</span> = q.<span class="h1">1</span>.val ∨ q.<span class="h1">1</span>.val + <span class="h1">1</span> = p.<span class="h1">1</span>.val))
+  symm := ⟨<span class="h2">fun</span> p q h => <span class="h2">by</span>
+    rcases h <span class="h2">with</span> ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact Or.inl ⟨h1.symm, h2.symm⟩
+    · exact Or.inr ⟨h1.symm, h2.symm⟩⟩
+  loopless := ⟨<span class="h2">fun</span> p h => <span class="h2">by</span> omega⟩</code></pre></div>
+<figure class="pic"><svg viewBox="0 0 320 108" role="img" aria-label="4 rows: 4,096 of 65,536 positions, one in 16. 5 rows: 8,388,608 of 33,554,432 positions, one in 4."><text x="8" y="16" text-anchor="start" class="num">4 rows: 1 in 16</text><rect class="hit" x="8" y="26" width="16" height="16"/><rect class="off" x="26" y="26" width="16" height="16"/><rect class="off" x="44" y="26" width="16" height="16"/><rect class="off" x="62" y="26" width="16" height="16"/><rect class="off" x="8" y="44" width="16" height="16"/><rect class="off" x="26" y="44" width="16" height="16"/><rect class="off" x="44" y="44" width="16" height="16"/><rect class="off" x="62" y="44" width="16" height="16"/><rect class="off" x="8" y="62" width="16" height="16"/><rect class="off" x="26" y="62" width="16" height="16"/><rect class="off" x="44" y="62" width="16" height="16"/><rect class="off" x="62" y="62" width="16" height="16"/><rect class="off" x="8" y="80" width="16" height="16"/><rect class="off" x="26" y="80" width="16" height="16"/><rect class="off" x="44" y="80" width="16" height="16"/><rect class="off" x="62" y="80" width="16" height="16"/><text x="168" y="16" text-anchor="start" class="num">5 rows: 1 in 4</text><rect class="hit" x="168" y="26" width="16" height="16"/><rect class="off" x="186" y="26" width="16" height="16"/><rect class="off" x="204" y="26" width="16" height="16"/><rect class="off" x="222" y="26" width="16" height="16"/></svg>
+<figcaption>On 4 rows there are 65,536 positions, and 4,096 is one in 16. On 5 rows there are 33,554,432 positions, and 8,388,608 is one in 4.</figcaption></figure>
+<details class="signs"><summary>The definition of <code>play</code></summary><p>The position after one presses the lamps of the list <span class="keep"><math><mi>l</mi></math>,</span> one after the other, beginning with the position <span class="keep"><math><mi>b</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of play in Lean"><code><span class="h2">def</span><span class="h4"> play</span> (G : SimpleGraph V) [DecidableRel G.Adj] (b : V → Bool) (l : List V) : V → Bool :=
+  l.foldl (press G) b</code></pre></details>
+<details class="signs"><summary>The definition of <code>press</code></summary><p>One press on the lamp <span class="keep"><math><mi>v</mi></math>:</span> the lamp <math><mi>v</mi></math> and all its neighbours change, and all other lamps stay as they are.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of press in Lean"><code><span class="h2">def</span><span class="h4"> press</span> (G : SimpleGraph V) [DecidableRel G.Adj] (b : V → Bool) (v : V) : V → Bool :=
+<span class="h2">  fun</span> w => <span class="h2">if</span> w = v ∨ G.Adj v w <span class="h2">then</span> !b w <span class="h2">else</span> b w</code></pre></details>
+<details class="signs"><summary>The definition of <code>patterns4</code></summary><p>The four sets of lamps for the board with 4 rows. Each has 8 lamps.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of patterns4 in Lean"><code><span class="h2">def</span><span class="h4"> patterns4</span> : List (Finset (Fin <span class="h1">4</span> × Fin <span class="h1">4</span>)) :=
+  [drawn <span class="h1">4</span> [[<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>],
+            [<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">0</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>]],
+   drawn <span class="h1">4</span> [[<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>],
+            [<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">0</span>]],
+   drawn <span class="h1">4</span> [[<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>],
+            [<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>]],
+   drawn <span class="h1">4</span> [[<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>],
+            [<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>]]]</code></pre></details>
+<details class="signs"><summary>The definition of <code>drawn</code></summary><p>The set of lamps that is drawn with rows of digits: 1 for a lamp of the set, and 0 for the others.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of drawn in Lean"><code><span class="h2">def</span><span class="h4"> drawn</span> (n : ℕ) (rows : List (List ℕ)) : Finset (Fin n × Fin n) :=
+  Finset.univ.filter <span class="h2">fun</span> p => (rows.getD p.<span class="h1">1</span> []).getD p.<span class="h1">2</span><span class="h1"> 0</span> = <span class="h1">1</span></code></pre></details>
+<details class="signs"><summary>The definition of <code>patterns5</code></summary><p>The two sets of lamps for the board with 5 rows. They have 16 and 12 lamps.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of patterns5 in Lean"><code><span class="h2">def</span><span class="h4"> patterns5</span> : List (Finset (Fin <span class="h1">5</span> × Fin <span class="h1">5</span>)) :=
+  [drawn <span class="h1">5</span> [[<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>]],
+   drawn <span class="h1">5</span> [[<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>],
+            [<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>]]]</code></pre></details>
+<details class="signs"><summary>The definition of <code>EvenIn</code></summary><p>The number of lit lamps in the set <math><mi>Q</mi></math> is even.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of EvenIn in Lean"><code><span class="h2">def</span><span class="h4"> EvenIn</span> {n : ℕ} (b : Fin n × Fin n → Bool) (Q : Finset (Fin n × Fin n)) : <span class="h2">Prop</span> :=
+  Even (Q.filter <span class="h2">fun</span> p => b p = <span class="h1">true</span>).card</code></pre></details>
+<details class="signs"><summary>The whole claim in words</summary><p>Lamps are connected with each other. If one presses a lamp, it changes, and so do its neighbours: lit lamps go out, and dark ones go on. We ask from which positions one can switch off all lamps. If all lamps are lit, it always works, for any lamps and any neighbours. On the board with 3 rows every position works. On the boards with 4 and 5 rows a position works exactly if certain sets of lamps each have an even number of lit ones. The claim also says how many positions these are.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>{s : A // …}</code></dt><dd>Those <math><mi>s</mi></math> of the kind <math><mi>A</mi></math> for which the condition after <code>//</code> holds.</dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>S.filter (fun p =&gt; …)</code></dt><dd>Those <math><mi>p</mi></math> in <math><mi>S</mi></math> for which the test after <code>=&gt;</code> is true.</dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>p ∈ S with p.Prime</code></dt><dd>Only those <math><mi>p</mi></math> in <math><mi>S</mi></math> that are prime. After <code>with</code> stands a test.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>Set.univ</code></dt><dd>Everything of that kind: for a set of points, all points of the space.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>Nat.card</code></p><p>For infinitely many things <code>Nat.card</code> would give 0.</p><p>Here there are finitely many positions, so it is the true number.</p></div>
+<section class="ask"><h2>Is it claimed that exactly so many positions can be switched off?</h2>
+<div id="card" data-js hidden data-key="aa34cf8558b889c6" data-n="13" data-next="/human-needed/lights-out/answer/14/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/lights-out/answer/14/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/lights-out/answer/12/">Back</a> <a href="/human-needed/lights-out/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/lights-out/">the proof, explained</a>.</p></footer>
+</body></html>

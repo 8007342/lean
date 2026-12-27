@@ -2536,6 +2536,143 @@
    ]
   },
   {
+   "id": "peg-solitaire",
+   "subject": "Games",
+   "level": "school",
+   "know": "rows and columns of a board, and division with a remainder",
+   "words": "Every hole of a board has a peg, except one. A peg jumps in a straight line over the peg next to it, into an empty hole, and the peg that was jumped over is taken away. We ask in which hole a single last peg can stand. The claim answers this for the English board with 33 holes and the French board with 37, and for every first empty hole. With the middle empty at the start, five last holes are possible on the English board, and none on the French one.",
+   "bridge": "A hole is a pair: its row and its column, both counted from 0 to 6. The middle hole is $(3, 3)$.",
+   "shows": "What is claimed for any first hole $(r, c)$ and last hole $(r', c')$",
+   "tex": "\\text{English board: }\\; 3 \\mid r - r',\\; 3 \\mid c - c' \\;\\text{ French board: exactly one of }\\; r,\\, c \\;\\text{ is a multiple of 3, and }\\; 3 \\mid r + r',\\; 3 \\mid c + c'",
+   "lines": [
+    [
+     "theorem peg_solitaire :",
+     "The claim has no conditions of its own. It has five parts:"
+    ],
+    [
+     "(∀ q, CanEnd english (3, 3) q ↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ))) ∧",
+     "on the English board with the middle empty at the start, the last peg can stand in exactly these five holes;"
+    ],
+    [
+     "(¬ ∃ q, CanEnd french (3, 3) q) ∧",
+     "on the French board with the middle empty at the start, one can never end with a single peg;"
+    ],
+    [
+     "(∀ s ∈ english, ∀ q ∈ english, (CanEnd english s q ↔ s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3)) ∧",
+     "on the English board with any hole $s$ empty at the start, the last peg can stand in $q$ exactly if the two rows leave the same remainder after division by 3, and the two columns too;"
+    ],
+    [
+     "(∀ s ∈ french, ((∃ q, CanEnd french s q) ↔ (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2))) ∧",
+     "on the French board with the hole $s$ empty at the start, one can end with a single peg exactly if one of the two numbers of $s$ is a multiple of 3 and the other is not;"
+    ],
+    [
+     "∀ s ∈ french, ∀ q ∈ french, (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) → (CanEnd french s q ↔ 3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2)",
+     "and for such a hole $s$, the last peg can stand in $q$ exactly if the two rows add up to a multiple of 3, and the two columns too."
+    ]
+   ],
+   "traps": [
+    "Rows and columns are counted from 0. So the middle hole is $(3, 3)$, and the row 0 counts as a multiple of 3.",
+    "The first empty hole matters. On the French board 16 of the 37 holes work, and the middle one does not.",
+    "“Can end” means that there is a way to play. It does not mean that this way is easy to find.",
+    "The last part speaks only of first holes that work. For the others the part before it says that no single peg can be left."
+   ],
+   "weak": [
+    "It does not say how to win, and it does not count the ways.",
+    "It is about these two boards only.",
+    "This is known mathematics: the argument by colours is old."
+   ]
+  },
+  {
+   "id": "lights-out",
+   "subject": "Games",
+   "level": "school",
+   "know": "even and odd numbers, and rows and columns of a board",
+   "words": "Lamps are connected with each other. If one presses a lamp, it changes, and so do its neighbours: lit lamps go out, and dark ones go on. We ask from which positions one can switch off all lamps. If all lamps are lit, it always works, for any lamps and any neighbours. On the board with 3 rows every position works. On the boards with 4 and 5 rows a position works exactly if certain sets of lamps each have an even number of lit ones. The claim also says how many positions these are.",
+   "bridge": "A position is written as a function $b$: it says for each lamp if it is lit. A lamp of the board is a pair, its row and its column, both counted from 0.",
+   "shows": "What is claimed, with $Q_i$ for the four sets and $R_i$ for the two sets",
+   "tex": "\\text{all lit: always.}\\; \\text{4 rows:}\\; |b \\cap Q_i| \\text{ even for } i = 1, 2, 3, 4,\\; \\text{4096 positions.}\\; \\text{5 rows:}\\; |b \\cap R_i| \\text{ even for } i = 1, 2,\\; \\text{8388608 positions}",
+   "lines": [
+    [
+     "theorem lights_out :",
+     "The claim has no conditions of its own. It has six parts:"
+    ],
+    [
+     "(∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], CanSwitchOff G fun _ => true) ∧",
+     "for any finite number of lamps and any choice of neighbours, all lamps can be switched off if all are lit;"
+    ],
+    [
+     "(∀ b, CanSwitchOff (board 3) b) ∧",
+     "on the board with 3 rows of 3 lamps, every position can be switched off;"
+    ],
+    [
+     "(∀ b, CanSwitchOff (board 4) b ↔ ∀ Q ∈ patterns4, EvenIn b Q) ∧",
+     "on the board with 4 rows, a position can be switched off exactly if each of the four sets has an even number of lit lamps;"
+    ],
+    [
+     "(∀ b, CanSwitchOff (board 5) b ↔ ∀ Q ∈ patterns5, EvenIn b Q) ∧",
+     "on the board with 5 rows, the same holds with the two sets for this board;"
+    ],
+    [
+     "Nat.card {b // CanSwitchOff (board 4) b} = 4096 ∧",
+     "on 4 rows exactly 4,096 positions can be switched off;"
+    ],
+    [
+     "Nat.card {b // CanSwitchOff (board 5) b} = 8388608",
+     "and on 5 rows exactly 8,388,608."
+    ]
+   ],
+   "traps": [
+    "The sets are about lit lamps. One counts how many lamps of a set are lit, not how many are pressed.",
+    "A lamp that is pressed twice counts for nothing, and the order does not matter. The statement does not assume this: it allows any list of presses.",
+    "“All lit” always works, but a single lit lamp often does not. On the board with 4 rows it never does.",
+    "“Can be switched off” means that there is a way. It does not mean that this way is short or easy to find."
+   ],
+   "weak": [
+    "It does not say how to find the presses, or how many one needs.",
+    "The exact answers are for the boards with 3, 4 and 5 rows only.",
+    "This is known mathematics, and the part about all lamps lit was proved in Lean before us."
+   ]
+  },
+  {
+   "id": "bricks",
+   "subject": "Geometry",
+   "level": "school",
+   "know": "what it means that one whole number divides another",
+   "words": "Fill a box with bricks of one size, without gaps and overlaps. The bricks may be turned, but they stay parallel to the sides of the box. A box is a multiple of the brick if all bricks can lie the same way in straight rows. A brick is harmonic if, of any two of its sides, one divides the other. The claim says that harmonic bricks fill exactly the multiples, and that every other brick fills some box that is not a multiple. The number of dimensions can be any.",
+   "bridge": "The sides of the brick are $a_1, \\dots, a_n$ and those of the box are $A_1, \\dots, A_n$. In Lean both are functions that give a number for each direction.",
+   "shows": "What is claimed for a brick $a$ and all boxes $A$",
+   "tex": "\\bigl(\\forall i, j:\\; a_i \\mid a_j \\text{ or } a_j \\mid a_i\\bigr) \\iff \\bigl(\\forall A:\\; a \\text{ fills } A \\Rightarrow A \\text{ is a multiple of } a\\bigr)",
+   "lines": [
+    [
+     "theorem bricks (n : ℕ) (a : Fin n → ℕ) (ha : ∀ i, 0 < a i) :",
+     "Take any number $n$ of directions, and a brick whose $n$ sides are whole numbers from 1 on. Then three things hold:"
+    ],
+    [
+     "(Harmonic a ↔ ∀ A : Fin n → ℕ, (∀ i, 0 < A i) → Fills a A → IsMultiple a A) ∧",
+     "the brick is harmonic exactly if every box with positive sides that it fills is a multiple of it;"
+    ],
+    [
+     "(Harmonic a → ∀ A : Fin n → ℕ, (∀ i, 0 < A i) → (Fills a A ↔ IsMultiple a A)) ∧",
+     "a harmonic brick fills a box with positive sides exactly if the box is a multiple of it;"
+    ],
+    [
+     "(¬ Harmonic a → ∃ A : Fin n → ℕ, (∀ i, 0 < A i) ∧ Fills a A ∧ ¬ IsMultiple a A)",
+     "and a brick that is not harmonic fills some box with positive sides that is not a multiple of it."
+    ]
+   ],
+   "traps": [
+    "The bricks stand on whole cells, and they are never tilted.",
+    "“Multiple” allows turning the whole brick once. Each side of the brick then needs a side of the box of its own.",
+    "A volume that fits is not enough. Bricks of 1 by 2 by 4 do not fill a cube of 6 by 6 by 6.",
+    "A brick that is not harmonic does not fill every box. The claim says only that some box is not a multiple."
+   ],
+   "weak": [
+    "It does not say which boxes the other bricks fill.",
+    "It is about bricks of one size only.",
+    "This is known mathematics, and one direction was proved in Lean before us."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2692,6 +2829,24 @@
   "LTiles:block": "The four squares of two rows and two columns: $(r, c)$, the square to the right of it, and the two squares below them.",
   "LTiles:IsL": "The set $t$ is a block of 2 by 2 without one of its four squares.",
   "LTiles:Covers": "All members of $T$ are L-shaped tiles. All their squares are on the board with $m$ rows and $n$ columns, and none is the missing square. Every other square of the board is in exactly one tile.",
-  "LTiles:AlwaysCovered": "Whichever single square of the board is taken away, there are tiles that cover the rest."
+  "LTiles:AlwaysCovered": "Whichever single square of the board is taken away, there are tiles that cover the rest.",
+  "PegSolitaire:english": "The English board: all holes $(r, c)$ with numbers from 0 to 6 of which the row or the column is 2, 3 or 4. These are 33 holes in the shape of a cross.",
+  "PegSolitaire:french": "The French board: the English one and four more holes, 37 in all.",
+  "PegSolitaire:InLine": "The holes $a$, $b$, $c$ lie next to each other in this order, in one row or in one column.",
+  "PegSolitaire:Jump": "One jump on the board $B$. The peg in $a$ jumps over the peg in $b$ into the empty hole $c$ behind it. The peg in $b$ is taken away.",
+  "PegSolitaire:Reach": "From the pegs $P$ one can come to the other pegs by jumps, one after the other. No jump at all counts too.",
+  "PegSolitaire:CanEnd": "At the start only the hole $s$ of the board is empty. One can play so that a single peg is left, and it stands in $q$.",
+  "LightsOut:press": "One press on the lamp $v$: the lamp $v$ and all its neighbours change, and all other lamps stay as they are.",
+  "LightsOut:play": "The position after one presses the lamps of the list $l$, one after the other, beginning with the position $b$.",
+  "LightsOut:CanSwitchOff": "There is a list of presses after which no lamp is lit.",
+  "LightsOut:board": "The square board with $n$ rows of $n$ lamps. Neighbours stand next to each other in one row or in one column.",
+  "LightsOut:drawn": "The set of lamps that is drawn with rows of digits: 1 for a lamp of the set, and 0 for the others.",
+  "LightsOut:patterns4": "The four sets of lamps for the board with 4 rows. Each has 8 lamps.",
+  "LightsOut:patterns5": "The two sets of lamps for the board with 5 rows. They have 16 and 12 lamps.",
+  "LightsOut:EvenIn": "The number of lit lamps in the set $Q$ is even.",
+  "Bricks:IsBrick": "The set of cells $B$ is one brick with the sides $a$. It may be turned, and it begins at some cell $p$.",
+  "Bricks:Fills": "Bricks with the sides $a$ fill the box with the sides $A$: none sticks out, and every cell of the box is in exactly one brick.",
+  "Bricks:IsMultiple": "The brick can be turned so that each of its sides divides the side of the box in the same direction.",
+  "Bricks:Harmonic": "Of any two sides of the brick, one divides the other."
  }
 }
