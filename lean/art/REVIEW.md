@@ -372,3 +372,15 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 4. `erdos-269-infinite/scene-2`: all primes again, with p = 7, p' = 11 and C = 2, so the ribbons lie before 11 and after 14. The crates are as wide as the logarithm of the least common multiple.
 5. `loomis-whitney/scene-1`: **I changed the brief.** It cut the body into flat layers, but the page keeps x and y fixed first and integrates over z. That is an upright column, and its two thin shadows are the two functions
    under the integral. So Mācron takes the body apart into columns. If you like layers better, the page would have to change, not only the picture.
+## 27 December 2026: results of the third painting window (orchestrator)
+
+The paintings are on `work/4281-pics`; the first number is my recommendation. **Heroes:** `bonse` 2212, 2211; `prime-polynomial` 2223, 2224; `zeta-zero-free-region` 2232, 2233; `np-union` 2263, 2262; `reduction-to-p` 2274, 2272;
+`reduction-to-np` 2281, 2283; `journey` 2291, 2293; `millennium` 2303, 2301; `l-tiles` (your repair) 1826, 1827. **Smaller pictures:** `p-in-np/scene-1` 2312, 2313; `p-in-np/scene-2` 2321; `prime-polynomial/scene-1` 2331, 2333;
+`reduction-to-p/scene-1` 2343, 2342; `reduction-to-np/scene-1` 2352, 2353; `zeta-zero-free-region/scene-1` 2363, 2362; `peg-solitaire/scene-1` 2441, 2443; `journey` stations 2 to 8: all good, station 4 with your repaired floor.
+`mertens-second/hero` and `journey/station-1` are still being painted.
+
+- **`p-in-np/hero` needs a change.** All four paintings are rejected: the green token of the layer floats in front of the robot's face, no hand holds it, and once there is a third arm. Please move the token beside the
+  head, clear of the face, and put the hand and the arm that hold it into the layer. Then the prompt says that the other arm hangs down.
+- **For all layouts:** a hand that holds a thing of the layer belongs into the layer too.
+- `bonse/hero`: two of four paintings had rain. If the prompt can do without the word, leave it out.
+- `p-in-np/scene-2`: the shelf fills only a part of the cord in the recommended painting. That is allowed. If you ever draw it again, put the shelf into the layer.
