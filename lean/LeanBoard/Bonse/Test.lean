@@ -5,7 +5,8 @@ import LeanBoard.Bonse.Inequality
 
 * `fails_one`, `fails_two`, `fails_three`: for `n = 1, 2, 3` the square is larger: 9 and 2, 25 and 6, 49 and 30.
 * `holds_four`, `holds_five`: 210 and 121, 2310 and 169, computed and not taken from the theorem.
-* `all_of_the_kind`: the whole list is 1, 2, 3, 4, 6, 8, 12, 18, 24, 30.
+* `all_of_the_kind`: the positive numbers with the property are 1, 2, 3, 4, 6, 8, 12, 18, 24, 30.
+* `zero_of_the_kind`: 0 has it too, for an empty reason (found by Codex).
 * `thirty_numbers`: for 30 the numbers are 7, 11, 13, 17, 19, 23, 29.
 * `sixty_fails`: 60 has the same prime factors as 30, but 49 is smaller than 60, has no common factor with it, and is
   not a prime.
@@ -40,6 +41,8 @@ theorem all_of_the_kind {n : ℕ} (hn : 1 ≤ n) : (∀ m, 1 < m → m < n → N
       simp only [Finset.mem_insert, Finset.mem_singleton]
       omega
     exact (key n h30 hn).2 h m h2 h1
+
+theorem zero_of_the_kind : ∀ m, 1 < m → m < 0 → Nat.Coprime m 0 → m.Prime := fun _ _ h => absurd h (Nat.not_lt_zero _)
 
 theorem thirty_numbers : (Finset.range 30).filter (fun m => 1 < m ∧ Nat.Coprime m 30) =
     {7, 11, 13, 17, 19, 23, 29} := by

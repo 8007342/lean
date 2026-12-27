@@ -27,8 +27,9 @@ primes have the numbers `0, …, n - 1`, and the next prime has the number `n`. 
 How does 30 follow? Let `p` be the first prime that does not divide `n`. Then `p²` has no common factor with `n`, and
 it is not a prime. So `n` is at most `p²`. But all primes before `p` divide `n`, so `n` is at least as large as their
 product. From `p = 11` on, Bonse's inequality says that this cannot be. The primes 2, 3, 5, 7 are left, and they leave
-nothing above 30. Our tests prove the examples (`LeanBoard/Bonse/Test.lean`), and that the full list is 1, 2, 3, 4, 6,
-8, 12, 18, 24, 30. -/
+nothing above 30. Our tests prove the examples (`LeanBoard/Bonse/Test.lean`), and that the positive numbers with this
+property are 1, 2, 3, 4, 6, 8, 12, 18, 24, 30. The number 0 has it too, for an empty reason: no number lies between 1
+and 0. -/
 theorem bonse : (∀ m, 1 < m → m < 30 → Nat.Coprime m 30 → Nat.Prime m) ∧
     (∀ n, (∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m) → n ≤ 30) ∧
     ∀ n, 4 ≤ n → Nat.nth Nat.Prime n ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i := by
