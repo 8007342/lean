@@ -183,6 +183,10 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `cools` | | The spin along a diagonal at three times: friction lowers the top and lifts the bottom |
 | `carried` | | Without friction a wind carries the spin along: at one place it goes from the lowest value to the highest |
 | `pulled` | | The greatest spin over time, of a flow in the plane and of the flow in space from the Lean test |
+| `strips` | `show`: `given` or `both` | Strips of film: five pictures of a flow that changes in time, and the same film run backwards |
+| `turns` | `show`: `any` or `last` | One picture of a flow and the same with all arrows turned: high and low pressure stay |
+| `same` | | The terms of the equation without friction at one place, forwards and backwards |
+| `stirs` | | With friction: the strength of a flow, of its film run backwards, and of a real flow from the same start |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
