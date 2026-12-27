@@ -33,7 +33,7 @@ Let $e = v - w$ be the difference between the exact flow and the approximate one
 One term is dangerous: the difference also carries itself along. This term grows faster than $Y$ does. But friction works against it, and as long as $Y \le 16\nu^2$, friction pays for it completely. So below that size
 $$Y' \le (4G + 2H + \nu)\,Y + \frac{3R}{\nu}.$$
 
-The number $16$ comes from [the sum over all waves](ref:fourier-modes-space) of $1/|k|^4$. It is a safe number and not the best one.
+Where does the $16$ come from? The proof writes the difference as [a sum of waves](ref:fourier-modes-space). Each wave has its own $k$, a triple of whole numbers. They say how often the wave goes up and down across the box, in each of the three directions. The proof adds up $1/|k|^4$ over all these triples, without $k = 0$. This sum has a bound, and the bound gives the $16$. It is a safe number and not the best one.
 
 ## The distance stays below a curve
 lean: dist_le_barrier
@@ -73,9 +73,9 @@ For the approximate flow let each wave fade by itself: $w = e^{-4\pi^2 t}\,u_0$,
 | left side of the inequality | about $0.69$; Lean proves that it is below $1$ |
 | allowed | $16$ |
 
-So the flow from this start is smooth for ever. [All of this is proved in Lean](ref:paper-certificate-example), from the theorem of this page. [Our theorem on little steepness](ref:paper-ns-space-slow) does not reach this start. It allows a total steepness of $1$, and Lean proves that this start has more than $1.7$, in the same measure. The same file has a second example, the same waves with strength $1$. It needs the finer form with a curve, the one in the picture above.
+So the flow from this start is smooth for ever. [All of this is proved in Lean](ref:paper-certificate-example), from the theorem of this page. [Our theorem on little steepness](ref:paper-ns-space-slow) does not reach this start. That theorem looks at the total steepness of the start. At each place, take the steepest change of the velocity in any direction, and square it. The average of these squares over the box is the total steepness. The theorem allows at most $1$. This start has more than $1.7$, and Lean proves that. The same file has a second example, the same waves with strength $1$. It needs the finer form with a curve, the one in the picture above.
 
-**Were these flows settled before? Yes.** [Toromi’s theorem on small starts](ref:paper-toromi-small) covers both, by a conversion that we did by hand. Its sum is $3a/(2\pi)$ for the strength $a$: about $0.14$ and $0.48$, and it allows everything below $2$. So the example shows how the method works. It does not show a flow that no other theorem reaches.
+**Were these flows settled before? Yes.** [Toromi’s theorem on small starts](ref:paper-toromi-small) covers both, by a conversion that we did by hand. His theorem writes the start as a sum of waves. It divides the size of each wave by its number of ups and downs, and adds the results. If the sum is below $2$, the flow lasts for ever. For our three waves with strength $a$ the sum is $3a/(2\pi)$. That is about $0.14$ for the first example and $0.48$ for the second. So the example shows how the method works. It does not show a flow that no other theorem reaches.
 
 ## How good must the approximation be?
 
