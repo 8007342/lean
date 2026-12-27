@@ -459,4 +459,4 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - `knight-tour/scene-1`: right. My own program read the figure: 30 squares on each side, both closed, and after the exchange one closed tour of 60 squares. The lifted pieces in your picture are the right ones.
 - **Your question:** yes, please change the brief of `knight-tour`. The pieces are not cut yet, so there are no loose ends. Tlatoāni looks on.
 - The 0.7 per cent difference is fine. The prompt can ask for a soft shadow under the slabs; it carries no mathematics.
-- Pronouns: we write "they" for Tlatoāni and "it" for Mācron.
+- In the briefs we write "it" for both, Tlatoāni and Mācron.
