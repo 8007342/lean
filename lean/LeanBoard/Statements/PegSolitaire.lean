@@ -6,7 +6,14 @@ import LeanBoard.Defs.PegSolitaire
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics, not new. Stated for this project, with the definitions in `LeanBoard/Defs/PegSolitaire.lean`.
 
-Prior art: TO BE FILLED IN from the search on `work/4252-lsrc`, before this file is locked.
+Prior art (search of 27 December 2026, `research/lean/lamps-bricks-pegs-prior-art.md`, section AH):
+
+* The argument by colours is old. We read it in George Bell, arXiv 1608.01609 and 0903.3696, who credits a book by John
+  Beasley for it. There is also the rule for the English board, and the French board with the middle empty.
+* The 16 first holes of the French board are listed, without a proof, in the French Wikipedia article on the game. Some
+  last holes are in a table by Beasley, arXiv 0811.0851. We found no text that states parts 3 to 5 in full.
+* We found no proof for these two boards in Lean or in another prover. The nearest is in Lean, in
+  shad0wtime/verified-math-results (December 2026): the same kind of theorem on another family of boards.
 -/
 
 namespace PegSolitaire
