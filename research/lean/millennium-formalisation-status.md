@@ -40,7 +40,7 @@ sources:
 authority: primary
 strength: contested
 since: 2026-12-20
-last_verified: 2026-12-20
+last_verified: 2026-12-27
 status: current
 origin: project
 ---
@@ -57,6 +57,28 @@ origin: project
   in Lean" below always means "the named source says so".
 
 This field moved very fast between September and December 2026. Re-check before citing.
+
+## 0. Read again on 2026-12-27
+
+This section is newer than the rest and wins where they differ. Everything in it was opened, unless it says otherwise.
+
+- **Clay's site can be opened now.** Its pages mark Riemann, Birch and Swinnerton-Dyer and Navier-Stokes "Active", Yang-Mills,
+  Hodge and P vs NP "Unsolved", and Poincare "Solved". The three conditions of the prize rules are as in section 2.
+- **Clay's text of 2026-12-23** (<https://www.claymath.org/news/millennium-prize-problems-update-2/>) covers Riemann, Birch and
+  Swinnerton-Dyer, and Navier-Stokes. The older address without "-2" leads to the same page. Wikipedia dates an earlier version
+  to 2026-12-04; we did not see that version.
+- **Birch and Swinnerton-Dyer, 2026-12-19.** The abstract of OpenAI's paper claims `rank E(Q) = ord_{s=1} L(E,s)` for every
+  elliptic curve over Q, and not the leading coefficient. In Lean: `WeierstrassCurve.Affine.Rat.weakBSD`
+  (`lean/ComparatorChallenges/BSD.lean`, adapted from formal-conjectures; the proof is in `lean/OAI/NumberTheory/BSD/WeakBSD.lean`).
+  The Comparator file permits `propext`, `Classical.choice` and `Quot.sound`. We read the statement and built nothing.
+- **Birch and Swinnerton-Dyer, 2026-12-25.** OpenAI claims the full formula for abelian varieties over number fields
+  (<https://github.com/openai/math/blob/main/lean/docs/387.md>); over Q in Lean: `strongBSD` (`FCStrongBSD.lean`). No outside check found.
+- **Riemann.** arXiv 2611.37492 (Eryk Schiller, 2026-11-27), abstract only: an always-true predicate does not by itself invalidate a
+  kernel-checked theorem; the paper "is not a certification of the claimed proof".
+- **VP and VNP.** OpenAI (2026-11-23) and Anthropic each claim that they differ. Neither is about P vs NP.
+- **Without change:** formal-conjectures (weak and strong BSD and P vs NP "research open"; no Hodge or Yang-Mills file), the vacuity test for
+  Hodge, the Yang-Mills archive and its rewrite, the unforced Navier-Stokes package (no commit after 2026-11-20, no certificate).
+- **Could not be opened** (connection reset): math.mit.edu, jackmccarthy.org, math.uwaterloo.ca, alpo.ge, kitp.ucsb.edu.
 
 ## 1. Summary
 
