@@ -9,8 +9,8 @@ We read every Lean, Isabelle and Rocq statement named here at its source. We did
 | AC, the board of side 2ⁿ | yes, 15 December 2026 | Isabelle, 2008 | any missing square on other boards |
 | AD, the minimum 2ⁿ − 1 | yes, 14 December 2026 | Rocq, 2020 | nothing in this row |
 | AD, only one shortest solution | yes, 24 December 2026 | Rocq, 2020 | nothing in this row |
-| AE, odd boards have no closed tour | none found | none found as a stated theorem | this |
-| AE, tours for all large boards | none found | Isabelle, 2022 | this |
+| AE, sides at least 5: closed exactly if mn is even | ours, 27 December 2026; none found before | Isabelle, 2022: the tours, not the odd case | done |
+| AE, Schwenk's full list of boards | none found | none found in any prover | this |
 
 ## AC. A board without one square, covered by L-shaped tiles
 
@@ -109,6 +109,7 @@ These say less than their names may suggest:
 - `LiamSchilling/Lean-TowerOfHanoi` (Lean 4, 2026): the length only. The author says that optimality is not formalized yet.
 - `marcusklaas/tower-of-hanoi` (Lean 3, 2018): every position can be reached from every other. No count.
 - `SnobbyDragon/leanhanoi` (Lean 3, 2020): unfinished, with `sorry`.
+- ACL2, `books/misc/hanoi.lisp` (Kaufmann and Moore, 2003): the usual program is correct. No minimum.
 - `Ekdohibs/coq_hanoi` and `Durbatuluk1701/tower-of-hanoi` (Rocq): the puzzle can be solved. No minimum.
 - Isabelle, `Monomorphic_Monad/Just_Do_It_Examples.thy`: the usual program makes 2ⁿ − 1 moves. No minimum.
 
@@ -128,16 +129,26 @@ These say less than their names may suggest:
 
 ### The theorem on all boards
 
-Schwenk, "Which Rectangular Chessboards have a Knight's Tour?", Mathematics Magazine 64, December 1991, pages 325 to 332. We did not open it.
-The statement is Theorem 1.1 of arXiv 1202.5291, which we opened. For 1 ≤ m ≤ n there is no closed tour if and only if
+Allen Schwenk, "Which Rectangular Chessboards have a Knight's Tour?", Mathematics Magazine 64, December 1991, pages 325 to 332.
+**We did not open it.** A copy on a university server refused the connection. The statement below is taken from two later papers that we opened.
 
-- (a) m and n are both odd, or
-- (b) m is 1, 2 or 4, or
-- (c) m = 3 and n is 4, 6 or 8.
+- arXiv 1202.5291, Theorem 1.1. For 1 ≤ m ≤ n there is no closed tour if and only if
+  - (a) m and n are both odd, or
+  - (b) m is 1, 2 or 4, or
+  - (c) m = 3 and n is 4, 6 or 8.
+- arXiv 2406.05226, Theorem 2.1. The same three conditions, for m ≤ n **and n > 1**.
 
-If both sides are at least 5, only (a) is left. So the form now tried is the exact cut of Schwenk's theorem to such boards:
-**for min(m, n) ≥ 5 there is a closed tour if and only if mn is even.**
-What it leaves out: the boards with a side of 3 or 4.
+**The 1 by 1 board.** The first version includes it, by (a) and by (b): no closed tour. The second version leaves it out.
+A single square could be called a tour of no moves, so this is a matter of definition. We do not know what Schwenk himself writes about it.
+With our definition the last square must be a knight's move from the first one. Then 1 by 1 has no closed tour, and the first version is right as it stands.
+
+So for m ≤ n the boards **with** a closed tour are these:
+
+- m = 3, n even and n ≥ 10;
+- m ≥ 5 and mn even.
+
+After our theorem for sides from 5 on, four things are left: no tour with a side of 1 or 2; no tour with a side of 4;
+no tour on 3 by 4, 3 by 6 and 3 by 8; and a tour on 3 by n for every even n ≥ 10.
 
 ### What is formalized
 
@@ -147,7 +158,8 @@ What it leaves out: the boards with a side of 3 or 4.
   - Not stated there: that a board with an odd number of squares has no closed tour. We read the list of all its lemmas.
   - It follows Cull and De Curtins, "Knight's Tour Revisited", Fibonacci Quarterly 16, 1978. We did not open that paper.
   - Koller found and repaired two wrong tables in it, for the 6 by 6 and the 8 by 8 board.
-- **Lean 4: none found** for existence on all large boards, for the odd boards, or for Schwenk's theorem. The nearest:
+- **Schwenk's full classification: none found in any prover.** We looked in Lean, Isabelle, Rocq, HOL Light, Metamath, Mizar and ACL2.
+- **Lean 4: none found** before ours for all large boards or for the odd boards. The nearest:
   - `matheus-fsc/KnightMove` (commit `14abd34f`, gluing files of 24 December 2026, MIT licence).
     `fuse_isHamOn` joins two closed tours on disjoint sets of squares by swapping two edges.
     `knight_gluing_bound_H` turns this into a lower bound for the number of closed tours on large boards built of equal blocks.
@@ -164,6 +176,31 @@ He joins boards in two ways: end to end, or by opening one step of a tour and pu
 Boards with 6 or 8 rows grow by five columns at a time. A larger board with an even side is cut into 5 rows and an odd number of rows.
 The tour goes there on one part and back on the other (`knights_path_odd_n_exists`, `knights_circuit_exists`).
 
+### Our gluing beside the two earlier ones
+
+Ours is `LeanBoard/Knight/Glue.lean` and `Large.lean` on `work/4239-nrel`, of 27 December 2026. We count squares from 0 there.
+
+**Koller, 2022, has our joint, square for square.** His `knights_circuit_lr_concat` glues two closed tours side by side.
+The left tour has the step (2, p−1), (4, p) at its right side. The right tour is opened at its corner, between (1,1) and (3,2).
+Counted from 0, these are (1, p−2), (3, p−1) and (0,0), (2,1): the squares of our `Closed.glue`.
+He also keeps the same step at the right side for the next board. He uses this joint for boards with 8 rows.
+We compared the two only after our proof was made. A page must say it.
+
+**KnightMove, 24 December 2026, has the general exchange in Lean three days before us.**
+`fuse_isHamOn` takes two closed tours on disjoint sets, in any graph. It removes one edge of each and adds two edges between them.
+Our `glue_lists` is the same exchange for lists of squares. Ours also works if the first tour is open, and so does Koller's (`knights_path_split_concat`).
+That project also glues in both directions, to the right and downwards, with four edges ("doors") kept in every block. We keep two steps.
+Its doors are other squares: (2, L−2), (4, L−1) at the right side and (1,0), (3,1) at the left side, counted from 0.
+Its blocks all have one size, with at least 6 rows and an even number of at least 6 columns.
+
+**The idea is older than all three.** arXiv 1202.5291 says that Schwenk already glued closed tours of small boards. It shows the exchange on a 12 by 6 board.
+
+**What we did not find in either of them:**
+
+- the statement "exactly if mn is even", with the odd boards;
+- a proof that needs closed tours only: 12 closed tables give every even board. Koller goes through open tours on odd boards for this;
+- in Lean, any tour on infinitely many boards. KnightMove gives no table of a block, so its bound could be zero as far as Lean knows.
+
 **The odd boards.** The knight changes colour with every move. A closed tour has as many moves as squares, so that number is even.
 We did not find this as a stated theorem about tours in any of the places below. It is a common remark, so we claim nothing more.
 
@@ -175,9 +212,10 @@ Read on 27 December 2026, by searching the full text for the words Hanoi, tromin
   CSLib and cslib-frontier; lean-genius; Compfiles; Tau Ceti (a copy of the same day); math3-lean.
 - **GitHub:** searches of repository names, descriptions and readme files, in Lean, Rocq, Isabelle, Agda and Dafny. We opened about thirty small repositories.
   We could not search inside all files of GitHub. A proof inside a course repository without these words in its description can be missing here.
-- **Outside Lean:** the whole Archive of Formal Proofs; HOL Light; Théry's `mathcomp-extra`.
-- **Only by name:** the article list of Mizar. It shows no title on these three subjects, but Mizar titles are short codes.
-- **Not reached:** the Palomar registry, Zenodo, and the DePaul server with the paper of Ash and Golomb. Metamath was not searched.
+- **Outside Lean, full text:** the Archive of Formal Proofs; HOL Light; Metamath's `set.mm`; Théry's `mathcomp-extra`;
+  the Mizar library in a public copy of March 2012. Newer Mizar articles we know only by their short names.
+- **Outside Lean, file names only:** the ACL2 books.
+- **Not reached:** the Palomar registry, Zenodo, and the DePaul server with the paper of Ash and Golomb.
 
 Antigravity's search is confirmed: atlas-lean and formal-papers have none of the three theorems.
 Both that search and our early screens missed `math3-lean`, the repositories of December 2026 and the Isabelle entries. They were outside its list of places.
