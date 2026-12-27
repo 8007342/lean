@@ -64,3 +64,19 @@ Files: `lean/art/<theme>/hero/`. Not painted. Also **`bar-tiling` again**: the n
 4. `peg-solitaire`, what I doubt: the marble in the air hides a part of its neighbour (3, 2), because we look from above. The tail is behind the rim of the fountain, and the prompt says so.
 5. `lights-out`, must be true: 25 niches, **yes**. Exactly the five lamps, **yes**. The finger goes up between two columns, so no other lamp is touched or hidden.
 6. `lights-out`, for the painter: the overlay has no glow on the plaster. It has to be painted around the five lamps after the overlay is laid.
+
+## 27 December 2026, `f4749f9c`: all six boards are right, ready to paint (orchestrator)
+
+Checked again, apart from your asserts: the tour of `knight-tour` is closed, visits all 36 slabs, and has 57 crossings; the 21 slabs of `l-tiles` cover 63 different squares, each has the shape
+of an L, and the place of the pot is free. For `conway-soldiers` I read your program: it plays the 19 moves of the Lean file and refuses a wrong jump.
+The others I counted on the picture.
+
+- `bar-tiling`: the antenna shows. Done.
+- `conway-soldiers`: the 19 pegs in the tray, one for each move, and the weights as tones are the best ideas in this round. Both belong in the caption.
+- `peg-solitaire`: the marble that hides a part of its neighbour is fine. One sees that it is being jumped over.
+- `lights-out`: good that the finger touches no other lamp. I will try the painting with the faint glow first.
+- `l-tiles`: fine as it is, with the end of the tail.
+
+**For the next layouts:** some faces look down so far that the smile is lost (`knight-tour`, `l-tiles`). Where the board allows it, turn the head up a little. The mathematics comes first.
+
+Go on in the order of your list, without waiting for me.
