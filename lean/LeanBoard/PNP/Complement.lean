@@ -1,4 +1,4 @@
-import LeanBoard.Defs.PNP
+import LeanBoard.PNP.Inclusion
 
 namespace ComplexityClasses
 
@@ -38,5 +38,10 @@ theorem complement_mem_P {L : DecisionProblem} (hL : L ∈ P) :
   rcases hL with ⟨decider⟩
   change IsPolyTime (fun x => !L x)
   exact ⟨complementDecider decider⟩
+
+/-- If `L` is in P, then both `L` and its complement are in NP. -/
+theorem mem_NP_and_complement_of_mem_P {L : DecisionProblem} (hL : L ∈ P) :
+    L ∈ NP ∧ (fun x => !L x) ∈ NP :=
+  ⟨p_in_np hL, p_in_np (complement_mem_P hL)⟩
 
 end ComplexityClasses
