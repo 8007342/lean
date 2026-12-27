@@ -47,12 +47,27 @@ function reduce({ show }, lean) {
 
 // Which way the theorem goes. The letters are read from the Lean.
 function ways(p, lean) {
-  const m = lean.replace(/\s+/g, ' ').match(/PolyTimeManyOneReduces (\p{L}) (\p{L})\) \(\w+ : (\p{L}) ∈ P\) : (\p{L}) ∈ P/u);
-  if (!m) refuse('ways')('“PolyTimeManyOneReduces A B”, one condition “∈ P” and one conclusion “∈ P” are not in this Lean');
-  const [, a, b, given, got] = m; if (a === b || given === got) refuse('ways')('the letters must differ');
-  const box = (y, known, end) => cell(12, y, 60, 34, a, known === a ? 'in' : 'off') + cell(136, y, 60, 34, b, known === b ? 'in' : 'off') + arrow(78, y + 17, 130) + text(104, y + 10, 'f') + text(known === a ? 42 : 166, y + 50, 'in P', 'num') + end.map((s, i) => text(206, y + 13 + i * 17, s, i ? '' : 'num', 'start')).join('');
-  return [320, 150, `${a} reduces to ${b}. If ${given} is in P, the theorem says that ${got} is in P. If only ${got} is in P, it says nothing about ${given}.`,
-    box(8, given, ['the theorem:', `${got} is in P`]) + '<path class="off" d="M4 72 H316"/>' + box(84, got, ['the theorem', `says nothing`]),
-    `The arrow f turns a question of ${a} into a question of ${b}. Above, ${given} is known to be in P, and the theorem speaks about ${got}. Below, only ${got} is known to be in P. Then the theorem says nothing about ${given}.`];
+  const m = lean.replace(/\s+/g, ' ').replace(/ := by.*$/, '').trim().match(/PolyTimeManyOneReduces (\p{L}) (\p{L})\) \(\w+ : (\p{L}) ∈ (N?P)\) : (\p{L}) ∈ \4$/u);
+  if (!m) refuse('ways')('“PolyTimeManyOneReduces A B”, one condition “∈ P” or “∈ NP” and the same as conclusion are not in this Lean');
+  const [, a, b, given, cls, got] = m; if (a === b || given === got) refuse('ways')('the letters must differ');
+  const box = (y, known, end) => cell(12, y, 60, 34, a, known === a ? 'in' : 'off') + cell(136, y, 60, 34, b, known === b ? 'in' : 'off') + arrow(78, y + 17, 130) + text(104, y + 10, 'f') + text(known === a ? 42 : 166, y + 50, `in ${cls}`, 'num') + end.map((s, i) => text(206, y + 13 + i * 17, s, i ? '' : 'num', 'start')).join('');
+  return [320, 150, `${a} reduces to ${b}. If ${given} is in ${cls}, the theorem says that ${got} is in ${cls}. If only ${got} is in ${cls}, it says nothing about ${given}.`,
+    box(8, given, ['the theorem:', `${got} is in ${cls}`]) + '<path class="off" d="M4 72 H316"/>' + box(84, got, ['the theorem', `says nothing`]),
+    `The arrow f turns a question of ${a} into a question of ${b}. Above, ${given} is known to be in ${cls}, and the theorem speaks about ${got}. Below, only ${got} is known to be in ${cls}. Then the theorem says nothing about ${given}.`];
 }
-export const reductions = { rewrite: { needs: ['input'], draw: rewrite }, reduce: { needs: ['show'], shows: ['rule', 'right', 'wrong'], draw: reduce }, ways: { needs: [], draw: ways } };
+/** B asks: does this number, written in bits, have a divisor other than 1 and itself? A asks it for the string read from right to left. */
+const value = (s) => parseInt(s, 2), turned = (s) => [...s].reverse().join('');
+/** The certificates that the checker of B accepts for y: the divisors. They are not longer than y. */
+export const accepted = (y) => upTo(Math.max(value(y) - 2, 0)).map((i) => i + 2).filter((w) => value(y) % w === 0);
+function carry(_, lean) {
+  need('carry', lean, 'PolyTimeManyOneReduces A B', 'B ∈ NP) : A ∈ NP');
+  const [good, bad] = ['0011', '1011'].map((x) => ({ x, y: turned(x), n: value(turned(x)), all: accepted(turned(x)) })), w = good.all.find((v) => v % 2), bits = w.toString(2);
+  if (!good.all.length || bad.all.length || bits.length > good.y.length) refuse('carry')('one string needs a certificate, and the other must have none');
+  const top = ({ x, y, n }, at) => text(8, at + 18, 'x', 'num', 'start') + row(26, at, [...x], 'in', 20) + arrow(118, at + 13, 160) + text(138, at + 6, 'f') + row(166, at, [...y], 'in', 20) + text(262, at + 18, `= ${n}`, 'num', 'start');
+  return [320, 214, `A yes: f turns ${good.x} into ${good.y}, the number ${good.n}. The certificate ${bits} is the divisor ${w}. A no: f turns ${bad.x} into ${bad.y}, the number ${bad.n}, which has no such divisor.`,
+    text(8, 16, 'a yes', 'num', 'start') + top(good, 26) + text(8, 82, 'w', 'num', 'start') + row(26, 64, [...bits], 'hit', 20) + text(82, 82, `= ${w}, and ${n3(good.n, w)}: accepted`, '', 'start')
+    + '<path class="off" d="M4 106 H316"/>' + text(8, 130, 'a no', 'num', 'start') + top(bad, 140) + text(8, 196, `no number from 2 to ${bad.n - 1} divides ${bad.n}: all refused`, '', 'start'),
+    `An example. B asks: has the number a divisor other than 1 and itself? A asks this for the string read from right to left. So f turns the string round. A certificate w is a divisor, written in bits.`];
+}
+const n3 = (n, w) => `${n} = ${w} · ${n / w}`;
+export const reductions = { rewrite: { needs: ['input'], draw: rewrite }, reduce: { needs: ['show'], shows: ['rule', 'right', 'wrong'], draw: reduce }, ways: { needs: [], draw: ways }, carry: { needs: [], draw: carry } };

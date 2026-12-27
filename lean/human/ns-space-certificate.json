@@ -1,0 +1,807 @@
+{
+ "id": "ns-space-certificate",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "The start: basic conditions",
+   "math": "[[c|Two conditions]] on the start $u_0$: [[a|its divergence is 0 at every point,]] and [[b|it is smooth: it has derivatives of every order.]]",
+   "lean": {
+    "from": "InitialVelocityCondition",
+    "mark": {
+     "a": "∀ x, divergence u₀ x = 0",
+     "b": "ContDiff ℝ ∞ u₀",
+     "c": ": Prop [[where]]"
+    }
+   },
+   "explain": "`u₀` gives a velocity at each point of space. `where` begins the list of conditions, and all of them must hold. `ContDiff ℝ ∞ u₀` says that $u_0$ has derivatives of every order $1, 2, 3, \\dots$, all continuous.",
+   "picture": {
+    "type": "flow",
+    "f": "squeeze"
+   },
+   "miss": [
+    {
+     "words": "∞",
+     "text": "`∞` means “of every order”. It does not ask that $u_0$ is the sum of its power series.",
+     "here": "Clay’s text writes $C^\\infty$ here."
+    }
+   ],
+   "ask": "Must u₀ have divergence 0 at every point and derivatives of every order, and nothing more?"
+  },
+  {
+   "kind": "definition",
+   "title": "The start of a periodic flow",
+   "math": "[[a|$u_0$ is smooth with divergence 0,]] and [[b|it repeats with period 1 in every direction.]]",
+   "lean": {
+    "from": "InitialVelocityConditionPeriodic",
+    "mark": {
+     "a": "InitialVelocityCondition u₀ where",
+     "b": "isOnePeriodic : [[IsOnePeriodic u₀]]"
+    }
+   },
+   "explain": "`extends` means “and all the conditions of”: divergence 0 and derivatives of every order. `IsOnePeriodic u₀` says that $u_0(x + e_i) = u_0(x)$ for every $x$ and every direction $i$.",
+   "picture": {
+    "type": "tiles",
+    "show": "start"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic u₀",
+     "text": "Nothing is asked here about small values far away.",
+     "here": "A flow that repeats does not become small far away, unless it is 0. Clay’s text also drops that condition for periodic flows."
+    }
+   ],
+   "ask": "Is a periodic start asked to be smooth, to have divergence 0 and to repeat, with no decay?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t \\ge 0$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p + f$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "derivWithin (v x ·) (Set.Ici 0) t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ≥ 0,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) (Set.Ici 0) t",
+     "text": "`derivWithin … (Set.Ici 0)` looks only at times from 0 on.",
+     "here": "At $t = 0$ it is the derivative from the right. For $t > 0$ it is the usual derivative."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "common": "derivative-when-none-is-zero",
+     "here": "The same definition also asks that $v$ is smooth for $t \\ge 0$. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$]] [[c|$+\\, f$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x",
+     "c": "+ f x t"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$, and `f x t` is the force.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, plus the force?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time $t \\ge 0$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ≥ 0, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ≥ 0, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times t ≥ 0, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[c|A solution must also satisfy this:]] [[a|the velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times [0, \\infty)$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)",
+     "c": ": Prop [[where]]"
+    }
+   },
+   "explain": "`where` begins the list of conditions, and all of them must hold. `ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `Set.univ ×ˢ Set.Ici 0` holds the pairs of any place and any time from 0 on, with 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (Set.univ ×ˢ Set.Ici 0)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (Set.univ ×ˢ Set.Ici 0)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "NavierStokesExistenceAndSmoothness",
+     "text": "The name speaks of existence, but this is only a condition on a given $v$ and $p$.",
+     "here": "It says when $(v,p)$ counts as a solution. It does not say that there is one."
+    },
+    {
+     "words": "ContDiffOn ℝ ∞ (↿p)",
+     "text": "This list has $v$ and $p$, and does not name the force.",
+     "here": "For $t \\ge 0$ the equation gives $f$ from $v$ and $p$. So a solution can only exist where $f$ is smooth too."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, up to and including the time 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "A periodic solution",
+   "math": "[[c|$(v,p)$ is a smooth solution,]] and at every time $t \\ge 0$ [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothnessPeriodic",
+    "mark": {
+     "a": "∀ t ≥ 0, IsOnePeriodic (v · t)",
+     "b": "∀ t ≥ 0, IsOnePeriodic (p · t)",
+     "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where"
+    }
+   },
+   "explain": "`extends` means “and all the conditions of”: the equation, divergence 0, the start $u_0$, and smoothness. `IsOnePeriodic (p · t)` says that the pressure at time $t$ repeats in every direction.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time t ≥ 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "An approximate flow",
+   "math": "[[a|$w$ stands in the place of the velocity, and $q$ in the place of the pressure.]] [[b|Both are smooth in place and time together, for $0 \\le t \\le T$.]]",
+   "lean": {
+    "from": "IsApprox",
+    "mark": {
+     "a": "(w : Space 3 → ℝ → Space 3) (q : Space 3 → ℝ → ℝ) : Prop where",
+     "b": [
+      "ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => w z.1 z.2) (univ ×ˢ Icc 0 T)",
+      "ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => q z.1 z.2) (univ ×ˢ Icc 0 T)"
+     ]
+    }
+   },
+   "explain": "A computer cannot store an exact flow. It stores something close to it. This definition says what we ask of such a copy. `z` is a pair: `z.1` is the place and `z.2` is the time.",
+   "picture": {
+    "type": "beside"
+   },
+   "miss": [
+    {
+     "words": "IsApprox",
+     "text": "$w$ need not solve the equations of motion.",
+     "here": "The name says “approximate”. But no line of the definition says how close $w$ must be to an exact flow."
+    }
+   ],
+   "ask": "Is w allowed to break the equation of motion, as long as w and q are smooth up to both ends, 0 and T?"
+  },
+  {
+   "kind": "definition",
+   "title": "It repeats, without squeezing",
+   "math": "At every time $0 \\le t \\le T$, [[a|$w$ and $q$ repeat with period 1,]] and [[b|$\\operatorname{div} w = 0$ at every place.]]",
+   "lean": {
+    "from": "IsApprox",
+    "mark": {
+     "a": [
+      "∀ t ∈ Icc 0 T, IsOnePeriodic (w · t)",
+      "∀ t ∈ Icc 0 T, IsOnePeriodic (q · t)"
+     ],
+     "b": "∀ t ∈ Icc 0 T, ∀ x, divergence (w · t) x = 0"
+    }
+   },
+   "explain": "These simple rules must hold exactly, not approximately. A finite sum of waves can do that. For example, $w = (\\sin 2\\pi x_2, 0, 0)$ repeats, and its divergence is 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "w and q repeat",
+      "∀ t ∈ Icc 0 T, IsOnePeriodic (w · t)"
+     ],
+     [
+      "div w = 0",
+      "∀ t ∈ Icc 0 T, ∀ x, divergence (w · t) x = 0"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "divergence (w · t) x = 0",
+     "text": "Here a small error is not allowed.",
+     "here": "A computed flow whose divergence is only nearly 0 must first be corrected."
+    }
+   ],
+   "ask": "Must these rules hold exactly, for every time from 0 to T, and not only up to a small error?"
+  },
+  {
+   "kind": "definition",
+   "title": "What such a flow misses",
+   "math": "The residual is [[a|$\\partial_t w + (w \\cdot \\nabla) w$]] [[b|$-\\, \\nu \\Delta w$]] [[c|$+\\, \\nabla q$]] at the place $x$ and the time $t$.",
+   "lean": {
+    "from": "residual",
+    "mark": {
+     "a": "derivWithin (w x ·) (Icc 0 T) t + fderiv ℝ (w · t) x (w x t)",
+     "b": "- nu • Δ (w · t) x",
+     "c": "+ gradient (q · t) x"
+    }
+   },
+   "explain": "All terms of the equation of motion stand on one side. For an exact flow with the pressure $q$ they cancel, and the residual is 0. Otherwise a vector is left over: what $w$ misses at this place and time.",
+   "picture": {
+    "type": "missed"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (w x ·) (Icc 0 T) t",
+     "text": "At the times 0 and $T$ the derivative is taken from inside.",
+     "here": "Between them it is the usual derivative in time."
+    }
+   ],
+   "ask": "Are the signs those of the equation of motion, with all terms on one side: minus the friction, plus the gradient of q?"
+  },
+  {
+   "kind": "definition",
+   "title": "The size of a difference",
+   "math": "The size of a field $u$ is [[a|$\\int |u|^2$]] $+$ [[b|$\\sum_i \\int |\\partial u / \\partial x_i|^2$,]] both over one box.",
+   "lean": {
+    "from": "size",
+    "mark": {
+     "a": "(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u x‖ ^ 2) +",
+     "b": "∑ i, ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u x (EuclideanSpace.single i 1)‖ ^ 2"
+    }
+   },
+   "explain": "`fderiv ℝ u x (EuclideanSpace.single i 1)` is the change of $u$ in the direction $i$. We will take the size of a difference of two fields. It is small when both the fields and their slopes are close on average. Its square root is called the H¹ norm.",
+   "picture": {
+    "type": "sized"
+   },
+   "miss": [
+    {
+     "words": "^ 2",
+     "text": "No root is taken.",
+     "here": "So a difference that is ten times as large has a size that is a hundred times as large."
+    },
+    {
+     "words": "∑ i",
+     "text": "The slopes count too, in all three directions.",
+     "here": "Two flows with nearly the same speeds can still have a difference of large size."
+    }
+   ],
+   "ask": "Are both the field and its slopes in all three directions squared, integrated over one box, and added?"
+  },
+  {
+   "kind": "piece",
+   "title": "The viscosity",
+   "math": "Let $\\nu$ be [[a|a real number above 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{[[nu]] T : ℝ}",
+      "(hnu : 0 < nu)"
+     ]
+    }
+   },
+   "explain": "`nu` is the viscosity $\\nu$: how strong the friction in the fluid is. `hnu` is only a name for the condition $0 < \\nu$.",
+   "picture": {
+    "type": "line",
+    "set": "ℝ",
+    "above": 0
+   },
+   "miss": [
+    {
+     "words": "0 < nu",
+     "text": "The sign is `<`, so $\\nu = 0$ is left out.",
+     "here": "Later cards divide by $\\nu$ and by $\\nu^3$."
+    }
+   ],
+   "ask": "Is the claim for every viscosity above 0, however small, and not for 0 itself?"
+  },
+  {
+   "kind": "piece",
+   "title": "The start",
+   "math": "Let $u_0$ be [[a|a flow in space]] that is [[b|smooth, has divergence 0 and repeats with period 1 in every direction.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{u₀ : Space 3 → Space 3}",
+     "b": "(hu₀ : InitialVelocityConditionPeriodic u₀)"
+    }
+   },
+   "explain": "This is the start of the exact flow that we want to know about. `Space 3 → Space 3` says: a vector in space at each point of space. `hu₀` is only a name for the condition.",
+   "picture": {
+    "type": "tiles",
+    "show": "start"
+   },
+   "miss": [
+    {
+     "words": "InitialVelocityConditionPeriodic",
+     "text": "The start repeats without end in every direction.",
+     "here": "This theorem says nothing about a flow in all of space that dies out far away."
+    }
+   ],
+   "ask": "Is u₀ a smooth flow in space that repeats, with divergence 0, and is nothing asked here about how fast it is?"
+  },
+  {
+   "kind": "piece",
+   "title": "We are given such a flow",
+   "math": "Let [[a|$w$ and $q$]] be [[b|an approximate flow for the times from 0 to $T$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}",
+     "b": [
+      "{nu [[T]] : ℝ}",
+      "(hw : IsApprox T w q)"
+     ]
+    }
+   },
+   "explain": "It may come from a computer or from a calculation by hand. How it was found plays no part. `hw` is only a name for the condition.",
+   "picture": {
+    "type": "implies",
+    "if": "somebody has a good w",
+    "then": "the theorem can use it",
+    "not": "nobody has found one"
+   },
+   "miss": [
+    {
+     "words": "(hw : IsApprox T w q)",
+     "text": "The theorem does not say that every start has a good approximate flow.",
+     "here": "It also does not say how to find one."
+    },
+    {
+     "words": "IsApprox T w q",
+     "text": "So far, $w$ may be a bad approximation.",
+     "here": "The next cards measure how good it is."
+    }
+   ],
+   "ask": "Is the approximate flow given from outside, with no claim that there is always one?"
+  },
+  {
+   "kind": "piece",
+   "title": "How steep it is",
+   "math": "Let $G$ be [[a|a number.]] [[b|At every time $0 \\le t \\le T$ and every place $x$,]] [[c|the slope of $w$ has at most the size $G$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{[[G]] H R : ℝ}",
+     "b": "(hG : [[∀ t ∈ Icc 0 T, ∀ x,]]",
+     "c": "‖fderiv ℝ (w · t) x‖ ≤ G"
+    }
+   },
+   "explain": "`fderiv ℝ (w · t) x` is the first derivative of $w$ in the place, at the time $t$. The double bars give its size: the largest stretch of a unit vector. A wind that is the same everywhere has slope 0.",
+   "picture": [
+    {
+     "type": "roofs",
+     "show": "steep"
+    },
+    {
+     "type": "gaps"
+    }
+   ],
+   "miss": [
+    {
+     "words": "∀ x,",
+     "text": "The bound must hold at every place and time, not only where somebody looked.",
+     "here": "So it is not enough to try the points of a grid. One needs an argument for all the places between them."
+    }
+   ],
+   "ask": "Must one number G serve for every place and every time from 0 to T, and not only for the points of a grid?"
+  },
+  {
+   "kind": "piece",
+   "title": "How fast the slope changes",
+   "math": "Let $H$ be [[a|a number.]] [[b|At every time $0 \\le t \\le T$ and every place $x$,]] [[c|the second derivative of $w$ has at most the size $H$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{G [[H]] R : ℝ}",
+     "b": "(hH : [[∀ t ∈ Icc 0 T, ∀ x,]]",
+     "c": "‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H"
+    }
+   },
+   "explain": "`fderiv ℝ` stands twice, so this is the derivative of the derivative. It says how fast the slope of $w$ changes from place to place.",
+   "picture": {
+    "type": "roofs",
+    "show": "bent"
+   },
+   "miss": [
+    {
+     "words": "≤ H",
+     "text": "$H$ is a bound. It need not be the exact largest value.",
+     "here": "A larger $H$ is allowed too, but it makes the test on a later card harder to pass."
+    }
+   ],
+   "ask": "Is H a bound for the second derivative of w, at every place and at every time from 0 to T?"
+  },
+  {
+   "kind": "piece",
+   "title": "How much it misses",
+   "math": "Let $R$ be [[a|a number.]] [[b|At every time $0 \\le t \\le T$,]] [[c|the integral of the squared residual over one box is at most $R$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{G H [[R]] : ℝ}",
+     "b": "(hR : [[∀ t ∈ Icc 0 T,]]",
+     "c": "∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖residual nu T w q x t‖ ^ 2 ≤ R"
+    }
+   },
+   "explain": "The residual is what $w$ misses in the equation. We square its length at each place and add it up over the box. If $w$ is an exact flow with the pressure $q$, then $R = 0$ will do.",
+   "picture": {
+    "type": "leftover"
+   },
+   "miss": [
+    {
+     "words": "≤ R",
+     "text": "One $R$ must serve for all times from 0 to $T$.",
+     "here": "At a single place the residual may be larger. Only the total over the box counts."
+    },
+    {
+     "words": "∫ x in",
+     "text": "Lean gives the value 0 to an integral that does not exist.",
+     "here": "Here $w$ and $q$ are smooth and the box is bounded. So the integral exists."
+    }
+   ],
+   "ask": "Is it the total of the squared residual over one box that is at most R, at every time from 0 to T?"
+  },
+  {
+   "kind": "piece",
+   "title": "All errors together",
+   "math": "We add [[a|the size of $u_0 - w(0)$]] and [[b|$3RT/\\nu$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "size (fun x => u₀ x - w x 0)",
+     "b": "3 * R / nu * T"
+    }
+   },
+   "explain": "The first part says how wrong $w$ is at the start: `w x 0` is the approximate flow at the time 0. The second part is for what $w$ misses later. It grows with $R$ and with the time $T$. In Lean, `3 * R / nu * T` is $\\frac{3R}{\\nu} \\cdot T$.",
+   "miss": [
+    {
+     "words": "u₀ x - w x 0",
+     "text": "$w$ need not start exactly at $u_0$.",
+     "here": "In our Lean example it does. There $R = 1/3$, $T = 0.07$ and $\\nu = 1$, so the sum is $0 + 0.07$."
+    },
+    {
+     "words": "nu * T",
+     "text": "$T$ stands above the line, not below it.",
+     "here": "Lean divides $3R$ by $\\nu$ first, and then multiplies by $T$."
+    }
+   ],
+   "ask": "Are there two parts, the error at the start and the total of what is missed, and is T multiplied and not divided?",
+   "noPicture": "this card only adds two numbers, and the pictures for each of them stand on the cards before"
+  },
+  {
+   "kind": "piece",
+   "title": "How an error can grow",
+   "math": "The sum is multiplied by [[a|$e^{(4G + 2H + \\nu)T}$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "Real.exp ((4 * G + 2 * H + nu) * T)"
+    }
+   },
+   "explain": "`Real.exp` is the exponential function. A small error can become a large one, as in a weather forecast. This factor says how much it can grow by the time $T$, at most.",
+   "picture": {
+    "type": "swells"
+   },
+   "miss": [
+    {
+     "words": "4 * G + 2 * H + nu",
+     "text": "The factor becomes huge if $w$ is steep or if $T$ is late.",
+     "here": "Then $w$ must be an extremely good approximation. This is why the test is hard to pass for wild flows."
+    }
+   ],
+   "ask": "Do the steepness G, the bound H, the viscosity and the time T all stand in the exponent, as our words say?"
+  },
+  {
+   "kind": "piece",
+   "title": "The room that is allowed",
+   "math": "Suppose that [[a|the factor times the sum]] is [[b|less than $16\\nu^2$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(h : [[Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x => u₀ x - w x 0) + 3 * R / nu * T)]]",
+     "b": "< 16 * nu ^ 2"
+    }
+   },
+   "explain": "This is the test that the approximate flow must pass. It is one inequality between numbers. `h` is only a name for it.",
+   "picture": {
+    "type": "room"
+   },
+   "miss": [
+    {
+     "words": "16 * nu ^ 2",
+     "text": "With little friction the room is small.",
+     "here": "For $\\nu = 1$ it is 16, and for $\\nu = 0.1$ it is only 0.16."
+    },
+    {
+     "words": "h :",
+     "text": "If the test fails, the theorem gives no answer.",
+     "here": "That does not mean that the flow breaks down. Perhaps a better $w$ passes the test."
+    }
+   ],
+   "ask": "Must the factor times the whole sum stay below 16ν², so that a failed test says nothing about the flow?"
+  },
+  {
+   "kind": "piece",
+   "title": "How late T must be",
+   "math": "Suppose that [[a|$T$ is later than]] [[b|$E/(2\\nu^3)$, where $E = \\int_{[0,1)^3} |u_0|^2\\,dx$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{nu [[T]] : ℝ}",
+      "(2 * nu ^ 3) [[< T]]"
+     ],
+     "b": "(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3)"
+    }
+   },
+   "explain": "$E$ is the squared speed of the start, added up over one box. The approximate flow lives only until $T$. Another theorem on this site says that trouble cannot begin after $E/(2\\nu^3)$. So $T$ must reach past this time.",
+   "picture": {
+    "type": "until"
+   },
+   "miss": [
+    {
+     "words": "nu ^ 3",
+     "text": "The third power makes this time very long if there is little friction.",
+     "here": "For $\\nu = 0.1$ it is 1000 times as long as for $\\nu = 1$."
+    },
+    {
+     "words": "‖u₀ x‖ ^ 2",
+     "text": "$E$ belongs to the exact start $u_0$, not to $w$.",
+     "here": "The mean wind is included, and there is no factor one half."
+    }
+   ],
+   "ask": "Must T be strictly later than E divided by 2ν³, with the E of the exact start u₀?"
+  },
+  {
+   "kind": "piece",
+   "title": "The exact flow is smooth for ever",
+   "math": "Then [[a|there are a velocity $v$ and a pressure $p$.]] They form [[c|a smooth periodic solution for all $t \\ge 0$, with the start $u_0$]] and [[b|with the force 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ v p,",
+     "b": "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ [[0]] v p",
+     "c": "[[NavierStokesExistenceAndSmoothnessPeriodic nu u₀]] 0 v p"
+    }
+   },
+   "explain": "This $v$ solves the equations exactly. It is not the copy $w$, and it begins with $u_0$. After the long name come the viscosity, the start, the force, the velocity and the pressure.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "w and q",
+      "∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G"
+     ],
+     [
+      "v and p",
+      "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "∃ v p",
+     "text": "The approximate flow ends at $T$. The exact one goes on for all times.",
+     "here": "No formula for $v$ is given. The theorem only says that $v$ is there."
+    },
+    {
+     "words": "NavierStokesExistenceAndSmoothnessPeriodic nu u₀",
+     "text": "The statement does not say how close $v$ is to $w$.",
+     "here": "The proof shows that too, but it is not part of this claim."
+    }
+   ],
+   "ask": "Is an exact solution claimed, from the start u₀ and for all times t ≥ 0, although w is only approximate and ends at T?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $\\nu > 0$, and let $u_0$ be a smooth periodic start in space with divergence 0. Let $(w,q)$ be an approximate flow up to $T$, with bounds $G$, $H$ and $R$.]] [[b|Suppose that $e^{(4G+2H+\\nu)T}$ times the sum of $\\operatorname{size}(u_0 - w(0))$ and $3RT/\\nu$ is less than $16\\nu^2$, and that $T > E/(2\\nu^3)$.]] [[c|Then a smooth periodic flow starts from $u_0$ and goes on for all $t \\ge 0$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(hnu : 0 < nu)",
+      "(hu₀ : InitialVelocityConditionPeriodic u₀)",
+      "(hw : IsApprox T w q)",
+      "(hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)",
+      "(hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)",
+      "(hR : ∀ t ∈ Icc 0 T, ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖residual nu T w q x t‖ ^ 2 ≤ R)"
+     ],
+     "b": [
+      "(h : Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x => u₀ x - w x 0) + 3 * R / nu * T) < 16 * nu ^ 2)",
+      "(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T)"
+     ],
+     "c": "∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p"
+    }
+   },
+   "explain": "These are all the pieces together. A good enough copy of a flow, up to some time $T$, proves something about the exact flow for ever. A finite calculation can do it for one start.",
+   "picture": {
+    "type": "implies",
+    "if": "a copy w of the flow passes the test",
+    "then": "the exact flow is smooth for ever",
+    "not": "no copy that passes is known"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(hw : IsApprox T w q)",
+     "text": "This does not settle the prize problem.",
+     "here": "The prize problem is about every start. This theorem speaks about one start at a time, and only if a good enough $w$ is given."
+    },
+    {
+     "words": "∃ v p",
+     "text": "Whether every start has a smooth flow for ever is not settled.",
+     "here": "In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public, so others cannot check it yet."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: one start, one given approximate flow that passes the test, and then an exact flow for ever?"
+  },
+  {
+   "kind": "source",
+   "title": "An idea of 2007",
+   "math": "A good enough approximate flow proves that the exact flow from a start $u_0$ is smooth for all times.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "A Lean proof of this kind was there before ours: Toromi, by Adam Hyland, of 10 December 2026. It takes viscosity 1 and mean velocity 0, and it measures the errors in another way. It also has the converse. Ours is for every viscosity above 0 and any mean velocity. On paper the idea is of Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, 2007. We have not compared our numbers 4, 2, 3 and 16 with theirs. The words of this statement and the definition of an approximate flow are ours. The other definitions come from a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Is this the kind of theorem that you know from the work of 2007, and can these numbers be true ones for it?",
+   "unsure": "If you do not know this work, “Not sure” is the right answer."
+  }
+ ]
+}

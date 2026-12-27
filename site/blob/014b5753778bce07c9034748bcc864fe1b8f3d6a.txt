@@ -16,25 +16,25 @@ namespace ComplexityClasses
 
 open Turing StateTransition
 
-/-- The new stacks: those of `G`, and one spare stack of bits. -/
-def joinAlphabet (G : FinTM2) : G.K ⊕ Unit → Type
+/-- The new stacks: those of `G`, and one spare stack for the word on its way, with the symbols `Δ`. -/
+def joinAlphabet (G : FinTM2) (Δ : Type) : G.K ⊕ Unit → Type
   | .inl k => G.Γ k
-  | .inr _ => Bool
+  | .inr _ => Δ
 
-def joinExtra {G : FinTM2} (T : ∀ k, List (G.Γ k)) (t : List Bool) : ∀ k, List (joinAlphabet G k)
+def joinExtra {G : FinTM2} {Δ : Type} (T : ∀ k, List (G.Γ k)) (t : List Δ) : ∀ k, List (joinAlphabet G Δ k)
   | .inl k => T k
   | .inr _ => t
 
 /-- All stacks of the joined machine: `S` for `F`, `T` for `G`, and `t` on the spare stack. -/
-def joinStacks {F G : FinTM2} (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Bool) :
-    ∀ k, List (embedAlphabet F (joinAlphabet G) k) :=
+def joinStacks {F G : FinTM2} {Δ : Type} (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Δ) :
+    ∀ k, List (embedAlphabet F (joinAlphabet G Δ) k) :=
   embedStacks S (joinExtra T t)
 
 section Update
 
-variable {F G : FinTM2} [DecidableEq F.K] [DecidableEq G.K] [DecidableEq (F.K ⊕ (G.K ⊕ Unit))]
+variable {F G : FinTM2} {Δ : Type} [DecidableEq F.K] [DecidableEq G.K] [DecidableEq (F.K ⊕ (G.K ⊕ Unit))]
 
-theorem update_joinStacks_F (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Bool) (k : F.K)
+theorem update_joinStacks_F (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Δ) (k : F.K)
     (xs : List (F.Γ k)) :
     Function.update (joinStacks S T t) (.inl k) xs = joinStacks (Function.update S k xs) T t := by
   funext i
@@ -47,7 +47,7 @@ theorem update_joinStacks_F (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)
   · exact Function.update_of_ne (by simp) ..
   · exact Function.update_of_ne (by simp) ..
 
-theorem update_joinStacks_G (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Bool) (k : G.K)
+theorem update_joinStacks_G (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Δ) (k : G.K)
     (xs : List (G.Γ k)) :
     Function.update (joinStacks S T t) (.inr (.inl k)) xs = joinStacks S (Function.update T k xs) t := by
   funext i
@@ -60,7 +60,7 @@ theorem update_joinStacks_G (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)
       exact (Function.update_of_ne h xs T : Function.update T k xs j = T j).symm
   · exact Function.update_of_ne (by simp) ..
 
-theorem update_joinStacks_spare (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t xs : List Bool) :
+theorem update_joinStacks_spare (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t xs : List Δ) :
     Function.update (joinStacks S T t) (.inr (.inr ())) xs = joinStacks S T xs := by
   funext i
   rcases i with j | j | j
@@ -72,16 +72,17 @@ end Update
 
 /-! ## The program of the second machine and of the handoff -/
 
-/-- The memory of the joined machine: that of `F`, that of `G`, and one bit in transit. -/
-abbrev JoinState (F G : FinTM2) : Type := F.σ × (G.σ × Option Bool)
+/-- The memory of the joined machine: that of `F`, that of `G`, and one symbol in transit. -/
+abbrev JoinState (F G : FinTM2) (Δ : Type) : Type := F.σ × (G.σ × Option Δ)
 
 /-- The labels: those of `F`, those of `G`, and two for the handoff (`false`: to the spare stack, `true`: to `G`). -/
 abbrev JoinLabel (F G : FinTM2) : Type := F.Λ ⊕ (G.Λ ⊕ Bool)
 
-abbrev JoinStmt (F G : FinTM2) : Type := TM2.Stmt (embedAlphabet F (joinAlphabet G)) (JoinLabel F G) (JoinState F G)
+abbrev JoinStmt (F G : FinTM2) (Δ : Type) : Type :=
+  TM2.Stmt (embedAlphabet F (joinAlphabet G Δ)) (JoinLabel F G) (JoinState F G Δ)
 
 /-- A statement of `G`, read on the stacks and the memory of the joined machine. -/
-def joinStmt (F : FinTM2) {G : FinTM2} : TM2.Stmt G.Γ G.Λ G.σ → JoinStmt F G
+def joinStmt (F : FinTM2) {G : FinTM2} {Δ : Type} : TM2.Stmt G.Γ G.Λ G.σ → JoinStmt F G Δ
   | .push k f q => .push (.inr (.inl k)) (fun s => f s.2.1) (joinStmt F q)
   | .peek k f q => .peek (.inr (.inl k)) (fun s o => (s.1, f s.2.1 o, s.2.2)) (joinStmt F q)
   | .pop k f q => .pop (.inr (.inl k)) (fun s o => (s.1, f s.2.1 o, s.2.2)) (joinStmt F q)
@@ -90,43 +91,44 @@ def joinStmt (F : FinTM2) {G : FinTM2} : TM2.Stmt G.Γ G.Λ G.σ → JoinStmt F 
   | .goto f => .goto (fun s => .inr (.inl (f s.2.1)))
   | .halt => .halt
 
-/-- The handoff. `false`: take a symbol from the output stack of `F`, put its bit on the spare stack; when there is
-none, go on. `true`: take a bit from the spare stack, put its symbol on the input stack of `G`; when there is none,
+/-- The handoff. `false`: take a symbol from the output stack of `F`, put it on the spare stack; when there is
+none, go on. `true`: take a symbol from the spare stack, put it on the input stack of `G`; when there is none,
 start `G`. -/
-def handoffStmt (F G : FinTM2) (eF : F.Γ F.k₁ ≃ Bool) (eG : G.Γ G.k₀ ≃ Bool) : Bool → JoinStmt F G
+def handoffStmt (F G : FinTM2) {Δ : Type} [Inhabited Δ] (eF : F.Γ F.k₁ ≃ Δ) (eG : G.Γ G.k₀ ≃ Δ) : Bool → JoinStmt F G Δ
   | false =>
       .pop (.inl F.k₁) (fun s o => (s.1, s.2.1, Option.map eF o)) <|
         .branch (fun s => s.2.2.isSome)
-          (.push (.inr (.inr ())) (fun s => s.2.2.getD false) (.goto fun _ => .inr (.inr false)))
+          (.push (.inr (.inr ())) (fun s => s.2.2.getD default) (.goto fun _ => .inr (.inr false)))
           (.goto fun _ => .inr (.inr true))
   | true =>
       .pop (.inr (.inr ())) (fun s o => (s.1, s.2.1, o)) <|
         .branch (fun s => s.2.2.isSome)
-          (.push (.inr (.inl G.k₀)) (fun s => eG.symm (s.2.2.getD false)) (.goto fun _ => .inr (.inr true)))
+          (.push (.inr (.inl G.k₀)) (fun s => eG.symm (s.2.2.getD default)) (.goto fun _ => .inr (.inr true)))
           (.goto fun _ => .inr (.inl G.main))
 
 /-- Everything that the joined machine does after `F`. -/
-def joinProg (F G : FinTM2) (eF : F.Γ F.k₁ ≃ Bool) (eG : G.Γ G.k₀ ≃ Bool) : G.Λ ⊕ Bool → JoinStmt F G
+def joinProg (F G : FinTM2) {Δ : Type} [Inhabited Δ] (eF : F.Γ F.k₁ ≃ Δ) (eG : G.Γ G.k₀ ≃ Δ) :
+    G.Λ ⊕ Bool → JoinStmt F G Δ
   | .inl l => joinStmt F (G.m l)
   | .inr b => handoffStmt F G eF eG b
 
 /-- Run `F`, carry its answer over, run `G`. -/
-def joinTM (F G : FinTM2) (eF : F.Γ F.k₁ ≃ Bool) (eG : G.Γ G.k₀ ≃ Bool) : FinTM2 :=
+def joinTM (F G : FinTM2) {Δ : Type} [Fintype Δ] [Inhabited Δ] (eF : F.Γ F.k₁ ≃ Δ) (eG : G.Γ G.k₀ ≃ Δ) : FinTM2 :=
   letI : DecidableEq G.K := G.kDecidableEq
   letI : Fintype G.K := G.kFin
   letI : Fintype G.Λ := G.ΛFin
   letI : Fintype G.σ := G.σFin
-  letI : Fintype (embedAlphabet F (joinAlphabet G) (.inl F.k₀)) := F.Γk₀Fin
+  letI : Fintype (embedAlphabet F (joinAlphabet G Δ) (.inl F.k₀)) := F.Γk₀Fin
   embedTMRedirectHalt F (.inl G.k₁) (.inr false) (G.initialState, none) (joinProg F G eF eG)
 
 /-! ## The handoff -/
 
 section Handoff
 
-variable {F G : FinTM2} (eF : F.Γ F.k₁ ≃ Bool) (eG : G.Γ G.k₀ ≃ Bool)
+variable {F G : FinTM2} {Δ : Type} [Fintype Δ] [Inhabited Δ] (eF : F.Γ F.k₁ ≃ Δ) (eG : G.Γ G.k₀ ≃ Δ)
 
 /-- The joined machine at a label `l` after `F`, with the memory of both machines at its start and `o` in transit. -/
-def joinCfg (l : G.Λ ⊕ Bool) (o : Option Bool) (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Bool) :
+def joinCfg (l : G.Λ ⊕ Bool) (o : Option Δ) (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Δ) :
     (joinTM F G eF eG).Cfg where
   l := some (.inr l)
   var := (F.initialState, G.initialState, o)
@@ -135,20 +137,20 @@ def joinCfg (l : G.Λ ⊕ Bool) (o : Option Bool) (S : ∀ k, List (F.Γ k)) (T 
 section Lines
 
 variable [DecidableEq F.K] [DecidableEq G.K] [DecidableEq (F.K ⊕ (G.K ⊕ Unit))]
-  (v : F.σ) (v' : G.σ) (o : Option Bool) (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Bool)
+  (v : F.σ) (v' : G.σ) (o : Option Δ) (S : ∀ k, List (F.Γ k)) (T : ∀ k, List (G.Γ k)) (t : List Δ)
 
 /-- What one step of the first pass does, in terms of the word on the output stack of `F`. -/
 theorem handoffStmt_away :
     TM2.stepAux (handoffStmt F G eF eG false) (v, v', o) (joinStacks S T t) =
       bif ((S F.k₁).head?.map eF).isSome then
         ⟨some (.inr (.inr false)), (v, v', (S F.k₁).head?.map eF),
-          joinStacks (Function.update S F.k₁ (S F.k₁).tail) T (((S F.k₁).head?.map eF).getD false :: t)⟩
+          joinStacks (Function.update S F.k₁ (S F.k₁).tail) T (((S F.k₁).head?.map eF).getD default :: t)⟩
       else ⟨some (.inr (.inr true)), (v, v', (S F.k₁).head?.map eF),
           joinStacks (Function.update S F.k₁ (S F.k₁).tail) T t⟩ := by
   have e := update_joinStacks_F S T t F.k₁ (S F.k₁).tail
   refine congrArg₂ (cond _) (congrArg (TM2.Cfg.mk _ _) ?_) (congrArg (TM2.Cfg.mk _ _) e)
-  exact (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G) k) => Function.update s (.inr (.inr ()))
-    (((S F.k₁).head?.map eF).getD false :: s (.inr (.inr ())))) e).trans (update_joinStacks_spare ..)
+  exact (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G Δ) k) => Function.update s (.inr (.inr ()))
+    (((S F.k₁).head?.map eF).getD default :: s (.inr (.inr ())))) e).trans (update_joinStacks_spare ..)
 
 theorem handoffStmt_away_cons {c : F.Γ F.k₁} {w : List (F.Γ F.k₁)} (h : S F.k₁ = c :: w) :
     TM2.stepAux (handoffStmt F G eF eG false) (v, v', o) (joinStacks S T t) =
@@ -162,13 +164,13 @@ theorem handoffStmt_away_nil (h : S F.k₁ = []) :
   rw [handoffStmt_away, h]
   rfl
 
-theorem handoffStmt_back_cons (b : Bool) :
+theorem handoffStmt_back_cons (b : Δ) :
     TM2.stepAux (handoffStmt F G eF eG true) (v, v', o) (joinStacks S T (b :: t)) =
       ⟨some (.inr (.inr true)), (v, v', some b),
         joinStacks S (Function.update T G.k₀ (eG.symm b :: T G.k₀)) t⟩ := by
   have e := update_joinStacks_spare S T (b :: t) t
   refine congrArg (TM2.Cfg.mk _ _) ?_
-  exact (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G) k) =>
+  exact (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G Δ) k) =>
     Function.update s (.inr (.inl G.k₀)) (eG.symm b :: s (.inr (.inl G.k₀)))) e).trans
     (update_joinStacks_G ..)
 
@@ -208,7 +210,7 @@ def evalsMono {α : Type*} {f : α → Option α} {a : α} {b : Option α} {m n 
 
 /-- The first pass: the word on the output stack of `F` goes to the spare stack, in reversed order. -/
 def awayRun [DecidableEq F.K] (T : ∀ k, List (G.Γ k)) (w : List (F.Γ F.k₁)) (S : ∀ k, List (F.Γ k)) (hw : S F.k₁ = w)
-    (o : Option Bool) (t : List Bool) :
+    (o : Option Δ) (t : List Δ) :
     EvalsToInTime (joinTM F G eF eG).step (joinCfg eF eG (.inr false) o S T t)
 
         (some (joinCfg eF eG (.inr true) none (Function.update S F.k₁ []) T ((w.map eF).reverse ++ t)))
@@ -227,8 +229,8 @@ def awayRun [DecidableEq F.K] (T : ∀ k, List (G.Γ k)) (w : List (F.Γ F.k₁)
       have h3 := EvalsToInTime.trans _ _ _ _ _ _ h1 h2
       simpa using h3
 
-/-- The second pass: the bits on the spare stack go to the input stack of `G`, and `G` starts. -/
-def backRun [DecidableEq G.K] (S : ∀ k, List (F.Γ k)) (t : List Bool) (T : ∀ k, List (G.Γ k)) (o : Option Bool) :
+/-- The second pass: the symbols on the spare stack go to the input stack of `G`, and `G` starts. -/
+def backRun [DecidableEq G.K] (S : ∀ k, List (F.Γ k)) (t : List Δ) (T : ∀ k, List (G.Γ k)) (o : Option Δ) :
     EvalsToInTime (joinTM F G eF eG).step (joinCfg eF eG (.inr true) o S T t)
       (some (joinCfg eF eG (.inl G.main) none S (Function.update T G.k₀ ((t.map eG.symm).reverse ++ T G.k₀)) []))
       (t.length + 1) := by
@@ -303,7 +305,7 @@ theorem haltList_stk (tm : FinTM2) [DecidableEq tm.K] (s : List (tm.Γ tm.k₁))
   · simp [haltList, h]
 
 theorem joinStacks_empty :
-    joinStacks (F := F) (G := G) (fun _ => []) (fun _ => []) [] = fun _ => [] := by
+    joinStacks (F := F) (G := G) (Δ := Δ) (fun _ => []) (fun _ => []) [] = fun _ => [] := by
   funext i
   rcases i with j | j | j <;> rfl
 
@@ -317,7 +319,7 @@ theorem join_init (x : List (F.Γ F.k₀)) :
   letI : DecidableEq (F.K ⊕ (G.K ⊕ Unit)) := (joinTM F G eF eG).kDecidableEq
   refine congrArg (TM2.Cfg.mk _ _) ?_
   refine (initList_stk (joinTM F G eF eG) x).trans ?_
-  refine (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G) k) => Function.update s (.inl F.k₀) x)
+  refine (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G Δ) k) => Function.update s (.inl F.k₀) x)
     joinStacks_empty.symm).trans ?_
   rw [update_joinStacks_F, initList_stk F x]
   rfl
@@ -331,7 +333,7 @@ theorem join_halt (y : List (G.Γ G.k₁)) :
   letI : DecidableEq (F.K ⊕ (G.K ⊕ Unit)) := (joinTM F G eF eG).kDecidableEq
   refine congrArg (TM2.Cfg.mk _ _) ?_
   refine Eq.trans ?_ (haltList_stk (joinTM F G eF eG) y).symm
-  refine Eq.trans ?_ (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G) k) =>
+  refine Eq.trans ?_ (congrArg (fun s : ∀ k, List (embedAlphabet F (joinAlphabet G Δ) k) =>
     Function.update s (.inr (.inl G.k₁)) y) joinStacks_empty)
   rw [update_joinStacks_G, haltList_stk G y]
 
@@ -377,7 +379,7 @@ def join_outputsInTime {x : List (F.Γ F.k₀)} {w : List (F.Γ F.k₁)} {y : Li
   letI : Fintype G.K := G.kFin
   letI : Fintype G.Λ := G.ΛFin
   letI : Fintype G.σ := G.σFin
-  letI : Fintype (embedAlphabet F (joinAlphabet G) (.inl F.k₀)) := F.Γk₀Fin
+  letI : Fintype (embedAlphabet F (joinAlphabet G Δ) (.inl F.k₀)) := F.Γk₀Fin
   have r1 : EvalsToInTime (joinTM F G eF eG).step
       (embedCfgRedirectHalt (tm := F) (Sum.inr false) (initList F x) (G.initialState, none)
         (joinExtra (fun _ => []) []))
@@ -415,17 +417,21 @@ theorem polynomial_eval_mono (p : Polynomial ℕ) : Monotone p.eval := by
       simp only [Polynomial.eval_monomial]
       gcongr
 
-/-- **Composition.** When `f` and `g` are computed in polynomial time and the word between them is one of bits, `g ∘ f`
-is computed in polynomial time. -/
-noncomputable def compInPolyTime {α β γ αΓ γΓ : Type} {ea : α → List αΓ} {eb : β → List Bool} {ec : γ → List γΓ}
+/-- **Composition.** When `f` and `g` are computed in polynomial time, and the word between them has an alphabet with
+at least one symbol, `g ∘ f` is computed in polynomial time. -/
+noncomputable def compInPolyTime {α β γ αΓ βΓ γΓ : Type} [Inhabited βΓ]
+    {ea : α → List αΓ} {eb : β → List βΓ} {ec : γ → List γΓ}
     {f : α → β} {g : β → γ} (F : TM2ComputableInPolyTime ea eb f) (G : TM2ComputableInPolyTime eb ec g) :
     TM2ComputableInPolyTime ea ec (g ∘ f) where
-  tm := joinTM F.tm G.tm F.outputAlphabet G.inputAlphabet
+  tm :=
+    letI : Fintype βΓ := @Fintype.ofEquiv _ _ G.tm.Γk₀Fin G.inputAlphabet
+    joinTM F.tm G.tm F.outputAlphabet G.inputAlphabet
   inputAlphabet := F.inputAlphabet
   outputAlphabet := G.outputAlphabet
   time := F.time + (2 * (Polynomial.X + Polynomial.C (machinePushBound F.tm) * F.time) + 2) +
     G.time.comp (Polynomial.X + Polynomial.C (machinePushBound F.tm) * F.time)
   outputsFun a := by
+    letI : Fintype βΓ := @Fintype.ofEquiv _ _ G.tm.Γk₀Fin G.inputAlphabet
     have h₁ := F.outputsFun a
     have h₂ := G.outputsFun (f a)
     have hlen := output_length_le F.tm h₁

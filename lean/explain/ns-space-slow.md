@@ -56,6 +56,10 @@ The pressures may still differ by a number that depends on the time. The proof s
 
 It is small. Take water in a box of one metre, with a velocity that is one sine wave across the box. By our own calculation the speed may go up and down by about $0.2$ thousandths of a millimetre per second. This number is not proved in Lean.
 
-[Carlo Morosi and Livio Pizzocchero](ref:paper-morosi-pizzocchero) give an explicit number too. By our conversion it is close to ours. We do not claim that ours is better. The number in [Toromi](ref:paper-toromi-small) is much better: by our conversion it allows a total steepness of about $371\,\nu^2$.
+[Carlo Morosi and Livio Pizzocchero](ref:paper-morosi-pizzocchero) give an explicit number too. By our conversion it is close to ours. We do not claim that ours is better.
+
+The number in [Toromi](ref:paper-toromi-small) is much better. The two projects measure steepness differently. At each place, Toromi adds the squares of all nine slopes. Ours takes the square of the steepest change in any direction. This is at most the sum of the nine squares, and at least a third of it. In our measure, Toromi allows at least about $120\,\nu^2$, by our conversion on paper. Ours allows $\nu^2$.
+
+An earlier form of this page, on 27 December 2026, said “about $371\,\nu^2$”. That number is in Toromi’s measure, so we compared the two wrongly.
 
 The condition can be met by flows that move: [a small test in Lean](ref:paper-ns-space-slow-test) gives one for every viscosity.

@@ -290,20 +290,84 @@
    ]
   },
   "reduction-to-p": {
-   "kind": "trivial",
-   "words": "Only a simple one is tested: take “is the first bit 1?” for both A and B, and leave each string as it is. But “always yes” does not reduce to “always no”.",
+   "kind": "tested",
+   "words": "Yes: A asks if there is a 1 in the string, and B asks if the first bit is 1. The rule leaves out every 0. Lean accepted a machine for the rule and one for B.",
    "tests": [
     {
-     "file": "LeanBoard/PNP/CompositionTest.lean",
-     "at": "example {A : DecisionProblem} (hA : A ∈ P)"
+     "file": "LeanBoard/PNP/ReductionExample.lean",
+     "at": "theorem hasOne_reduces_firstBit"
     },
     {
-     "file": "LeanBoard/PNP/Test.lean",
+     "file": "LeanBoard/PNP/ReductionExample.lean",
      "at": "theorem firstBit_mem_P"
     },
     {
      "file": "LeanBoard/PNP/CompositionTest.lean",
      "at": "example : ¬ PolyTimeManyOneReduces (fun _ => true) (fun _ => false)"
+    }
+   ]
+  },
+  "ns-comes-to-rest": {
+   "kind": "tested",
+   "words": "Yes, for every ν ≥ 0, in the plane and in space: layers that slide, with a wind of speed 1 across them. For them the two sides are equal at every time.",
+   "tests": [
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "example {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) :="
+    },
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "theorem rate_attained"
+    },
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "theorem layers_not_const"
+    }
+   ]
+  },
+  "ns-space-trouble-early": {
+   "kind": "tested",
+   "words": "Yes, for every ν > 0: layers that slide, with any wind. Their start is too steep for our theorem on slow flows. This flow has a formula, so we knew already that it goes on for ever.",
+   "tests": [
+    {
+     "file": "LeanBoard/Decay/EarlyTest.lean",
+     "at": "theorem loud_early"
+    },
+    {
+     "file": "LeanBoard/Decay/EarlyTest.lean",
+     "at": "theorem loud_not_slow"
+    }
+   ]
+  },
+  "reduction-to-np": {
+   "kind": "tested",
+   "words": "Yes: A asks if there is a 1 in the string, and B asks if the first bit is 1. The rule leaves out every 0. Both questions are easy, so this example does not need a certificate.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/ReductionExample.lean",
+     "at": "theorem hasOne_reduces_firstBit"
+    },
+    {
+     "file": "LeanBoard/PNP/Test.lean",
+     "at": "theorem firstBit_mem_NP"
+    }
+   ]
+  },
+  "ns-space-certificate": {
+   "kind": "tested",
+   "words": "Yes: three crossed waves of strength 3/10, with viscosity 1. In the approximate flow each wave fades by itself, so it is not exact. The left side of the inequality is below 1, and 16 is allowed.",
+   "tests": [
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem gentle_global"
+    },
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem gentle_room"
+    },
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem not_exact"
     }
    ]
   },

@@ -27,6 +27,10 @@
 - [x] 2b.9 Cards and pictures for the helicity and for friction that goes to 0: `corkscrew`, `links`, `layers`, `apart`, `rate`
 - [x] 2b.10 Cards and pictures for flows that are the same at every height: `lift`, `heights`
 - [x] 2b.11 Cards and pictures for reductions between decision problems: `rewrite`, `reduce`, `ways`
+- [x] 2b.12 Cards and pictures for a flow that comes to rest: `boxes`, `wind`, `fades`, `stripes`
+- [x] 2b.13 Cards and pictures for trouble that can only come early: `windy`, `cubed`, `early`
+- [x] 2b.14 Cards and a picture for reductions to a problem in NP: `carry`
+- [x] 2b.15 Cards and pictures for an approximate flow as a certificate: `beside`, `missed`, `sized`, `roofs`, `gaps`, `leftover`, `swells`, `room`, `until`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)
