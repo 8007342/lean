@@ -2,7 +2,7 @@
  "theme": "ns-ladyzhenskaya",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says: one constant C works for every continuously differentiable field u with compact support in the plane: the integral of |u|⁴ is at most C times the integral of |u|² times the integral of |Du|².",
  "standsFor": {
   "the flat bed of sand": "the plane",
@@ -14,47 +14,122 @@
   "sha256": "8fd0338c4b3be3dea07fcbf670b6f09bdca4cab8f607e95288884d5549f6340f",
   "run": "blender-python lean/art/tools/blockout_ns_ladyzhenskaya.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-ladyzhenskaya/hero/layout.webp", "sha256": "07a4ebc9cd99f6aec33bac2e6baafd84ffe400a0170a6c28e6e5414bc474005b"},
-   "layout-bare": {"file": "lean/art/ns-ladyzhenskaya/hero/layout-bare.webp", "sha256": "b0b9987d18d623773222ebd0fb5a6cc05b806a12030e3543d29049fdc32f68da"},
-   "overlay": {"file": "lean/art/ns-ladyzhenskaya/hero/overlay.webp", "sha256": "fc2b2dbdc7bfc95a5fcff82b3aec0d78c4ddf7c78bba69f5fd38530a18f5e99c"},
-   "mask": {"file": "lean/art/ns-ladyzhenskaya/hero/mask.webp", "sha256": "2686296fc375da62deb98b6923ac18b2aba984f809d77fd7487a40760d0859f5"}
+   "layout": {
+    "file": "lean/art/ns-ladyzhenskaya/hero/layout.webp",
+    "sha256": "07a4ebc9cd99f6aec33bac2e6baafd84ffe400a0170a6c28e6e5414bc474005b"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-ladyzhenskaya/hero/layout-bare.webp",
+    "sha256": "b0b9987d18d623773222ebd0fb5a6cc05b806a12030e3543d29049fdc32f68da"
+   },
+   "overlay": {
+    "file": "lean/art/ns-ladyzhenskaya/hero/overlay.webp",
+    "sha256": "fc2b2dbdc7bfc95a5fcff82b3aec0d78c4ddf7c78bba69f5fd38530a18f5e99c"
+   },
+   "mask": {
+    "file": "lean/art/ns-ladyzhenskaya/hero/mask.webp",
+    "sha256": "2686296fc375da62deb98b6923ac18b2aba984f809d77fd7487a40760d0859f5"
+   }
   }
  },
  "counts": {
- "mounds": 2,
- "steepestSide": {
-  "low": 0.427,
-  "tall": 3.415
+  "mounds": 2,
+  "steepestSide": {
+   "low": 0.427,
+   "tall": 3.415
+  },
+  "sameSand": true,
+  "partSeen": {
+   "mound-low": 0.991,
+   "mound-tall": 0.993
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
  },
- "sameSand": true,
- "partSeen": {
-  "mound-low": 0.991,
-  "mound-tall": 0.993
- },
- "size_px": [
-  1600,
-  1000
- ]
-},
  "mustBeTrue": [
-  {"what": "Two mounds; the narrow one is taller", "layout": "yes, asserted: half as wide, four times as high, the same sand", "painting": null},
-  {"what": "Its sides are clearly steeper", "layout": "yes, asserted: more than five times (eight times in fact)", "painting": null},
-  {"what": "The ground around them is flat", "layout": "yes: one flat bed", "painting": null}
+  {
+   "what": "Two mounds; the narrow one is taller",
+   "layout": "yes, asserted: half as wide, four times as high, the same sand",
+   "painting": null
+  },
+  {
+   "what": "Its sides are clearly steeper",
+   "layout": "yes, asserted: more than five times (eight times in fact)",
+   "painting": null
+  },
+  {
+   "what": "The ground around them is flat",
+   "layout": "yes: one flat bed",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the bed is flat and empty, and lay overlay.webp over the painting: the two mounds. The sand of the painting must have nearly the colour of the overlay, or the mounds look laid on: warm pale sand, light from the right. Mācron's trowel must end at the side of the tall mound. The mounds have a thin tail and no compact support; that is only the drawing.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-ladyzhenskaya/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-ladyzhenskaya/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-ladyzhenskaya/hero/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-ladyzhenskaya/hero/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1921, 1922, 1923, 1924],
+   "seeds": [
+    1921,
+    1922,
+    1923,
+    1924
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a sunny garden at noon with a green lawn, a dark green hedge and a small white greenhouse on the left. In front lies one large flat bed of pale warm sand with a low dark wooden border; the sand is level everywhere, with fine straight raked lines from left to right. On the left in the bed stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, with a wide straw hat; it holds one long wooden rake. On the right in the bed stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one small trowel out to the left. No writing, no digits, no marks, no arrows, no crown. The bed is flat: no mounds, no heaps, no hills of sand, no stones, no footprints, no circles in the sand. No water, no workbench.",
    "negative_prompt": "sand heap, mound, sand castle, dune, stones, footprints, circles in the sand, water, table, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2202,
+   "verdict": "recommended",
+   "checked": "both heaps from the exact layer",
+   "render": "49df1e5e99e1fa8f5f1847fdda3e8e07395ec69dd062ca469e63e390a8e916f1",
+   "overlay": "overlay.webp",
+   "overlaySha256": "fc2b2dbdc7bfc95a5fcff82b3aec0d78c4ddf7c78bba69f5fd38530a18f5e99c",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "8c810ea92750f1b848dfeedea778aeb7223dd5170aae4c20a63c72e7e644f663"
+  },
+  {
+   "n": 2,
+   "seed": 2204,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "bfd7342b991b6d5dcb8917cd03112010d51ad9f6654af5bfff49475dba3b4d52",
+   "overlay": "overlay.webp",
+   "overlaySha256": "fc2b2dbdc7bfc95a5fcff82b3aec0d78c4ddf7c78bba69f5fd38530a18f5e99c",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "055a7c376fa45c9e7d1f0342ad1d3360691f977a1c6d02163ee21c2a6cbf6de4"
+  }
+ ],
+ "rejected": {
+  "2201": "right as well",
+  "2203": "two pointed trees look like more heaps"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
