@@ -1,0 +1,68 @@
+# Can the conditions of our statements be met?
+
+A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
+easily. This page goes through all 30 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+`openspec/changes/lean-local-experts-runtime`).
+
+**Summary: 19 tested here, 5 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+
+The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
+is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
+standard axioms and no `sorry`. They are not part of the default build:
+
+```sh
+cd lean && lake build LeanBoard.Vacuity.NumberTheory LeanBoard.Vacuity.Analysis LeanBoard.Vacuity.Flows
+```
+
+This is a check by an AI, not a human review. A test shows that a statement is not empty. It does not show that the
+statement says what its title says.
+
+## Table
+
+"Conclusion" says whether a cheap object would satisfy the conclusion, where that was easy to see.
+
+| Statement | Conditions | Result | Example and reason | Conclusion |
+|---|---|---|---|---|
+| `ClassicalZeroFree` | height at least 3, inside the region | tested here | for every `c > 0` the region has points with `1/2 ≤ Re s < 1` | not only the known half-plane `Re s ≥ 1` |
+| `ClayDefinitionsSane` | none that could be empty (`c ≠ 0`) | no test needed | it is itself a set of tests of the definitions | two of its five parts say that no solution exists |
+| `EnergyCancellation` | field without divergence; `v` with compact support | tested here | a wind `(1 + y², 0)` and a smooth bump | the function under the integral is not 0 everywhere, so gain and loss really cancel |
+| `Enstrophy` | a periodic solution in the plane | tested here | the exact solution `e^(-4π²νt) (sin 2πy, 0)`, checked without an existence theorem | its vorticity at the origin is never 0 |
+| `Erdos1084EasyUpperD2` | `n ≠ 0` | tested here | `n = 2` | `f` is a supremum, which Lean sets to 0 if there is no bound; there is a bound, and `f 2 2 ≥ 1` |
+| `Erdos269Infinite` | an infinite set of primes | tested here | the primes that leave remainder 1 after division by 4; 3 is not among them | see note 1 |
+| `Erdos835Known` | `3 ≤ k ≤ 8` | tested here | `k = 3` | the number of colours is finite, so "more than 4" is not true by an infinite value |
+| `Erdos889V0Gt1` | `n` is not one of 8 exceptions | tested here | `n = 5` | the supremum is taken where infinity is allowed, so it has no false 0 |
+| `ExistsPrimeGe` | none | no test needed | holds for every `n` | the prime must be at least `n`, so no fixed prime does |
+| `FermatRightTriangle` | `x`, `y`, `z` not 0 | tested here | `2, 1, 3` | false without the condition on `y` (`2, 0, 4`) or on `z` (`1, 1, 0`); see note 2 |
+| `Ladyzhenskaya` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
+| `LiouvilleSpace` | smooth, harmonic, bounded | tested here, **trivial example only** | the constant 5; by the theorem itself there are only constants | without the bound `x ↦ x₀` is a counterexample, proved |
+| `LoomisWhitney` | measurable | tested here | the unit cube | both sides are 1, so no smaller constant would do |
+| `MertensFirst` | `x ≥ 1` | no test needed | a plain range of numbers | the test file spells out that `- log x` stands outside of the sum |
+| `MertensSecond` | `x ≥ 2` | no test needed | a plain range of numbers | the same for `- log (log x) - M`; `log x > 0` there, so no division by 0 |
+| `MertensThird` | none | no test needed | a limit | the limit must be positive, so 0 is excluded |
+| `NavierStokesScaling` | a solution, `l > 0` | tested here | a vortex that spreads, an exact solution, with `l = 2` | its energy is finite and not 0, so the energy law is not `0 = 0` there; see note 3 |
+| `NS2D` | allowed periodic start | tested before | `NS2D/GlobalTest.lean`: `(sin 2πy, 0)` | the solution must begin with the given start, so rest does not do |
+| `NS3DContinuation` | solution before `T`, bounded gradient | tested before | `NS3D/ContinuationTest.lean`: a shear flow; its corollary on breakdown has no example, see note 4 | the new solution must agree with the old one before `T` |
+| `NS3DShortTime` | allowed periodic start | tested before | `NS3D/ContinuationTest.lean`: `(sin 2πy, 0, 0)` | as for `NS2D`; `T > 0` is demanded |
+| `NS3DSlow` | allowed start, small gradient | tested before | `NS3D/SlowFlowTest.lean`: any start, slowed down enough | as for `NS2D` |
+| `PeriodicUniqueness` | two solutions with the same start and force | tested here | the fading shear flow with the pressures 0 and 1 | the two pairs differ, but by the theorem itself their velocities cannot |
+| `PolyaVinogradov` | primitive character, `q > 1` | tested here | the quadratic character modulo 3 | not examined |
+| `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
+| `SmoothExtension` | smooth before `a`, all derivatives converge | tested here | `eˣ` before 0 and 0 from there on, which jumps at 0 | the function itself is not its own extension |
+| `SobolevSix` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
+| `Sperner` | a triangulated simplex, the colour rule | tested before | `Sperner/SimplexTest.lean`: an interval in two parts, a triangle in three | false without the colour rule, proved there |
+| `SquareBlowup` | a solution of `u' = u²` on `[0, T)`, `a > 0` | tested here | `a = 2`, `u = 2 / (1 - 2t)`, `T = 1/2` | `T = 1/a` is reached, so the bound on `T` is exact |
+| `ZeroFreeRegion` | height at least 3, inside the region | tested here | as for `ClassicalZeroFree` | as for `ClassicalZeroFree` |
+| `ZetaZeros` | `T ≥ 2` | no test needed | a plain range of numbers | see note 5 |
+
+## Notes
+
+1. The sum in `Erdos269` starts at `n = 0` in Lean, with the term `1/1`, while its description starts at `n = 1`. So Lean's sum is
+   1 more. That does not change whether it is irrational. The definition is copied from formal-conjectures and stays.
+2. The condition `x ≠ 0` in `FermatRightTriangle` is not needed: `x = 0` gives `-y⁴ = z²`, which forces `y = z = 0`. A condition too
+   many makes the statement a little weaker than it could be, not empty. This was seen by hand; there is no Lean proof of it here.
+3. For flows of infinite energy, such as periodic ones, the energy part of `NavierStokesScaling` reads `0 = 0`. Its
+   description says so.
+4. `ns3d_breakdown`, a corollary in `Proofs/NS3DContinuation.lean`, assumes a solution that cannot be continued. Whether one exists is not
+   settled, so nobody can give an example. It is not one of the 30 statements.
+5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
+   height 14.13, is well known, but we have no Lean proof of it.
