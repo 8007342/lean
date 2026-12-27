@@ -57,19 +57,17 @@ lean: on_a_line
 An infinite set has more points than any such bound. So no three of its points form a triangle. Take two of them, $a \ne b$. Every other point is on the line through $a$ and $b$, and this is the claim.
 
 ## Finite sets can be as large as you like
-lean: as_many_as_you_like
 
-For every number $N$ there are more than $N$ points with whole-number distances that are not all on one line. So no single bound serves for all sets. It has to depend on the distances, as ours does.
+[Our tests in Lean](ref:paper-anning-tests) show this. For every number $N$ there are more than $N$ points with whole-number distances that are not all on one line. So no single bound serves for all sets. It has to depend on the distances, as ours does.
 
 [Another project](ref:paper-anning-large) had this in Lean before us.
 
 The points come from a circle. The next step shows how.
 
 ## Fractions are another matter
-lean: rational_circle
 figure: anning-erdos-circle
 
-On a circle with the radius $1$ there are infinitely many points whose distances are all fractions. They come from right triangles with whole sides. So the theorem is false if "whole number" is replaced by "fraction".
+On a circle with the radius $1$, [another test](ref:paper-anning-tests) finds infinitely many points whose distances are all fractions. These points come from right triangles with whole sides. So the theorem is false if "whole number" is replaced by "fraction".
 
 Take the first few of these points, and make the circle larger. With a good factor all their distances become whole. This gives the large finite sets of the step before. But each new point may need a larger factor, and no factor serves for all the points.
 

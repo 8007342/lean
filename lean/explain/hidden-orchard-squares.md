@@ -4,7 +4,7 @@ A tree stands at every point $(x,y)$ with whole numbers $x$ and $y$ from $1$ on.
 
 **For every number $k$ there is a square of trees, $k$ along each side, and you can see none of them.** So there are places $x$ and $y$ such that for all $i$ and $j$ from $0$ to $k-1$ the tree at $(x+i,\,y+j)$ is hidden.
 
-This is known mathematics. It is [theorem 5.29 in Tom Apostol's textbook of 1976](ref:paper-orchard-goins), as a later paper says. We did not open the book. Fritz Herzog and B. M. Stewart studied such patterns in 1971. In Lean we found no earlier proof on 27 December 2026. [Our search](ref:paper-orchard-search) says where we looked.
+This is known mathematics. It is theorem 5.29 in Tom Apostol's textbook of 1976, as [a later paper](ref:paper-orchard-goins) says. We did not open the book. Fritz Herzog and B. M. Stewart studied such patterns in 1971. In Lean we found no earlier proof on 27 December 2026. [Our search](ref:paper-orchard-search) says where we looked.
 
 **What it does not say.** Most trees can be seen all the same. And the statement does not say how far away the square is. A step below gives a bound.
 
@@ -25,12 +25,10 @@ A square with $k$ trees along each side has $k^2$ trees. Give each its own prime
 
 For $k = 2$ we take the primes $2$, $3$, $5$ and $7$:
 
-| | $y$ | $y+1$ |
-|---|---|---|
-| $x$ | $2$ | $3$ |
-| $x+1$ | $5$ | $7$ |
+- The tree at $(x,\,y)$ gets $2$, and the tree at $(x,\,y+1)$ gets $3$. So $2$ and $3$ divide $x$.
+- The tree at $(x+1,\,y)$ gets $5$, and the tree at $(x+1,\,y+1)$ gets $7$. So $5$ and $7$ divide $x+1$.
 
-The first row says that $2$ and $3$ divide $x$. The second says that $5$ and $7$ divide $x+1$. The columns say that $2$ and $5$ divide $y$, and that $3$ and $7$ divide $y+1$.
+In the other direction, $2$ and $5$ divide $y$, and $3$ and $7$ divide $y+1$.
 
 ## The Chinese remainder theorem finds the place
 lean: exists_hidden_square
@@ -39,34 +37,29 @@ So $x$ must be a multiple of $6$, and $x+1$ a multiple of $35$. Is there such an
 
 In the same way $y = 20$: it is a multiple of $10$, and $21$ is a multiple of $21$. So the square at $(174, 20)$ is hidden.
 
-It works for every $k$. Two rows have no prime in common, so their products have no common divisor above $1$. The same is true for two columns. There are infinitely many primes, so there are always enough.
+It works for every $k$. Trees with different $x$ have different primes. So the products of these primes have no common divisor above $1$. The same is true for different $y$. There are infinitely many primes, so there are always enough.
 
 ## How far out is the square?
-lean: hidden_square_with_bound
 figure: hidden-orchard-squares-places
 
-The remainder theorem also says how far one has to look. Both $x$ and $y$ are at most the product of the first $k^2$ primes. For $k = 2$ this is $2 \cdot 3 \cdot 5 \cdot 7 = 210$. For $k = 3$ it is already $223{,}092{,}870$.
+The remainder theorem also says how far one has to look. [A second theorem in Lean](ref:paper-orchard-cube) states it. Both $x$ and $y$ are at most the product of the first $k^2$ primes. For $k = 2$ this is $2 \cdot 3 \cdot 5 \cdot 7 = 210$. For $k = 3$ it is already $223{,}092{,}870$.
 
-This bound is safe, and it is far from the best. The primes can go to the trees in another order, and then the square stands elsewhere.
+This bound is safe, and it is far from the best. The primes can go to the trees in another order, and then the square stands elsewhere. The figure shows all orders for $k = 2$.
 
 ## The nearest square of four
-lean: nearest_two_square
 
-The nearest hidden square with two trees along each side starts at $(14,20)$. Its mirror picture at $(20,14)$ is just as near. Lean checked that no other is nearer or as near.
+The nearest hidden square with two trees along each side starts at $(14,20)$. Its mirror picture at $(20,14)$ is just as near. [Lean checked](ref:paper-orchard-nearest) that no other is nearer or as near.
 
-| Tree | Common divisor | Hidden by |
-|---|---|---|
-| $(14,20)$ | $2$ | $(7,10)$ |
-| $(14,21)$ | $7$ | $(2,3)$ |
-| $(15,20)$ | $5$ | $(3,4)$ |
-| $(15,21)$ | $3$ | $(5,7)$ |
+- $(14,20)$ has the common divisor $2$. It is behind $(7,10)$.
+- $(14,21)$ has the common divisor $7$. It is behind $(2,3)$.
+- $(15,20)$ has the common divisor $5$. It is behind $(3,4)$.
+- $(15,21)$ has the common divisor $3$. It is behind $(5,7)$.
 
 For three trees along each side, [a paper of 2018](ref:paper-orchard-goodrich) gives $(1274,1308)$ as the nearest. A short program of ours found the same place. We did not prove this in Lean.
 
 ## Cubes, and more
-lean: exists_hidden_cube
 
-The same idea works in space, and in every number of directions. There is a hidden cube with $k$ trees along each side, for every $k$. Each tree of the cube gets its own prime, as before.
+The same idea works in space, and in every number of directions. This too is [proved in Lean](ref:paper-orchard-cube). There is a hidden cube with $k$ trees along each side, for every $k$. Each tree of the cube gets its own prime, as before.
 
 There are also [hidden squares beyond every distance](ref:paper-orchard-cube), and hidden rectangles.
 

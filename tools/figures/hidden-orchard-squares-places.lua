@@ -43,4 +43,4 @@ for i = 1, 6 do io.write('(', spots[i][1], ',', spots[i][2], ') ') end print()
 L.write('hidden-orchard-squares-places', 290, 250,
   ('A square field from 0 to 210 in both directions, with 24 dots spread over it. Two dots close together near the lower left corner have a ring: (14, 20) and (20, 14). The dot at (%d, %d) has a dashed ring.'):format(spots.first and spots.first[1] or 0, spots.first and spots.first[2] or 0),
   body,
-  ('Where can the square stand? The primes 2, 3, 5 and 7 go to its four trees in 24 ways, and each way gives one place, computed. You stand at the lower left corner. The full ring marks (14, 20) and (20, 14), the nearest hidden squares of all. The dashed ring marks (%d, %d), the place for the table above.'):format(spots.first[1], spots.first[2]))
+  ('Where can the square stand? The primes 2, 3, 5 and 7 go to its four trees in 24 ways, and each way gives one place, computed. You stand at the lower left corner. The full ring marks (14, 20) and (20, 14), the nearest hidden squares of all. The dashed ring marks (%d, %d), the place of the step before.'):format(spots.first[1], spots.first[2]))
