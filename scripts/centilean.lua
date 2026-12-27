@@ -655,10 +655,11 @@ end
 -- For the swarm: point at a trial folder (SWARM_TRY), and keep an attack record.
 function M.configure(o) DIR, TMP = o.dir or DIR, o.tmp or TMP end
 function M.record(rec)
-  run("mkdir -p " .. q(OWN))
-  local f = assert(io.open(path(OWN .. "/attacks.tsv"), "a"))
-  f:write(table.concat({ rec.id, rec.kind, (rec.range:gsub("[\t\n]", " ")), rec.outcome, os.date("!%Y-%m-%dT%H:%M:%SZ") }, "\t") .. "\n")
-  f:close()
+  local line = table.concat({ rec.id, rec.kind, (rec.range:gsub("[\t\n]", " ")), rec.outcome,
+    os.date("!%Y-%m-%dT%H:%M:%SZ") }, "\t") .. "\n"
+  local out, rc = run("mkdir -p " .. q(OWN) .. " && flock -o " .. q(OWN .. "/attacks.lock")
+    .. " sh -ec " .. q("printf '%s' " .. q(line) .. " >> " .. q(OWN .. "/attacks.tsv")))
+  assert(rc == 0, "could not record attack: " .. out)
 end
 -- Traverse viable plans from open roots. A goal already solved by any plan
 -- no longer needs its other plans, even if its proof has yet to be assembled.

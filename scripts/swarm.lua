@@ -360,9 +360,10 @@ local function record_plan(id, parent, count, dropped)
   for k = 1, count do gaps[k] = ('"sub/%s.%d"'):format(id, k) end
   local line = ('{"id":"%s","parent":"%s","gaps":[%s],"at":"%s","dropped":%s}\n')
     :format(id, name_of(parent), table.concat(gaps, ","), os.date("!%Y-%m-%dT%H:%M:%SZ"), tostring(dropped))
-  local journal = assert(io.open(path(DIR .. "/plans.jsonl"), "a"))
-  assert(journal:write(line))
-  assert(journal:close())
+  local journal = DIR .. "/plans.jsonl"
+  local out, rc = run("flock -o " .. q(TMP .. "/plans.lock") .. " sh -ec "
+    .. q("printf '%s' " .. q(line) .. " >> " .. q(journal)))
+  assert(rc == 0, "could not record swarm plan: " .. out)
 end
 
 -- Hold one lock across the index updates. Each rename gives readers a complete file.
@@ -380,6 +381,7 @@ end
 
 local function try_sketch(me, p, file, a, b, decl, ns, text)
   if depth(p) >= MAX_DEPTH then return nil, "This lemma is already a part of a part: prove it in full, without `sorry`." end
+  -- The worker holds the job lock for p through the count update and publication.
   local n = tonumber(read(TMP .. "/sketch/" .. key(p) .. ".count") or "0") or 0
   if n >= MAX_OUTLINES then return nil, "Enough outlines of this lemma are waiting: prove it in full, without `sorry`." end
   local body, err, helpers = proof_of((text:gsub("%f[%w_]sorry%f[^%w_]", "SKETCHGAP")), decl)
