@@ -2,7 +2,7 @@ by: Claude
 
 Take a yes-or-no question $L$ about strings of bits. Suppose that a machine $M$ answers it in polynomial time. We must show that a yes can be checked in polynomial time, with the help of a second string $w$.
 
-The idea is one sentence: the checker ignores $w$ and finds the answer by itself. In his text for Clay, [Stephen Cook](ref:paper-cook-pvsnp) calls this trivial. On paper nothing more is needed. A proof in Lean must also build the machine that ignores $w$, and count its steps.
+The idea is one sentence: the checker ignores $w$ and finds the answer by itself. In the official text for Clay, [Stephen Cook](ref:paper-cook-pvsnp) calls this trivial. On paper nothing more is needed. A proof in Lean must also build the machine that ignores $w$, and count its steps.
 
 This is the easy direction. It says nothing about whether P and NP are equal, and that is the prize problem.
 

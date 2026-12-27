@@ -43,7 +43,7 @@ Friction adds the term $\nu\Delta v$ to the right side, with a number $\nu > 0$.
 
 How bad is this? [With friction, a flow comes to rest](ref:paper-ns-comes-to-rest). Forwards, there is less stirring at the end than at the start. If the film run backwards obeyed the equations too, there would also be less at the start than at the end. Both can be true only if there is no stirring at all.
 
-So with friction only a steady wind, the same everywhere, can run both ways. [This is proved in Lean as well](ref:paper-film-friction-arrow), in a file of its own. Claude proved it, and Antigravity, an AI of another make, attacked it and found no gap.
+So with friction only a steady wind, the same everywhere, can run both ways. [This is a theorem on this board too](ref:paper-ns-friction-arrow), with its own page. Claude proved it, and Antigravity, an AI of another make, attacked it and found no gap.
 
 ## So why does the film look wrong?
 
