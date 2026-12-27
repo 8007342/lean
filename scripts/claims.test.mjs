@@ -20,3 +20,8 @@ test('a text about flows does not say that nobody knows, unless it names the cla
   const all = ['lean/problems.json', 'lean/themes.json', 'lean/programme.json', 'lean/findings.json', 'lean/graph-context.json', 'lean/review-guide.json', 'lean/explain', 'lean/human', 'lean/journal', 'lean/LeanBoard', 'research/lean', 'plan', 'scripts', 'lib'];
   for (const f of all.flatMap(files)) assert.deepEqual(wrong(f, readFileSync(join(ROOT, f), 'utf8')), [], f);
 });
+
+test('no reference is there twice: JSON keeps the last one and says nothing', () => {
+  const names = [...readFileSync(join(ROOT, 'lean/explain/refs.json'), 'utf8').matchAll(/^  "([^"]+)": \{/gm)].map((m) => m[1]);
+  assert.ok(names.length > 100); assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), []);
+});
