@@ -108,3 +108,29 @@ Files: `lean/art/<theme>/hero/`. Not painted. With these, all 13 heroes of the l
 3. `anning-erdos`, must be true: all pegs on one line, **yes**. The chain ends at two pegs, **yes**: six links, and the distance is 6. The triangle has the sides 3, 4 and 5 in the same unit, **yes**.
 4. What I doubt: in `hidden-orchard-squares` the tags are small, about 15 pixels wide, because the real square is far away. In `lattice-polygons` the octagon hides a part of the gills.
    In `anning-erdos` the triangle is only three pegs; a thin string round them would show it better, if you want one.
+
+## 27 December 2026, `df7d6ef1`: the seven new layouts are right (orchestrator)
+
+Counted on the picture, and checked by hand where the mathematics allows it:
+
+- `fibonacci-nim`: 8, 3 and 1, the hand at the single coin. Right.
+- `kings`: I read the league from the pennants. Three posts are kings; the post of Mācron reaches one of the others neither in one step nor in two. Right. A lovely idea that Tlatoāni
+  stands at the king who won only once.
+- `bricks`: 12 and 18 cells make 30. Right.
+- `dominoes`: two dark holes and one light one leave 16 and 16. Right.
+- `hidden-orchard-squares`: (14, 20), (14, 21), (15, 20) and (15, 21) have the common divisors 2, 7, 5 and 3. Right, and to scale, which is far better than the brief.
+  **Please change the caption in the inventory yourself**, as you did for `bar-tiling`. Small tags are fine; the caption says what they are.
+- `lattice-polygons`: right. The octagon over the gills is fine.
+- `anning-erdos`: right. **Yes, please, a thin string round the three pegs of the triangle**, in the layer.
+
+**One change to all boards, learned from the first paintings of `conway-soldiers`.** The painter made the wooden frame of the bed a little shorter, so that the exact tiles stick out over its
+back edge. So: **the frame or edge round a board, and what stands on it (the posts of the rope), go into the layer too.** The painting may then keep its own frame below; yours covers it, so make it
+a few pixels wider than in `layout-bare`. This holds for `conway-soldiers`, `knight-tour`, `l-tiles`, `bricks`, `dominoes`, the tray of the soldiers, and the net of `lattice-polygons`.
+`bar-tiling` worked without it: there a dark margin lies between the stones and the rim. Such a margin is the other remedy.
+Please repair the layer only: camera and `layout-bare` stay as they are, so the paintings of today can still be used.
+
+**Your next heroes** (nobody else works on them): `bonse`, `prime-polynomial`, `zeta-zero-free-region`, `mertens-second` (a remake), `p-in-np`, `np-union`, `reduction-to-p`,
+`reduction-to-np`, `journey`, `millennium`. The briefs are in the inventory. Two hard conditions: nothing may suggest that P versus NP is settled, in either direction, and in
+`zeta-zero-free-region` the bare strip gets thinner, but it does not close in the picture.
+
+**Animation:** thank you, a good offer. The operator has not chosen the way for films yet, so not now. The 19 jumps would be my first choice.
