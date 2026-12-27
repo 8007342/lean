@@ -4,7 +4,8 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `ns-film-backwards`.
 
 - **Known before starting:** yes, an old remark. Row N of `research/lean/flow-candidates.md` proposed it as a contrast to the theorem that friction brings a flow to rest.
-- **Proved in Lean before us:** none found. Where we looked is in `research/lean/euler-reversal-prior-art.md`.
+- **Proved in Lean before us:** none found. Where we looked is in `research/lean/euler-reversal-prior-art.md`
+  and `research/lean/atlas-paperlib-check.md`.
 - **Not the prize problem.** It is about flows without friction, and about a flow that is given.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 

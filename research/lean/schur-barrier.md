@@ -1,6 +1,6 @@
 # Schur's theorem: the barrier for Fermat by congruences
 
-Plan: `plan/fermat-margin.md`, part 6. Searched 2026-12-23.
+Plan: `plan/fermat-margin.md`, part 6. Searched 2026-12-23, and again on 2026-12-27.
 
 ## The theorem
 
@@ -25,6 +25,10 @@ I. Schur, "Über die Kongruenz xᵐ + yᵐ ≡ zᵐ (mod p)", Jahresbericht der 
 
 Found: the colouring form in Lean (schur-538). Not found: the congruence form in Lean, anywhere searched. So it is stated
 and proved here.
+
+**Added on 27 December 2026.** We searched atlas-lean and formal-papers, by content. The congruence form is not stated there. The colouring form is in both.
+formal-papers also counts the pairs with `xᵉ + yᵉ = a` in a finite field (`FieldTheory/Finite/PowerWaring.lean`, line 536, public since 4 December 2026).
+For large primes the congruence form follows from that count in a few steps, on paper. The steps are in `research/lean/atlas-paperlib-check.md`.
 
 ## The classical proof
 

@@ -1,5 +1,8 @@
 # Prior Art Check: `L²` Continuous Dependence on Initial Data (Row D)
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. formal-papers has equal flows for equal starts, in a channel in the plane. No bound for different starts.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 2026-12-27
 - **Author:** Antigravity (`macuahuitl/lean-5`)
 - **Branch:** `work/4143-near` (`lean/LeanBoard/Stability/{ContinuousDep,Test}.lean`)

@@ -4,7 +4,8 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `ns-spin-grows-smooth`.
 
 - **Known before starting:** yes. The flow is credited to DiPerna and Majda (1987), and the growth of its spin to Yudovich (2000).
-- **Proved in Lean before us:** none found. Where we looked is in `research/lean/spin-grows-prior-art.md`.
+- **Proved in Lean before us:** none found. Where we looked is in `research/lean/spin-grows-prior-art.md`
+  and `research/lean/atlas-paperlib-check.md`.
 - **Not the prize problem.** It is one flow, without friction.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
