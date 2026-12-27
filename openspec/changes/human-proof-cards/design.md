@@ -222,6 +222,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `crossways` | | The same tree with one tree on the line and one beside it, and the two products for each |
 | `foursights` | | The hidden square at (14, 20) and the four trees in front of it |
 | `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
+| `spelled` | | The sum of a small polynomial, line by line, for one place |
+| `constanttwo` | | The constant 2, a prime at every place: why the polynomial must not be constant |
+| `odds` | | The values of 2 n + 1, a place N, and a value behind it that is no prime |
+| `echo` | | The values of n² + n + 41 in steps of 41², each a product with 41 |
+| `forty` | | Euler's forty primes in a row, and then 41 · 41 |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
