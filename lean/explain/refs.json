@@ -1099,5 +1099,89 @@
     "kind": "paper",
     "text": "`nearest_two_square`: a hidden square of four trees whose first corner is not farther than $(14, 20)$ starts at $(14, 20)$ or at $(20, 14)$. The distance is the straight one. It is not part of the statement.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Attack.lean"
+  },
+  "paper-union-cslib": {
+    "label": "NP under “or” and “and” in cslib-frontier",
+    "kind": "paper",
+    "text": "Lean proofs by Samuel Schlesinger, for machines with several tapes. The theorems are `union_mem_NP` and `inter_mem_NP`. They count hints: the number for “or” is a sum, and the number for “and” is a product. The file was there on 9 November 2026. We read it and did not build it.",
+    "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Classes/NP/Closure.lean#L53"
+  },
+  "paper-union-senellart": {
+    "label": "NP under “or” and “and” in logic",
+    "kind": "paper",
+    "text": "Lean proofs in the project descriptive-complexity by Pierre Senellart, added on 17 December 2026. The theorems are `sup_mem_NP` and `inf_mem_NP`. There NP is written in logic, and no machine runs. We read the statements and did not build them.",
+    "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/HierarchyBoolean.lean#L200"
+  },
+  "paper-union-reduction": {
+    "label": "A hint that is too long",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in NP, then $A$ is in NP. Its proof is the first one here that cuts a hint.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-np/"
+  },
+  "paper-union-tests": {
+    "label": "Our tests for “or” and “and”, in Lean",
+    "kind": "paper",
+    "text": "`cut_is_needed`: without the cut, a hint that is too long tricks the checker for “or”. `union_of_singletons` and `inter_new`: examples in which the new question is neither $A$ nor $B$. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/UnionAttack.lean"
+  },
+  "paper-union-complement": {
+    "label": "“Not” for P, in Lean",
+    "kind": "paper",
+    "text": "`complement_mem_P`: if a question is in P, then so is the opposite question. The machine is the same, and its last bit is turned round. By GitHub Copilot.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/Complement.lean"
+  },
+  "paper-union-attack": {
+    "label": "The attack on “or”",
+    "kind": "paper",
+    "text": "Claude’s report on the proof by Antigravity. It looked at the stacks in every branch, the empty hint, the time, the order of the bits and the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-union-attack.md"
+  },
+  "paper-inter-attack": {
+    "label": "The attack on “and”",
+    "kind": "paper",
+    "text": "Antigravity’s report on the proof by Claude. It looked at the marks, at strings without the right form, at a $B$ that always says the same, at the time, and at the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-inter-attack.md"
+  },
+  "paper-union-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, what we found, and why the first search was wrong.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-closure-prior-art.md"
+  },
+  "paper-lattice-lucas": {
+    "label": "Édouard Lucas, 1878",
+    "kind": "paper",
+    "text": "“Théorème sur la géométrie des quinconces”, two pages in the Bulletin of the French Mathematical Society. The centres of the squares of a chessboard are never the corners of a triangle with equal sides or of a regular hexagon. We read it.",
+    "url": "https://www.numdam.org/article/BSMF_1878__6__9_1.pdf"
+  },
+  "paper-lattice-retold": {
+    "label": "Dvornicich, Veneziano and Zannier",
+    "kind": "paper",
+    "text": "“Classification of rational angles in plane lattices”. An appendix retells Scherrer’s proof of 1946, by ever smaller polygons, for every plane grid. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/2005.13598"
+  },
+  "paper-lattice-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The places that we searched in Lean, Isabelle, HOL Light and Metamath, the sources on paper, and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md"
+  },
+  "paper-lattice-niven": {
+    "label": "Niven’s theorem in Mathlib",
+    "kind": "paper",
+    "text": "Take an angle that is a fraction of a full turn. If its cosine is a fraction, then the cosine is $0$, $\\pm\\tfrac12$ or $\\pm1$. The same is true for the sine. In Mathlib: `niven` and `niven_sin`. Our second proof is `eq_four_by_niven`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Niven.lean"
+  },
+  "paper-lattice-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`tilted_ok`: the tilted square. `star_ok`: the star with five points meets the definition. `irrational_ok`: without fractions there is a regular polygon for every number of corners. `space_hexagon`: a regular hexagon in space. The triangle in space is in the file `Test.lean`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Attack.lean"
+  },
+  "paper-lattice-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Claude asked if the definition catches every regular polygon and nothing else, and checked both ways of making a smaller polygon.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md"
   }
 }
