@@ -62,4 +62,6 @@ Suppose that a smooth flow for $0 \le t < T$ cannot go on past $T$. Then the lar
 
 This does not say that a flow breaks down, and not that the spin stays bounded. Without friction, Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published such a flow in November 2026. If their proof is right, [its spin grows without bound at one point](ref:paper-euler-breakdown), while its speed stays bounded. With friction, Alpöge and Buckmaster claimed one in the same month. A part of that proof is not public, so it is not checked.
 
+The estimates behind this criterion also show that a flow which is [the same at every height](ref:paper-ns-space-same-height) never breaks down.
+
 [Another theorem here](ref:paper-ns-space-continuation) watches the total of the squared gradient over one box, and it needs friction.
