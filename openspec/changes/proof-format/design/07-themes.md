@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 57 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 59 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -79,8 +79,8 @@ again in the quality of the new one is decision D2.
 | World | What it is | Themes |
 |---|---|---|
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
-| `bench` | The benches and the pond of the greenhouse. The four Erdős problems. | erdos-1084-easy-upper-d2, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
-| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner |
+| `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
+| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares |
 | `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
@@ -130,11 +130,13 @@ again in the quality of the new one is decision D2.
 | liouville-space | The still lake at the far end of the grounds, with a row of posts in the water and a short pier. (dawn) | A spirit level, laid on the pier rail. | A fishing float on a line. | ringed-posts | ns-plane-global, ns-plane-frictionless, zeta-zeros-near-height |
 | smooth-extension | A bend of the gravel walk in the grounds, crossed by one chalk line. (afternoon) | A chalk line reel. | A small gravel roller. | walk-across-a-chalk-line | example-exists-prime-ge, ns-space-continuation, zeta-zero-free-region |
 | erdos-1084-easy-upper-d2 | The pot bench in the greenhouse: a wide workbench with round terracotta pots. (sunny-morning) | A short stick exactly one pot wide: the unit. | A lifting clamp. | ring-of-pots | erdos-835, ns-scaling, ns-ladyzhenskaya |
+| anning-erdos | A long gravel strip beside the greenhouse wall, where young vines are tied to pegs. (fresh-forenoon) | A measuring chain with links of equal length. | A small wooden mallet. | pegs-in-one-row | erdos-1084-easy-upper-d2, erdos-269-infinite, hidden-orchard-squares |
 | erdos-835 | The ribbon table in the greenhouse: seed trays in a row and a rack of ribbon spools. (afternoon) | The rack of spools, with one peg empty. | A ribbon threader. | ribboned-seed-trays | mertens-third, mathlib-sperner, erdos-1084-easy-upper-d2 |
 | erdos-889-v0-gt-1 | The greenhouse pond, crossed by a row of flat stepping stones. (noon) | A sorting tray with small compartments, one kind of seed in each. | A basket. | seeds-on-stones | example-exists-prime-ge, ns-energy-cancellation, mertens-third |
 | erdos-269-infinite | The long packing table at the bright end of the greenhouse, with a row of open crates. (late-morning) | A glass jar, in which the drops of light gather. | A crate hook. | nested-crates-and-drops | mertens-third, ns-space-slow, loomis-whitney |
 | loomis-whitney | A corner of the courtyard where three white boards meet: two walls and the floor. (lantern-evening) | A lantern on a pole. | A stick of charcoal. | body-and-three-shadows | erdos-269-infinite, mathlib-sperner, ns-sobolev-six |
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
+| hidden-orchard-squares | The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps. (bare-branch-morning) | A long sighting cord, stretched from the eye to a tree. | A clip with small tags. | four-tagged-trees | mathlib-sperner, loomis-whitney, anning-erdos |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
 | reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
@@ -159,17 +161,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 37 |
+| hero | 30 | 2 | 39 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 50 |
-| scene | 0 | 0 | 66 |
+| motion | 0 | 0 | 52 |
+| scene | 0 | 0 | 68 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 111. Loops missing: 12. Stepped pictures missing: 50. Small step graphs missing on the 49 pages of the board: 188 of 241 steps.
+Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52. Small step graphs missing on the 51 pages of the board: 200 of 257 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-28: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
+30: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -302,6 +304,9 @@ Rendered pictures missing: 111. Loops missing: 12. Stepped pictures missing: 50.
 | erdos-1084-easy-upper-d2 | scene-1 | scene | M | step 2 | Cut “upwards” into three slices of 60 degrees. |
 | erdos-1084-easy-upper-d2 | scene-2 | scene | M | step 3 | Two arrows in one slice end too close together. |
 | erdos-1084-easy-upper-d2 | motion | motion | M | step 6 | Count the pairs and compare with 3n. |
+| anning-erdos | hero | hero | M | top | Infinitely many points with whole distances stand in one row. A few points need not. |
+| anning-erdos | scene-1 | scene | M | step 3 | Three pegs that are not in one row leave room for only a few more. |
+| anning-erdos | motion | motion | M | step 3 | Each pair of differences has at most two points. |
 | erdos-835 | hero | hero | E old | top | One colour too few. |
 | erdos-835 | scene-1 | scene | M | step 1 | One colour class is a Steiner system: every smaller set lies in exactly one tray of that colour. |
 | erdos-835 | scene-2 | scene | M | step 6 | Each standard case is refuted by a finite search: long, and it ends. |
@@ -320,6 +325,9 @@ Rendered pictures missing: 111. Loops missing: 12. Stepped pictures missing: 50.
 | mathlib-sperner | scene-1 | scene | M | step 2 | Count doors: a tile with all colours has exactly one, any other has none or two. |
 | mathlib-sperner | loop | loop | M | step 4 | The door walk: you cannot be trapped, so you arrive. |
 | mathlib-sperner | motion | motion | M | step 4 | Change the colours, keep the rule: the count stays odd. |
+| hidden-orchard-squares | hero | hero | M | top | Four trees that cannot be seen from the corner, although the orchard is open. |
+| hidden-orchard-squares | scene-1 | scene | M | step 2 | Every tree gets its own prime. |
+| hidden-orchard-squares | motion | motion | M | step 5 | For each tree of the square you can check the tree in front of it. |
 | p-in-np | hero | hero | M | top | What is quick to answer is quick to check. |
 | p-in-np | scene-1 | scene | M | step 2 | A machine inside a machine: the checker runs the answering machine as a part of itself. |
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |

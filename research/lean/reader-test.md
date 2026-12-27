@@ -216,3 +216,37 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 3. > "One of n and n + 1 is even. If that even number is not a power of two, it has an odd prime factor besides 2. That gives two different primes, with k = 0 or k = 1."
    - **Why it is hard:** For `k = 1`, it skips why both `2` and the odd prime are **new** (neither already divides `n`).
    - **Fix:** Add *"for `k = 1`, consecutive numbers `n` and `n + 1` share no prime factor, so both primes are new."*
+
+---
+
+## 14. `site/p/ns-mirror-walls/index.html` (at `94b9d95c`)
+
+1. > "The proof goes through the terms one by one. In the friction term the sign changes twice, so it does not change. In the term (v · ∇) v the velocity across the mirror and the slope across the mirror both change their signs. Together that is no change."
+   - **Why it is hard:** Unlike the next sentence for `(v · ∇) v`, `"the sign changes twice"` does not say *which* two things flip sign (each spatial derivative across the mirror `∂/∂x_k` flips sign once, so taking the second derivative `∂²/∂x_k²` in the Laplacian flips it twice, `(-1)² = +1`).
+   - **Fix:** Write *"In the friction term (a second derivative), each derivative across the mirror flips the sign once, so taking it twice leaves the sign unchanged."*
+
+2. > "And it does not brake. Another fact in Lean, wall_lets_slide, says so: right at the wall, the speed along it does not change as you step away. A wall that brakes would show a slope there."
+   - **Why it is hard:** Readers outside fluid mechanics are not told why a nonzero `"slope"` perpendicular to the wall means braking (viscous drag is proportional to the normal derivative `∂_k v_j`), and `"does not change as you step away"` can be misread as constant velocity near the wall rather than zero normal derivative right at the wall (`∂_k v_j = 0`, matching `"level there"` in the caption).
+   - **Fix:** Write *"right at the wall, the graph of speed along the wall is flat (zero derivative perpendicular to the wall), so friction exerts no drag along the wall; a braking wall slows the layer next to it and gives a nonzero slope."*
+
+3. > "Yes: whirls that a wind carries along the wall satisfy all conditions, with friction and without. So do whirls that stay in their cells. For layers that stream across, the start is not its own mirror picture, and the claim fails. The letters are those of the statement."
+   *(Also under "Who proved it": "The first test flows only faded, so Claude added one whose whirls move.")*
+   - **Why it is hard:** `"The letters are those of the statement."` sits at the end of a paragraph containing **no letter symbols at all** (`v`, `u₀`, `T`, `ν`, `k` do not appear there). In `"Who proved it"`, `"only faded"` is easy to misread as failing to matter, when the contrast is stationary decaying cells versus whirls transported along the wall.
+   - **Fix:** Drop `"The letters are those of the statement."` from that paragraph (or move it where symbols actually appear), and write *"The first test flow stays in place while fading, so Claude added a moving one whose whirls drift along the wall."*
+
+---
+
+## 15. `site/millennium/bsd/index.html` (at `94b9d95c`)
+
+1. > `<meta name="description">`: "How does counting points on a curve relate to a function built from it? We have proved none of the Millennium problems. This page reports what others have claimed as of 20 December 2026."
+   - **Why it is hard:** Stale date contradiction — `<meta name="description">` says `20 December 2026`, while the visible body says `27 December 2026` and reports Clay's `23 December 2026` update and OpenAI's `25 December 2026` papers. Search engines and link previews show the stale date.
+   - **Fix:** Update `<meta name="description">` to `27 December 2026` (and check the other six `site/millennium/*/index.html` pages for the same stale template date).
+
+2. > "The conjecture links the number of independent rational points on an elliptic curve to the behaviour of its L-function at one point."
+   *(And under "What others have proved or claimed": "That is: the number of independent rational points is the order of the zero of the L-function at 1. This is one part of the full conjecture. The full one also predicts the first coefficient of the L-function at 1 that is not zero.")*
+   - **Why it is hard:** Four technical terms (`independent rational points`, `L-function`, `order of the zero`, `first coefficient ... that is not zero`) appear without a plain-language gloss, and the helpful intuition from `<meta>` (*"counting points on a curve"*) is missing from the visible body.
+   - **Fix:** Bring the counting-solutions hook into `"The question"` (*"counting solutions modulo primes builds an L-function; the conjecture links how it behaves at `1` to how many independent rational solutions exist"*) and briefly gloss `"order of the zero"` (*"how many times it vanishes at `1`"*).
+
+3. > "OpenAI’s Lean statement of the rank part is called weakBSD. It says that the L-function has a continuation to the whole plane, and that its order at 1 is the rank. So the proof must supply the continuation too."
+   - **Why it is hard:** Without knowing that the initial product for `L(s)` only converges for `Re(s) > 3/2`, a first-time reader cannot tell why `"a continuation to the whole plane"` is required just to evaluate `L(s)` at `s = 1`.
+   - **Fix:** Add one clause: *"the starting formula for the L-function only converges to the right of `3/2`, so the statement first requires extending it smoothly (analytic continuation) to the whole complex plane — reaching `1` — and then equates its order of vanishing at `1` with the rank."*
