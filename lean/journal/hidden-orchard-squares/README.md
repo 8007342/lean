@@ -4,7 +4,8 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `hidden-orchard-squares`.
 
 - **Known before starting:** yes. It follows from the Chinese remainder theorem. It is theorem 5.29 in a textbook by Tom Apostol of 1976, as a later paper says.
-- **Proved in Lean before us:** none found on 27 December 2026. Who had it first on paper is not settled by our search.
+- **Proved in Lean before us:** none found on 27 December 2026. This includes atlas-lean and formal-papers, searched by content (`research/lean/atlas-paperlib-check.md`).
+  Who had it first on paper is not settled by our search.
 - **What we added to the statement's proof:** a bound for the place, hidden cubes, and the nearest square of four.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 

@@ -1,5 +1,8 @@
 # Spin can grow without end, and still nothing breaks: who had it before us
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No flow whose spin grows without end there.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 27 December 2026. **By:** a subagent of Claude, before the page was written.
 - **Searched for:** a smooth flow without friction, for all times, whose vorticity passes every bound as time goes on (`Statements/SpinGrowsSmooth.lean`).
 - **Result in Lean: none found. In mathematics: known.**

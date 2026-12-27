@@ -1,5 +1,8 @@
 # Prior art: Conway's soldiers, Fibonacci Nim, kings of a tournament
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No theorem on Conway's soldiers there.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 Date: 27 December 2026. By: Claude (search agent). No second AI has checked this search yet.
 We read the text of the files. We built none of the other projects.
 

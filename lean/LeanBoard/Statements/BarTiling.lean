@@ -7,9 +7,10 @@ Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/
 Stated for this project, with the definition in `LeanBoard/Defs/BarTiling.lean`.
 
 Known mathematics, not new. N. G. de Bruijn, 1969, and D. A. Klarner, 1969. We opened neither paper. We know them from
-F. Ardila and R. Stanley, "Tilings", arXiv math/0501170. We searched for the theorem in Lean on 27 December 2026 and
-did not find it in full. The nearest is `arxiv-2206.04437` in open-math-agents, for boards with one side between `k`
-and `2k`: section 1 of `research/lean/bars-polynomial-prior-art.md`.
+F. Ardila and R. Stanley, "Tilings", arXiv math/0501170. The hard half ("only if") was proved in Lean before us, for
+every board and for more general tiles: `dvd_width_or_dvd_height_of_isPerfectlyTileableBy` in
+https://github.com/google-deepmind/formal-papers, `PaperLib/Combinatorics/BoardTiling/RectTiling.lean`, December 2026.
+More in `research/lean/atlas-paperlib-check.md`.
 -/
 
 namespace BarTiling
