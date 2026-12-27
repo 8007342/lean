@@ -2202,6 +2202,62 @@
       }
     },
     {
+      "id": "bar-tiling",
+      "title": "Bars on a board",
+      "status": "statement",
+      "latex": "\\text{bars of } k \\text{ squares tile an } a \\times b \\text{ board} \\iff k \\mid a \\ \\text{or}\\ k \\mid b",
+      "source": "N. G. de Bruijn, 1969; D. A. Klarner, 1969; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/BarTiling.lean",
+      "notes": "The definition of a tiling is ours, in lean/LeanBoard/Defs/BarTiling.lean: a collection of bars that stay on the board, with every square in exactly one bar. The theorem also holds for k = 0. The proof on the board uses roots of unity. A second proof of the hard half counts colours: lean/LeanBoard/Bars/Colours.lean.",
+      "decl": "BarTiling.bar_tiling",
+      "module": "BarTiling",
+      "plain": "Cover a board of squares with bars of k squares in a line, flat or upright, without gaps and overlaps. This works exactly if k divides one of the two sides. A board with 6 rows and 6 columns has 36 squares, and 36 is divisible by 4. But bars of 4 cannot cover it.",
+      "known": "N. G. de Bruijn and D. A. Klarner proved more general facts, both in 1969. We could not open their papers, and know them from a text by F. Ardila and R. Stanley.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "For some boards it follows from a Lean proof in open-math-agents, after a paper by Aggarwal and Ram. That proof counts the tilings if one side is k, or between k and 2k. It does not state our theorem. For all boards we found no formal proof, in Lean or elsewhere. We did not search all of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it with roots of unity, as in the known papers. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definition and a second proof that only counts colours. Antigravity attacked these and found no gap.",
+        "links": [
+          {
+            "label": "Ardila and Stanley: Tilings",
+            "url": "https://arxiv.org/abs/math/0501170",
+            "note": "States the theorem of de Bruijn and Klarner for all rectangles as tiles. We read it."
+          },
+          {
+            "label": "N. G. de Bruijn, 1969",
+            "url": "https://doi.org/10.2307/2316785",
+            "note": "“Filling boxes with bricks”. We could not open the paper."
+          },
+          {
+            "label": "D. A. Klarner, 1969",
+            "url": "https://doi.org/10.1016/S0021-9800(69)80044-X",
+            "note": "“Packing a rectangle with congruent N-ominoes”. We could not open the paper."
+          },
+          {
+            "label": "Counting some tilings, in open-math-agents",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean",
+            "note": "The nearest Lean statement that we found. Its proof is in the same project. We read the statement and built nothing."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack on the proof with roots of unity, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md",
+            "note": "Verdict: it stands."
+          },
+          {
+            "label": "The attack on the definition and the colours, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack-2.md",
+            "note": "Verdict: sound. It built the files and tried eight more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",

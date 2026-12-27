@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 63 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 64 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -80,7 +80,7 @@ again in the quality of the new one is decision D2.
 |---|---|---|
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
 | `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
-| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons |
+| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons, bar-tiling |
 | `hillside` | The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov. | bonse, prime-polynomial, mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
@@ -140,6 +140,7 @@ again in the quality of the new one is decision D2.
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
 | hidden-orchard-squares | The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps. (bare-branch-morning) | A long sighting cord, stretched from the eye to a tree. | A clip with small tags. | four-tagged-trees | mathlib-sperner, loomis-whitney, anning-erdos |
 | lattice-polygons | The sunny corner of the courtyard where a square net of cords is stretched over the paving stones. (high-summer-noon) | A handful of short brick red rods of equal length. | A ring of small round weights. | square-of-rods-on-a-net | mathlib-sperner, loomis-whitney, hidden-orchard-squares |
+| bar-tiling | A square board of paving stones, sunk a hand deep into the courtyard floor. (late-summer-evening-sun) | A tally frame with four rows of beads. | A flat lifting fork. | bars-on-a-striped-board | mathlib-sperner, lattice-polygons, erdos-835 |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
 | reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
@@ -165,17 +166,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 43 |
+| hero | 30 | 2 | 44 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 56 |
-| scene | 0 | 0 | 72 |
+| motion | 0 | 0 | 57 |
+| scene | 0 | 0 | 73 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 123. Loops missing: 12. Stepped pictures missing: 56. Small step graphs missing on the 55 pages of the board: 220 of 288 steps.
+Rendered pictures missing: 125. Loops missing: 12. Stepped pictures missing: 57. Small step graphs missing on the 56 pages of the board: 223 of 295 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-34: bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
+35: bar-tiling, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -341,6 +342,9 @@ Rendered pictures missing: 123. Loops missing: 12. Stepped pictures missing: 56.
 | lattice-polygons | hero | hero | M | top | The square fits on the crossings. The other polygons do not. |
 | lattice-polygons | scene-1 | scene | M | step 3 | The polygon would shrink for ever, and whole numbers do not allow that. |
 | lattice-polygons | motion | motion | M | step 2 | How a polygon on the crossings gives a smaller one. |
+| bar-tiling | hero | hero | M | top | The number of stones fits, and still the bars cannot cover the board. |
+| bar-tiling | scene-1 | scene | M | step 3 | Only the corner that is left over matters. |
+| bar-tiling | motion | motion | M | step 2 | The four colours are not equally frequent. |
 | p-in-np | hero | hero | M | top | What is quick to answer is quick to check. |
 | p-in-np | scene-1 | scene | M | step 2 | A machine inside a machine: the checker runs the answering machine as a part of itself. |
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |
