@@ -74,10 +74,10 @@ def room():
     S.box("bench", (0.75, wy - 0.4, 0.38), (2.1, 0.45, 0.07), OAK)
     for x in (-0.1, 1.6):
         S.box(f"bench-leg{x}", (x, wy - 0.4, 0.17), (0.09, 0.36, 0.34), OAK_D)
-    for k, (x, z, c) in enumerate(((0.15, 0.49, CLOTH), (0.42, 0.49, MARBLE), (0.285, 0.67, (0.7, 0.82, 0.88)))):     # rolled cloths
+    for k, (x, z, c) in enumerate(((0.92, 0.49, CLOTH), (1.18, 0.49, MARBLE), (1.05, 0.67, (0.7, 0.82, 0.88)))):     # rolled cloths
         o = S.cyl(f"roll{k}", (x, wy - 0.42, z + 0.03), 0.12, 0.36, c)
         o.rotation_euler = (math.radians(90), 0, 0)
-    C.basket("basket", 1.25, wy - 0.42, 0.42, 0.17, 0.2)
+    C.basket("basket", 1.55, wy - 0.42, 0.42, 0.17, 0.2)
     for j, (x, y, r, h) in enumerate(((-2.25, 1.75, 0.26, 0.38), (2.2, 1.85, 0.26, 0.4), (2.25, -0.15, 0.2, 0.28))):
         S.pot(f"pot{j}", x, y, 0, r, h)
         for k in range(13):
