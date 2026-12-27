@@ -36,8 +36,9 @@ export function build({ problems, modules }) {
     }
     return files.get(path);
   };
-  // The names of the proof pages, where two private lemmas of one name are told apart.
-  for (const m of Object.keys(problemOf)) distinct(proofFiles(m).map((f) => ({ id: f.split('/').pop().replace('.lean', ''), decls: file(f).decls })));
+  // The names of the proof pages, where two declarations of one name are told apart. The definitions of the statement come first and keep their name.
+  const defFiles = (m) => [...read(`lean/LeanBoard/Statements/${m}.lean`).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((d) => `lean/LeanBoard/Defs/${d[1]}.lean`);
+  for (const m of Object.keys(problemOf)) distinct([...defFiles(m), ...proofFiles(m)].map((f) => ({ id: f.split('/').pop().replace('.lean', ''), decls: file(f).decls })));
   const steps = {}; // declaration -> the step of the explanation that shows it
   for (const p of problems) {
     const path = `lean/explain/${p.id}.md`;
