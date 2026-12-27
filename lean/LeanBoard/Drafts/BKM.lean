@@ -5,8 +5,8 @@ import LeanBoard.NS3D.ClayTimes
 /-!
 # DRAFT: the criterion of Beale, Kato and Majda for smooth periodic flows in space
 
-**Status: DRAFT, not trusted.** The proposed statement is `beale_kato_majda`. The milestones `K1` to `K4` have `sorry` here;
-the end proof from them has none. Plan: `plan/bkm.md`. Known mathematics (Beale, Kato, Majda 1984).
+**Status: DRAFT, not trusted.** The proposed statement is `beale_kato_majda`. The milestones `K1` to `K4` have `sorry`
+here; the end proof from them has none. Plan: `plan/bkm.md`. Known mathematics (Beale, Kato, Majda 1984).
 
 The maximum of the spin is given through any function `b`, integrable on `[0, T)`, with `|curl v(x, t)| ≤ b(t)` for all
 `x`. This is the textbook condition `∫₀ᵀ max |ω| dt < ∞`: the smallest such `b` is the maximum itself.

@@ -49,9 +49,9 @@ cases. For `nu > 0` Frohman was first, and the page must say so. No "first" clai
 | ID | Lean name | File in `BKM/` | State |
 |---|---|---|---|
 | words | `D`, `adv`, `third` and their rules | `Calculus.lean` | **proved** |
-| **K1** | `gradient_log_bound3` | `LogBound.lean` | open; the riskiest |
-| **K2** | `third_growth` | `Third.lean` | open |
-| **K3** | `third_bounded` | `Bounded.lean` | open |
-| **K4** | `local_of_third` | `Local.lean` | open |
-| End | `beale_kato_majda` | `Criterion.lean` | proved from `K1` to `K4` in the draft |
-| Test | the criterion for an exact flow whose spin is not zero | `CriterionTest.lean` | open |
+| **K1** | `gradient_log_bound3` | `Gauss.lean`, `Holder.lean`, `LogBound.lean` | **proved** |
+| **K2** | `third_growth` | `Third.lean` | **proved** |
+| **K3** | `third_bounded` | `Bounded.lean` | **proved** |
+| **K4** | `local_of_third` | `Local.lean` | **proved** |
+| End | `beale_kato_majda`; also `beale_kato_majda_integral` (textbook form, `∫⁻ ⨆ ‖curl‖ₑ ≠ ⊤`) and `continues_of_bounded_spin` | `Criterion.lean` | **proved** |
+| Tests | `curl` of every rigid rotation and of a gradient; an exact flow with spin, for every `nu ≥ 0` | `CurlTest.lean`, `CriterionTest.lean` | **proved** |
