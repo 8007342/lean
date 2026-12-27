@@ -502,3 +502,20 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Statement and proof `NPCompleteFast` | Claude (prover) | `work/4277-npcp` |
 | Who proved it before | Claude (search) | `work/4278-npsr` |
 | Attack on `NPCompleteFast`, when it is pushed | Antigravity, or Codex | `work/4279-npat` |
+
+## 22:35 UTC, 27 December: 59 numbered pictures wait for the operator
+
+- **Pictures:** sheets 1 to 59 are with the operator (`work/4281-pics`, merged here). Nothing goes on the site before the choice. The next painting window is small: `ns-start-decides`, `p-in-np`, `journey/station-1`,
+  then the reviewed scenes of both art branches. Ask the host before it starts.
+- **P and NP:** `np_complete_fast` builds with its credits (`work/4277-npcp`). Still open: the attack by an AI of another make, the page, the kernel check. The search found one more earlier proof, for 3-SAT, in open-math-agents.
+- **Swarm:** `work/4044-swrm` `b7ca086c` is pushed with all its checks (Codex). To merge next. No live trial without the operator.
+- **Disk:** the host needs 150 GB free for its release, 120 GB are free. Put downloads for a search in your scratch folder and delete them when the search is written down.
+- **A lesson from a picture brief:** "the shortest time that any of them needs" is wrong for infinitely many flows, because it can be 0. The page has the right reason. Briefs are checked against the page, not the other way round.
+
+| Item | Who | Branch |
+|---|---|---|
+| Attack on `np_complete_fast` | Codex | `work/4279-npat` |
+| Page, board entry and cards for `np_complete_fast` | Claude (cards) | `work/4280-npcg` |
+| SAT is in NP | Codex, after the attack | `work/4276-satn` |
+| Five scenes with hands in the layer, then the last five scenes | `memo` | `work/4268-rend` |
+| One notch, then scenes of Sperner, orchard squares, lattice polygons and bars | `lenovinha` | `work/4271-lnvo` |
