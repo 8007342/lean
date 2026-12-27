@@ -36,8 +36,15 @@ Space is not rescaled, so the period stays 1. This needs ν > 0.
 - **`ns-plane-global`.** A flow in the plane that repeats is a flow of this kind, with no vertical part. So the find gives our theorem for the plane, for
   every ν > 0, after two short steps on paper. Our page said: "For flows that repeat we found no other Lean proof." That was wrong.
 - **`ns-space-continuation`.** The file `….R2.H1.lean` (credited to erubboli, built on longvvy's) proves for every smooth periodic start with viscosity 1:
-  the flow lasts for ever, or its speed gets larger than every number. Our condition, a bounded total steepness, is weaker, and is not there.
-- **`ns-space-short-time`.** The same file contains the short time. An earlier proof, by Frohman, is already named on our page.
+  the flow lasts for ever, or its speed gets larger than every number. Our condition, a bounded total steepness, is weaker, and is not there. The page now names it.
+- **`ns-space-short-time`.** The same file contains the short time, and so does `….R2.H1.R1.H2.lean` by longvvy, for viscosity 1. An earlier proof, by
+  Frohman, was already named on our page. The page now names both.
+- **`ns-periodic-uniqueness`.** `….R2.H1.R1.H3.lean` (15 December 2026) has it for viscosity 1, with the pressures. Three earlier ones are on our page.
+- **`ns-enstrophy-plane`.** `….R1.H2.R1.H1.R1.H1.lean` bounds the vertical spin of flows that are the same at every height, for viscosity 1. That is a bound for
+  the largest spin, not for the total of its squares.
+- **`ns-space-slow`, `ns-space-spin`, `ns-space-helicity`, the two on friction to zero, and the two without friction.** Nothing there. All its files on
+  periodic flows take viscosity 1. A bounded gradient as a criterion (`….R2.H2.R1.H2.R1.H2.R1.H1.R1.H1.R1`, `H2`) is a goal there, and we saw no proof of it.
+  The files on all of space have starts with a small L³ size as open goals.
 - **Our table of 27 December** had looked at the file names of this collection only, and said that it had "no whole statement" on flows. For special
   classes of flows it has.
 

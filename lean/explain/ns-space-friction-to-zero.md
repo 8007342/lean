@@ -33,7 +33,7 @@ lean: inviscid_limit_3d_local, friction_to_zero_space
 
 Together these steps give the time, the solutions and the constant. The bound holds for every smooth solution with the given start, not only for those that the proof has built.
 
-We do not claim that $\sqrt{\nu}$ is the best rate. In [our test in Lean](ref:paper-friction-test), with layers that slide over each other, the largest distance shrinks in proportion to $\nu$. That is faster.
+We do not claim that $\sqrt{\nu}$ is the best rate. In [our test in Lean](ref:paper-friction-test), with layers that slide over each other, the largest distance is at most a constant times $\nu$. For small $\nu$ that is a smaller bound.
 
 ## What it does not say
 Nothing is said about times after $T$. Without friction, [some smooth flow breaks down](ref:paper-euler-breakdown), if a proof of November 2026 is right. After such a time there is no smooth flow left to compare with.

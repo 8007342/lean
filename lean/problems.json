@@ -719,13 +719,18 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read his definitions and the statement, and did not build his code. Other Lean projects, Tau Ceti among them, prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
+        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read his definitions and the statement, and did not build his code. The collection open-math-agents has a later Lean proof for periodic flows with viscosity 1. Other Lean projects, Tau Ceti among them, prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity planned the steps. It proved the way from the flow to waves, the passage to infinitely many waves, and the way back. Claude and its subagents proved the steps between: the system with finitely many waves, and the bounds for a short time.",
         "links": [
           {
             "label": "periodic-ns-classical-continuation",
             "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation",
             "note": "Lean, by Benjamin Frohman, Apache-2.0. The theorem is periodicLocalExistence_of_nonneg. We did not build it."
+          },
+          {
+            "label": "open-math-agents: a short time, and more",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H1.lean",
+            "note": "Lean, Apache-2.0, credited to erubboli, built on a proof by longvvy of 19 December 2026. Periodic flows with viscosity 1. We read the statement and did not build it."
           },
           {
             "label": "ns-mns2-flowmap-bridge",
@@ -765,13 +770,18 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
+        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. In the collection open-math-agents there is a Lean proof for periodic flows with viscosity 1 and another measure: a flow goes on if its speed stays bounded. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity stated the goal. Claude planned the proof, and Claude and its subagents proved its steps. It also uses steps of the short-time theorem, some of them proved by Antigravity.",
         "links": [
           {
             "label": "periodic-ns-classical-continuation",
             "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation",
             "note": "Lean, by Benjamin Frohman, Apache-2.0. Periodic flows; the bound is on more derivatives, or on the highest spin. We did not build it."
+          },
+          {
+            "label": "open-math-agents: while the speed stays bounded",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H1.lean",
+            "note": "Lean, Apache-2.0, credited to erubboli, built on a proof by longvvy of 19 December 2026. Periodic flows with viscosity 1. We read the statement and did not build it."
           },
           {
             "label": "RegGlueAux.lean in BlowupZoo",
@@ -1000,7 +1010,7 @@
       "notes": "Dimension 2, periodic flows, no outside force. Two smooth solutions for all times with the same start are compared, one with viscosity ν and one with viscosity 0. The constant depends on the start and on T, not on ν. That such solutions exist is proved next to it, from two other entries. This is not the Clay problem, which is about dimension 3.",
       "decl": "ClayNavierStokes.friction_to_zero_plane",
       "module": "FrictionToZeroPlane",
-      "plain": "Honey has much friction, water has little. What if a fluid had none? Take a flow in the plane, in a pattern that repeats like the tiles of a floor. Start the same flow twice, once with a little friction and once with none. Fix any length of time. In that time the two flows stay close, and with less friction they stay closer. With half the friction, the promised limit on their distance is half as large. The distance is a kind of average over one tile. There are no walls here. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.",
+      "plain": "Honey has much friction, water has little. What if a fluid had none? Take a flow in the plane, in a pattern that repeats like the tiles of a floor. Start the same flow twice, once with a little friction and once with none. No outside force acts. Fix any length of time. In that time the distance between them is at most a fixed number times the friction. The number depends on the start and on the length of time. So with half the friction, the promised limit is half as large. Distance here is a kind of average over one tile: the square root of the total of the squares. At a single place the two flows may be further apart. There are no walls here. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.",
       "known": "Known mathematics. A paper by F. McGrath of 1968 treats flows in the plane with friction and without; we read only its title. In Lean, Tau Ceti proved the same rate before us for flows in all of space, of any dimension, that do not repeat. This is not Clay’s prize problem, which is about space.",
       "elsewhere": {
         "formal": "part",
@@ -1036,7 +1046,7 @@
       "notes": "Dimension 3, periodic flows, no outside force. One time T > 0 serves for all viscosities ν ≥ 0, and so does the constant C. Both depend on the start. The bound with the square root of ν is not claimed to be the best. Nothing is said about later times, so this is not the Clay problem.",
       "decl": "ClayNavierStokes.friction_to_zero_space",
       "module": "FrictionToZeroSpace",
-      "plain": "Start the same flow in space many times, each time with less friction, and once with none. Two things could go wrong. The flows with little friction might live for shorter and shorter times. Or they might not come close to the flow without friction. The theorem says that neither happens at first. There is one stretch of time in which all these flows are smooth. In it, at every place, they come as close as you like to the flow without friction. The stretch may be very short, and nothing is said about later. The flows repeat in every direction, so there are no walls. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.",
+      "plain": "Start the same flow in space many times, each time with less friction, and once with none. No outside force acts. Two things could go wrong. The flows with little friction might live for shorter and shorter times. Or they might not come close to the flow without friction. The theorem says that neither happens at first. There is one stretch of time in which all these flows are smooth. In it, at every place, the distance to the flow without friction is at most a fixed number times the square root of the friction. The number depends on the start. The stretch may be very short, and nothing is said about later. The flows repeat in every direction, so there are no walls. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.",
       "known": "Known mathematics. Howard Swann proved it in 1971 for flows in all of space, with one short time for all viscosities. Tosio Kato treated it again in 1972. In Lean, Tau Ceti proved it before us for flows in all of space. This is not Clay’s prize problem, which is about all times.",
       "elsewhere": {
         "formal": "part",
@@ -1104,6 +1114,42 @@
             "label": "On the average linking of lines",
             "url": "https://doi.org/10.1090/s0002-9939-02-06792-8",
             "note": "On the asymptotic linking number, 2002. Its summary says that it proves a theorem that Vladimir Arnold had formulated. We read the summary."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-space-same-height",
+      "title": "In space, a flow that is the same at every height never breaks down",
+      "status": "statement",
+      "latex": "u_0 \\in C^\\infty(\\mathbb{R}^3;\\mathbb{R}^3) \\text{ periodic},\\ \\operatorname{div} u_0 = 0,\\ u_0(x + h\\,e_3) = u_0(x)\\ \\forall\\, h,\\ \\nu \\ge 0 \\implies \\exists\\, v, p \\in C^\\infty(\\mathbb{R}^3 \\times [0,\\infty)) \\text{ periodic}:\\ \\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p,\\ \\operatorname{div} v = 0,\\ v(\\cdot,0) = u_0,\\ v(x + h\\,e_3, t) = v(x,t)",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NS3DSameHeight.lean",
+      "notes": "Dimension 3, periodic flows, no outside force, every viscosity ν ≥ 0. With ν = 0 these are Euler’s equations. The start does not depend on the third coordinate, but its third component need not be 0. The solution keeps this at all times. This is a special class of starts, so it is not the Clay problem, which is about all of them.",
+      "decl": "ClayNavierStokes.ns3d_same_height_global",
+      "module": "NS3DSameHeight",
+      "plain": "Picture a tall building with the same wind on every floor. At one spot the air may blow north, and also rise. Then it does the same at that spot on every other floor. Take a smooth flow in space of this kind. It repeats in every direction, and no outside force acts. The theorem says that such a flow can go on smoothly for ever. It works with any amount of friction, and also with none. And the flow stays the same on every floor. The level part of the motion is a flow in the plane, and there smooth flows last. It carries the rising and sinking along with it. Most flows in space change with the height, and about those the theorem says nothing.",
+      "known": "Known mathematics. Such flows are called two-and-a-half-dimensional: three components, but only two coordinates that matter. A paper of 2012 points to the book of Andrew Majda and Andrea Bertozzi for the step to the plane. We could not open the book, and we do not know who proved this first. With friction, a Lean proof was there before ours. The theorem does not settle Clay’s prize problem, which is about every start.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "With friction, this was proved in Lean before us. The proof is in the collection open-math-agents, credited to longvvy, and dated 19 December 2026. It is about the same smooth periodic flows without force. It takes the viscosity 1 only. New units of time and speed give every other viscosity above 0, and the flow still repeats with period 1. That step we made on paper. It does not cover viscosity 0. Its statement does not say that the flow stays the same at every height later, but a step of its proof does. Without friction we found no other formal proof on 27 December 2026. We searched the text of more than 20 public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. A prover of Claude proposed the theorem. Antigravity wrote the plan and proved all five steps. Claude wrote the final statement, a test with two exact flows, and an attack on the proof that found no error. A subagent of Claude wrote this page.",
+        "links": [
+          {
+            "label": "open-math-agents: the theorem with friction",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H1.R1.H1.lean",
+            "note": "Lean, Apache-2.0, credited to longvvy, 19 December 2026. The theorem is OMA.solution at the end of the file, for viscosity 1. We read the statement and the last steps, found no gap marked in the file, and did not build it."
+          },
+          {
+            "label": "A paper that names the known result",
+            "url": "https://arxiv.org/abs/1201.2742",
+            "note": "By Claude Bardos and four co-authors, 2012. It says that Majda and Bertozzi reduce such flows to flows in the plane, in Proposition 2.7 of their book. We read that part."
+          },
+          {
+            "label": "The book of Majda and Bertozzi",
+            "url": "https://doi.org/10.1017/CBO9780511613203",
+            "note": "Vorticity and Incompressible Flow, Cambridge University Press. We read its record, and what the paper above says about it. We could not open the book."
           }
         ]
       }
