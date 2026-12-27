@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (34 on the board at the measured commit, and 4 that are coming) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit cbec400",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (38 at the measured commit) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems)",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -3736,8 +3736,6 @@
   },
   "ns-space-helicity": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/HelicityConserved.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror.",
    "time": "winter-noon",
@@ -3812,12 +3810,15 @@
      "purpose": "The helicity is a number with a sign. Mirror the flow and the sign turns.",
      "mustBeTrue": "The three integrals are computed by the build from the drawn fields with the curl of the Lean. The second is exactly minus the first. The third is 0."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
   },
   "ns-plane-friction-to-zero": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroPlane.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate.",
    "time": "winter-afternoon",
@@ -3871,7 +3872,8 @@
      "where": "top",
      "scene": "Three long flat trays run away from the viewer. In each a puck has left one curved trace from the same start. The trace in syrup bends away early, the one in thin oil stays near the one on glass, and Tlatoāni lays tracing paper over the last two: they nearly cover each other.",
      "purpose": "Less friction, and the flow in the plane tends to the frictionless one.",
-     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal."
+     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal.",
+     "captionMust": "This is one example. The theorem puts a limit on the distance, as an average over one tile, and the limit shrinks with the friction. It does not say that the flows are closer at every place each time."
     },
     {
      "id": "scene-1",
@@ -3891,12 +3893,15 @@
      "purpose": "Ten times less friction, a hundred times less squared distance at most.",
      "mustBeTrue": "Computed by the build for a flow with a known formula. Every value is at most the bound. C is one number for the three frames."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
   },
   "ns-space-friction-to-zero": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroSpace.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "A rack of three deep glass jars by the frosted window of the water workshop.",
    "time": "frost-morning",
@@ -3970,12 +3975,15 @@
      "purpose": "The room shrinks with the friction, more slowly than in the plane, and is 0 at viscosity 0.",
      "mustBeTrue": "Computed by the build. The frames say that C is a number that exists and is not named by the theorem: the bars show the shape, with C set to 1, and the caption says so."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 0,
+    "missing": 5
+   }
   },
-  "ns-space-same-at-every-height": {
+  "ns-space-same-height": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Being proved on 2026-12-27. The id and the statement are not fixed: this key is a placeholder, and the theme must be read again against the locked statement before any picture is made.",
    "world": "water",
    "place": "The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another.",
    "time": "rain-afternoon",
@@ -4028,7 +4036,8 @@
      "where": "top",
      "scene": "The tall column of clear rings runs out of the top of the picture. In each ring the same green whirl of dye shows, at the same place. Mācron is half way up the ladder, Tlatoāni holds the plumb line.",
      "purpose": "A flow that looks the same at every height does not break down.",
-     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken."
+     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken.",
+     "captionMust": "The water may also rise and sink, as long as it does the same at every height. About flows that change with the height the theorem says nothing."
     },
     {
      "id": "scene-1",
@@ -4048,7 +4057,12 @@
      "purpose": "What the condition means, and what it leaves out.",
      "mustBeTrue": "Drawn by the picture type flow from one field. The three boxes are equal. The fourth frame differs and carries the words."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
   }
  }
 }

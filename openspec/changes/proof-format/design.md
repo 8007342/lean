@@ -69,14 +69,14 @@ Sections of the design files are numbered `<file>.<section>`: "6.4" is section 4
 `proof-shows` (story and record as two views) is replaced by this change where they differ: its story is the left side, its record the
 right side and the folds. `human-proof-cards` and `human-needed` stay as they are; this change reuses their cards, marks, pictures and words.
 
-## 4. Numbers on 2026-12-27 (commit cbec400)
+## 4. Numbers on 2026-12-27 (commit 1a7d4b75)
 
-- 34 theorems on the board; 4 more are written as "coming" (1.9). 148 steps; 41 have a small graph, so **107 are missing**; no step has a structured example.
+- 38 theorems on the board, none marked "coming" (1.9). 172 steps; 41 have a small graph, so **131 are missing**; no step has a structured example.
 - Rendered art (38 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 26 missing**; scenes **55 missing**; chapter pictures **8 missing**. So **89 rendered pictures are missing**.
 - Animations: loops **12 missing**; stepped pictures **39 missing**.
-- **13 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
+- **17 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
   ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np,
-  fermat-right-triangle, schur-fermat-mod-p. The seven problem pages and the index of `/millennium/` have none either.
+  fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height. The seven problem pages and the index of `/millennium/` have none either.
 - Of the 21 heroes that theorem pages have, 2 are from the present pipeline and 19 from the older one.
 
 ## 5. Decisions for the operator
@@ -100,7 +100,7 @@ Each has a recommendation. The implementer goes on with the recommendation where
 
 ## 6. What worries the designer
 
-1. **Volume.** 107 graphs, 148 examples, 89 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
+1. **Volume.** 131 graphs, 172 examples, 89 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
 2. **Art that lies.** A painting model does not count. Every count must be made by a person on the picture, and many candidates will fail.
 3. **Art that distracts.** The research named in 8.4 warns against exactly the decoration that is asked for. The design keeps art out of the argument; the reading test must show whether that is enough.
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.
