@@ -10,7 +10,7 @@ Theme: the stepping-stone path at the garden gate, at dusk. Stones are the whole
 ## Top
 
 - **Hero** (exists, present pipeline): at dusk Mācron runs along the path of stepping stones; one glowing stone is just behind, another further ahead; the path runs out of the picture.
-- **Station bar:** Station 1 of 64 · First steps · All stations · Next: Fermat's right triangles.
+- **Station bar:** Station 1 of 65 · First steps · All stations · Next: Fermat's right triangles.
 - **New at this station:** `theorem name (inputs) : claim` · `(n : ℕ)` reads "for every" · `∃` and `∧`. "After it you can read a one-line Lean statement aloud, and say which part is the input and which the claim."
 
 ## The claim (`#statement`)

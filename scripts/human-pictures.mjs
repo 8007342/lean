@@ -38,11 +38,12 @@ import { ltiles } from './pictures/ltiles.mjs';
 import { solitaire } from './pictures/solitaire.mjs';
 import { lamps } from './pictures/lamps.mjs';
 import { bricks } from './pictures/bricks.mjs';
+import { dominoes } from './pictures/dominoes.mjs';
 import { nim } from './pictures/nim.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles, ...solitaire, ...lamps, ...bricks };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles, ...solitaire, ...lamps, ...bricks, ...dominoes };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 
