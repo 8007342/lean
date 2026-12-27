@@ -69,7 +69,7 @@ The accompanying text says that telling G = 0 from the search is a separate ques
 | Our page | In Toromi (10 December) or A pulso | What we did |
 |---|---|---|
 | `ns-comes-to-rest` | [A pulso, `energy_decay`][p1], 26 December 2026: E(t)·e^(2t) never grows, for every start, as long as the flow lasts. The balance is [Toromi, `balance`][p2]. | Corrected. |
-| `ns-space-slow` | [`global_of_strict_entry`][p3]: W₋₁ < 2 is enough. With `negative_h1_lattice`: total steepness below about 371ν² in our units, where ours is ν². | Corrected; the page did not name Toromi. |
+| `ns-space-slow` | [`global_of_strict_entry`][p3]: W₋₁ < 2 is enough. With `negative_h1_lattice`, by hand: below about 371ν² for the sum of the squares of all nine slopes. That is at least about 123ν² for the squared operator norm, which is our measure, where ours is ν². | Corrected; the page did not name Toromi. Then corrected again: it set 371 beside our 1, in two different measures. |
 | `ns-space-continuation` | [`global_of_wiener`][p4]: a bound on ∫W₀² is enough. `global_of_h3_bound`: a bound in H³. No theorem that a bound on the total steepness is enough. | Named on the page. Its "found no other" stays. |
 | `ns-plane-global`, `ns-space-same-height`, `ns-enstrophy-plane` | [A pulso, `Planar.global` and `Planar.enstrophy_rate`][p5], 26 December, 19:45 −0800: plane flows only, ν = 1, mean 0. | Nothing. OMA is earlier on the first two, and our own proof of the third too. |
 | `ns-periodic-uniqueness`, `ns-space-short-time` | `StrongRestart.unique` and `MildStrongTime.uniform_local`, 9 December. | Nothing. Both pages already say that others were before us. |

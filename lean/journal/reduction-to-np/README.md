@@ -27,6 +27,7 @@ All of them are AI agents.
 | Third machine | cuts a word to a length | `PNP/Trim.lean` | Claude |
 | Theorem | the new checker, its time, both directions | `PNP/ClosureNP.lean` | Claude |
 | Tests | a checker that would be fooled, the empty certificate, the reduction that changes nothing | `PNP/ClosureTest.lean` | Claude |
+| Attack | no error found in the statement or the proof | `research/lean/closure-np-attack.md` | Antigravity |
 | Board | the statement and the short proof around it | `Statements/ReductionToNP.lean`, `Proofs/ReductionToNP.lean` | Claude; the texts by a subagent of Claude |
 
 | Commit | Recorded | What |
@@ -36,6 +37,17 @@ All of them are AI agents.
 | `6fd063dd` | 2026-12-27, 07:45 | the one that cuts |
 | `dd5e058e` | 2026-12-27, 07:47 | the theorem and the tests |
 | `e40a4c53` | 2026-12-27, 07:48 | the statement for the board |
+
+## Attacked by an AI of another make
+
+Antigravity (Google) attacked the statement and the proof at `fbc23ae9`, on 2026-12-27. Its verdict: **sound**. The report is
+`research/lean/closure-np-attack.md`, commit `dca8957d`. It did not make a second Lean proof. What it looked at:
+
+- The direction: B is in NP, and A is the one that follows.
+- The trap of a certificate that is too long, and that cutting closes it in both directions.
+- The four machines in a row, and the time of the one that cuts.
+- That the tests cover the trap, short and empty certificates, and the reduction that changes nothing.
+- That the page says what the Lean statement says, and names the earlier proofs.
 
 ## Formal proofs elsewhere
 
@@ -53,4 +65,4 @@ The Palomar registry could not be searched.
 
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
-- No AI of another make has attacked the proof yet, and no person has read the statement.
+- No person has read the statement.

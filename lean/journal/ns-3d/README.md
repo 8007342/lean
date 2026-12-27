@@ -90,13 +90,17 @@ Searched on 2026-12-27, after the proof was written. We read definitions and sta
 | [theorem-b](https://github.com/AKINTECH-Driven/theorem-b) `36102a6`, Konstantinos Tsantakos, Apache-2.0; its text says that Claude models wrote the Lean | `theorem_B_community_periodic_data_ens`: **the same conclusion as ours, from the same definitions, with a free mean velocity**. Recorded on 13 September 2026 (`332790f`), public since 13 November 2026. The condition is `κ * energy * squared gradient < (2πν)^4`, on the waves, the energy without the mean | A number: `κ` is some constant. A bound on the gradient alone, as an integral |
 | [periodic-ns-classical-continuation](https://github.com/BenFrohman/periodic-ns-classical-continuation) `af36bd2`, Benjamin Frohman, Apache-2.0 | `periodicTstar_eq_top_of_smallH1_ladyzhenskaya`: small starts with mean 0 last for ever, if `PeriodicH1BlowupCriterion` holds | That condition, which it names as known and does not prove |
 | [navier](https://github.com/awkronos/navier) `f169087` | `smallDataGlobalMild` and the file `CriticalMildGlobalTrajectoryReality.lean`: periodic flows with mean 0, small in a sum over the waves, with an explicit bound. The equation holds at every point for `t > 0` | We did not see smoothness up to `t = 0`, and did not look for it in every file |
-| [Toromi](https://github.com/Protonk/toromi) `21497d2`, Adam Hyland, MIT licence, 10 December 2026 | `global_of_strict_entry`: **small starts in general last for ever**, with viscosity 1 and mean 0, if the sum of \|û(k)\|/\|k\| is below 2. With `negative_h1_lattice` this allows a squared gradient of about 371ν² in our units, by hand. Ours allows ν² | Other viscosities and a mean velocity, which follow on paper; Clay's definitions |
+| [Toromi](https://github.com/Protonk/toromi) `21497d2`, Adam Hyland, MIT licence, 10 December 2026 | `global_of_strict_entry`: **small starts in general last for ever**, with viscosity 1 and mean 0, if the sum of \|û(k)\|/\|k\| is below 2. With `negative_h1_lattice` this allows at least about 120ν² for the integral that we bound, by hand. Ours allows ν² | Other viscosities and a mean velocity, which follow on paper; Clay's definitions |
 | [NS_Millennium_Proof](https://github.com/BenFrohman/NS_Millennium_Proof) `a0e808e` | `fujita_kato_small_data`: the abstract fixed point | The two estimates for the equations, which are conditions there |
 | [paper_critical-besov-steering](https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes) `3e43c9f` | | Small starts last for ever: it is an input from papers there (`small_h1half_global`) |
 | [leray-hopf](https://github.com/uda-lab/leray-hopf) `e704400`, Tomoki Uda | Weak solutions for all times, for every start | Smoothness, and it says so |
 
 **Corrected on 27 December 2026.** Until then the row on Toromi named another theorem and said that small starts in general are missing there. That was
 wrong. A subagent of Claude found it when it read the files.
+
+**Corrected again on the same day.** The row then said "about 371ν² in our units". That number belongs to the sum of the squares of all nine slopes, which
+is Toromi's measure. Our theorem bounds the integral of the squared operator norm, which is between a third of that sum and all of it. So we compared the two
+wrongly. In our measure Toromi covers at least 371.2/3, about 123ν². It came to light after Antigravity had seen the same mix on another page.
 
 Looked at by words only: BlowupZoo `4b2cf4d4`, PDEAtlas `214af29`, OpenAI's NavierStokesAndEuler `f9e8bc5`, ns-mns2-flowmap-bridge `de51848`,
 navier-formal `340cfdc`, PrimeTensor-NS `e5334ba`, pdelib `0d60e3e`, navier-stokes-lean `5aa139a`, NavierStokesDirichletControl `cd19485`,

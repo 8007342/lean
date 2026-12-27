@@ -73,7 +73,7 @@ For the approximate flow let each wave fade by itself: $w = e^{-4\pi^2 t}\,u_0$,
 | left side of the inequality | about $0.69$; Lean proves that it is below $1$ |
 | allowed | $16$ |
 
-So the flow from this start is smooth for ever. [All of this is proved in Lean](ref:paper-certificate-example), from the theorem of this page. The total steepness of the start is about $5.3$, and [our theorem on little steepness](ref:paper-ns-space-slow) allows only $1$. The same file has a second example, the same waves with strength $1$. It needs the finer form with a curve, the one in the picture above.
+So the flow from this start is smooth for ever. [All of this is proved in Lean](ref:paper-certificate-example), from the theorem of this page. [Our theorem on little steepness](ref:paper-ns-space-slow) does not reach this start. It allows a total steepness of $1$, and Lean proves that this start has more than $1.7$, in the same measure. The same file has a second example, the same waves with strength $1$. It needs the finer form with a curve, the one in the picture above.
 
 **Were these flows settled before? Yes.** [Toromi’s theorem on small starts](ref:paper-toromi-small) covers both, by a conversion that we did by hand. Its sum is $3a/(2\pi)$ for the strength $a$: about $0.14$ and $0.48$, and it allows everything below $2$. So the example shows how the method works. It does not show a flow that no other theorem reaches.
 

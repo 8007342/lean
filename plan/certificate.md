@@ -88,7 +88,8 @@ Waves `(sin 2πx₁, sin 2πx₂, sin 2πx₀)` with a strength `a`, viscosity 1
 
 **These starts were in reach before, on paper.** Toromi's `global_of_strict_entry` asks `∑ |û(k)|/|k| < 2` (viscosity 1, period 2π). In those units the start is
 `(a/2π)(sin y₁, sin y₂, sin y₀)`: six waves with `|k| = 1` and `|û(k)| = a/4π`, sum `3a/2π`. That is 0.48 for `a = 1`, 0.14 for `a = 3/10`, and below 2 up to `a = 4π/3 ≈ 4.2`.
-(By `negative_h1_lattice` his bound on the total steepness is about `371 ν²` in our units; here it is `6π²a²`.) So the examples show how a certificate works, not a flow that nobody could settle.
+(By `negative_h1_lattice` he allows about `371 ν²` for the sum of the squares of all nine slopes, with period 1; here that sum is `6π²a²`. The slow theorem
+measures by the operator norm, whose square is at least a third of the sum. In that measure he allows at least about `123 ν²`, and we allow `ν²`.) So the examples show how a certificate works, not a flow that nobody could settle.
 
 **Strength 3/10, from the trusted theorem** (`gentle_global`, by `ClayNavierStokes.space_certificate`):
 
