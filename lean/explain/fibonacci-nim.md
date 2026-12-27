@@ -24,7 +24,7 @@ figure: fibonacci-nim-piles
 
 If the pile is itself a Fibonacci number, it is its own split, with only one part. The smallest part is the whole pile, and the first player may not take that. Then the second player can force a win, whatever the first move is.
 
-A program has played all games from 2 to 20 coins. It found the same: the first player loses only from 2, 3, 5, 8 and 13. [Our tests](ref:paper-nim-tests) have this, and Lean has checked the program.
+A program has played all games from 2 to 21 coins. It found the same: the first player loses only from 2, 3, 5, 8, 13 and 21. [Our tests](ref:paper-nim-tests) have this, and Lean has checked the program.
 
 ## Every number has exactly one split
 lean: exists_split, split_unique
@@ -47,7 +47,12 @@ Now the other player takes $k$ coins, fewer than the smallest part. This breaks 
 
 But $2k$ is just your new limit. So **you can always take the smallest part again.**
 
-The picture shows this for a pile of 8. The proof for all Fibonacci numbers goes from the smaller ones to the larger ones.
+The picture shows this for a pile of 8. Why is it always so? Call the broken part $F$. It is $A + B$, where $A$ and $B$ are the two numbers before it in the list, and $B$ is not the larger one.
+
+- **If $k$ is at least $B$,** at most $A$ coins are left of $F$. And $A$ is at most $2B$, so at most $2k$. Then the smallest part is at most $2k$ too.
+- **If $k$ is less than $B$,** think of the $k$ coins as taken from $B$. What is left of $B$ splits into parts smaller than $B$. None of them is a neighbour of $A$, so $A$ stays as it is. The smallest part is now in the rest of $B$. That is the same question again, for the smaller number $B$.
+
+So the proof goes from the smaller Fibonacci numbers to the larger ones.
 
 ## Both together
 lean: fibNimWinning_iff
@@ -58,16 +63,16 @@ The two steps give a rule for every moment of the game, for any number of coins 
 
 At the start the limit is one less than the pile. So the first player loses exactly if the smallest part is the whole pile. That is the case if the pile is a Fibonacci number.
 
-## What "can force a win" means
+## What “can force a win” means
 lean: canWin_iff_strategy
 
 The statement defines this step by step. A player can force a win if some allowed move leaves a position from which the other player cannot. With no coins left, the player whose turn it is has lost.
 
-One may also think of a plan: a rule that says for each position how many coins to take. Lean proves that both mean the same. If the limit is at least 1, one can force a win exactly if some allowed plan wins every game, whatever the other player does.
+One may also think of a plan (called a strategy in Lean): a rule that says for each position how many coins to take. Lean proves that both mean the same. If the limit is at least 1, one can force a win exactly if some allowed plan wins every game, whatever the other player does.
 
 ## What it does not say
 
-- **It does not say that there is only one winning first move.** It names one that wins.
+- **It does not say that there is only one winning first move.** It names one that wins. From 17 coins, for example, you can win by taking 1 coin or 4.
 - **It is about these rules.** If whoever takes the last coin loses, the answer is another one. If the limit counted all coins that the other player took so far, it would be another one too. [Our tests](ref:paper-nim-tests) have an example for each.
 - **It needs at least 2 coins.** With 1 coin there is no allowed first move.
 
@@ -75,4 +80,4 @@ One may also think of a plan: a rule that says for each position how many coins 
 
 Antigravity, an AI of Google, proposed the theorem and proved it in Lean. Claude, an AI of Anthropic, [attacked that proof](ref:paper-nim-attack) and found no gap. Claude then wrote the definitions for the statement, the proof about plans, and this page. [Antigravity attacked these](ref:paper-nim-attack-2) on the same day, 27 December 2026, and found no gap. No person has read the statement.
 
-What our proof adds to the earlier one: the sentence about Fibonacci numbers itself, and the proof that "can force a win" means a winning plan.
+What our proof adds to the earlier one: the sentence about Fibonacci numbers itself, and the proof that “can force a win” means a winning plan.

@@ -2411,6 +2411,53 @@
    ]
   },
   {
+   "id": "kings",
+   "subject": "Games",
+   "level": "school",
+   "know": "a league table, and who has beaten whom",
+   "words": "Every two teams of a league have played once, and nobody drew. A king can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and every team with the most wins is one. A team that has beaten all others is the only king. Without such a team there are at least three kings.",
+   "bridge": "The league is given by the results: `beats a b` says that team $a$ has beaten team $b$. Nothing else about the teams matters.",
+   "shows": "What is claimed, in four parts",
+   "tex": "\\text{a king} \\;\\land\\; \\text{most wins} \\Rightarrow \\text{king} \\;\\land\\; \\text{champion} \\Rightarrow \\text{only king} \\;\\land\\; \\text{no champion} \\Rightarrow \\text{at least } 3 \\text{ kings}",
+   "lines": [
+    [
+     "theorem kings {Team : Type} [Finite Team] [Nonempty Team] {beats : Team → Team → Prop} (h : IsLeague beats) :",
+     "For every league with finitely many teams, and at least one:"
+    ],
+    [
+     "(∃ k, IsKing beats k) ∧",
+     "there is a king;"
+    ],
+    [
+     "(∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k) ∧",
+     "every team $k$ is a king if no team has more wins than $k$;"
+    ],
+    [
+     "(∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧",
+     "if a team $c$ has beaten all others, then $c$ is a king, and no other team is one;"
+    ],
+    [
+     "((¬ ∃ c, IsChampion beats c) →",
+     "and if no team has beaten all others,"
+    ],
+    [
+     "∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z)",
+     "then there are three different teams $x$, $y$, $z$, and all three are kings."
+    ]
+   ],
+   "traps": [
+    "`IsLeague` does not allow a draw. Every two teams have one winner.",
+    "A king needs one team in between at most. A longer chain does not count.",
+    "The claim about most wins goes one way. A king need not have the most wins.",
+    "A champion here has beaten all others. To have the most wins is less than that."
+   ],
+   "weak": [
+    "It says “at least three”, and not how many kings there are.",
+    "It does not say that a king is the best team.",
+    "The mathematics is from 1953 and 1962, and it was in Lean before us."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2556,6 +2603,10 @@
   "Soldiers:CanReach": "There is an army $A$ of $m$ pegs, all on row 0 or below. Finitely many moves lead from $A$ to an army $B$ with a peg on row $n$.",
   "FibonacciNim:CanWin": "There are $n$ coins left, and the player whose turn it is may take at most $\\mathit{limit}$ of them. This player can take some $k$ of the coins, at least 1, so that the other cannot force a win. The other then has $n - k$ coins and the limit $2k$.",
   "FibonacciNim:WinningStart": "To take $k$ of $n$ coins takes at least one coin and leaves at least one. After that, the other player cannot force a win.",
-  "FibonacciNim:IsSplit": "$J$ is a set of places in the list of Fibonacci numbers. All places are 2 or more, and no two follow each other. The Fibonacci numbers at these places add up to $n$."
+  "FibonacciNim:IsSplit": "$J$ is a set of places in the list of Fibonacci numbers. All places are 2 or more, and no two follow each other. The Fibonacci numbers at these places add up to $n$.",
+  "Kings:IsLeague": "No team has beaten itself. Of every two different teams, exactly one has beaten the other. So every two teams have one result, and nobody drew.",
+  "Kings:IsKing": "For every other team $t$: team $k$ has beaten $t$, or $k$ has beaten some team $m$ that has beaten $t$.",
+  "Kings:IsChampion": "Team $c$ has beaten every other team.",
+  "Kings:wins": "The number of teams that team $a$ has beaten. For an infinite number of beaten teams this is 0, but the claim is about finitely many teams."
  }
 }

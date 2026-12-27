@@ -5,8 +5,8 @@ import LeanBoard.FibNim.Link
 
 They are about the trusted definitions in `Defs/FibonacciNim.lean`. None of them uses the theorem.
 
-* `small_piles`: a program plays the whole tree of games for all piles from 2 to 20 coins. The first player loses
-  exactly from 2, 3, 5, 8 and 13 coins. `tree_iff` says that this program does what the definition says.
+* `small_piles`: a program plays the whole tree of games for all piles from 2 to 21 coins. The first player loses
+  exactly from 2, 3, 5, 8, 13 and 21 coins. `tree_iff` says that this program does what the definition says.
 * `must_leave_something`: if the first player could take the whole pile, every pile would be a win. So this rule is
   needed.
 * `one_coin`: from one coin there is no legal first move.
@@ -17,6 +17,7 @@ They are about the trusted definitions in `Defs/FibonacciNim.lean`. None of them
 * `last_coin_wins`: with one coin left the player to move wins. If the last coin lost, the first player would win from 2
   coins (`last_coin_loses_differs`).
 * `bad_first_move`: from 4 coins only the move 1 wins. So "some first move wins" does not mean "each one does".
+* `two_good_moves`: from 17 coins the moves 1 and 4 win, and no others. So the winning first move need not be the only one.
 * `split_twelve`: 12 = 8 + 3 + 1, so the first move is 1.
 * `neighbours_forbidden`: 5 = 3 + 2 is no split, because 3 and 2 are neighbours.
 -/
@@ -58,7 +59,7 @@ lemma winningStart_iff {n k : ℕ} : WinningStart n k ↔ (1 ≤ k ∧ k < n ∧
 lemma start_tree {n : ℕ} : (∃ k, WinningStart n k) ↔ ∃ k < n, 1 ≤ k ∧ tree n (n - k) (2 * k) = false :=
   exists_congr fun k => by rw [winningStart_iff]; tauto
 
-theorem small_piles : ∀ n < 21, 2 ≤ n → ((∃ k, WinningStart n k) ↔ n ∉ [2, 3, 5, 8, 13]) := by
+theorem small_piles : ∀ n < 22, 2 ≤ n → ((∃ k, WinningStart n k) ↔ n ∉ [2, 3, 5, 8, 13, 21]) := by
   simp only [start_tree]
   decide +kernel
 
@@ -105,6 +106,10 @@ theorem last_coin_loses_differs : treeLastLoses 2 (2 - 1) (2 * 1) = false ∧ ¬
   decide +kernel
 
 theorem bad_first_move : WinningStart 4 1 ∧ ¬ WinningStart 4 2 ∧ ¬ WinningStart 4 3 := by
+  simp only [winningStart_iff]
+  decide +kernel
+
+theorem two_good_moves : ∀ k < 17, (WinningStart 17 k ↔ k = 1 ∨ k = 4) := by
   simp only [winningStart_iff]
   decide +kernel
 
