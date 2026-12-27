@@ -139,6 +139,15 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
 | `matrix` | `a`: 2 or 3 rows of whole numbers | The derivatives of a linear v, the diagonal marked, and its sum |
 | `timeaxis` | `rows`: one to three pairs [words, Lean], or `sets: true`, or `zoom: 2` | At which times something is asked. The ends are read from the Lean: `≥ 0`, `> 0`, `v x 0 =`, `Icc 0 T`, `Ico 0 T`, and `T'` where the Lean says `T' > T`. For `∈ J` and `×ˢ J` an example is drawn, and the caption says so. `sets`: three examples of a set of times `J`. `zoom`: time t of the new flow and ℓ²t of the old one |
+| `questions` | `strings`: one to five strings of bits | Each string with its answer to “is the first bit 1?” |
+| `stacks` | `input`: two to five bits | The stacks of a machine for that question, at the start and at the end |
+| `growth` | `sizes`: two to four whole numbers up to 45 | n² and 2ⁿ for these n |
+| `pairing` | `x`, `w`: strings of bits | The two strings as one input, in two colours, with the sum of the lengths |
+| `sudoku` | `puzzle`, `filled`: four groups of four digits, 0 is empty | A question and a certificate. It refuses a grid that is not a solution |
+| `divisors` | `yes`, `no`: numbers from 4 to 16 | Every w between 1 and x, and which ones divide x. It refuses a “no” that has a divisor |
+| `limit` | `x`: one to five bits, `lengths`: up to four | For p(n) = 2n, which lengths of w are allowed and which are too long |
+| `serve` | `strings`: three strings of bits | Three inputs with a line to the same p and R |
+| `inside` | | P in a box inside NP, with a question mark in the rest of NP |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
