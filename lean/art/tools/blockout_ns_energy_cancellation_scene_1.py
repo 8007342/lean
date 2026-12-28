@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -88,9 +89,13 @@ def build():
         S.box(f"jetty{k}", (0.02, 0.62 + 0.13 * k, 0.0), (0.56, 0.12, 0.04), OAK, bevel=0.006)
     for s in (-1, 1):
         S.cyl(f"jetty-post{s}", (0.02 + s * 0.24, 0.6, -0.06), 0.03, 0.14, OAK_D)
-    C.tla((0.06, 0.86, 0.02), 1.3, facing=14, aim_r=(92, 6, 0), aim_l=(18, 10, 0), tail=58)
-    h = world("tla-hand-1")
+    h = Vector((-0.13, 0.42, 0.72))                          # the hook; a post on the jetty holds it, no hand
     over = balance(h)
+    S.capsule("b-post", (h.x, 0.62, 0.0), (h.x, 0.62, h.z + 0.06), 0.022, OAK_D)
+    S.capsule("b-arm", (h.x, 0.62, h.z + 0.03), (h.x, h.y - 0.05, h.z + 0.03), 0.014, OAK_D)
+    over += ["b-post", "b-arm"]
+    C.tla((-1.45, 1.5, 0.0), 1.0, facing=24, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    yard.tail_out(-1)
     C.mac((1.2, 1.34, 0.11), 0.62, facing=-40, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     m = world("mac-hand_r")
     S.capsule("paddle-stick", m + Vector((0.02, 0, 0.16)), m + Vector((-0.03, -0.02, -0.12)), 0.012, OAK)
@@ -107,7 +112,7 @@ if __name__ == "__main__":
     over = build()
     C.SKY = SKY
     bpy.context.scene.display.light_direction = Vector((-0.2, 0.2, 0.96)).normalized()
-    C.shot(NAME, (0.1, -3.2, 1.75), (0.1, 0.6, 0.6), 38)
+    C.shot(NAME, (-0.1, -3.2, 1.75), (-0.1, 0.6, 0.6), 38)
     things = ["b-beam", "b-pan-1", "b-pan1"] + [f"b-petal{s}{k}" for s in (-1, 1) for k in range(PETALS)]
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
     least = min(v for k, v in seen.items() if "petal" in k)

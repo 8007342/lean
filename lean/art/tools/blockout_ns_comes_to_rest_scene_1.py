@@ -15,12 +15,13 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_comes_to_rest as H  # noqa: E402  (the hero: its corridor, glass and colours)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
 K = H.K
 NAME = "ns-comes-to-rest-scene-1"
-SHIFT, TX0, TX1 = 0.86, -0.56, 0.56                          # the two places on the rails; the ends of the trolley
+SHIFT, TX0, TX1 = 0.93, -0.56, 0.56                          # the two places on the rails; the ends of the trolley
 STRIP = (0.97, 0.96, 0.93)
 
 
@@ -47,7 +48,9 @@ def moment(tag, dx, swirls):
     size = 0.44
     C.mac((0.27, 0.0, H.DECK - 0.055 * size / 0.32), size, facing=-14, aim_r=(58, 6, 0), aim_l=(58, 6, 0), mood="happy")
     K.sitting()
-    C.tla((0.02, 0.86, 0), 1.42, facing=0, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=48)
+    S.box("step", (0.13, 0.88, 0.14), (0.6, 0.42, 0.28), (0.8, 0.77, 0.7), bevel=0.012)      # so that the gills are above the glass and clear of the streaks
+    C.tla((0.13, 0.86, 0.28), 1.12, facing=0, aim_r=(16, 6, 0), aim_l=(16, 6, 0), tail=-48)
+    yard.tail_out(1, long=1.4)
     new = [bpy.data.objects[k] for k in bpy.data.objects.keys() if k not in before]
     shape = sorted((o.name, tuple(round(v, 4) for v in o.location)) for o in new if o.name != "swirl")
     for o in new:

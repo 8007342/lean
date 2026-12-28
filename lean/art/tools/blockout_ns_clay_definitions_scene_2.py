@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_clay_definitions_scene_1 as H  # noqa: E402  (scene 1: its workshop and colours)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -45,8 +46,9 @@ def build():
     a, b = LEVELS["same"][1], LEVELS["stairs"][1]
     assert len(set(a)) == 1 and len(a) == 4, "four equal levels"
     assert len({round(q - p, 9) for p, q in zip(b, b[1:])}) == 1 and b[1] > b[0] and max(b) < HIGH, "four levels that climb by the same step"
-    C.tla((-0.13, 0.62, 0), 1.5, facing=16, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58, head_tilt=9)
-    C.mac((1.06, -0.1, H.TOP), 0.5, facing=-32, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    C.tla((-1.97, 0.9, 0), 0.92, facing=20, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58, head_tilt=9)      # beside the boxes, not behind them
+    yard.tail_out(-1)
+    C.mac((1.13, -0.1, H.TOP), 0.46, facing=-32, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("wtile", "jug", "shelf", "same", "stairs")):
             o.display.show_shadows = False
@@ -59,7 +61,7 @@ if __name__ == "__main__":
     over = build()
     C.SKY = H.WALL
     bpy.context.scene.display.light_direction = Vector((0.2, 0.2, 0.96)).normalized()
-    C.shot(NAME, (0.04, -3.2, 1.5), (0.04, 0.05, 0.93), 38)
+    C.shot(NAME, (-0.4, -3.2, 1.5), (-0.4, 0.05, 0.93), 33)
     ask = [f"{n}-water{k}" for n in LEVELS for k in range(4)]
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over, bare=over).items()}
     print(seen)
