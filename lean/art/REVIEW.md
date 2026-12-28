@@ -1381,3 +1381,18 @@ Please look at the edge of the patch: its tiles must meet the painted tiles with
 - `tail_out` is not used yet, so in many scenes a table still hides the tail, although the prompt names its side.
 - The orchestrator changed the briefs of `ns-plane-max-spin/scene-1` and `ns-space-frictionless-short/scene-1`. Those of the other six scenes above still say that a friend holds the thing; here the layout is right.
 - The mound of `ns-ladyzhenskaya` (hero) is not repaired.
+
+## 28 December 2026: the `ns-` scenes, group 1 (lenovinha)
+
+**Ready for painting: 6 scenes.** I looked at each layout and each bare layout. Every friend keeps at least 40 pixels from the layer, and the one tail lies out at the side that the prompt names.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | What is different |
+|---|---|---|---|
+| `ns-plane-frictionless/scene-1` | 121 | 70 | Mācron stands on the snow behind the pond, so the ice ahead of the stone is free. |
+| `ns-plane-frictionless/scene-2` | 41 | 52 | Mācron stands on the ice beside the spiral and hides no turn. **Please check:** the brief says that it follows the spiral round. |
+| `ns-plane-friction-to-zero/scene-1` | 67 | 41 | Tlatoāni stands farther back, and its feet are seen. |
+| `ns-plane-global/scene-1` | 51 | 47 | **The layer changed:** the comb lies on a small stand at the back of the table. Its five open teeth, the cloth and the five waves are the same. The brief says that Tlatoāni holds it up. |
+| `ns-plane-global/scene-2` | 46 | 80 | Mācron stands on a crate behind the table and does not touch the card. The brief says that it tries to stand the card up. |
+| `ns-space-certificate/scene-1` | 56 | 169 | Only the tail. |
+
+In the other five scenes the layer did not move or shrink. I did not change the briefs.

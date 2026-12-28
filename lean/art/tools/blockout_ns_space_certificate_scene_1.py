@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_certificate as H  # noqa: E402  (the hero: its terrace, tiles and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -67,6 +68,7 @@ def build():
         places.append(round(x, 3))
         x -= r + GAP
     C.tla((-0.62, 0.82, 0), 1.25, facing=14, aim_r=(20, 12, 0), aim_l=(52, 10, 0), tail=40, head_tilt=4)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.12, depth=0.24)
     o = S._finish(bpy.context.active_object, "tla-shawl", H.SHAWL)
