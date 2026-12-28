@@ -11,7 +11,9 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   - Done: the eight redesigned scenes are rendered, looked at and published (table in `lean/art/REVIEW.md`, section "the eight redesigned `ns-` scenes are rendered"). `lean-forge` reviews them, then paints.
   - The other 29 are split by `lean-forge`. `lenovinha` does 20 on `work/4271-lnvo` (alphabetical from `ns-plane-frictionless/scene-1` to `ns-start-decides/scene-1`, without the eight).
   - Done too: the nine scenes of `memo` (table in the last section of `REVIEW.md`). `lean-forge` checks five of them against the pages, because the camera or a holder changed.
-  - **Next for `memo`:** repair the edges of the mound in `ns-ladyzhenskaya` (hero): small notches at the low mound near the rake, a bite in the tall mound below the trowel, both from cut-outs in the layer.
+  - Those nine are approved too; all 37 `ns-` scenes have a right layout.
+  - The mound of `ns-ladyzhenskaya`: the repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`. **Waits for the operator:** the chosen picture 45 is from the older layout; keep it, or paint and compare the repaired one.
+  - Then nothing more until `lean-forge` has judged the paintings.
 - **Pushing:** the operator said on 28 December 2026 that work branches are to be committed and pushed often. No separate yes is needed; `main` is not covered.
 - **Rendering on `memo` works:** `need_gpu.py` accepts the AMD Radeon 780M through `blender-python`. Seven scenes take three minutes, three at a time. Scripts must be inside the project.
 - `ns-periodic-uniqueness` and `ns-space-friction-to-zero` (main pictures) are painted and good, numbers 77 and 78.
