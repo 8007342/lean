@@ -81,7 +81,8 @@ def build():
     C.mac((0.50, -0.62, 0), 0.50, facing=-24, aim_r=(20, 14, 0), aim_l=(60, 10, 0))
     hand = Y.world("mac-hand_l")
     S.capsule("chalk", hand, hand + Vector((-0.03, -0.06, -0.05)), 0.014, (0.98, 0.98, 0.96))
-    C.tla((0.14, 0.72, 0), 1.16, facing=14, tail=-78)
+    C.tla((0.14, 0.72, 0), 1.16, facing=14)
+    Y.tail_out(-1)
     Y.look_down(2)
     return {"gap": 40, "every": every, "over": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "bare": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "least": {n: 0.35 for n in every},
             "out": {"n": N, "piles": ex, "tilesInThePiles": sum(ex.values()), "tilesInTheHeap": len(heap), "scales": 1, "heaps": 1}}
