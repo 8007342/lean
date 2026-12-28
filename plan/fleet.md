@@ -546,3 +546,14 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Next painting window | orchestrator, after asking the host | Six sets are ready (bar-tiling, bricks, mathlib-sperner, mertens-first, polya-vinogradov, zeta-zeros-near-height). A window needs 20 or more |
 | A place for the CentiLEAN picture | orchestrator | The scene is painted; `/centilean/` has no place for a picture yet |
 | Third film | nobody yet | Waits for the operator's answer on style and speed of the first two |
+
+## 08:45 UTC, 28 December: pictures 110 to 154 wait for the operator
+
+**Released** (`main` 022b73e04): 66 theorems. 45 new pictures are in the part "Waiting for a choice" of `/pictures/`: 43 scenes, a second version of picture 45 (number 153) and the picture for the CentiLEAN page (number 154). The painting window is closed, and the host has loaded its models again.
+
+| Task | Who | State |
+|---|---|---|
+| Choice of the pictures 110 to 154 | the operator | After the choice: `chosen` in `lean/art/choices.json`, `show.mjs`, page build, gates, release. If 153 is chosen, it takes the place of 45 (`ns-ladyzhenskaya/hero`), with its own alt text |
+| `sat-in-np` (SAT is in NP) | attack open: Codex, Antigravity or Big Pickle | As before: everything is ready on `work/4291-satr` (`5db3dac44`), only the attack by an AI of another make is missing |
+| Layouts | `memo`, `lenovinha` | Every scene of the inventory that had a layout is painted. The prompts in `records.lua` agree with the records |
+| Third film | nobody yet | Waits for the operator's answer on style and speed of the first two |
