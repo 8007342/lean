@@ -4450,7 +4450,7 @@
      "kind": "scene",
      "status": "missing",
      "where": "step 3",
-     "scene": "A small terrace of three by four squares. The flowerpot stands on one square. Three L-shaped slabs lie in place, and two squares next to each other are still bare sand. A fourth slab lies on the grass beside the terrace. Tlatoāni and Mācron look at the two bare squares.",
+     "scene": "A small terrace of three by four squares. The flowerpot stands on one square. Three L-shaped slabs lie in place, and two squares next to each other are still bare sand. A fourth slab lies on the grass beside the terrace, and nobody holds it. Tlatoāni and Mācron look at the two bare squares.",
      "purpose": "Counting is enough: every slab covers three squares, and 11 is not a multiple of 3.",
      "mustBeTrue": "The terrace has 3 rows and 4 columns. The pot is on (1, 1), row first, counted from 0. The slabs cover (0, 2), (0, 3), (1, 2); (1, 0), (2, 0), (2, 1); and (1, 3), (2, 2), (2, 3). The bare squares are (0, 0) and (0, 1). The fourth slab lies wholly outside the terrace.",
      "captionMust": "Two squares are left over here. However one lays the slabs, and wherever the pot stands, at least two are left on this board."
@@ -4542,10 +4542,10 @@
      "kind": "scene",
      "status": "missing",
      "where": "step 6",
-     "scene": "Two small stone shelves on the rim of the fountain, each with three rows for marbles in three colours of glass. On the upper shelf each row has twelve marbles, laid in six pairs. On the lower shelf one row has a single marble, and the other two rows are empty. Tlatoāni and Mācron stand beside the shelves and compare them.",
+     "scene": "Two shallow stone trays on the rim of the fountain, each with three rows for marbles in three colours of glass, and a small trough for each pair. In the farther tray each row has twelve marbles, in six pairs. In the nearer tray one row has a single marble, and the other two rows are empty. Tlatoāni and Mācron stand beside the trays and compare them.",
      "purpose": "On the French board the three numbers start alike: all even. They stay alike after every jump. A single marble would need one odd number and two even ones.",
-     "mustBeTrue": "Upper shelf: 12, 12 and 12 marbles, all in pairs. Lower shelf: 1, 0 and 0. The three colours are the colours of the holes, (r + c) mod 3, worked out by the program from the 37 holes without the middle one. No board is shown.",
-     "captionMust": "In the game all marbles are alike. Here a marble has the colour of its hole. The lower shelf shows an end that cannot be reached."
+     "mustBeTrue": "Farther tray: 12, 12 and 12 marbles, all in pairs. Nearer tray: 1, 0 and 0. The three colours are the colours of the holes, (r + c) mod 3, worked out by the program from the 37 holes without the middle one. No board is shown.",
+     "captionMust": "In the game all marbles are alike. Here a marble has the colour of its hole. This is the French board with the middle empty at the start; from 16 other first holes a single marble can be reached. The nearer tray shows an end that cannot be reached here."
     },
     {
      "id": "motion",
@@ -4726,7 +4726,7 @@
      "where": "step 9",
      "scene": "On the low bench lies a board with three straight grooves, of 3, 6 and 8 cells. Wooden rods lie in the grooves end to end: two rods of 4 cells fill the longest groove, three rods of 2 fill the middle one, and three rods of 1 fill the shortest. The brick of 1 by 2 by 4 stands beside the board. Tlatoāni and Mācron look on.",
      "purpose": "Each side of the brick gets a side of the box of its own. The largest one chooses first, and then there is always one left for the next.",
-     "mustBeTrue": "The grooves are the sides of the box 3 by 6 by 8, and the rods are the sides of the brick 1 by 2 by 4. Each groove has rods of one length only, and they fill it exactly. The grooves of 6 and of 8 are both multiples of 2: the 8 is taken by the rods of 4, and the 6 is left. Thin lines mark the cells.",
+     "mustBeTrue": "The grooves are the sides of the box 3 by 6 by 8, and the rods are the sides of the brick 1 by 2 by 4. Each groove has rods of one length only, and they fill it exactly. The grooves of 6 and of 8 are both multiples of 2: the 8 is taken by the rods of 4, and the 6 is left. Thin lines mark the cells. The three edges of the brick have the three colours of the rods, at the same scale.",
      "captionMust": "This works for harmonic bricks. For the brick 1 by 2 by 3 and the box 1 by 5 by 6, the sides 2 and 3 both want the 6."
     },
     {
@@ -4814,11 +4814,11 @@
      "id": "scene-2",
      "kind": "scene",
      "status": "missing",
-     "where": "step 11",
-     "scene": "A tray of five by five squares from above, at a slant, with three holes: two opposite corners and one light square between them. A thin cord runs through all squares like a snake, row after row, from the one corner to the other, and passes the third hole on its way. Dominoes lie along the cord, one after the other. Tlatoāni and Mācron look on.",
-     "purpose": "Why three missing squares follow from a known theorem on paths: the light hole cuts the path into two pieces, and each piece has an even number of squares.",
-     "mustBeTrue": "The corners are dark. The holes are (0, 0), (2, 1) and (4, 4), row first, counted from 0: two dark ones and a light one. The cord goes through all 25 squares, the holes too, and each step leads to a neighbour. The pieces have 10 and 12 squares, with 5 and 6 dominoes, and every domino lies on two squares that follow each other on the cord.",
-     "captionMust": "The proof on this page does not use paths. For other places of the holes one needs another path; that there always is one is the older theorem."
+     "where": "step 4",
+     "scene": "Two trays side by side on the doorstep, with the same covering before and after. The left one has four rows of five squares, and a red cord lies over it between the second and the third row. The right one has six rows: two new rows of paler wood have come in at the cord. Tlatoāni and Mācron look on.",
+     "purpose": "The main idea of the proof: two full rows come in, and the covering grows with them.",
+     "mustBeTrue": "Left: 4 by 5 squares with one dark and one light hole, on the two sides of the cut, and 9 dominoes. Three of them lie across the cut. Right: 6 by 5 squares and 14 dominoes. Each domino across the cut has become two standing ones, one on each side of the seam between the new rows. In each of the other two columns one new domino stands on the two new squares. All others and the holes are the same, or two rows further down. The half of a domino that lies on a new square is pale. The program finds the covering and checks all this.",
+     "captionMust": "Two full rows come in, and the covering grows with them. It does not matter where the holes are."
     },
     {
      "id": "motion",
