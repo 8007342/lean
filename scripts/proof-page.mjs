@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import temml from 'temml';
-import { ROOT, read, esc, borrowed, get, proofFiles } from './site-lib.mjs';
+import { ROOT, read, esc, borrowed, get, proofFiles, stepPictures } from './site-lib.mjs';
 import { scene } from './characters.mjs';
 
 export const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
@@ -346,7 +346,7 @@ ${defs.map((f) => `<div class="target" id="defs-${f.id}">${f.decls.map((d) => th
         return `<p class="small">${this.name(d)}, shown in full ${this.where(d)}.</p>`;
       }).join('\n');
       return `<li class="pstep" id="proof-${s.n}"><h3>${this.inline(s.title)} <a class="self" href="#proof-${s.n}" aria-label="Link to step ${s.n}">#</a></h3>
-${this.prose(s.body)}${s.figure ? this.figures[s.figure] : ''}
+${stepPictures(this.p.id, s.n)}${this.prose(s.body)}${s.figure ? this.figures[s.figure] : ''}
 <div class="inlean">${lean ? `<p class="small">In Lean. Compare it with the text above.</p>\n${lean}` : '<p class="small">No Lean declaration belongs to this step.</p>'}</div></li>`;
     };
     return `<p class="note">Explanation written by ${esc(this.by)}. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
