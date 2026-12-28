@@ -1684,3 +1684,17 @@ In `art-inventory.json`, item `scene-2` of each theme. No layout is built yet. E
 - `peg-solitaire`: the marbles have the colour of their hole, which the game does not have. The caption says so.
 - `bricks`: rods in grooves are near to `bar-tiling`, which the brief of `bricks` wants to avoid. Here no board is covered.
 - `dominoes`: the page says that its proof does not use paths. The picture belongs to the part “What was there before us”.
+
+### Check of the six briefs for a second scene (orchestrator, 28 December 2026)
+
+Read against the page texts, and the numbers worked out a second time. Five can be built, one needs another step.
+
+- `lights-out`, step 12: right. The set is quiet for all 16 lamps; 6 cords, six niches with one and two with three.
+- `peg-solitaire`, step 6: right, 12, 12 and 12 of 36. The colours of the marbles are fine with the sentence in the caption. Add to the caption that this is the French board **with the middle empty at the start**; from other first holes a single marble can be reached.
+- `knight-tour`, step 9: right. It is the way of the Lean proof: 5 by 5 and 5 by 6 give 5 by 11, and then 6 by 11 is joined. A cord must be readable on 121 slabs, so give the field most of the picture.
+- `bricks`, step 9: right, and not too close to `bar-tiling`: there bars cover a board, here a rod is a side of the brick. Make that visible: the three edges of the brick have the three colours of the rods, and the same scale. The 4 has no choice, because only 8 is a multiple of 4.
+- `l-tiles`, step 3: right. 11 leaves the remainder 2, so "at least two are left" is true.
+- `dominoes`, step 11: true, but please choose step 4, "Two new rows". A large picture beside "Who proved it" would look like our proof, and the page says that our proof does not use paths. Step 4 has a figure already, but it is the main idea of the proof, so it earns a picture too.
+  - Scene: two trays side by side, the same covering before and after. Left 4 by 5 with one dark and one light hole. Right 6 by 5: two new rows of paler wood in the middle.
+  - Must be true, by program: each domino across the cut on the left has become two standing ones on the right, one on each side of the seam between the new rows. In every other column one new domino stands on the two new squares. All others and the holes are the same, or two rows further down. Both kinds of column occur.
+  - Caption: "Two full rows come in, and the covering grows with them."
