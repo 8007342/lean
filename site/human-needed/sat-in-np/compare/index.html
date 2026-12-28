@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: SAT is in NP: a right choice is quick to check · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#5b4694;--ad:#c6b6f2"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">67 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">Pictures and films</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 67 known theorems</p><ol><li><span>Statement in Lean</span> <b>67 of 67</b><span class="mb" aria-hidden="true"><i style="flex:67"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>67 of 67</b><span class="mb" aria-hidden="true"><i style="flex:67"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>67 of 67</b><span class="mb" aria-hidden="true"><i style="flex:67"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 67</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:67"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">14 of 14 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">6 of 6 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/sat-in-np/">1 The claim</a></li><li><a href="/human-needed/sat-in-np/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/sat-in-np/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">SAT is in NP: a right choice is quick to check</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> SAT is this question about a finite string of bits: is it the code of a formula that some choice of true or false for the variables makes true? A formula here is an “and” of clauses, and a clause is an “or” of variables and opposites of variables. The theorem says that SAT is in NP: there is a polynomial <math><mi>p</mi></math> and a checker that runs in polynomial time. For a string <math><mi>x</mi></math> the answer is yes exactly when the checker accepts <math><mi>x</mi></math> together with some string <math><mi>w</mi></math> of at most <math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> bits.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<dl class="read"><div><dt><code>theorem sat_mem_np :</code></dt><dd>The claim has a name and no condition.</dd></div>
+<div><dt><code>SAT ∈ NP</code></dt><dd>The problem SAT is in the class NP.</dd></div></dl>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>|a|</code></dt><dd>The absolute value of <span class="keep"><math><mi>a</mi></math>:</span> its distance from 0.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>structure S … : Prop where</code></dt><dd>A list of conditions with a name. <code>Prop</code> says that <code>S</code> is a claim, and after <code>where</code> each line is one condition. All of them must hold.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+<h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses 17 names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>The name of a variable: a finite string of bits. Two variables are the same exactly when their names are.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of VarName in Lean"><code><span class="h3">/-- A variable is known by its name, a string of bits. Two variables are the same exactly when their names are. -/</span>
+<span class="h2">abbrev</span><span class="h4"> VarName</span> := List Bool</code></pre>
+<p>A literal: the name of a variable and a sign. The sign yes stands for the variable itself, and no for its opposite.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Literal in Lean"><code><span class="h3">/-- A literal: a variable, or its opposite ("not x"). -/</span>
+<span class="h2">structure</span><span class="h4"> Literal</span><span class="h2"> where</span>
+<span class="h3">  /-- the name of the variable -/</span>
+  name : VarName
+<span class="h3">  /-- `true` for the variable itself, `false` for its opposite -/</span>
+  positive : Bool
+<span class="h2">  deriving</span> DecidableEq</code></pre>
+<p>A clause: a finite list of literals. It is meant as an “or”, and it may be empty.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Clause in Lean"><code><span class="h3">/-- A clause is an "or" of literals. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Clause</span> := List Literal</code></pre>
+<p>A formula: a finite list of clauses. It is meant as an “and”, and it may be empty. No other formulas are covered.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CNF in Lean"><code><span class="h3">/-- A formula in conjunctive normal form: an "and" of clauses. -/</span>
+<span class="h2">abbrev</span><span class="h4"> CNF</span> := List Clause</code></pre>
+<p>Under the choice <math><mi>v</mi></math> a literal is true when the value of its variable is equal to its sign.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Literal.IsTrue in Lean"><code><span class="h3">/-- `v` says for each variable whether it is true. The literal "x" is true when `v x` is true, and "not x" when `v x` is</span>
+<span class="h3">false. -/</span>
+<span class="h2">def</span><span class="h4"> Literal.IsTrue</span> (v : VarName → Bool) (l : Literal) : <span class="h2">Prop</span> := v l.name = l.positive</code></pre>
+<p>Under the choice <math><mi>v</mi></math> a formula is true when every clause contains a literal that is true.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CNF.IsTrue in Lean"><code><span class="h3">/-- A formula is true under the choice `v` when every clause contains a literal that is true. So the formula without</span>
+<span class="h3">clauses is always true, and a formula with an empty clause is never true. -/</span>
+<span class="h2">def</span><span class="h4"> CNF.IsTrue</span> (v : VarName → Bool) (φ : CNF) : <span class="h2">Prop</span> := ∀ c ∈ φ, ∃ l ∈ c, l.IsTrue v</code></pre>
+<p>Some choice of true or false for the variables makes the formula true.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CNF.Satisfiable in Lean"><code><span class="h3">/-- A formula is satisfiable when some choice for the variables makes it true. -/</span>
+<span class="h2">def</span><span class="h4"> CNF.Satisfiable</span> (φ : CNF) : <span class="h2">Prop</span> := ∃ v : VarName → Bool, φ.IsTrue v</code></pre>
+<p>The four signs for writing a formula: the bits 0 and 1, the end of a literal, and the end of a clause.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Token in Lean"><code><span class="h3">/-- The four signs in which a formula is written. -/</span>
+<span class="h2">inductive</span><span class="h4"> Token</span>
+  | bit (b : Bool)
+  | endLiteral
+  | endClause
+<span class="h2">  deriving</span> DecidableEq, Fintype</code></pre>
+<p>Each sign takes two bits: 00 and 01 for the bits 0 and 1, 10 for the end of a literal, 11 for the end of a clause.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Token.bits in Lean"><code><span class="h3">/-- Each sign takes two bits. -/</span>
+<span class="h2">def</span><span class="h4"> Token.bits</span> : Token → List Bool
+  | .bit b => [<span class="h1">false</span>, b]
+  | .endLiteral => [<span class="h1">true</span>, <span class="h1">false</span>]
+  | .endClause => [<span class="h1">true</span>, <span class="h1">true</span>]</code></pre>
+<p>A literal is written as the bits of its name, then its sign, 1 or 0, then the end of the literal.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Literal.tokens in Lean"><code><span class="h3">/-- A literal: the name, then 1 for the variable itself or 0 for its opposite, then the end sign. -/</span>
+<span class="h2">def</span><span class="h4"> Literal.tokens</span> (l : Literal) : List Token := l.name.map .bit ++ [.bit l.positive, .endLiteral]</code></pre>
+<p>A clause is written as its literals, one after the other, then the end of the clause.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Clause.tokens in Lean"><code><span class="h3">/-- A clause: its literals one after the other, then the end sign. -/</span>
+<span class="h2">def</span><span class="h4"> Clause.tokens</span> (c : Clause) : List Token := c.flatMap Literal.tokens ++ [.endClause]</code></pre>
+<p>A formula is written as its clauses, one after the other.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CNF.tokens in Lean"><code><span class="h3">/-- A formula: its clauses one after the other. -/</span>
+<span class="h2">def</span><span class="h4"> CNF.tokens</span> (φ : CNF) : List Token := φ.flatMap Clause.tokens</code></pre>
+<p>The code of a formula: its signs, each with two bits.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CNF.encode in Lean"><code><span class="h3">/-- The code of a formula, as a string of bits. -/</span>
+<span class="h2">def</span><span class="h4"> CNF.encode</span> (φ : CNF) : List Bool := φ.tokens.flatMap Token.bits</code></pre>
+<p>The answer for a string <math><mi>x</mi></math> is yes exactly when <math><mi>x</mi></math> is the code of a satisfiable formula. A string that is no code gets the answer no.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of SAT in Lean"><code><span class="h2">open</span> Classical <span class="h2">in</span>
+<span class="h3">/-- **The problem SAT.** The answer for a string `x` is yes exactly when `x` is the code of a formula that is</span>
+<span class="h3">satisfiable. For a string that is not the code of any formula the answer is no. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> SAT</span> : DecisionProblem := <span class="h2">fun</span> x => decide (∃ φ : CNF, φ.encode = x ∧ φ.Satisfiable)</code></pre>
+<p>A decision problem: a rule that gives an answer, yes (<code>true</code>) or no (<code>false</code>), to every finite string of bits.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of DecisionProblem in Lean"><code><span class="h3">/-- A decision problem: a yes-or-no question about finite strings of bits. The value `true` means yes. -/</span>
+<span class="h2">abbrev</span><span class="h4"> DecisionProblem</span> := List Bool → Bool</code></pre>
+<p>The same for a question about two strings <math><mi>x</mi></math> and <span class="keep"><math><mi>w</mi></math>.</span> They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeVerifier in Lean"><code><span class="h3">/-- One machine computes `R` in polynomial time from two strings. The input is the first string and then the second. The bits</span>
+<span class="h3">of the first are marked as `Sum.inl` and those of the second as `Sum.inr`, so the machine can tell them apart. The time is</span>
+<span class="h3">counted in the sum of the two lengths. -/</span>
+<span class="h2">def</span><span class="h4"> IsPolyTimeVerifier</span> (R : (List Bool × List Bool) → Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingProd
+      (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+    Computability.encodingBoolBool.encode
+    R)</code></pre>
+<p>The decision problems <math><mi>L</mi></math> with a polynomial <math><mi>p</mi></math> and a checker <math><mi>R</mi></math> that runs in polynomial time. For every <math><mi>x</mi></math> the answer is yes exactly when <math><mi>R</mi></math> accepts <math><mi>x</mi></math> with some <math><mi>w</mi></math> of length at most <span class="keep"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NP in Lean"><code><span class="h3">/-- NP: the decision problems `L` with a polynomial `p` and a checker `R` that runs in polynomial time, such that the answer</span>
+<span class="h3">for `x` is yes exactly when `R` accepts `x` together with some certificate `w`. The length of `w` is at most `p` of the length</span>
+<span class="h3">of `x`. The same `p` and `R` serve for all `x`. -/</span>
+<span class="h2">def</span><span class="h4"> NP</span> : Set DecisionProblem :=
+  { L | ∃ p : Polynomial ℕ, ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTimeVerifier R ∧
+      ∀ x, L x = <span class="h1">true</span> ↔
+        ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) = <span class="h1">true</span> }</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li>SAT covers only formulas that are an “and” of “or”s. This form is common, but it is a restriction.</li>
+<li>The empty string is the code of the formula without clauses, and its answer is yes. The string 11 is one empty clause, and its answer is no.</li>
+<li>A string that is not the code of any formula gets the answer no.</li>
+<li>The statement does not say what a certificate looks like. That is in the proof. There, each name has a mark in front of it, and bits before the first mark are ignored, not refused.</li>
+<li>The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **SAT is in NP.** SAT asks whether a formula can be made true by choosing true or false for each of its variables.</span>
+<span class="h3">The theorem says that each yes can be confirmed in polynomial time with a short extra string. That string tells which</span>
+<span class="h3">variables are true; then one machine puts these values into the formula and checks every clause.</span>
+
+<span class="h3">The formula is an "and" of clauses, each an "or" of variables and opposites of variables, written as a string of bits as</span>
+<span class="h3">`LeanBoard/Defs/SAT.lean` explains. A string that is no formula gets the answer no.</span>
+
+<span class="h3">This is the easy half of the theorem of Cook and Levin. The other half, that every problem in NP reduces to SAT, is not</span>
+<span class="h3">stated or proved here. The theorem does not say that such a choice can be found fast, and it does not say whether P and</span>
+<span class="h3">NP are equal. -/</span>
+<span class="h2">theorem</span><span class="h4"> sat_mem_np</span> : SAT ∈ NP := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/95baa984d720117cf70d58a6b4b1b66eb2f81e4b/lean/LeanBoard/Statements/SATInNP.lean">SATInNP.lean</a>, <a href="https://github.com/8007342/lean/blob/95baa984d720117cf70d58a6b4b1b66eb2f81e4b/lean/LeanBoard/Defs/SAT.lean">SAT.lean</a>, <a href="https://github.com/8007342/lean/blob/95baa984d720117cf70d58a6b4b1b66eb2f81e4b/lean/LeanBoard/Defs/PNP.lean">PNP.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/sat-in-np/answer/">Next: 24 questions</a> <a href="/human-needed/sat-in-np/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/sat-in-np/">the proof, explained</a>.</p></footer>
+</body></html>
