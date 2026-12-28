@@ -565,6 +565,6 @@ The operator approved the recommendations. Number 45 stays, and 153 is closed (`
 | Task | Who | State |
 |---|---|---|
 | Six layouts, all `scene-2`: kings, fibonacci-nim, lattice-polygons, anning-erdos, conway-soldiers, bonse | `memo` | Done and checked (`3da4df2e7`). Next six, briefs checked and free to build: mathlib-sperner, hidden-orchard-squares, prime-polynomial, reduction-to-p, schur-fermat-mod-p, erdos-889-v0-gt-1. These are built and checked too (`ab2805c51`). Last six, briefs checked and free to build: mertens-first, loomis-whitney, np-union, np-complete-fast, zeta-zeros-near-height, bar-tiling |
-| Next painting window | orchestrator, after asking the host | 13 sets are ready, 19 when the last six are built. Then ask the host |
+| Next painting window | orchestrator, after asking the host | 19 sets are ready and checked. The host is asked for a window |
 | `sat-in-np` | attack open: Codex, Antigravity or Big Pickle | Only the attack by an AI of another make is missing |
 | Third film | nobody yet | The operator has not answered on style and speed |

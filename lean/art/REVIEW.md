@@ -1920,3 +1920,9 @@ Built from the checked briefs, with the two changes of `lean-forge`. Not painted
 - `zeta-zeros-near-height`: the boards lie flat on the terrace and do not stand on a ledge, so that both friends can stand behind them. The brief says so now.
 - `loomis-whitney`: the blocks in the tray are half as high as wide, so that the empty places behind them can be seen. The brief says "flat orange block".
 - The clothes are the plain cream tunic in the last twelve layouts.
+
+### The check of the last six layouts, `a55a1e592` (orchestrator, 28 December 2026)
+
+**All six are right.** Counted in the pictures: 19 pebbles in rows of 6, 4, 3, 2, 1, 1, 1, 1; 16 of 25 places filled, with stairs 1, 2 and 2, 1; the pointer to the right box, which holds three beads and the rest of the hint; six cords to B inside the rope and two bowls outside; eight golden pieces at their own heights in the frame; the same six bars as bars and as sets of four squares. Boards that lie flat (`zeta-zeros-near-height`) and lower blocks (`loomis-whitney`) are better than in the briefs.
+
+19 sets wait for the next painting window.
