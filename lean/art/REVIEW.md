@@ -1285,3 +1285,20 @@ Not checked: the `ns-` scenes, which belong to memo. No test painting was made. 
 In `art-inventory.json` I corrected the text `scene` of 17 scenes, so that no friend holds or moves a thing there that lies, leans, hangs or stands in the layout: `bricks`, `dominoes`, `fermat-right-triangle`, `hidden-orchard-squares`,
 `knight-tour`, `lights-out`, `liouville-space` (scene 1), `loomis-whitney`, `mertens-first`, `mertens-second`, `mertens-third`, `np-union`, `polya-vinogradov`, `schur-fermat-mod-p`, `smooth-extension`,
 `zeta-classical-zero-free` (scene 1), `zeta-zeros-near-height`. `purpose` and `mustBeTrue` are unchanged. In `loomis-whitney` Tlatoāni still holds the lantern, because the painter paints it and it is not in the layer.
+
+## 28 December 2026: the sixth painting window, 23 sets (orchestrator)
+
+**Good: 17 of 23.** Numbers 94 to 109 wait for the choice of the operator. `centilean/scene-1` is good too (seeds 3021, 3022), but it has no number yet: the page `/centilean/` first needs a place for a picture.
+The layouts without an arm work very well. No layer cuts through a figure in these 17.
+
+**Six sets need another round:**
+- **Only the prompt, same layout:** `bricks`, `mertens-first` and `zeta-zeros-near-height`. The axolotl has two tails: the tail of the layout stays at one side of the body, and the painter adds a second one at the other side.
+  `mertens-first/scene-1` also needs "the dial has exactly one red needle".
+- **`polya-vinogradov/scene-1`:** the painter adds a second, larger axolotl that stands on the arrows, in all three. Make the axolotl of the layout larger, and write "exactly one pink axolotl, at the top".
+- **`bar-tiling/scene-1`:** the painter draws the ground from the front, so both friends come nearer and the tiles lie on them again. The second try failed like the first. Please put both friends behind the tiles, at the upper edge,
+  small and complete, or draw the scene as a table seen from the front.
+- **`mathlib-sperner/scene-1`:** the painter draws the three floors lower than the layer, so each floor is there twice. Take the floors out of `layout-bare.webp` completely. The ground there must be empty.
+
+**Two new rules for every prompt:**
+1. Say it in words: "The axolotl has exactly one tail", and on which side it is. In the layout the tail must be clearly seen on that side, not only as a small pink end beside the hand. This fault was in 9 of the 23 sets.
+2. A thing that is in the layer must not be in the bare layout, not even as a plain shape.
