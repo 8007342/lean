@@ -1753,3 +1753,45 @@ All eight are right and can be painted. With the 14 main pictures that makes 22 
 - A wide bare place beside small friends attracts a third figure (`l-tiles`, `dominoes`). It helped in `dominoes` to say that the two are the only figures, and that the place down to the lower edge is one even area. "Stands far back near the wall, small" made a tiny second axolotl.
 - "A smooth machine with a round back" became a wheel on the back in `graph`. Try "a smooth plain back".
 - `ns-space-trouble-early`: an oar in the water is wrong here, because nobody may push the boat.
+## 28 December 2026: `knight-tour/scene-2`, the robot stands behind the fields (host `memo`)
+
+In six of six paintings the robot had a tail. Seen from high above it shows its top and its back.
+
+- Mācron stands behind the fields now, at the upper edge, and faces the viewer. The camera is a little lower and farther back. Tlatoāni stands a little nearer.
+- Fields, tours and cords are the same. Gaps: Tlatoāni 102, Mācron 61. The tail is on the right.
+- The prompt names what one sees of the robot (face, light on the chest, arms, legs) and has the two sentences that helped in `dominoes`. It does not speak of its back. New seeds: 2569 to 2572.
+- If the robot still gets a tail, the next step is to put it into the exact layer.
+
+The new layout of `knight-tour/scene-2` is right: the same fields and cords, and the robot is seen from the front. It waits for the next window.
+
+## 28 December 2026: six more briefs for a second scene, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built**; they wait for the operator's choice of the 64 pictures. Each is for a step without a figure, and shows what our own proof does.
+
+| Theme | Step | Idea | Lean | Checked by a program |
+|---|---|---|---|---|
+| `kings` | 5, a champion is the only king | a middle post that has beaten a ring of three | `king_iff_of_champion` | with the champion one king, without it three |
+| `fibonacci-nim` | 6, both together | 11 coins twice: limit 2 loses, limit 3 wins | `fibNimWinning_iff` | all games from 1 to 40 coins with every limit |
+| `lattice-polygons` | 5, three and six sides | the sine as an area of 3 over an area of 5 | `sin_rat_of_edges` | arrows (2, 1) and (1, 2) |
+| `anning-erdos` | 2, one quadratic equation | seven beads on a line, seven rings; one bead lies on its own ring | `quadratic` | 23r² − 86r − 145 = 0 has the solutions 5 and −29/23 |
+| `conway-soldiers` | 6, a finite army is too light | two tubes of light: 1 against 0.7001 | `army_lt_one`, `not_reach` | 28 pegs, seven wide and four deep |
+| `bonse` | 5, from the prime to its square | a square of 17 in a strip of 30 by 1001 | `bonse` | 2·3·5 = 30 and 7·11·13 = 1001 are both larger than 17 |
+
+**Please look at three of them with care:**
+- `anning-erdos` is the hardest picture of the six. If it is too much, step 1 could show only the two differences.
+- `bonse`: for six primes Lean computes both sides; the split is used from 10 primes on. With 10 primes the sides would be 2310 and 2800733, too long for a square of 31 to be seen. The caption says so.
+- `conway-soldiers`: the tubes are new in this place. The brief of the theme does not name them.
+
+**Shared prompt text:** "a smooth plain back" instead of "a smooth machine with a round back", also in `graph`. `records.lua` has the prompts of `l-tiles/scene-2` and `dominoes/scene-2` that gave good paintings. No record is changed.
+
+### Check of six more briefs (orchestrator, 28 December 2026)
+
+Read against the page texts, and the numbers worked out a second time. Four are right as written, one needs a correction, one can be simpler. No layout before the operator has seen pictures 110 to 173.
+
+- `fibonacci-nim`, step 6: **limit 4 instead of 3.** After a move the limit is twice the number taken, so it is even. With 11 coins on the table a limit of 3 never comes up in a game, and the caption speaks of a moment of a game. Limit 2 comes from 12 coins after taking 1, limit 4 from 13 coins after taking 2. The smallest part 3 lies between them, so left loses and right wins, as before. The right rake is as wide as four coins. The caption can say where the two moments come from.
+- `anning-erdos`, step 2: right. The equation is 23 r² − 86 r − 145 = 0, with the solutions 5 and −29/23. Seven rings in seven colours are many: take r = 3 to 7, five rings and five beads. The bead for 5 is then in the middle. The rings for 3 and 4 pass through the pegs B and C; that is correct.
+- `kings`, step 5: right.
+- `lattice-polygons`, step 5: right, areas 3 and 5.
+- `conway-soldiers`, step 6: right. The weight of the 28 pegs is 0.7001.
+- `bonse`, step 5: right, and the caption says honestly that the proof splits like this only from 10 primes on.
+- `l-tiles/scene-2`: the good painting, seed 4083, does come from the prompt in the record, with "far back near the wall, small". The same prompt gave a tiny second axolotl in 4081 and 4082. So the record stays, and for new layouts the sentence is not used.

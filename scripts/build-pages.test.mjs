@@ -399,6 +399,10 @@ test('every chosen picture is in the gallery and at its place, and no film start
   assert.ok(!Object.values(site).some((p) => p.trial), 'nothing is on trial');
   for (const c of list) {
     assert.ok(c.alt.length > 40 && c.candidates.includes(c.recommended), c.theme);
+    if (c.closed) { // not taken: shown nowhere
+      assert.ok(!c.chosen && !html.includes(`id="n${c.n}"`) && !Object.values(site).some((p) => p.n === c.n) && !existsSync(join(ROOT, `site/art/choose/${c.n}-1.webp`)), c.theme);
+      continue;
+    }
     if (!c.chosen) { // only in the part "Waiting for a choice", with every candidate
       assert.ok(html.indexOf(`id="n${c.n}"`) > html.indexOf('id="waiting"') && !Object.values(site).some((p) => p.n === c.n), c.theme);
       for (const n of c.candidates) { assert.ok(html.includes(`src="/art/choose/${c.n}-${n}.webp"`)); assert.ok(existsSync(join(ROOT, `site/art/choose/${c.n}-${n}.webp`))); }
@@ -409,7 +413,8 @@ test('every chosen picture is in the gallery and at its place, and no film start
     assert.equal(p.candidate, `${c.place}:${c.chosen}`);
     for (const end of ['', scene ? '-600' : '-800']) assert.ok(existsSync(join(ROOT, `site/art/${key}${end}.webp`)), key);
     assert.ok(html.includes(`src="/art/${key}-${scene ? 600 : 800}.webp"`), key);
-    if (c.theme === 'centilean') assert.ok(read('site/centilean/index.html').split('id="next"')[1].includes(`src="/art/${key}-600.webp"`) && c.caption, key);
+    if (!scene && ['centilean', 'graph'].includes(c.theme)) assert.ok(read(`site/${c.theme}/index.html`).split('<h1')[0].includes(`src="/art/${c.theme}-800.webp"`), key);
+    else if (c.theme === 'centilean') assert.ok(read('site/centilean/index.html').split('id="next"')[1].includes(`src="/art/${key}-600.webp"`) && c.caption, key);
     else if (scene) {
       const at = read(`site/p/${c.theme}/index.html`).split(`id="proof-${c.step}"`)[1].split('class="pstep"')[0];
       assert.ok(at.includes(`src="/art/${key}-600.webp"`), `${key} is not at step ${c.step}`);
