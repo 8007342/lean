@@ -1654,3 +1654,15 @@ The tail is on the left in all of them; `graph` has no axolotl.
 - `centilean`: the pieces of scene-1, without its cards. The fog is a slow change like the mist of `ns-space-trouble-early`.
 
 **Briefs changed to match:** the main pictures of `erdos-269-infinite`, `erdos-835`, `erdos-1084-easy-upper-d2` and `graph`. The older scripts `blockout_erdos_835.py`, `blockout_erdos_1084.py` and `blockout_centilean.py` stay, because the older pictures come from them; the new ones for the first and the last end in `_hero.py`.
+
+### Review of group 3 and of the two repairs (orchestrator, 28 December 2026)
+
+All seven are right and can be painted. So all 14 main pictures of the list are ready.
+
+- `zeta-classical-zero-free`: the post covers the edge and marks the line with real part 1.
+- `loomis-whitney`: one can count 4, 6 and 5 squares now.
+- `erdos-269-infinite`: the least common multiples 1, 2, 6, 12, 60, 60, 420 and the sum 1.78778 are right (worked out a second time). The theorem in Lean has one more term, 1, at the start; the caption does not need it.
+- `erdos-835`: the last tray {0, 2, 5, 7} shares exactly three seeds with each of the five others, and these have five different colours. The changed brief with k = 4 is better than the old one, because the picture is now an instance of the theorem. The caption: "Here no colour is left for the last tray. The theorem says that this happens somewhere, however one colours."
+- `erdos-1084-easy-upper-d2`: seven pots, 12 pairs that touch, and 12 is less than 21.
+- `graph`: four, two, one, and the vines lead down only.
+- `centilean`: the corner at the right hand of the friends is light, as it must be. The fog begins in the middle of the board.
