@@ -1379,5 +1379,5 @@ Please look at the edge of the patch: its tiles must meet the painted tiles with
 **Still open:**
 - The other 29 scenes have only the check and the new prompt. By the table above, nearly all of them will stop at the check until the friends or the layer move.
 - `tail_out` is not used yet, so in many scenes a table still hides the tail, although the prompt names its side.
-- The briefs in `art-inventory.json` are unchanged. Those of the eight scenes above still speak of a hand or a finger, two of them in `mustBeTrue` (`ns-plane-max-spin`, `ns-space-frictionless-short`).
+- The orchestrator changed the briefs of `ns-plane-max-spin/scene-1` and `ns-space-frictionless-short/scene-1`. Those of the other six scenes above still say that a friend holds the thing; here the layout is right.
 - The mound of `ns-ladyzhenskaya` (hero) is not repaired.
