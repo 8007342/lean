@@ -16,6 +16,7 @@ from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (the same workshop)
 import blockout_ns_space_short_time as G  # noqa: E402  (its sandglass and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -92,8 +93,10 @@ def build():
     b, small, _ = glass("wild", 0.22, 0.058, 0.096)
     over += a + b
     assert size["wild"] > 4 * size["gentle"] and big > 4 * small, "the wilder start has the smaller glass"
-    C.tla((-0.02, 0.86, 0), 1.55, facing=0, aim_r=(24, 12, 0), aim_l=(24, 12, 0), tail=58)
-    C.mac((1.3, -0.05, TOP), 0.52, facing=-34, aim_r=(24, 18, 0), aim_l=(24, 18, 0), mood="curious")
+    S.box("step", (0.02, 1.2, 0.45), (1.4, 0.46, 0.9), (0.55, 0.38, 0.24), bevel=0.012)
+    C.tla((0.02, 1.18, 0.9), 0.8, facing=0, aim_r=(24, 12, 0), aim_l=(24, 12, 0), tail=58)
+    Y.tail_out(-1, 1.4)
+    C.mac((1.42, -0.05, TOP), 0.47, facing=-34, aim_r=(24, 18, 0), aim_l=(24, 18, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("gentle-", "wild-", "shelf", "pot")):
             o.display.show_shadows = False
