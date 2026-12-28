@@ -1352,3 +1352,32 @@ The layouts without an arm work very well. No layer cuts through a figure in the
 | `ns-spin-grows-smooth-scene-1` | 51 | 25 |
 | `ns-square-blowup-scene-1` | 0 | 79 |
 | `ns-start-decides-scene-1` | 0 | 63 |
+
+## 28 December 2026: scripts and prompts of the 37 `ns-` scenes (host `memo`)
+
+**Script changed, not rendered: all 37 scenes.** This computer has no graphics card for Blender, so I have seen none of the new layouts. The scripts were only parsed, and the positions of the moved things were calculated with the camera of each scene.
+The files in `scene-*/` and the records are the old ones. They no longer fit the scripts until the next render.
+
+**All 37:**
+- `exact.apart` (new, in `exact.py`) calls `gaps` after `layers`, writes the distances into `counts.json`, and stops the program under 40 pixels. In `ns-comes-to-rest` it measures all four figures.
+- Each prompt says "The axolotl has exactly one tail" and on which side of the picture. The side comes from the angle of the tail in the script. "Almost hidden" is gone.
+
+**No hand is in a layer now.** The mathematics needed none of the seven:
+- `ns-clay-definitions/scene-1`: the stamp stands beside the tray.
+- `ns-enstrophy-plane/scene-1`: the wheel hangs from a post on the rim.
+- `ns-space-continuation/scene-2`: the chalk stick leans at the wall. The bands begin right of both friends, so that none runs behind a figure.
+- `ns-space-frictionless-short/scene-1`: the fifth ring lies beside the full peg.
+- `ns-space-slow/scene-2`: the thimble stands on the counter.
+- `ns-space-spin/scene-1`: the ball of string lies on the slabs, and Mācron does not touch the widest ring.
+- `ns-space-spin/scene-2`: the ribbon hangs from the railing.
+
+In most of these the friends are also smaller or stand farther away.
+
+**`ns-plane-max-spin/scene-1` has a layer now:** the warm patch and a small peg. The peg stands where the finger was, because the finger cannot keep 40 pixels. Cool tiles lie under the patch, so the bare layout shows only a cool pool.
+Please look at the edge of the patch: its tiles must meet the painted tiles without a step.
+
+**Still open:**
+- The other 29 scenes have only the check and the new prompt. By the table above, nearly all of them will stop at the check until the friends or the layer move.
+- `tail_out` is not used yet, so in many scenes a table still hides the tail, although the prompt names its side.
+- The briefs in `art-inventory.json` are unchanged. Those of the eight scenes above still speak of a hand or a finger, two of them in `mustBeTrue` (`ns-plane-max-spin`, `ns-space-frictionless-short`).
+- The mound of `ns-ladyzhenskaya` (hero) is not repaired.
