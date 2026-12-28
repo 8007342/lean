@@ -1597,3 +1597,26 @@ All five are right and can be painted.
 - `mertens-third`: 1/2, 1/3, 4/15, 8/35, 16/77. The last two levels are close (23 and 21 hundredths), as they must be.
 - `polya-vinogradov`: the nine values, worked out a second time, add up to 0, and the walk ends at the ball. It does not repeat scene-1: there equal turns close a regular ring, here an irregular walk stays near its start. The caption must say that the rope is drawn far too near.
 - `zeta-zeros-near-height`: three lamps in the frame, and the gaps shrink towards the top. The caption calls the lamps mean distances, not zeros.
+
+## 28 December 2026: four main pictures, group 2 (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each. The older pictures are not touched.
+
+| Main picture | Tlatoāni | Mācron | Tail | In the exact layer |
+|---|---|---|---|---|
+| `zeta-classical-zero-free` | 107 | 118 | left | the bare strip and the flowers |
+| `liouville-space` | 66 | 59 | left | seven posts with their rings |
+| `smooth-extension` | 192 | 73 | left | the walk in both colours, and the line |
+| `loomis-whitney` | 76 | 72 | right | three boards, three shadows, the body, the cord |
+
+**Exact, and asserted by the programs:**
+- `zeta-classical-zero-free`: the strip is c / log t wide, on the scale of the two scenes; here one sees the whole height, so one sees how slowly it gets thinner. No flower is in it. The places of the flowers are invented.
+- `liouville-space`: seven rings at one height. Scene-2 has a row that runs to the horizon, so here the posts stand side by side.
+- `smooth-extension`: both parts are one analytic curve with one width. The yellow walk is one way to go on, not the only one.
+- `loomis-whitney`: the body of scene-1, with 8 blocks and shadows of 5, 6 and 4 squares; 64 is at most 120.
+
+**Different from the briefs:** nobody holds a tool: no cane, shears, spirit level, float, reel, roller, lantern or charcoal. The shadows of `loomis-whitney` are straight projections, not the shadows of a lantern.
+
+**Please look at:** the right edge of the strip in `zeta-classical-zero-free`. It is also the edge of the painted wall, so a painting whose wall moves by some pixels shows a step there.
+
+**Briefs changed, as the review of group 1 asked:** the main pictures of `mertens-first`, `mertens-third`, `polya-vinogradov` and `zeta-zeros-near-height`.
