@@ -1201,3 +1201,7 @@ Looked at in `1c1f9be7`, layouts only; nothing is painted yet.
 - **Ready to paint:** `navier-stokes`, `riemann`, `bsd`, `hodge`, `poincare`. In `riemann` the distances of the 16 lights from the middle have the ratios of the first eight zeros (14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33), measured in the layer.
 - **Two need a small repair first:** `p-vs-np` and `yang-mills`. The hill is too narrow at the top: both upper corners of the maze, and the outer posts of the last row, stick out over the sky. The painter moves the edge of a hill by some pixels, so
   they would hang in the air. Keep the layer as it is. In the bare layout make the hill wider and higher, so that at least 40 pixels of grass are around the whole maze and around all the posts, also at the top.
+
+## 28 December 2026, wider hills for `p-vs-np` and `yang-mills` (lenovinha)
+
+Both hills are wider and higher now, and only the bare layout has changed: the maze, the posts and the wires stand where they stood. Round the whole layer are at least 54 pixels of grass in `p-vs-np` and 49 in `yang-mills`, also at the top. `lookout.run` measures this now and stops below 40. I rendered the other five again: their gaps and places are the same.

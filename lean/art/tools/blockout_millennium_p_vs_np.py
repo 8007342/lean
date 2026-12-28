@@ -37,7 +37,7 @@ def build():
     open_ = maze()
     L.ground()
     H = L.Slope(2.3, 55, -2.6, 44)
-    hill = H.hill(COLS * U / 2 + 2.2, ROWS * U / 2 + 2.0, HILL)
+    hill = H.hill(COLS * U / 2 + 4.6, ROWS * U / 2 + 4.6, HILL)
     at = lambda c, r: ((c - COLS / 2) * U, (r - ROWS / 2) * U)
     floor = H.beam("floor", (at(0, 0)[0] + ROWS * U / 2, 0), (at(COLS, 0)[0] - ROWS * U / 2, 0), ROWS * U, 0.02, PATH)
     gates, walls = {((0, 0), (1, 0)), ((COLS - 1, ROWS), (COLS, ROWS))}, []
@@ -55,4 +55,4 @@ def build():
 
 
 if __name__ == "__main__":
-    L.run(NAME, build)
+    L.run(NAME, build, on="hill")

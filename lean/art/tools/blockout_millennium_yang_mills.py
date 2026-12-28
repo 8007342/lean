@@ -20,7 +20,7 @@ LIT, POST, WIRE, SUN, HILL = (6, 2), (0.42, 0.30, 0.22), (0.40, 0.46, 0.50), (1.
 def build():
     L.ground()
     H = L.Slope(2.3, 54, -2.6, 42)
-    H.hill((COLS - 1) * U / 2 + 2.6, (ROWS - 1) * U / 2 + 2.4, HILL)
+    H.hill((COLS - 1) * U / 2 + 4.8, (ROWS - 1) * U / 2 + 5.4, HILL)
     at = lambda c, r, h=0.0: H.at((c - (COLS - 1) / 2) * U, (r - (ROWS - 1) / 2) * U) + Vector((0, 0, h))
     posts = [S.capsule(f"post{c}-{r}", at(c, r, -0.2), at(c, r, H0 + 0.15), 0.13, POST).name for c in range(COLS) for r in range(ROWS)]
     c0, r0 = LIT
@@ -40,4 +40,4 @@ def build():
 
 
 if __name__ == "__main__":
-    L.run(NAME, build)
+    L.run(NAME, build, on="hill")

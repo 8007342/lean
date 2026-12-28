@@ -99,7 +99,7 @@ class Slope:
         for i in range(64):
             w = 2 * math.pi * i / 64
             c, s = math.cos(w), math.sin(w)
-            ring.append((a * math.copysign(abs(c) ** 0.6, c), b * math.copysign(abs(s) ** 0.6, s)))
+            ring.append((a * math.copysign(abs(c) ** 0.42, c), b * math.copysign(abs(s) ** 0.42, s)))
         top = [self.at(u, v, -0.02) for u, v in ring]
         foot = [Vector((self.o.x + 1.35 * u, self.at(0, v).y + 0.35 * v, LAND)) for u, v in ring]
         f = [tuple(range(64))] + [(i, 64 + i, 64 + (i + 1) % 64, (i + 1) % 64) for i in range(64)]
@@ -133,10 +133,11 @@ def _rim(m):
     return np.argwhere(m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])).astype(np.float32)
 
 
-def run(name, build, after=None, fade=(), glow=None):
+def run(name, build, after=None, fade=(), glow=None, on=None):
     """hero.run, and then the soft parts of the layer.
 
     `fade` is a list of (row0, row1): the layer is gone at row0 and whole at row1. `glow` is (colour, radius in pixels, strength): a soft light round everything in the layer.
+    `on` names the hill on which everything of the layer stands: at least GAP pixels of it must be seen round the layer, for a painter moves the edge of a hill a little.
     The layout is then made again from the bare layout and the layer, so that the two always agree.
     """
     hero.run(name, build, CAM, LIGHT, after)
@@ -161,14 +162,24 @@ def run(name, build, after=None, fade=(), glow=None):
     who = {o.name: (1, 1, 1) for o in bpy.context.scene.objects if o.name.startswith(("tla", "mac", "stand", "scope", "spy", "strap", "satchel"))}
     seen = exact._flat(f["-who"], who, "OFF")[..., 0] > 0.5
     os.remove(f["-who"])
-    P, Q = _rim(a > 0.02), _rim(seen)
-    gap = min(float(np.sqrt(((P[i:i + 500, None] - Q[None]) ** 2).sum(2).min())) for i in range(0, len(P), 500))
+    P = _rim(a > 0.02)
+    near = lambda Q: min(float(np.sqrt(((P[i:i + 500, None] - Q[None]) ** 2).sum(2).min())) for i in range(0, len(P), 500))
+    gap, more = near(_rim(seen)), {}
+    if on:
+        for o in bpy.context.scene.objects:
+            o.hide_render = o.name != on
+        hill = exact._flat(f["-who"], {on: (1, 1, 1)}, "OFF")[..., 0] > 0.5
+        os.remove(f["-who"])
+        assert not (~hill & (a > 0.02)).any(), "all of the layer is in front of the hill"
+        more["hillRoundTheLayer_px"] = round(near(_rim(~hill)))
+        print("hill round the layer:", more["hillRoundTheLayer_px"], "px")
+        assert more["hillRoundTheLayer_px"] >= GAP, "too little of the hill round the layer"
     ys, xs = np.nonzero(a > 0.02)
     print(f"gap {gap:.0f} px; the layer is at x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()}")
     assert gap >= GAP, "the layer is too near to a friend, the telescope or the spyglass"
     p = os.path.join(C.OUT, "counts.json")
     with open(p) as g:
         out = json.load(g)
-    out.update(gapToTheFriends_px=round(gap), layerBox_px=[int(v) for v in (xs.min(), ys.min(), xs.max(), ys.max())])
+    out.update(**more, gapToTheFriends_px=round(gap), layerBox_px=[int(v) for v in (xs.min(), ys.min(), xs.max(), ys.max())])
     with open(p, "w") as g:
         json.dump(out, g, indent=1)
