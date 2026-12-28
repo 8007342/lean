@@ -1735,3 +1735,12 @@ Read against the page texts, and the numbers worked out a second time. Five can 
 **Please look at:** `dominoes`, brief and layout together, as you said; and the rows of `lights-out`, which are a little farther apart than the columns, so that one sees the upright cords.
 
 **For the painting window:** 14 main pictures, `sat-in-np` with two, and these six are 22 sets.
+
+## 28 December 2026: `knight-tour/scene-2`, the robot stands behind the fields (host `memo`)
+
+In six of six paintings the robot had a tail. Seen from high above it shows its top and its back.
+
+- Mācron stands behind the fields now, at the upper edge, and faces the viewer. The camera is a little lower and farther back. Tlatoāni stands a little nearer.
+- Fields, tours and cords are the same. Gaps: Tlatoāni 102, Mācron 61. The tail is on the right.
+- The prompt names what one sees of the robot (face, light on the chest, arms, legs) and has the two sentences that helped in `dominoes`. It does not speak of its back. New seeds: 2569 to 2572.
+- If the robot still gets a tail, the next step is to put it into the exact layer.

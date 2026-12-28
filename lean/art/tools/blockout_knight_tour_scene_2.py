@@ -83,11 +83,12 @@ def build():
         if not closed:
             ends += [S.sphere(f"end{k}", at(s, h[s] + 0.012), (0.036,) * 3, CORDS[f]).name for k, s in enumerate((T[0], T[-1]))]
     assert len(ends) == 2 and len(cords) == 24 + 30 + 66
-    C.tla((1.14, 0.62, 0), 0.92, facing=-20)
+    C.tla((1.16, 0.40, 0), 0.94, facing=-20)
     Y.tail_out(1)
     Y.dress((0.44, 0.26, 0.50))
     Y.look_down(-6)
-    C.mac((0.96, -0.34, 0), 0.50, facing=-34, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
+    # behind the fields, where the camera sees the front: from high above a painter gave the robot a tail on its back
+    C.mac((-0.55, 1.52, 0), 0.50, facing=6, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
     C.seamless("slab")
     every = slabs + cords + ends
     return {"every": ends + cords[::10], "over": every, "bare": every, "gap": 40, "least": {n: 0.3 for n in ends + cords},
@@ -96,4 +97,4 @@ def build():
 
 if __name__ == "__main__":
     C.SKY = (0.84, 0.86, 0.94)
-    hero.run(NAME, build, ((0.0, -2.35, 3.75), (0.0, 0.16, 0.05), 40, False), (-0.3, -0.3, 0.9), size=hero.SCENE)
+    hero.run(NAME, build, ((0.0, -2.55, 3.60), (0.0, 0.30, 0.05), 38, False), (-0.3, -0.3, 0.9), size=hero.SCENE)
