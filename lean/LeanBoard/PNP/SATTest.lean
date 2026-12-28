@@ -77,8 +77,21 @@ example : CNF.decode [false, true, true, false, true, true] = some [[⟨[], true
 
 /-! ## The checker -/
 
-/-- A certificate for the example: only the variable `y`, with the name 1, is true. Then the first clause is false. -/
-example : satChecker (exampleFormula.encode, [false, true, true, false]) = false := by decide
+/-- In a certificate the mark `10` stands in front of each name. Here only `y`, with the name 1, is in the list. -/
+example : let v := chosen (items [true, false, false, true]).reverse
+    v varX = false ∧ v varY = true ∧ v varZ = false := by decide
+
+/-- With this certificate the first clause of the example is false. -/
+example : satChecker (exampleFormula.encode, [true, false, false, true]) = false := by decide
+
+/-- Bits in front of the first mark are ignored, not refused. Here the name 1 has no mark in front of it, so `y` is
+false. The mark at the end lists the variable with the empty name. -/
+example : let v := chosen (items [false, true, true, false]).reverse
+    v varY = false ∧ v [] = true := by decide
+
+/-- A list with two names: `y` and `z` are true, and `x` is false. -/
+example : let v := chosen (items [true, false, false, true, true, false, false, true, false, false]).reverse
+    v varX = false ∧ v varY = true ∧ v varZ = true := by decide
 
 /-- Only `z`, with the name 10, is true. Then both clauses are true. The name is written in its usual order. -/
 example : satChecker (exampleFormula.encode, [true, false, false, true, false, false]) = true := by decide

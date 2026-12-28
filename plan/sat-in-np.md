@@ -17,7 +17,7 @@ Statement: `sat_mem_np` in `lean/LeanBoard/Statements/SATInNP.lean`, with the de
 
 ## 2. The certificate
 
-The names of the variables that are true, each with an end sign. A variable that is not in the list is false. So every string is some
+The names of the variables that are true, each with a mark in front of it. Bits before the first mark are ignored, not refused. A variable that is not in the list is false. So every string is some
 choice of values, and no certificate can contradict itself. Only variables of the formula are listed, one entry for each
 literal at most, so the certificate is not longer than the code of the formula. The bound is `p = X`.
 
