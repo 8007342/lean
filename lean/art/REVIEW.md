@@ -1698,3 +1698,40 @@ Read against the page texts, and the numbers worked out a second time. Five can 
   - Scene: two trays side by side, the same covering before and after. Left 4 by 5 with one dark and one light hole. Right 6 by 5: two new rows of paler wood in the middle.
   - Must be true, by program: each domino across the cut on the left has become two standing ones on the right, one on each side of the seam between the new rows. In every other column one new domino stands on the two new squares. All others and the holes are the same, or two rows further down. Both kinds of column occur.
   - Caption: "Two full rows come in, and the covering grows with them."
+
+## 28 December 2026: `sat-in-np`, main picture and scene-1 (host `memo`)
+
+**Ready to paint, looked at by eye.** The briefs are on `work/4291-satr`; the layouts are here.
+
+| Picture | Tlatoāni | Mācron | Tail |
+|---|---|---|---|
+| main picture | 158 | 77 | left |
+| scene-1 | 47 | 97 | right |
+
+- `sat_shelf.py` holds the formula of the page, (x or not y) and (y or z). A picture only says which variables are true, and the program works out which tokens stand. Main picture: only z is true, and each tray has one standing token. Scene-1: only y is true, and in the front tray both tokens lie.
+- Flags, posts, trays, tokens and the strip with its leaf are in the exact layer.
+- **Different from the brief:** Tlatoāni does not hold the strip. It lies on the shelf before the flags, because nobody holds a thing of the layer.
+- The tokens are plain violet discs. With a middle of another colour a standing token looked like an eye.
+
+## 28 December 2026: a second scene for six puzzle pages (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each, 1200 x 750.
+
+| Scene-2 of | Tlatoāni | Mācron | Tail | Read or worked out by the program |
+|---|---|---|---|---|
+| `lights-out` | 80 | 131 | right | the set from `patterns4`; the cords follow from it: 6, with 1 or 3 at each niche |
+| `peg-solitaire` | 108 | 56 | right | 12, 12 and 12, counted from the 37 holes without the middle one |
+| `knight-tour` | 110 | 132 | right | the tours from `Knight/Large.lean`; 6 by 11 is joined from 6 by 5 and 6 by 6 |
+| `bricks` | 87 | 54 | left | the largest side chooses first: 4 takes 8, 2 takes 6, 1 takes 3 |
+| `l-tiles` | 80 | 63 | right | three slabs without an overlap, two squares left |
+| `dominoes` | 75 | 59 | left | a covering found by search, and the larger one made from it as in `insert_two_rows` |
+
+**After the check of the briefs:**
+- `peg-solitaire`: the caption says which board and which first hole, and that 16 other first holes work.
+- `bricks`: the three edges of the brick have the colours of the rods, at the same scale.
+- `knight-tour`: the three fields fill a little more than half of the width. The two loose ends have knobs. Each field has a cord of its own colour.
+- `dominoes`: new brief for step 4. Left 4 by 5 with 9 dominoes, right 6 by 5 with 14. **Three** dominoes lie across the cut, not two: with one hole on each side of the cut the number is always odd. They are golden, and the half of a domino on a new square is pale. So one sees that each golden half has got a new half. The two other columns have a whole pale domino.
+
+**Please look at:** `dominoes`, brief and layout together, as you said; and the rows of `lights-out`, which are a little farther apart than the columns, so that one sees the upright cords.
+
+**For the painting window:** 14 main pictures, `sat-in-np` with two, and these six are 22 sets.

@@ -1,0 +1,118 @@
+{
+ "theme": "sat-in-np",
+ "item": "hero",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "SAT is in NP: if a formula, an and of clauses, can be made true, then there is a short list of its true variables, and one machine checks it in polynomial time.",
+ "standsFor": {
+  "the three flags": "the variables x, y and z; up is true, down is false",
+  "a tray": "a clause: in front (x or not y), behind (y or z)",
+  "a token": "a literal; it stands upright if it is true",
+  "the strip with one leaf": "the certificate, which lists what is true: here only z"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_sat_in_np.py",
+  "sha256": "2a10fed66260dc83aca01c9b12f295d7885cf32e170142e2e668a3b940b307a2",
+  "run": "blender-python lean/art/tools/blockout_sat_in_np.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/sat-in-np/hero/layout.webp", "sha256": "a2eb735ecf816831a9593e746d0b2cda434c78b29e005b9ab8ed68c9a98a0374"},
+   "layout-bare": {"file": "lean/art/sat-in-np/hero/layout-bare.webp", "sha256": "8cb0221bd157589a3730cbe1d41201ab41c0bc1e3ed88b0253b1c8a4ced1e775"},
+   "overlay": {"file": "lean/art/sat-in-np/hero/overlay.webp", "sha256": "b851ba308e706726202e75fc415eff8da1df53e02c9324a50d6f8c424bae2332"},
+   "mask": {"file": "lean/art/sat-in-np/hero/mask.webp", "sha256": "4f3449590ea52388d92b0b2c1a653bf746c5104844e28f3418815a03691ae5d1"}
+  }
+ },
+ "counts": {
+ "size_px": [
+  1600,
+  1000
+ ],
+ "formula": "(x or not y) and (y or z)",
+ "true": [
+  "z"
+ ],
+ "flags": {
+  "x": false,
+  "y": false,
+  "z": true
+ },
+ "trayFront": [
+  false,
+  true
+ ],
+ "trayBack": [
+  false,
+  true
+ ],
+ "formulaIsTrue": true,
+ "leaves": 1,
+ "gapToTheFriends_px": {
+  "tla": 158,
+  "mac": 77
+ },
+ "seen": {
+  "flag-x": 1.0,
+  "flag-y": 1.0,
+  "flag-z": 1.0,
+  "tray-front-token0": 0.966,
+  "tray-front-token1": 1.0,
+  "tray-back-token0": 0.932,
+  "tray-back-token1": 1.0,
+  "leaf": 0.801
+ },
+ "centre_px": {
+  "flag-x": [
+   662.0,
+   495.2
+  ],
+  "flag-y": [
+   811.1,
+   495.3
+  ],
+  "flag-z": [
+   964.8,
+   352.8
+  ],
+  "tray-front-token0": [
+   1146.3,
+   607.8
+  ],
+  "tray-front-token1": [
+   1276.1,
+   580.3
+  ],
+  "tray-back-token0": [
+   1100.0,
+   515.0
+  ],
+  "tray-back-token1": [
+   1212.2,
+   491.3
+  ],
+  "leaf": [
+   794.1,
+   617.4
+  ]
+ }
+},
+ "mustBeTrue": [
+  {"what": "The flags are down, down, up", "layout": "yes: only z is true", "painting": null},
+  {"what": "In both trays the left token lies flat and the right one stands", "layout": "yes, asserted: the program works out each literal from the formula (x or not y) and (y or z)", "painting": null},
+  {"what": "The strip has exactly one leaf", "layout": "yes", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the shelf is empty, and lay overlay.webp over the painting: the three flags, the two trays with their tokens, and the strip with its leaf. The caption: the theorem does not say that a right choice can be found fast.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/sat-in-np/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/sat-in-np/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2537, 2538, 2539, 2540],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet post room in the forenoon, with a pale lilac wall, a window with soft even daylight on the left, wooden pigeonholes with a few papers on the right, and a brown wooden floor. In front stands one broad shelf table of pale birch wood; its whole top is bare smooth planks. On the left beside the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose violet work shirt with teal stepped trim; its arms hang down, and it looks to the right. On the right end of the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks down to the left. The tail of the axolotl is on the left side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked.",
+   "negative_prompt": "flags, poles, trays, coins, discs, tokens, paper on the table, envelope, lamp, switches, beads, doors, maze, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}
