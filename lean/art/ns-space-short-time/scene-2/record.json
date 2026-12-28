@@ -2,7 +2,7 @@
  "theme": "ns-space-short-time",
  "item": "scene-2",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 7 of the page: the theorem speaks of the times up to T. Whether every flow stays smooth after T is not settled.",
  "standsFor": {
   "the sand that has run out": "the time T is over",
@@ -10,47 +10,121 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_space_short_time_scene_2.py",
-  "sha256": "bd801e0bb673d435403bab6a62b5cbfbccf0da87e4d9d8777b87de5cdd3da9cd",
+  "sha256": "1afebed984cf6977199dbdb014d7e9d64207bfd0f94391f8a1865acb91b1d1bf",
   "run": "blender-python lean/art/tools/blockout_ns_space_short_time_scene_2.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-short-time/scene-2/layout.webp", "sha256": "67725c01bb251c04b4fe01da0c3d6aed57bf26ee11b10410946727ba4314f19a"},
-   "layout-bare": {"file": "lean/art/ns-space-short-time/scene-2/layout-bare.webp", "sha256": "940a16ae5a27f0f3c08469c75161b89538512ac60b175cb86cdc62676227aa45"},
-   "overlay": {"file": "lean/art/ns-space-short-time/scene-2/overlay.webp", "sha256": "f44f426ad1ac9c6bb83d205a40e62f549d096e7cf97f2d77ca14051a9baec6e4"},
-   "mask": {"file": "lean/art/ns-space-short-time/scene-2/mask.webp", "sha256": "caaab988396b9d0acbb066f52b7fc70fd4ec2a0bcba90eefb8f91be28b61d122"}
+   "layout": {
+    "file": "lean/art/ns-space-short-time/scene-2/layout.webp",
+    "sha256": "e3f7161dd472024d15a89a75a0c8cf8323e169a7ea604a2fa15ab80bd5f1444c"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-short-time/scene-2/layout-bare.webp",
+    "sha256": "ce1f8d1fbc073b1296fcb6cb06f043f4227a0c3597f8ea34fedb0c81dd1ce2b6"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-short-time/scene-2/overlay.webp",
+    "sha256": "038b83934a39dea34f50d1a9d793c53bfb4b47c0877926a751ce11f5706c408a"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-short-time/scene-2/mask.webp",
+    "sha256": "750de703658bf59f7e5f8565de15392a0d71064b70b13012e84f4c626442fb67"
+   }
   }
  },
  "counts": {
- "cloths": 1,
- "sandglasses": 1,
- "sandInTheUpperBulb": 0,
- "tank": "fully covered",
- "partSeen": {
-  "cloth": 0.979,
-  "sand-down": 0.994
+  "cloths": 1,
+  "sandglasses": 1,
+  "sandInTheUpperBulb": 0,
+  "tank": "fully covered",
+  "partSeen": {
+   "cloth": 0.979,
+   "sand-down": 0.995
+  },
+  "gapToTheFriends_px": {
+   "tla": 86,
+   "mac": 47
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The tank is fully covered", "layout": "yes, asserted: the cloth reaches down to the table on all sides; no tank is even built under it", "painting": null},
-  {"what": "No sand is left in the upper half", "layout": "yes, asserted: all of it lies under the neck", "painting": null}
+  {
+   "what": "The tank is fully covered",
+   "layout": "yes, asserted: the cloth reaches down to the table on all sides; no tank is even built under it",
+   "painting": null
+  },
+  {
+   "what": "No sand is left in the upper half",
+   "layout": "yes, asserted: all of it lies under the neck",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the cloth and the sandglass. Nobody touches the cloth. No shape shows through it.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-short-time/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-short-time/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-short-time/scene-2/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-short-time/scene-2/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2031, 2032, 2033, 2034],
+   "seeds": [
+    2031,
+    2032,
+    2033,
+    2034
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old dry wooden workshop on a clear morning, with bright light through three windows, plank walls, a plank floor, a shelf with green plants in terracotta pots behind. In front stands one long dark wooden table; its top is empty. On the left behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim; its arms hang down and it looks to the right. On the right on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the left. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no cloth, no curtain, no box, no tank, no jar, no sandglass.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old dry wooden workshop on a clear morning, with bright light through three windows, plank walls, a plank floor, a shelf with green plants in terracotta pots behind. In front stands one long dark wooden table; its top is empty. On the left behind the table stands one plain low bench of dark wood, and on the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down and it looks to the right. On the right on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the left. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no cloth, no curtain, no box, no tank, no jar, no sandglass.",
    "negative_prompt": "cloth, tablecloth, curtain, ghost, box, tank, jar, sandglass, hourglass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3583,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "ef85a74342368b8dbeb511419d7248c281ac9e6f26f0aea86120f0331c505c51",
+   "overlay": "overlay.webp",
+   "overlaySha256": "038b83934a39dea34f50d1a9d793c53bfb4b47c0877926a751ce11f5706c408a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "81e93524f19b665e43f315753c3d2aa3c03810b1f09886f191f15aa6f6eb0cf1"
+  },
+  {
+   "n": 2,
+   "seed": 3581,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "78f4049b6e64399015f150fb73f12d9900059acac7e902f653b8e285faaca09d",
+   "overlay": "overlay.webp",
+   "overlaySha256": "038b83934a39dea34f50d1a9d793c53bfb4b47c0877926a751ce11f5706c408a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "3a76cf36508ffa82a7b9b3804f7084bb77cfae7707fecc622db2a3545f280c5d"
+  }
+ ],
+ "rejected": {
+  "3582": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

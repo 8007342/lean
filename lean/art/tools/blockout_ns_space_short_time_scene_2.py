@@ -15,6 +15,7 @@ from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (the same workshop)
 import blockout_ns_space_short_time as G  # noqa: E402  (its sandglass and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -91,8 +92,10 @@ def build():
             bpy.data.objects.remove(o, do_unlink=True)
     S.bench(TOP, (3.0, 0.95), y=0.02)
     over = cloth() + run_out(-0.5, -0.2)
-    C.tla((-0.96, 0.62, 0), 1.3, facing=26, aim_r=(14, 8, 0), aim_l=(14, 8, 0), tail=-54, head_turn=8)
-    C.mac((1.16, -0.05, TOP), 0.54, facing=-52, aim_r=(16, 12, 0), aim_l=(16, 12, 0), mood="curious")
+    S.box("step", (-1.55, 1.0, 0.21), (1.2, 0.46, 0.42), (0.27, 0.18, 0.12), bevel=0.012)
+    C.tla((-1.4, 0.98, 0.42), 0.94, facing=26, aim_r=(14, 8, 0), aim_l=(14, 8, 0), tail=-54, head_turn=8)
+    Y.tail_out(-1, 1.4)
+    C.mac((1.24, -0.05, TOP), 0.54, facing=-52, aim_r=(16, 12, 0), aim_l=(16, 12, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("glass", "sand", "fold", "cloth", "shelf", "pot")):
             o.display.show_shadows = False
@@ -108,6 +111,7 @@ if __name__ == "__main__":
     C.shot(NAME, (-0.08, -3.05, 1.55), (-0.08, 0.1, 0.82), 35)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["cloth", "sand-down"], over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"cloths": 1, "sandglasses": 1, "sandInTheUpperBulb": 0, "tank": "fully covered", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"cloths": 1, "sandglasses": 1, "sandInTheUpperBulb": 0, "tank": "fully covered", "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

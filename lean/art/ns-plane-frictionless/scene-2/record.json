@@ -2,7 +2,7 @@
  "theme": "ns-plane-frictionless",
  "item": "scene-2",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 4 of the page: the steepness of the vorticity grows at most like y' ≤ C y (1 + log y). That allows a double exponential: very fast, and still a number at every time. Growth like y' = y² would run away.",
  "standsFor": {
   "the spiral that tightens quickly": "a bound that grows fast and has a value at every time",
@@ -10,47 +10,111 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_plane_frictionless_scene_2.py",
-  "sha256": "d1f0b6e7a53df3e6e72a559469d9eaab80f257edd7299e2c2ef874bfc6b677f9",
+  "sha256": "e134473b6d478e4c52ac6726e0c1e13c0e307deb9d1b81ac1052deff39027178",
   "run": "blender-python lean/art/tools/blockout_ns_plane_frictionless_scene_2.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-plane-frictionless/scene-2/layout.webp", "sha256": "57abfe3c675ee5148e4cb8216164de88523bc4cd62010aa1d238d17b543cf9b4"},
-   "layout-bare": {"file": "lean/art/ns-plane-frictionless/scene-2/layout-bare.webp", "sha256": "e1ce274ad82cf2baada38fc7aaf269b7c4ec745b6ab223abc8f84ccb4d3c29e4"},
-   "overlay": {"file": "lean/art/ns-plane-frictionless/scene-2/overlay.webp", "sha256": "ebbf7aa739224e16dad0509aecb9ef6bf958a3d6a42003de912d34779ff6680c"},
-   "mask": {"file": "lean/art/ns-plane-frictionless/scene-2/mask.webp", "sha256": "a3b378a1851f3329f3445feceb13656b401c5fade3dbea86ea4f30ed9b66ffed"}
+   "layout": {
+    "file": "lean/art/ns-plane-frictionless/scene-2/layout.webp",
+    "sha256": "4f1e17a8e9907e98e62215edbbfd6636b36ed9a3b084373ee54d0ba8cd1e5b70"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-plane-frictionless/scene-2/layout-bare.webp",
+    "sha256": "7293a81484ad619149d897a5d369d1e292050f8ee81f635bbbc7dfef739277b6"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-frictionless/scene-2/overlay.webp",
+    "sha256": "01b94e85dad9e779f78045ce4b8faeb87b956170bbd665037b41c80bbe2159a8"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-frictionless/scene-2/mask.webp",
+    "sha256": "4b136c57fe486510885ffe422b99214c5bc5668247c31fe5f543f90a05e0a7e1"
+   }
   }
  },
  "counts": {
- "spirals": 1,
- "turns": 3.4,
- "lastRadiusM": 0.16,
- "chalkLines": 1,
- "partSeen": {
-  "spiral": 0.942,
-  "chalk-line": 0.964
+  "spirals": 1,
+  "turns": 3.4,
+  "lastRadiusM": 0.16,
+  "chalkLines": 1,
+  "partSeen": {
+   "spiral": 1,
+   "chalk-line": 0.964
+  },
+  "gapToTheFriends_px": {
+   "tla": 41,
+   "mac": 52
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The spiral stays on the ice", "layout": "yes, asserted for every point", "painting": null},
-  {"what": "Only the chalk trace reaches the bank", "layout": "yes, asserted: its end lies in the bank", "painting": null}
+  {
+   "what": "The spiral stays on the ice",
+   "layout": "yes, asserted for every point",
+   "painting": null
+  },
+  {
+   "what": "Only the chalk trace reaches the bank",
+   "layout": "yes, asserted: its end lies in the bank",
+   "painting": null
+  }
  ],
- "checkThePainting": "Paint over layout-bare.webp, where the pond is empty, and lay overlay.webp over the painting: the spiral and the chalk line. The bank must stay where the layout has it, or the chalk line ends too early. Mācron must stand at the inner end of the spiral. The spiral is a picture and no graph of the formula.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-frictionless/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "checkThePainting": "Paint over layout-bare.webp, where the pond is empty, and lay overlay.webp over the painting: the spiral and the chalk line. The bank must stay where the layout has it, or the chalk line ends too early. Mācron stands on the ice at the right, outside the spiral, and hides no turn. The spiral is a picture and no graph of the formula.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-frictionless/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-frictionless/scene-2/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-frictionless/scene-2/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2201, 2202, 2203, 2204],
+   "seeds": [
+    2201,
+    2202,
+    2203,
+    2204
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a garden pond in winter, frozen flat, on a clear cold morning with pale blue shadows, a soft bank of snow round it, small fir trees, a green hedge under thick snow and a low wooden fence. The surface of the pond looks like a matt pale blue stone floor: smooth, whole and dry. Behind the pond on the left on the snowy bank stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a long knitted scarf in cream and teal stripes; it holds one short stick of dark pink chalk in one hand. On the pond right of the middle stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds both arms out to keep its balance. No writing, no digits, no marks, no arrows, no crown. The pond is empty: no trace, no lines, no spiral, no circles, no rings, no ripples, no stone, no cracks, no skates.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a garden pond in winter, frozen flat, on a clear cold morning with pale blue shadows, a soft bank of snow round it, small fir trees, a green hedge under thick snow and a low wooden fence. The surface of the pond looks like a matt pale blue stone floor: smooth, whole and dry. Behind the pond on the left on the snowy bank stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a long knitted scarf in cream and teal stripes; it holds one short stick of dark pink chalk in one hand. At the right edge of the pond on the ice stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. The pond is empty: no trace, no lines, no spiral, no circles, no rings, no ripples, no stone, no cracks, no skates.",
    "negative_prompt": "spiral, trace, lines on the ice, footprints, rings, concentric circles, target, ripples, cracks, open water, curling stone, skates, snow globe, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3373,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "9f31d180c1d7ac4020b92d8181baf7bb73aee3ca475dfe5b6e0563c37bde2111",
+   "overlay": "overlay.webp",
+   "overlaySha256": "01b94e85dad9e779f78045ce4b8faeb87b956170bbd665037b41c80bbe2159a8",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "72165722f73ca6f0a8025d8e5525bbdee22dde0afb24f6a8a620993840bcc77a"
+  }
+ ],
+ "rejected": {
+  "3371": "a reflection and tiles in the ice",
+  "3372": "shadows over the spiral"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

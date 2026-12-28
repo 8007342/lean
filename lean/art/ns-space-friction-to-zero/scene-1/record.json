@@ -2,7 +2,7 @@
  "theme": "ns-space-friction-to-zero",
  "item": "scene-1",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The step 'One time for all viscosities': the size of the derivatives up to the third stays bounded for a short time. Friction only makes it smaller, so the bound does not need the friction, and the same time T serves for every ν ≥ 0.",
  "standsFor": {
   "the three jars": "much friction, a little friction, none",
@@ -11,54 +11,128 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_space_friction_to_zero_scene_1.py",
-  "sha256": "4828bce0c9b288e686222bcf2d5ded9e6ebea78aaabe5eacc846cbff4857edaf",
+  "sha256": "98010d78a351f695e1b4c86f4abcbd4c3e0338f9d5b77ba9cde0a73e28547210",
   "run": "blender-python lean/art/tools/blockout_ns_space_friction_to_zero_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-friction-to-zero/scene-1/layout.webp", "sha256": "55f38bbaf1ec336934dd261a556c7a4c0ecbb2717760859030c7aa3d851a2256"},
-   "layout-bare": {"file": "lean/art/ns-space-friction-to-zero/scene-1/layout-bare.webp", "sha256": "3e3fce3731e202e53a8c8efb9dc798b1c42ac4f608ccd3347442cc95302ac459"},
-   "overlay": {"file": "lean/art/ns-space-friction-to-zero/scene-1/overlay.webp", "sha256": "ce7a96388729d97a17b06236c0b516b21185572b889e2c6e537de7e52fe11942"},
-   "mask": {"file": "lean/art/ns-space-friction-to-zero/scene-1/mask.webp", "sha256": "5f3f3caaa1b8de3e938582b68a36fd113a1633e09b4a459020fd69bb93bb6ead"}
+   "layout": {
+    "file": "lean/art/ns-space-friction-to-zero/scene-1/layout.webp",
+    "sha256": "9c8ed1038b69eb14f7674bb6e5233dd9e5828d952fde3191cfbc90a46342d2d2"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-friction-to-zero/scene-1/layout-bare.webp",
+    "sha256": "3721263f6cfd5ee90909f0465042f34615e84f701cc5513a5d5e1c8a4276c5ef"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-friction-to-zero/scene-1/overlay.webp",
+    "sha256": "6e1ccd8fdc1bd3eb623b86298d06805c053eff083ac58622367a7f6c90835287"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-friction-to-zero/scene-1/mask.webp",
+    "sha256": "57755ae86f9d0680e4699d01db6d18f6e9c6a0783352951c1430a0d1ee4a59cc"
+   }
   }
  },
  "counts": {
- "jars": 3,
- "sandglasses": 1,
- "farthestFromFrictionlessM": {
-  "thick": 0.1185,
-  "thin": 0.0237,
-  "none": 0.0
+  "jars": 3,
+  "sandglasses": 1,
+  "farthestFromFrictionlessM": {
+   "thick": 0.1185,
+   "thin": 0.0237,
+   "none": 0
+  },
+  "sandHeightInUpperBulb": 0.585,
+  "partSeen": {
+   "ribbon-thick": 0.966,
+   "ribbon-thin": 0.966,
+   "ribbon-none": 0.965,
+   "sand-up": 1,
+   "sand-down": 0.973
+  },
+  "gapToTheFriends_px": {
+   "tla": 69,
+   "mac": 59
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "sandHeightInUpperBulb": 0.585,
- "partSeen": {
-  "ribbon-thick": 0.966,
-  "ribbon-thin": 0.966,
-  "ribbon-none": 0.965,
-  "sand-up": 1.0,
-  "sand-down": 0.973
- },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "Three jars and one sandglass", "layout": "yes, asserted", "painting": null},
-  {"what": "Sand is left in the upper bulb", "layout": "yes, asserted: the picture shows a time before T", "painting": null}
+  {
+   "what": "Three jars and one sandglass",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "Sand is left in the upper bulb",
+   "layout": "yes, asserted: the picture shows a time before T",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the chest, the rack with its three jars, and the sandglass. The caption must not say 'the shortest of all times': there are infinitely many viscosities. It says: the bound does not need the friction.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-friction-to-zero/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-friction-to-zero/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-friction-to-zero/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-friction-to-zero/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2301, 2302, 2303, 2304],
+   "seeds": [
+    2301,
+    2302,
+    2303,
+    2304
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a wooden workshop in pale frosty morning light, with walls of warm brown planks, three windows full of white winter light, a shelf with small green plants, and one long dark wooden table; the table top is empty. Behind the table on the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, and a teal and cream scarf; its arms hang down. At the right end on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no chest, no box, no rack, no jars, no glasses, no sandglass, no bottles.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a wooden workshop in pale frosty morning light, with walls of warm brown planks, three windows full of white winter light, a shelf with small green plants, and one long dark wooden table; the table top is empty. Behind the table on the left stands one plain low bench of dark wood, and on the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a teal and cream scarf; its arms hang down. At the right end on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no chest, no box, no rack, no jars, no glasses, no sandglass, no bottles.",
    "negative_prompt": "chest, box, rack, jars, glass cylinder, sandglass, hourglass, bottles, trays, snow globe, ribbon, smoke, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3542,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "b066d1b59a1b615738b7424b19e0b47840758db5dfacca05724a05d98dc35c70",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6e1ccd8fdc1bd3eb623b86298d06805c053eff083ac58622367a7f6c90835287",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "13bd3c58917244de5bd1194ba7ffdd81cc9739f1cc7f48c1201dca94e04f0a2f"
+  },
+  {
+   "n": 2,
+   "seed": 3543,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "ca45006d5d9731ce4d3e81f75cc3a92d07f7ac56aa4e25c78c7b2bd7c6207cb2",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6e1ccd8fdc1bd3eb623b86298d06805c053eff083ac58622367a7f6c90835287",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "bbfd0c32573fab6c5d7c1622de710757be7e678d285f32b07fc32f39188bf280"
+  }
+ ],
+ "rejected": {
+  "3541": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

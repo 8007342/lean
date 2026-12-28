@@ -15,11 +15,13 @@ from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_continuation as H  # noqa: E402  (its colours and boots)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
 NAME = "ns-space-continuation-scene-2"
 WALL_Y, WATER, DECK, WALL_TOP = 0.75, 0.06, 0.2, 5.0
+START, END = 0.36, 1.1                                       # where the bands begin; where the third one ends
 BANDS, CHALK, MOSS = (0.36, 0.92, 1.5), (0.98, 0.97, 0.92), (0.5, 0.58, 0.46)
 
 
@@ -44,12 +46,13 @@ def deck():
 
 
 def bands(end):
-    """The lowest is the painted red band; the second is drawn with chalk; the third is being drawn and ends at the chalk."""
+    """The lowest is the painted red band; the second is drawn with chalk; the third is not finished and ends at the chalk.
+    They begin right of both friends, so that no band runs behind a figure."""
     y = WALL_Y - 0.022
     names = []
     for k, z in enumerate(BANDS):
         x1 = 4.4 if k < 2 else end
-        S.box(f"band{k}", ((-4.4 + x1) / 2, y, z), (4.4 + x1, 0.008, 0.075), H.RED if k == 0 else CHALK, bevel=0)
+        S.box(f"band{k}", ((START + x1) / 2, y, z), (x1 - START, 0.008, 0.075), H.RED if k == 0 else CHALK, bevel=0)
         names.append(f"band{k}")
     assert BANDS[0] < BANDS[1] < BANDS[2] and WATER < BANDS[0] - 0.1, "each band is higher, and the water is below all"
     return names
@@ -59,15 +62,15 @@ def build():
     C.start(False)
     wall()
     deck()
-    C.tla((-0.62, 0.26, DECK), 1.2, facing=16, aim_r=(16, 12, 0), aim_l=(118, -72, 0), tail=-54, head_tilt=-8)
+    C.tla((-0.92, 0.26, DECK), 1.08, facing=16, aim_r=(16, 12, 0), aim_l=(16, 12, 0), tail=-54, head_tilt=-8)
+    Y.tail_out(1)
     H.boots()
-    h = H.world("tla-hand1")
-    tip = Vector((h.x + 0.3, WALL_Y - 0.035, BANDS[2]))
+    foot, tip = Vector((END + 0.06, 0.42, DECK)), Vector((END, WALL_Y - 0.035, BANDS[2]))      # the stick leans at the wall; no hand holds it
     over = bands(tip.x)
-    S.capsule("chalk-holder", h + (h - tip) * 0.12, h.lerp(tip, 0.86), 0.013, H.OAK_D)
-    S.capsule("chalk", h.lerp(tip, 0.86), tip, 0.016, CHALK)
-    C.mac((0.86, 0.12, DECK), 0.56, facing=-18, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
-    print("hand", [round(v, 2) for v in h], "chalk", [round(v, 2) for v in tip])
+    S.capsule("chalk-holder", foot, foot.lerp(tip, 0.9), 0.013, H.OAK_D)
+    S.capsule("chalk", foot.lerp(tip, 0.9), tip, 0.016, CHALK)
+    C.mac((-0.06, 0.12, DECK), 0.56, facing=18, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    print("chalk", [round(v, 2) for v in tip])
     for o in bpy.data.objects:
         if o.name.startswith(("band", "chalk", "stone", "fern")):
             o.display.show_shadows = False
@@ -78,15 +81,15 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
-    hands = [C.holding("tla", 1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.SKY
     bpy.context.scene.display.light_direction = Vector((0.25, 0.1, 0.96)).normalized()
     C.shot(NAME, (0.02, -3.2, 1.3), (0.02, 0.4, 0.98), 37)
     sc = bpy.context.scene
     assert world_to_camera_view(sc, sc.camera, Vector((0, WALL_Y, WALL_TOP))).y > 1.2, "the wall has no top in the picture"
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over + hands, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
-    assert min(seen["chalk"], seen["chalk-holder"]) > 0.8, "no gill lies before the stick"
+    assert min(seen["chalk"], seen["chalk-holder"]) > 0.8, "nothing lies before the stick"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"bands": 3, "heightsM": BANDS, "waterM": WATER, "wallTop": "not in the picture", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"bands": 3, "heightsM": BANDS, "waterM": WATER, "wallTop": "not in the picture", "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

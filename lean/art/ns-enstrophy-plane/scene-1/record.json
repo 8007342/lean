@@ -1,8 +1,8 @@
 {
  "theme": "ns-enstrophy-plane",
  "item": "scene-1",
- "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 2 of the page: in the plane the vorticity is one number at each point, and the term that stretches the vorticity in space does not exist.",
  "standsFor": {
   "the wheel that lies flat": "the turning at one place of the plane",
@@ -10,58 +10,122 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_enstrophy_plane_scene_1.py",
-  "sha256": "93eedcd8a8fa696be67a721ca6531b0fbafb8b941769005d17795e7fb034222a",
+  "sha256": "f168b087e0bb5663f855667961ddabe90331f63648f2cbf98db3c6c4dffe01f4",
   "run": "blender-python lean/art/tools/blockout_ns_enstrophy_plane_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-enstrophy-plane/scene-1/layout.webp", "sha256": "1d66c71a7ee2fc636af2e546507d525ecfe0aa042c97ab6514bd80db360c14a7"},
-   "layout-bare": {"file": "lean/art/ns-enstrophy-plane/scene-1/layout-bare.webp", "sha256": "26555dfac114e47c778b05e65cc6a88365b2e10278d86ca1f9f9c883507fbdf8"},
-   "overlay": {"file": "lean/art/ns-enstrophy-plane/scene-1/overlay.webp", "sha256": "7e3a4c73731010836e38ec0c9acff15fc9d640b3711603b6dca18f4c52b73029"},
-   "mask": {"file": "lean/art/ns-enstrophy-plane/scene-1/mask.webp", "sha256": "2f357e5061beed49a72a708b8df09d7c6cb9f2e9461dd7e9f2e3efa62d7885ae"}
+   "layout": {
+    "file": "lean/art/ns-enstrophy-plane/scene-1/layout.webp",
+    "sha256": "ce97ac5f0ab8eaf1e8782ab42ca12e5105533c3fb6d88e5048228218be51942a"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-enstrophy-plane/scene-1/layout-bare.webp",
+    "sha256": "9877cb644b270a339dc39f25dc58d92308b9f1e2dcb2de040e522c5ba628cfbf"
+   },
+   "overlay": {
+    "file": "lean/art/ns-enstrophy-plane/scene-1/overlay.webp",
+    "sha256": "6ebaef3dc863baec7afdccc9cdb66c5a133dc44626e667297dd7d7a464603b8a"
+   },
+   "mask": {
+    "file": "lean/art/ns-enstrophy-plane/scene-1/mask.webp",
+    "sha256": "7fc682f1bb612a2d33fe5ca29e709c96e937a69b3708d87a0c6e3ac00ae71d2d"
+   }
   }
  },
  "counts": {
- "wheels": 1,
- "axles": 1,
- "paddles": 6,
- "wheel": "flat",
- "axle": "upright",
- "partSeen": {
-  "w-ring": 0.835,
-  "w-hub": 0.496,
-  "w-axle": 0.628,
-  "w-knob": 0.961,
-  "w-paddle0": 0.726,
-  "w-paddle1": 0.569,
-  "w-paddle2": 0.639,
-  "w-paddle3": 0.863,
-  "w-paddle4": 0.828,
-  "w-paddle5": 0.84,
-  "w-string": 0.853,
-  "w-rod": 0.851
+  "wheels": 1,
+  "axles": 1,
+  "paddles": 6,
+  "wheel": "flat",
+  "axle": "upright",
+  "partSeen": {
+   "w-ring": 0.828,
+   "w-hub": 0.49,
+   "w-axle": 0.61,
+   "w-knob": 0.967,
+   "w-paddle0": 0.704,
+   "w-paddle1": 0.545,
+   "w-paddle2": 0.615,
+   "w-paddle3": 0.859,
+   "w-paddle4": 0.826,
+   "w-paddle5": 0.832,
+   "w-string": 0.881,
+   "w-rod": 0.983,
+   "w-post": 0.954
+  },
+  "gapToTheFriends_px": {
+   "tla": 164,
+   "mac": 77
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The wheel lies flat", "layout": "yes, asserted: all six paddles at one height", "painting": null},
-  {"what": "Exactly one axis is shown", "layout": "yes, asserted: one upright brass axle", "painting": null}
+  {
+   "what": "The wheel lies flat",
+   "layout": "yes, asserted: all six paddles at one height",
+   "painting": null
+  },
+  {
+   "what": "Exactly one axis is shown",
+   "layout": "yes, asserted: one upright brass axle",
+   "painting": null
+  }
  ],
- "checkThePainting": "The hand that holds a thing of the layer is in the layer and in the bare layout: the painted arm must end there, and there is no third arm. Paint over layout-bare.webp, where there is no wheel and the hand is empty, and lay overlay.webp over the painting: the rod, the string and the wheel with its axle. The end of the rod must sit in the hand of the painting. No second wheel.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-enstrophy-plane/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "checkThePainting": "Paint over layout-bare.webp, where there is no wheel, and lay overlay.webp over the painting: the post on the rim with its rod, the string and the wheel with its axle. No hand holds them. No second wheel.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-enstrophy-plane/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-enstrophy-plane/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-enstrophy-plane/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1991, 1992, 1993, 1994],
+   "seeds": [
+    1991,
+    1992,
+    1993,
+    1994
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet walled water garden on an overcast day, with even soft grey light, dry matt stone slabs, a low stone wall, green hedges, rushes and large green plants in terracotta pots. In the middle stands a round shallow stone basin with a floor of small square violet tiles that show clearly everywhere; it looks like a smooth tiled floor. On the left behind the basin stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and over it a light grey-blue rain cape; one arm points to the right. On the right on the stone rim stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it stretches one closed hand forward over the basin; the hand is empty. No writing, no digits, no marks, no arrows, no crown. No wheel, no rod, no string, no leaves. No rings, no ripples, no drops, no fountain, no drain, no fish.",
-   "negative_prompt": "wheel, propeller, rod, string, leaves, rings, ripples, drops, fountain, drain, fish, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet walled water garden on an overcast day, with even soft grey light, dry matt stone slabs, a low stone wall, green hedges, rushes and large green plants in terracotta pots. In the middle stands a round shallow stone basin with a floor of small square violet tiles that show clearly everywhere; it looks like a smooth tiled floor. On the left behind the basin stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and over it a light grey-blue rain cape; one arm points to the right. On the right on the stone rim stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down, and it looks to the left. The axolotl has exactly one tail, and it is on the right side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. No wheel, no post, no rod, no string, no leaves. No rings, no ripples, no drops, no fountain, no drain, no fish.",
+   "negative_prompt": "wheel, propeller, post, rod, string, leaves, rings, ripples, drops, fountain, drain, fish, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3432,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "52a91be74a9ada9a9f414331e2c11e036abc86ea142b31dc6d71195c4c6453ba",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6ebaef3dc863baec7afdccc9cdb66c5a133dc44626e667297dd7d7a464603b8a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "d56e4afd9cc822ba06dc29c390c45bdcb49a328cb3696316e1808e3bff35c32a"
+  }
+ ],
+ "rejected": {
+  "3431, 3433": "the robot has a tail"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

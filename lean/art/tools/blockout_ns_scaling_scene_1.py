@@ -16,6 +16,7 @@ from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (the same workshop)
 import blockout_ns_space_slow as L  # noqa: E402  (its lathe)
+import courtyard as K  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -58,10 +59,11 @@ def build():
             bpy.data.objects.remove(o, do_unlink=True)
     S.bench(TOP, (2.7, 1.0), y=0.0)
     over, level = vessels()
-    # Tlatoāni behind the table with the brush at the mark of the bowl
-    C.tla((-0.3, 0.68, 0), 1.3, facing=6, aim_r=(24, 10, 0), aim_l=(78, 8, 0), tail=-58)
+    # Tlatoāni on the floor behind the table, with the brush in its hand
+    C.tla((-0.42, 2.2, 0), 1.24, facing=8, aim_r=(24, 10, 0), aim_l=(24, 14, 0), tail=-58)
+    K.tail_out(-1, 1.4)
     h = world("tla-hand1")
-    tip = Vector((0.06 - 0.17, Y + 0.17, TOP + 0.24))
+    tip = h + Vector((0.05, -0.05, -0.26))                    # the brush hangs in its hand
     S.capsule("brush", h + (h - tip).normalized() * 0.1, h.lerp(tip, 0.75), 0.01, WOOD)
     S.capsule("brush-hair", h.lerp(tip, 0.75), h.lerp(tip, 0.98), 0.014, GLAZE_D)
     # Mācron on a block at the right holds the one ladle over the pot
@@ -87,6 +89,7 @@ if __name__ == "__main__":
     C.shot(NAME, (0.05, -2.8, 1.95), (0.05, 0.1, 0.72), 38)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"vessels": 3, "ladles": 1, "depthM": {n: h for n, _, _, h in VESSELS}, "levelM": level, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"vessels": 3, "ladles": 1, "depthM": {n: h for n, _, _, h in VESSELS}, "levelM": level, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

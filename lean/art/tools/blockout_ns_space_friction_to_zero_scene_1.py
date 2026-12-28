@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_friction_to_zero as H  # noqa: E402  (the hero: its jars, sandglass and room)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -44,12 +45,14 @@ def build():
     over += glass
     assert 0.2 < up < 0.95, "sand is left in the upper bulb"
     assert sum(n == "sand-up" for n in glass) == 1 and len(H.JARS) == 3, "one sandglass, three jars"
-    C.tla((-1.0, 0.5, 0), 1.42, facing=14, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-56)
+    S.box("step", (-1.4, 1.0, 0.22), (1.3, 0.46, 0.44), H.OAK_D, bevel=0.012)
+    C.tla((-1.36, 0.98, 0.44), 1.04, facing=14, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-56)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.CREAM, rot=(8, 0, 0))
         o.parent = body
-    C.mac((mid + 0.93, -0.12, low), 0.5, facing=-24, aim_r=(20, 16, 0), aim_l=(20, 20, 0), mood="happy")
+    C.mac((mid + 1.1, -0.12, low), 0.5, facing=-24, aim_r=(20, 16, 0), aim_l=(20, 20, 0), mood="happy")
     for o in bpy.data.objects:
         if o.name in over or o.name.startswith(("shelf", "pot", "leaf")):
             o.display.show_shadows = False
@@ -66,6 +69,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over, bare=over).items()}
     print(seen)
     assert min(seen.values()) > 0.8
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({**facts, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({**facts, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_trouble_early as H  # noqa: E402  (the hero: its canal, boat and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -81,7 +82,8 @@ def build():
     at = h + u * (1.5 * JR + BR + 0.012 - JR)
     level = bowl(Vector((at.x, at.y, top)))
     drops(h, u, level)
-    C.tla((H.BOAT.x - 0.98, H.BOAT.y + 0.12, H.WATER - 0.02), 1.16, facing=30, aim_r=(48, 4, 0), aim_l=(48, 4, 0), tail=20, head_turn=6)
+    C.tla((H.BOAT.x - 0.98, H.BOAT.y + 0.12, H.WATER + 0.03), 1.12, facing=30, aim_r=(48, 4, 0), aim_l=(48, 4, 0), tail=20, head_turn=6)
+    Y.tail_out(-1, 1.4)
     for o in list(bpy.data.objects):
         if o.name.startswith(("tla-toe", "tla-foot", "tla-thigh")):
             bpy.data.objects.remove(o, do_unlink=True)
@@ -89,7 +91,7 @@ def build():
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.3, radius2=0.125, depth=0.36)
     o = S._finish(bpy.context.active_object, "tla-cape", H.CAPE)
     o.parent, o.location, o.scale = body, (0, 0.035, 0.56), (1, 0.86, 1)
-    C.mac((H.BOAT.x + H.LEN / 2 - 0.3, H.BOAT.y, H.WATER + 0.245), 0.52, facing=-56, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    C.mac((H.BOAT.x + H.LEN / 2 - 0.19, H.BOAT.y, H.WATER + 0.245), 0.52, facing=-56, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("jar", "block", "bowl", "drop", "tree", "hill")):
             o.display.show_shadows = False
@@ -108,6 +110,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["jar-water", "jar-hole", "drop0", "bowl"], over, bare=over).items()}
     print(seen)
     assert seen["jar-hole"] > 0.4, "the hole is seen"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"jars": 1, "holes": 1, "bowls": 1, "drops": 4, "levelPartOfTheStart": round(LOW / FULL, 2), "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"jars": 1, "holes": 1, "bowls": 1, "drops": 4, "levelPartOfTheStart": round(LOW / FULL, 2), "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

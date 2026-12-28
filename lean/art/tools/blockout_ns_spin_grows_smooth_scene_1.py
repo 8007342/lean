@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_spin_grows_smooth as H  # noqa: E402  (the hero: its corner and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -63,7 +64,8 @@ def build():
         thin.append(round(width, 4))
         assert LENGTH / 2 + move < HALF - 0.02, "the felt lies on the table"
     assert thin[0] > thin[1] > thin[2] and thin[2] < 0.65 * thin[0], "thinnest on the third table"
-    C.tla((-0.5, 1.12, 0), 1.35, facing=8, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=60)
+    C.tla((-0.5, 1.85, 0), 1.18, facing=8, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=60)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.14, depth=0.56)
     o = S._finish(bpy.context.active_object, "tla-coat", H.WOOL_D)
@@ -75,7 +77,7 @@ def build():
     for o in list(bpy.data.objects):
         if o.name.startswith(("tla-step", "tla-hem2")):
             bpy.data.objects.remove(o, do_unlink=True)
-    C.mac((1.2, 0.56, TOP), 0.52, facing=-22, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
+    C.mac((1.42, 0.66, TOP), 0.52, facing=-22, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     for o in bpy.data.objects:
         if o.name.startswith(("felt", "roll", "wool")):
             o.display.show_shadows = False
@@ -93,6 +95,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(min(seen.values()))
     assert min(seen.values()) > 0.7, "nothing hides the felt"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"tables": 3, "stripsOnEach": STRIPS, "stripesAcross": STRIPES, "largestMoveM": MOVES, "thinnestStripeM": thin, "smallestPartSeen": min(seen.values()), "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"tables": 3, "stripsOnEach": STRIPS, "stripesAcross": STRIPES, "largestMoveM": MOVES, "thinnestStripeM": thin, "smallestPartSeen": min(seen.values()), "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)
