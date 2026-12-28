@@ -12,8 +12,8 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   - The other 29 are split by `lean-forge`. `lenovinha` does 20 on `work/4271-lnvo` (alphabetical from `ns-plane-frictionless/scene-1` to `ns-start-decides/scene-1`, without the eight).
   - Done too: the nine scenes of `memo` (table in the last section of `REVIEW.md`). `lean-forge` checks five of them against the pages, because the camera or a holder changed.
   - Those nine are approved too; all 37 `ns-` scenes have a right layout.
-  - The mound of `ns-ladyzhenskaya`: the repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`. **Waits for the operator:** the chosen picture 45 is from the older layout; keep it, or paint and compare the repaired one.
-  - `ns-comes-to-rest/scene-1` is repaired after the first paintings (both glasses in the layer) and waits for the next painting window.
+  - The mound of `ns-ladyzhenskaya`: the repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`. **Waits for the operator:** `hero-clean` is painted and will be offered as another version of the chosen picture 45.
+  - `ns-comes-to-rest/scene-1` is repaired (both glasses in the layer) and painted well.
   - Then nothing more until `lean-forge` has judged the paintings.
 - **Pushing:** the operator said on 28 December 2026 that work branches are to be committed and pushed often. No separate yes is needed; `main` is not covered.
 - **Rendering on `memo` works:** `need_gpu.py` accepts the AMD Radeon 780M through `blender-python`. Seven scenes take three minutes, three at a time. Scripts must be inside the project.
@@ -30,5 +30,7 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
 - Seeds used so far: up to 2384 for main pictures of the older themes, 2461 to 2478 for the last ones. Take new ones.
 - Rules for a layout, learnt from the reviews: what carries the mathematics is in the exact layer, never in the painting too; no hand in the layer unless the mathematics needs it (then in `arms=`); no large painted surface in the layer; read `lean/explain/<id>.md` before the brief; look at each curve as a letter or a digit.
 - Rules for a prompt, from `lean-forge` (28 December 2026): say what is there, not what is missing. "No tail on the other side" makes stray tails, and "no rain" makes rain. Write "The tail of the axolotl is on the left side of its body in the picture", and name an empty place ("bare planks"). `TAIL` and `NO` in `records.lua` say it this way since 28 December 2026; the records of scenes in the queue keep the prompt they have.
+- An empty stretch of water attracts a swimmer: with "pool" and "water" in the text the painter put a tail into it six times of six. If the water is not the point, describe the surface that one sees ("a flat mosaic of blue glazed tiles in a marble frame").
+- The mirror that `git fetch` reads gets new commits of other hosts from GitHub only when somebody here pushes. If a commit named in a message is missing, push first, then fetch.
 - A thing that carries a part of the exact layer (a glass with streaks) belongs in the layer as a whole: the painter moves it by some pixels.
 - This computer makes layouts only. The host refused local painting for lack of memory; the coordinator paints on another host.
