@@ -2,7 +2,7 @@
  "theme": "ns-space-friction-to-zero",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says: for a smooth periodic start in space there is one time T > 0 for all viscosities ν ≥ 0, with a smooth solution for each of them up to T, and one number C, so that the flow with viscosity ν and the one without friction differ by at most C √ν, at every point and at every time up to T.",
  "standsFor": {
   "three deep jars: thick, thin, no friction": "three viscosities, the last one 0",
@@ -14,53 +14,131 @@
   "sha256": "0c90245e1498b15ddcbdb4ca8a94d3e838dafa9c5d585d9d0a53cc8308583e16",
   "run": "blender-python lean/art/tools/blockout_ns_space_friction_to_zero.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-friction-to-zero/hero/layout.webp", "sha256": "0d390b503b602d0ee76d380888bd360b70caee6a476841f48e05d8ee23d06704"},
-   "layout-bare": {"file": "lean/art/ns-space-friction-to-zero/hero/layout-bare.webp", "sha256": "a37aa3c1ce7fed8ed9d16194d7b9522c0670ffdedacd5252460735b0bd24139e"},
-   "overlay": {"file": "lean/art/ns-space-friction-to-zero/hero/overlay.webp", "sha256": "d3a9458eabcbeedc5ea3e1f9c0dbf22c81db7f308f5f0fe246b9a11cf9657592"},
-   "mask": {"file": "lean/art/ns-space-friction-to-zero/hero/mask.webp", "sha256": "256c0414a03d492c27dc32a8d340964eb3827e032c4ecefe97b45a530dac9ae8"}
+   "layout": {
+    "file": "lean/art/ns-space-friction-to-zero/hero/layout.webp",
+    "sha256": "0d390b503b602d0ee76d380888bd360b70caee6a476841f48e05d8ee23d06704"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-friction-to-zero/hero/layout-bare.webp",
+    "sha256": "a37aa3c1ce7fed8ed9d16194d7b9522c0670ffdedacd5252460735b0bd24139e"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-friction-to-zero/hero/overlay.webp",
+    "sha256": "d3a9458eabcbeedc5ea3e1f9c0dbf22c81db7f308f5f0fe246b9a11cf9657592"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-friction-to-zero/hero/mask.webp",
+    "sha256": "256c0414a03d492c27dc32a8d340964eb3827e032c4ecefe97b45a530dac9ae8"
+   }
   }
  },
  "counts": {
- "jars": 3,
- "ribbons": 3,
- "farthestFromFrictionlessM": {
-  "thick": 0.1185,
-  "thin": 0.0237,
-  "none": 0.0
+  "jars": 3,
+  "ribbons": 3,
+  "farthestFromFrictionlessM": {
+   "thick": 0.1185,
+   "thin": 0.0237,
+   "none": 0
+  },
+  "sandHeightInUpperBulb": 0.585,
+  "partSeen": {
+   "ribbon-thick": 0.967,
+   "ribbon-thin": 0.968,
+   "ribbon-none": 0.965,
+   "sand-up": 1,
+   "sand-down": 0.973
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
  },
- "sandHeightInUpperBulb": 0.585,
- "partSeen": {
-  "ribbon-thick": 0.967,
-  "ribbon-thin": 0.968,
-  "ribbon-none": 0.965,
-  "sand-up": 1.0,
-  "sand-down": 0.973
- },
- "size_px": [
-  1600,
-  1000
- ]
-},
  "mustBeTrue": [
-  {"what": "Three jars, one ribbon in each, the same start", "layout": "yes, asserted", "painting": null},
-  {"what": "The second ribbon is closer to the third than the first is", "layout": "yes, asserted at 100 places: less than a quarter as far", "painting": null},
-  {"what": "Sand is still in the upper half of the glass", "layout": "yes, asserted", "painting": null},
-  {"what": "All three ribbons are smooth", "layout": "yes: each is one smooth formula", "painting": null}
+  {
+   "what": "Three jars, one ribbon in each, the same start",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "The second ribbon is closer to the third than the first is",
+   "layout": "yes, asserted at 100 places: less than a quarter as far",
+   "painting": null
+  },
+  {
+   "what": "Sand is still in the upper half of the glass",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "All three ribbons are smooth",
+   "layout": "yes: each is one smooth formula",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table has no rack and no sandglass, and lay overlay.webp over the painting: the rack, the three jars with their ribbons, and the sandglass. The table must be empty there in the painting. No fourth jar. Here the caption may say 'at every place', but only up to the time T.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-friction-to-zero/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-friction-to-zero/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-friction-to-zero/hero/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-friction-to-zero/hero/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1891, 1892, 1893, 1894],
+   "seeds": [
+    1891,
+    1892,
+    1893,
+    1894
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden workshop with plank walls and three windows on a pale frosty morning. In front stands one long dark wooden table; its top is empty in the middle. On the left behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, with a knitted scarf in cream and teal; one hand is held out over the table to the right. On the right on a wooden block on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one thin glass pipette with a small teal rubber ball. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table between them: no rack, no jars, no bottles, no glasses. No sandglass, no candle, no drops.",
    "negative_prompt": "rack, shelf on the table, jars, bottles, glasses, test tubes, sandglass, hourglass, drops, smoke, candle, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2713,
+   "verdict": "recommended",
+   "checked": "jars, ribbons and glass from the exact layer; the robot really holds the spoon",
+   "render": "991c8402ed221f45469680855601538f51b14b0a5a5182dae2faf73867605152",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d3a9458eabcbeedc5ea3e1f9c0dbf22c81db7f308f5f0fe246b9a11cf9657592",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "bcf3d1fb251acc5400472a6ed837ac5239d119dd6c395d47315e494d4907a38c"
+  },
+  {
+   "n": 2,
+   "seed": 2711,
+   "verdict": "right",
+   "checked": "as candidate 1; the spoon stands in front of the hand",
+   "render": "317a428d03d20f07bc2b3c086fb7b5d6bae6e89b7480ed5493fd34d2bda2752b",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d3a9458eabcbeedc5ea3e1f9c0dbf22c81db7f308f5f0fe246b9a11cf9657592",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "114fb47d2f30649d098685b85da1c94f5c6e1dabf99f83f2ee763be4613a0101"
+  }
+ ],
+ "rejected": {
+  "2712": "as 2711"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
