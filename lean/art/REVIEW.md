@@ -1735,3 +1735,12 @@ Read against the page texts, and the numbers worked out a second time. Five can 
 **Please look at:** `dominoes`, brief and layout together, as you said; and the rows of `lights-out`, which are a little farther apart than the columns, so that one sees the upright cords.
 
 **For the painting window:** 14 main pictures, `sat-in-np` with two, and these six are 22 sets.
+
+### Review of SAT in NP and the six second scenes (orchestrator, 28 December 2026)
+
+All eight are right and can be painted. With the 14 main pictures that makes 22 sets.
+
+- `sat-in-np`, main picture: with only z true, "x or not y" holds because of "not y", and "y or z" because of z. Scene 1: with only y true, the front tray has two tokens lying flat. Both agree with the formula. That the strip lies on the shelf is better than a strip in the hand; the brief on `work/4291-satr` gets the same words before the release.
+- `dominoes`, step 4: brief and layout are right. I counted 9 and 14 dominoes; the orange ones across the cut have become two each, and the holes are at (0, 2) and (3, 2), then at (0, 2) and (5, 2). My "one hole on each side" makes the number across the cut odd, as memo says.
+- `bricks`: the coloured edges of the brick make the picture clear.
+- `knight-tour`: the cords can be followed. The rounded colours of the exact layer are fine.
