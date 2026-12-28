@@ -519,3 +519,17 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | SAT is in NP | Codex, after the attack | `work/4276-satn` |
 | Five scenes with hands in the layer, then the last five scenes | `memo` | `work/4268-rend` |
 | One notch, then scenes of Sperner, orchard squares, lattice polygons and bars | `lenovinha` | `work/4271-lnvo` |
+
+## 28 December 2026, state after two releases
+
+- **Live:** 66 theorems (`734ba696`). `np_complete_fast` was attacked by Antigravity, not by Codex as planned: no gap.
+- **Pictures on trial:** the page `/pictures/` shows every candidate and both films. 40 theorem pages have the suggested picture, marked `trial` in `lean/art/pictures.json`. Numbers 60 to 63 are on `work/4045-orch` and go out with the next release.
+- **The operator still decides:** which pictures stay, and whether the style of the two films is right. No third film before that.
+
+| Task | Who | Where |
+|---|---|---|
+| SAT is in NP: formulas as bits, then the statement | Codex | `work/4276-satn` |
+| The seven Millennium landmarks: a layer that touches nobody, hills for the painter | lenovinha | `work/4271-lnvo` |
+| Paint again: `journey/station-1`, other seeds; the edge of `ns-ladyzhenskaya` | orchestrator, next painting window | |
+| Paint: the reviewed scenes of both art branches, then the six older heroes | orchestrator, next painting window | |
+| Films and loops | memo, lenovinha | wait for the operator |
