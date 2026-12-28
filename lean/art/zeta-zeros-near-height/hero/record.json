@@ -1,0 +1,171 @@
+{
+ "theme": "zeta-zeros-near-height",
+ "item": "hero",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: one constant C works for every height T >= 2. The zeros of zeta with real part at least 1/2 and with a height between T - 1/2 and T + 1/2 are at most C log T. Each zero is counted once.",
+ "standsFor": {
+  "the pole": "the height. All lamps stand on one line; the theorem does not say that all zeros do",
+  "a lamp": "a zero; the lamps stand at the mean distances of the zeros, they are not single zeros",
+  "the teal frame": "a window of heights. In the theorem it has the height 1; here it is larger, so that it holds three lamps"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_zeta_zeros_near_height.py",
+  "sha256": "7a3ad04f2b61b1a48641f2b962caca3136b9b053f76abc71ad4e71d3ff0a625c",
+  "run": "blender-python lean/art/tools/blockout_zeta_zeros_near_height.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/zeta-zeros-near-height/hero/layout.webp", "sha256": "1a2b82698e426d1a7da3ac1a2138b62094ba5eed7bdfb7f2887d7d41002d6007"},
+   "layout-bare": {"file": "lean/art/zeta-zeros-near-height/hero/layout-bare.webp", "sha256": "4e23934508a245c6b520583f89c3988b8f604862552c857f5c4ebf595a916125"},
+   "overlay": {"file": "lean/art/zeta-zeros-near-height/hero/overlay.webp", "sha256": "931cd932c59da70776c57f7eebda2f78165a68abb009eee6ce08801a4a3f7a6b"},
+   "mask": {"file": "lean/art/zeta-zeros-near-height/hero/mask.webp", "sha256": "bbc68e7bbfcb0150317cdb0b486eae3e985db68f5eb8071806cbf398c84d12d5"}
+  }
+ },
+ "counts": {
+ "size_px": [
+  1600,
+  1000
+ ],
+ "lampsInTheFrame": 3,
+ "lampsBelowTheFrame": 5,
+ "firstHeights": [
+  14.52,
+  20.66,
+  25.49,
+  29.74,
+  33.62,
+  37.26,
+  40.7,
+  43.99,
+  47.17,
+  50.23,
+  53.21,
+  56.12
+ ],
+ "law": "N(t) = n - 1/2",
+ "gapsInMetres": [
+  0.368,
+  0.29,
+  0.255,
+  0.233,
+  0.218,
+  0.207,
+  0.198,
+  0.19,
+  0.184,
+  0.179,
+  0.174,
+  0.17,
+  0.167,
+  0.163
+ ],
+ "gapToTheFriends_px": {
+  "tla": 196,
+  "mac": 308
+ },
+ "seen": {
+  "lamp0": 1.0,
+  "lamp1": 1.0,
+  "lamp2": 1.0,
+  "lamp3": 1.0,
+  "lamp4": 1.0,
+  "lamp5": 1.0,
+  "lamp6": 1.0,
+  "lamp7": 1.0,
+  "lamp8": 0.922,
+  "lamp9": 1.0,
+  "frame-low": 0.871,
+  "frame-high": 0.84,
+  "frame-left": 0.962,
+  "frame-right": 0.962,
+  "clamp-low": 1.0,
+  "clamp-high": 0.986
+ },
+ "centre_px": {
+  "lamp0": [
+   838.6,
+   802.4
+  ],
+  "lamp1": [
+   838.6,
+   682.6
+  ],
+  "lamp2": [
+   838.6,
+   588.2
+  ],
+  "lamp3": [
+   838.6,
+   505.1
+  ],
+  "lamp4": [
+   838.6,
+   429.1
+  ],
+  "lamp5": [
+   838.6,
+   357.9
+  ],
+  "lamp6": [
+   838.6,
+   290.5
+  ],
+  "lamp7": [
+   838.6,
+   226.0
+  ],
+  "lamp8": [
+   838.6,
+   162.5
+  ],
+  "lamp9": [
+   838.7,
+   103.6
+  ],
+  "frame-low": [
+   839.4,
+   392.0
+  ],
+  "frame-high": [
+   839.3,
+   190.3
+  ],
+  "frame-left": [
+   706.5,
+   288.9
+  ],
+  "frame-right": [
+   972.0,
+   289.0
+  ],
+  "clamp-low": [
+   839.4,
+   392.5
+  ],
+  "clamp-high": [
+   839.3,
+   192.1
+  ]
+ }
+},
+ "mustBeTrue": [
+  {"what": "The frame holds exactly three lamps", "layout": "yes, asserted, and no lamp is on its edge", "painting": null},
+  {"what": "The gaps shrink slowly towards the top", "layout": "yes, asserted: lamp n stands where the smooth count of the zeros is n - 1/2", "painting": null},
+  {"what": "The pole does not end in the picture", "layout": "yes: it leaves the picture at the top", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the sky is empty, and lay overlay.webp over the painting: the pole with its foot, all lamps, and the frame with its two clamps. The caption must say that the count grows like log T at most, and that the lamps are not single zeros.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/zeta-zeros-near-height/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/zeta-zeros-near-height/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2497, 2498, 2499, 2500],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the end of a garden at the blue hour, just after sunset: a clear deep blue evening sky, a row of dark round hedges, and a dark smooth lawn, with a soft warm light on the friends from the middle. On the left on the lawn stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and it looks to the right. On the right on the lawn stands one simple round wooden stool, and on the stool stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the left. The tail of the axolotl is on the left side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked. Between the two friends there are only the plain lawn, the hedge and the plain evening sky.",
+   "negative_prompt": "pole, lamp post, lamps, lanterns, frame, window, moon, stars, tree, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

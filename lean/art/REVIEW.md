@@ -1558,3 +1558,32 @@ What the paintings taught us about prompts:
 - An empty stretch of water attracts a swimmer. Describe the surface that one sees, for example "a flat mosaic of blue glazed tiles".
 - "In the finished picture each friend appears exactly once" helps against extra figures.
 - Streaks, levels and other marks must be in the exact layer together with the glass that holds them. If the painter draws the glass, it moves by some pixels, and the marks stick out.
+
+## 28 December 2026: five main pictures, group 1 (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each, 1600 x 1000. The older pictures are not touched.
+
+| Main picture | Tlatoāni | Mācron | In the exact layer |
+|---|---|---|---|
+| `ns-space-trouble-early` | 82 | 679 | the mist and the post |
+| `mertens-first` | 195 | 86 | the stair, the rail, its posts |
+| `mertens-third` | 122 | 69 | five jars with their seeds, five sieves, the rack |
+| `polya-vinogradov` | 81 | 65 | the rope, nine arrows, the ball |
+| `zeta-zeros-near-height` | 196 | 308 | the pole, all lamps, the frame |
+
+The two numbers are the distances to the layer in pixels. The tail is on the left in all five.
+
+**Exact, and asserted by the programs:**
+- `mertens-first`: the stair climbs by (log p)/p at each prime up to 31, and the rail is log x to the same scale. The gap stays between 0.3 and 1.5.
+- `mertens-third`: the levels are 1/2, 1/3, 4/15, 8/35 and 16/77 of a full jar.
+- `polya-vinogradov`: the arrows are the values of a cubic character modulo 61 at 4 to 12. They come back to the ball. The rope is far too near, and the caption must say so: √61 log 61 is about 32 steps.
+- `zeta-zeros-near-height`: lamp n stands where the smooth count N(t) is n - 1/2. They are mean distances, not single zeros. The window of the theorem has the height 1; the frame is larger.
+
+**Different from the briefs, because nobody may stand in or hold a thing of the layer:**
+- `mertens-first`: Mācron does not climb, and there is no cord. The posts of the rail show the gap.
+- `mertens-third`: nobody pours or shakes. `polya-vinogradov`: nobody lays an arrow, and there is no dial.
+- `zeta-zeros-near-height`: two clamps on the pole hold the frame. Mācron has no hook.
+
+**Please look at:** the difference between `polya-vinogradov` and its scene-1, which has the same floor. Here one sees the whole floor from outside, with an open walk; there a closed ring of seven arrows from inside.
+
+`ns-space-trouble-early` had this layout since 27 December, but no painting of it. New: the tail is seen, the distance from the post is measured, and the prompt says "one flat, smooth, matt slate-blue surface" for the canal.
