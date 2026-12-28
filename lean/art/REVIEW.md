@@ -1315,7 +1315,7 @@ The layouts without an arm work very well. No layer cuts through a figure in the
 - The smallest gap between a layer and a friend is 45 pixels (`mathlib-sperner`). `hero.py` prints a note when a thing of the layer is also in the bare layout.
 
 **The 37 `ns-` scenes, measured only; I changed nothing.** They do not use `hero.run`, so no program checked the gap before. Of the 35 scenes with a result, 2 keep 40 pixels and 33 do not.
-0 means that the layer touches the friend, often because a hand holds the thing. No tail there uses `tail_out` yet. Not measured: `ns-comes-to-rest-scene-1` (Tlatoāni is not in it, and the check needs both friends) and `ns-plane-max-spin-scene-1` (it has no layer).
+0 means that the layer touches the friend, often because a hand holds the thing. No tail there uses `tail_out` yet. Not measured: `ns-comes-to-rest-scene-1` (it shows both friends twice, before and after, and the check looks for one pair) and `ns-plane-max-spin-scene-1` (it has no layer).
 
 | Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) |
 |---|---|---|
