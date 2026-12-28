@@ -22,22 +22,23 @@ export function picturesPage(problems, shell) {
   const all = JSON.parse(readFileSync(join(ROOT, 'lean/art/choices.json'), 'utf8')), list = all.filter((c) => c.chosen), open = all.filter((c) => !c.chosen);
   const programme = JSON.parse(readFileSync(join(ROOT, 'lean/programme.json'), 'utf8')).problems;
   const names = { journey: 'The garden', millennium: 'The seven Millennium problems' };
+  const special = { centilean: { title: 'CentiLEAN', href: '/centilean/#next' } }; // a scene on a page that is not a proof: no step
   const landmark = (c) => c.theme === 'millennium' && c.place !== 'hero', scene = (c) => c.place.startsWith('scene');
   const films = problems.filter((p) => film(p.id));
   const entry = (c) => {
     const [key, p] = Object.entries(pictures()).find(([, x]) => x.n === c.n) ?? [];
     if (!p) throw new Error(`lean/art/choices.json: number ${c.n} is not on the site; run lean/art/tools/show.mjs`);
     const of = problems.find((x) => x.id === c.theme), mill = landmark(c) && programme.find((x) => x.id === c.place);
-    const name = mill?.title ?? of?.title ?? names[c.theme];
+    const sp = special[c.theme], name = mill?.title ?? of?.title ?? sp?.title ?? names[c.theme];
     if (!name) throw new Error(`lean/art/choices.json: ${c.theme} has no title`);
-    const href = mill ? `/millennium/${mill.id}/` : of ? `/p/${of.id}/${scene(c) ? `#proof-${c.step}` : ''}` : '';
-    const label = `${c.n}. ${esc(name)}${scene(c) ? `, step ${c.step}` : ''}`;
+    const href = mill ? `/millennium/${mill.id}/` : of ? `/p/${of.id}/${scene(c) ? `#proof-${c.step}` : ''}` : sp?.href ?? '';
+    const label = `${c.n}. ${esc(name)}${c.step ? `, step ${c.step}` : ''}`;
     return `<figure class="pick" id="n${c.n}"><img src="/art/${key}-${scene(c) ? 600 : 800}.webp" width="800" height="500" alt="${esc(c.alt)}" loading="lazy"><figcaption>${href ? `<a href="${href}">${label}</a>` : label}</figcaption></figure>`;
   };
   const waiting = (c) => {
-    const p = problems.find((x) => x.id === c.theme), name = p?.title ?? names[c.theme];
+    const p = problems.find((x) => x.id === c.theme), sp = special[c.theme], name = p?.title ?? sp?.title ?? names[c.theme];
     if (!name) throw new Error(`lean/art/choices.json: ${c.theme} has no title`);
-    return `<section class="pick" id="n${c.n}"><h3>${c.n}. ${p ? `<a href="/p/${p.id}/${scene(c) ? `#proof-${c.step}` : ''}">${esc(name)}</a>` : esc(name)}${scene(c) ? `, step ${c.step}` : ', top of the page'}</h3>${c.caption ? `<p>${esc(c.caption)}</p>` : ''}
+    return `<section class="pick" id="n${c.n}"><h3>${c.n}. ${p ? `<a href="/p/${p.id}/${scene(c) ? `#proof-${c.step}` : ''}">${esc(name)}</a>` : sp ? `<a href="${sp.href}">${esc(name)}</a>` : esc(name)}${c.step ? `, step ${c.step}` : sp ? '' : ', top of the page'}</h3>${c.caption ? `<p>${esc(c.caption)}</p>` : ''}
 <div class="pair">${c.candidates.map((n) => `<figure><img src="/art/choose/${c.n}-${n}.webp" width="800" height="500" alt="${n === c.recommended ? esc(c.alt) : `Another painting of the same scene as ${c.n}${'AB'[c.recommended - 1]}.`}" loading="lazy"><figcaption><b>${c.n}${'AB'[n - 1]}</b>${n === c.recommended ? ' · our suggestion' : ''}</figcaption></figure>`).join('')}</div></section>`;
   };
   const part = (id, head, text, test) => `<h2 id="${id}">${head}</h2><p>${text}</p>\n<div class="pair">${list.filter(test).map(entry).join('\n')}</div>`;
