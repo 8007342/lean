@@ -1795,3 +1795,23 @@ Read against the page texts, and the numbers worked out a second time. Four are 
 - `conway-soldiers`, step 6: right. The weight of the 28 pegs is 0.7001.
 - `bonse`, step 5: right, and the caption says honestly that the proof splits like this only from 10 primes on.
 - `l-tiles/scene-2`: the good painting, seed 4083, does come from the prompt in the record, with "far back near the wall, small". The same prompt gave a tiny second axolotl in 4081 and 4082. So the record stays, and for new layouts the sentence is not used.
+
+## 28 December 2026: six second scenes are rendered (host `memo`)
+
+Built from the checked briefs, after the operator had answered on the pictures. Not painted. All mathematics is in the exact layer, both friends stand behind it, and the robot is seen from the front. The tail is on the right in all six.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `kings/scene-2` | six games; M has beaten all, A, B and C are a ring; kings as in `Defs/Kings.lean`: only M, and without M all three | 109 / 145 | 2573 to 2576 |
+| `fibonacci-nim/scene-2` | the rule for all games from 1 to 40 coins; 8 + 3 on each side; rakes as wide as 2 and 4 coins; both moments follow a real move | 54 / 65 | 2577 to 2580 |
+| `lattice-polygons/scene-2` | areas 3 and 5, sine 3/5, all corners on crossings | 47 / 74 | 2581 to 2584 |
+| `anning-erdos/scene-2` | the two linear equations and 23r² − 86r − 145 = 0 with fractions; only the bead for r = 5 lies on its own ring | 132 / 79 | 2585 to 2588 |
+| `conway-soldiers/scene-2` | 28 pegs, weight 0.7001; the light in the right tube has this part of the height | 45 / 61 | 2589 to 2592 |
+| `bonse/scene-2` | 30 = 2·3·5, 1001 = 7·11·13; 17 by 17 pale stones; the strip leaves the picture | 48 / 74 | 2593 to 2596 |
+
+**Please look at these points:**
+- `lattice-polygons`: the square lies directly at the parallelogram, because one rod is a side of both. The boards lie under the cords, so that one can count the squares of the net.
+- `anning-erdos`: the near part of the rings is outside the picture. The bead for r = 3 lies near the ring for 4, and the bead for 7 near the ring for 6; the colours tell them apart.
+- `conway-soldiers`: the brightness of the tiles has the right order, but it is not to scale. With the true scale the last tiles would be dark. The tubes are to scale.
+- `bonse`: all stones are the same size, but too small to be counted at a glance. The caption has to give the numbers 30 and 17.
+- Left out against the briefs' theme: the rain cape in `bonse`, which cannot be seen from above.
