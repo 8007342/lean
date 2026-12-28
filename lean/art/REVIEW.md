@@ -1536,3 +1536,13 @@ The prompts and the checks of these scenes say the same as the layouts now. A br
 ## 28 December 2026: the repaired main picture of `ns-ladyzhenskaya` (orchestrator)
 
 The layout `hero-clean` is right: both mounds have whole edges, and they are the same mounds. It is painted in this window as a candidate. Picture 45 stays on the page until the operator prefers another one.
+
+## 28 December 2026: `ns-comes-to-rest/scene-1`, both glasses in the exact layer (host `memo`)
+
+`lean-forge` found in the first paintings: the painter moves the glass by some pixels and the streaks stick out of it, the tea has two colours, and the rails turn towards the viewer.
+
+- Both glasses with their tea are in the layer now, with the streaks in the first and a plain level surface in the second. The tea is the same colour in both. `layout-bare` has two empty places on the trolleys.
+- Gaps from the whole glass and the strip, in pixels: Tlatoāni 41 and 46, Mācron 63 and 79. Seen from the camera, Tlatoāni would stand behind the second glass, so in the second half the place is 38 cm further right on the step. All else is the same in both (asserted).
+- The second group stands 7 cm nearer to the strip than before.
+- The prompt names no glass and no tea, says what the empty place is ("bare smooth planks"), and says that the rails run along the picture. New seeds: 2475 to 2478.
+- `NO` still says "No writing, no digits, no marks, no arrows, no crown"; I did not change it, because all scenes share it.
