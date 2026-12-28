@@ -1302,3 +1302,53 @@ The layouts without an arm work very well. No layer cuts through a figure in the
 **Two new rules for every prompt:**
 1. Say it in words: "The axolotl has exactly one tail", and on which side it is. In the layout the tail must be clearly seen on that side, not only as a small pink end beside the hand. This fault was in 9 of the 23 sets.
 2. A thing that is in the layer must not be in the bare layout, not even as a plain shape.
+
+## 28 December 2026: the six sets are laid out again, and the `ns-` scenes are measured (lenovinha)
+
+**Ready for painting: 6 sets.** I looked at each layout and each bare layout.
+- **All six:** the axolotl has one tail that lies out to one side, past the hand, with the tip up. It is a new helper, `tail_out` in `courtyard.py`. Each prompt says "exactly one tail" and on which side it is.
+- **`bricks`, `mertens-first`, `zeta-zeros-near-height`:** these have new layouts too, because the tail was only a small pink end beside the hand. `mertens-first` asks for exactly one red needle.
+  In `zeta-zeros-near-height` the pole, its foot and the rod under the hoops were still in the bare layout. Now they are only in the layer.
+- **`polya-vinogradov`:** the axolotl is larger, and the prompt says "exactly one pink axolotl, at the top of the picture".
+- **`bar-tiling`:** both friends stand behind the stones, near the wall. The camera is the one of `mathlib-sperner`. I changed the brief: Tlatoāni stands and does not kneel.
+- **`mathlib-sperner`:** the three floors are only in the layer. The ground of the bare layout is empty.
+- The smallest gap between a layer and a friend is 45 pixels (`mathlib-sperner`). `hero.py` prints a note when a thing of the layer is also in the bare layout.
+
+**The 37 `ns-` scenes, measured only; I changed nothing.** They do not use `hero.run`, so no program checked the gap before. Of the 35 scenes with a result, 2 keep 40 pixels and 33 do not.
+0 means that the layer touches the friend, often because a hand holds the thing. No tail there uses `tail_out` yet. Not measured: `ns-comes-to-rest-scene-1` (Tlatoāni is not in it, and the check needs both friends) and `ns-plane-max-spin-scene-1` (it has no layer).
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) |
+|---|---|---|
+| `ns-clay-definitions-scene-1` | 0 | 0 |
+| `ns-clay-definitions-scene-2` | 0 | 29 |
+| `ns-energy-cancellation-scene-1` | 0 | 91 |
+| `ns-enstrophy-plane-scene-1` | 204 | 0 |
+| `ns-film-backwards-scene-1` | 18 | 58 |
+| `ns-friction-arrow-scene-1` | 28 | 0 |
+| `ns-ladyzhenskaya-scene-1` | 36 | 33 |
+| `ns-periodic-uniqueness-scene-1` | 0 | 81 |
+| `ns-periodic-uniqueness-scene-2` | 0 | 67 |
+| `ns-plane-friction-to-zero-scene-1` | 60 | 24 |
+| `ns-plane-frictionless-scene-1` | 138 | 0 |
+| `ns-plane-frictionless-scene-2` | 50 | 0 |
+| `ns-plane-global-scene-1` | 0 | 0 |
+| `ns-plane-global-scene-2` | 3 | 0 |
+| `ns-scaling-scene-1` | 0 | 65 |
+| `ns-sobolev-six-scene-1` | 0 | 48 |
+| `ns-space-continuation-scene-1` | 148 | 0 |
+| `ns-space-continuation-scene-2` | 0 | 0 |
+| `ns-space-friction-to-zero-scene-1` | 0 | 0 |
+| `ns-space-frictionless-short-scene-1` | 0 | 0 |
+| `ns-space-frictionless-short-scene-2` | 251 | 0 |
+| `ns-space-helicity-scene-1` | 0 | 41 |
+| `ns-space-same-height-scene-1` | 0 | 10 |
+| `ns-space-short-time-scene-1` | 0 | 2 |
+| `ns-space-short-time-scene-2` | 0 | 18 |
+| `ns-space-slow-scene-1` | 0 | 87 |
+| `ns-space-slow-scene-2` | 87 | 0 |
+| `ns-space-spin-scene-1` | 0 | 0 |
+| `ns-space-spin-scene-2` | 0 | 56 |
+| `ns-space-trouble-early-scene-1` | 109 | 33 |
+| `ns-spin-grows-smooth-scene-1` | 51 | 25 |
+| `ns-square-blowup-scene-1` | 0 | 79 |
+| `ns-start-decides-scene-1` | 0 | 63 |
