@@ -71,11 +71,11 @@ right side and the folds. `human-proof-cards` and `human-needed` stay as they ar
 
 ## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and the theorems added later)
 
-- 66 theorems on the board, none marked "coming" (1.9). 403 steps; 143 have a small graph, so **260 are missing**; no step has a structured example.
-- Rendered art (66 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 54 missing**; scenes **83 missing**; chapter pictures **8 missing**. So **145 rendered pictures are missing**.
-- Animations: loops **12 missing**; stepped pictures **67 missing**.
-- **45 theorem pages of the board have no rendered art at all**: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire, lights-out, bricks, dominoes, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
-  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, reduction-to-p, reduction-to-np, np-union, np-complete-fast,
+- 67 theorems on the board, none marked "coming" (1.9). 409 steps; 147 have a small graph, so **262 are missing**; no step has a structured example.
+- Rendered art (67 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 55 missing**; scenes **84 missing**; chapter pictures **8 missing**. So **147 rendered pictures are missing**.
+- Animations: loops **12 missing**; stepped pictures **68 missing**.
+- **46 theorem pages of the board have no rendered art at all**: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire, lights-out, bricks, dominoes, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
+  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, reduction-to-p, reduction-to-np, np-union, np-complete-fast, sat-in-np,
   fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height. The seven problem pages and the index of `/millennium/` have none either.
 - Of the 21 heroes that theorem pages have, 2 are from the present pipeline and 19 from the older one.
 
@@ -100,7 +100,7 @@ Each has a recommendation. The implementer goes on with the recommendation where
 
 ## 6. What worries the designer
 
-1. **Volume.** 260 graphs, 403 examples, 145 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
+1. **Volume.** 262 graphs, 409 examples, 147 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
 2. **Art that lies.** A painting model does not count. Every count must be made by a person on the picture, and many candidates will fail.
 3. **Art that distracts.** The research named in 8.4 warns against exactly the decoration that is asked for. The design keeps art out of the argument; the reading test must show whether that is enough.
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.

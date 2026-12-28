@@ -26,6 +26,7 @@ import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
 import { reductions } from './pictures/reductions.mjs';
 import { orand } from './pictures/orand.mjs';
 import { completeness } from './pictures/complete.mjs';
+import { sat } from './pictures/sat.mjs';
 import { polygons } from './pictures/paper.mjs';
 import { bars } from './pictures/bars.mjs';
 import { lastOfKind } from './pictures/bonse.mjs';
@@ -44,7 +45,7 @@ import { nim } from './pictures/nim.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...completeness, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles, ...solitaire, ...lamps, ...bricks, ...dominoes };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...completeness, ...sat, ...polygons, ...polynomial, ...lastOfKind, ...bars, ...soldiers, ...nim, ...kings, ...knight, ...ltiles, ...solitaire, ...lamps, ...bricks, ...dominoes };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

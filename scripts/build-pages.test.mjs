@@ -232,7 +232,7 @@ const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
   const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), ...proofFiles(m)];
   const parsed = distinct(files.map((f) => ({ id: f.split('/').pop().replace('.lean', ''), src: read(f), decls: declarations(read(f)) })));
   const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
-  return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, long: isLong(proofFiles(m).map(read)), decls: parsed.flatMap((f) => f.decls.map((d) => ({ ...d, src: f.src }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
+  return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, long: isLong(proofFiles(m).map(read), files.filter((f) => /\/Defs\//.test(f)).map(read)), decls: parsed.flatMap((f) => f.decls.map((d) => ({ ...d, src: f.src }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
 });
 const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?(?=<section id=|</main>)`))?.[0] ?? '';
 

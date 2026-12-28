@@ -56,11 +56,11 @@ If you were started to make the rendered pictures, this is your part. It does no
 `tasks.md`, steps a to d. Read `design/06-art.md`, `design/07-themes.md`, `design/08-interference.md`, `specs/proof-art/spec.md`, then
 `lean/art/README.md` and `plan/art-pipeline.md`. The list of work is `data/art-inventory.json`: every item with `"status": "missing"`.
 
-**Order.** First one hero for each of the 45 theorem pages that have no rendered picture, in the order of the path:
+**Order.** First one hero for each of the 46 theorem pages that have no rendered picture, in the order of the path:
 `fermat-right-triangle`, `schur-fermat-mod-p`, `hidden-orchard-squares`, `lattice-polygons`, `bar-tiling`, `conway-soldiers`, `fibonacci-nim`, `kings`, `knight-tour`, `l-tiles`, `peg-solitaire`, `lights-out`, `bricks`, `dominoes`, `mathlib-sperner`, `anning-erdos`, `bonse`, `prime-polynomial`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
 `ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`, `ns-comes-to-rest`, `ns-space-trouble-early`, `ns-space-certificate`, `ns-plane-max-spin`, `ns-film-backwards`, `ns-friction-arrow`, `ns-start-decides`, `ns-spin-grows-smooth`, `ns-mirror-walls`,
 `ns-plane-frictionless`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`,
-`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`, `reduction-to-np`, `np-union`, `np-complete-fast`.
+`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`, `reduction-to-np`, `np-union`, `np-complete-fast`, `sat-in-np`.
 Then the scenes of the same themes, then the two remakes, then the rest. Finish one theme before you open the next.
 
 **For each picture**

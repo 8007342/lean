@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 74 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-28 the 75 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -86,7 +86,7 @@ again in the quality of the new one is decision D2.
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
 | `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
-| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np, np-union, np-complete-fast |
+| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np, np-union, np-complete-fast, sat-in-np |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
 | `study` | The greenhouse study. Fermat’s margin. | fermat-margin |
 | `lookout` | The lookout at the edge of the garden. The Millennium problems, which lie outside it. | millennium |
@@ -155,6 +155,7 @@ again in the quality of the new one is decision D2.
 | reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
 | np-union | The parcel window of the greenhouse post room, with two small brass doors side by side in the wall. (starry-evening) | A small open box with two compartments. | A wax seal with two sides, one flat and one round. | two-brass-doors-and-notes | reduction-to-np, reduction-to-p, p-in-np |
 | np-complete-fast | The sorting wall of the greenhouse post room: many wooden chutes come down the wall and all end above one round table. (frost-morning) | A small wooden ball that has just come down a chute. | A long wooden lever with a hook. | many-chutes-one-round-table | reduction-to-p, reduction-to-np, np-union |
+| sat-in-np | The checking shelf of the greenhouse post room: a broad shelf at a window, with three small flag posts and two shallow wooden trays. (quiet-forenoon) | A narrow strip of paper with one pressed leaf on it: the list of what is true. | Nothing. | three-flags-two-token-trays | np-union, p-in-np, np-complete-fast |
 | fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
@@ -176,17 +177,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 54 |
+| hero | 30 | 2 | 55 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 67 |
-| scene | 0 | 0 | 83 |
+| motion | 0 | 0 | 68 |
+| scene | 0 | 0 | 84 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 145. Loops missing: 12. Stepped pictures missing: 67. Small step graphs missing on the 66 pages of the board: 260 of 403 steps.
+Rendered pictures missing: 147. Loops missing: 12. Stepped pictures missing: 68. Small step graphs missing on the 67 pages of the board: 262 of 409 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-45: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire, lights-out, bricks, dominoes, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union, np-complete-fast.
+46: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire, lights-out, bricks, dominoes, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union, np-complete-fast, sat-in-np.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -399,6 +400,9 @@ Rendered pictures missing: 145. Loops missing: 12. Stepped pictures missing: 67.
 | np-complete-fast | hero | hero | M | top | All questions of NP can be brought to one table, and the chair there is empty. |
 | np-complete-fast | scene-1 | scene | M | step 5 | Two rules in a row are one rule: what reaches B also reaches C. |
 | np-complete-fast | motion | motion | M | step 2 | One question of A, answered with a machine for B, and what it costs at most. |
+| sat-in-np | hero | hero | M | top | With the list in hand it is quick to check: every tray has a token that stands upright. |
+| sat-in-np | scene-1 | scene | M | step 4 | One clause without a true literal is enough to make the formula false. |
+| sat-in-np | motion | motion | M | step 3 | One walk through the list for each literal: this is why the time grows like a square. |
 | fermat-right-triangle | hero | hero | M | top | No right triangle with whole sides has a square for its area. |
 | fermat-right-triangle | scene-1 | scene | M | step 1 | Make x and y coprime: divide out what the sides share, and the shape stays. |
 | fermat-right-triangle | loop | loop | M | step 4 | The descent: each step gives a strictly smaller whole number, and that cannot go on. |

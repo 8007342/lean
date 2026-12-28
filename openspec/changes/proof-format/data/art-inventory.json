@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (66: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (67: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -5207,6 +5207,91 @@
     "steps": 7,
     "have": 4,
     "missing": 3
+   }
+  },
+  "sat-in-np": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The checking shelf of the greenhouse post room: a broad shelf at a window, with three small flag posts and two shallow wooden trays.",
+   "time": "quiet-forenoon",
+   "light": "Soft, even daylight from the window on the left. Short shadows, so that every flag can be read at once.",
+   "colours": [
+    "violet",
+    "birch",
+    "chalk white"
+   ],
+   "tlatoani": {
+    "wears": "A violet work shirt with rolled sleeves.",
+    "holds": "A narrow strip of paper with one pressed leaf on it: the list of what is true."
+   },
+   "macron": {
+    "arm": "Nothing.",
+    "does": "Leans over the shelf and looks into the two trays."
+   },
+   "together": "Tlatoāni reads the strip, and only the third flag is up. Mācron looks into each tray for a token that stands upright, and finds one in both.",
+   "metaphor": "The flags are the variables: up is true, down is false. A tray is a clause, and its two tokens are its literals. A token stands upright if it is true. One upright token is enough for a tray, and every tray needs one. The strip is the certificate.",
+   "may": [
+    "three flag posts of one kind, one flag up and two down",
+    "two trays with two tokens each",
+    "a strip of paper with one pressed leaf"
+   ],
+   "mayNot": [
+    "lamps or switches (lights-out)",
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "a long ribbon or scissors (reduction-to-np)",
+    "brass doors, a box with two parts or a seal (np-union)",
+    "chutes, balls or an empty chair (np-complete-fast)",
+    "letters or digits on flags, tokens or strip",
+    "a maze, a search or a trophy: how to find a right choice is not shown"
+   ],
+   "neighbours": [
+    "np-union",
+    "p-in-np",
+    "np-complete-fast"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "checking-shelf",
+    "time": "quiet-forenoon",
+    "object": "three-flags-two-token-trays",
+    "tlatoani": "leaf-strip",
+    "macron": "looks-into-trays"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The shelf from the front, a little from above. On the left stand the three flag posts, on the right the two trays, one behind the other. Tlatoāni holds the strip. Mācron looks into the trays, with both hands empty.",
+     "purpose": "With the list in hand it is quick to check: every tray has a token that stands upright.",
+     "mustBeTrue": "From left to right the flags are down, down, up. Each tray has exactly two tokens. In both trays the left token lies flat and the right one stands upright. This is the formula (x or not y) and (y or z) with only z true. The strip has exactly one leaf. Flags, trays and tokens belong in the exact layer; no hand touches them.",
+     "captionMust": "The theorem does not say that a right choice can be found fast."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The two trays close up, with another choice: only the second flag is up. In the front tray both tokens lie flat.",
+     "purpose": "One clause without a true literal is enough to make the formula false.",
+     "mustBeTrue": "The flags are down, up, down. Front tray, for (x or not y): both tokens lie flat. Back tray, for (y or z): the left token stands upright and the right one lies flat. Nobody touches the tokens."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The lookup machine with the certificate 10 01 00. It reads the formula sign by sign. At the end of each literal it walks through the list, writes true or false, and winds the list back.",
+     "purpose": "One walk through the list for each literal: this is why the time grows like a square.",
+     "mustBeTrue": "Computed as in tools/figures/sat-in-np-lookup.lua. There are four walks. The values are false, true, false, true."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 4,
+    "missing": 2
    }
   },
   "fermat-right-triangle": {

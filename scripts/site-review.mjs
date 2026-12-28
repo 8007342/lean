@@ -149,11 +149,15 @@ export function lean(id, f = (known ??= facts())) {
   const src = read(`lean/${stmt}`), L = src.split('\n'), [t] = declarations(src);
   const all = new Map(defs.flatMap((file) => {
     const text = read(`lean/${file}`), lines = text.split('\n'), base = file.split('/').pop().replace('.lean', '');
-    return declarations(text).map((d) => [d.name, { ...d, key: `${base}:${d.name}`, code: lines.slice(d.start, d.end).join('\n'), body: lines.slice(d.at, d.end).join('\n') }]);
+    return declarations(text).map((d) => [d.name, { ...d, file, key: `${base}:${d.name}`, code: lines.slice(d.start, d.end).join('\n'), body: lines.slice(d.at, d.end).join('\n') }]);
   }));
   // named() takes a one-letter name for a variable where it looks like one. Here all of them are definitions.
   const letters = (code, self) => [...all.values()].filter((d) => d.name.length === 1 && d.name !== self && new RegExp(`(?<![\\p{L}\\p{N}_'.])${d.name}(?![\\p{L}\\p{N}_'])`, 'u').test(code));
-  const uses = (code, self) => [...new Set([...named(code, all, self, false), ...letters(code, self)])]; // directly
+  // The search is by names, so `.encode` of Mathlib looks like a definition of ours with that last name. A definition can use only what stands
+  // before it in its file, or in a file that this one imports.
+  const reach = (file, out = new Set()) => { for (const i of f.imports(file)) if (!out.has(i)) { out.add(i); reach(i, out); } return out; };
+  const before = (d, self) => !self || d.file === self.file && d.at < self.at || reach(self.file).has(d.file);
+  const uses = (code, self) => [...new Set([...named(code, all, self, false), ...letters(code, self)])].filter((d) => before(d, all.get(self))); // directly
   const used = new Set(), look = (code, self) => { for (const d of uses(code, self)) if (!used.has(d)) { used.add(d); look(d.body, d.name); } };
   look(L.slice(t.at, t.split).join('\n'), t.name);
   return { uses, files: [stmt, ...defs], context: L.filter((l) => /^variable /.test(l)), whole: L.slice(t.start, t.end).join('\n'),
