@@ -1698,3 +1698,17 @@ Read against the page texts, and the numbers worked out a second time. Five can 
   - Scene: two trays side by side, the same covering before and after. Left 4 by 5 with one dark and one light hole. Right 6 by 5: two new rows of paler wood in the middle.
   - Must be true, by program: each domino across the cut on the left has become two standing ones on the right, one on each side of the seam between the new rows. In every other column one new domino stands on the two new squares. All others and the holes are the same, or two rows further down. Both kinds of column occur.
   - Caption: "Two full rows come in, and the covering grows with them."
+
+## 28 December 2026: `sat-in-np`, main picture and scene-1 (host `memo`)
+
+**Ready to paint, looked at by eye.** The briefs are on `work/4291-satr`; the layouts are here.
+
+| Picture | Tlatoāni | Mācron | Tail |
+|---|---|---|---|
+| main picture | 158 | 77 | left |
+| scene-1 | 47 | 97 | right |
+
+- `sat_shelf.py` holds the formula of the page, (x or not y) and (y or z). A picture only says which variables are true, and the program works out which tokens stand. Main picture: only z is true, and each tray has one standing token. Scene-1: only y is true, and in the front tray both tokens lie.
+- Flags, posts, trays, tokens and the strip with its leaf are in the exact layer.
+- **Different from the brief:** Tlatoāni does not hold the strip. It lies on the shelf before the flags, because nobody holds a thing of the layer.
+- The tokens are plain violet discs. With a middle of another colour a standing token looked like an eye.
