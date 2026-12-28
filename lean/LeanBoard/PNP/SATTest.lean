@@ -1,9 +1,10 @@
-import LeanBoard.PNP.SATCode
+import LeanBoard.PNP.SATCheck
 
 /-!
 # Tests of the definition of SAT
 
-Formulas with known answers, the round trip of the code, and strings that are no code.
+Formulas with known answers, the round trip of the code, strings that are no code, and runs of the
+checker.
 -/
 
 namespace ComplexityClasses
@@ -73,5 +74,21 @@ example : SAT [true] = false ∧ SAT [false, true] = false ∧ SAT [false, true,
 
 /-- The variable with the empty name is allowed: its literal is one bit and the end sign. -/
 example : CNF.decode [false, true, true, false, true, true] = some [[⟨[], true⟩]] := by decide
+
+/-! ## The checker -/
+
+/-- A certificate for the example: only the variable `y`, with the name 1, is true. Then the first clause is false. -/
+example : satChecker (exampleFormula.encode, [false, true, true, false]) = false := by decide
+
+/-- Only `z`, with the name 10, is true. Then both clauses are true. The name is written in its usual order. -/
+example : satChecker (exampleFormula.encode, [true, false, false, true, false, false]) = true := by decide
+
+/-- The empty certificate makes every variable false. Then the second clause is false. -/
+example : satChecker (exampleFormula.encode, []) = false := by decide
+
+/-- For `x and not x` every certificate is rejected, however long. -/
+example (w : List Bool) : satChecker (CNF.encode [[⟨varX, true⟩], [⟨varX, false⟩]], w) = false := by
+  rw [Bool.eq_false_iff, ne_eq, satChecker_encode, formulaValue_iff]
+  simp [CNF.IsTrue, Literal.IsTrue]
 
 end ComplexityClasses

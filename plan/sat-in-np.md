@@ -1,7 +1,10 @@
 # SAT is in NP: the plan of the checking machine
 
-Statement: `sat_mem_np` in `lean/LeanBoard/Statements/SATInNP.lean`, with the definitions of `Defs/SAT.lean`. This file is a
-plan. What is proved so far: the round trip of the code (`PNP/SATCode.lean`) and the tests (`PNP/SATTest.lean`).
+**State, 28 December 2026: proved**, in `lean/LeanBoard/Proofs/SATInNP.lean`. The lookup machine is in `PNP/SATLookup.lean`
+(at most `5 n² + 10 n + 5` steps for `n` symbols), the rest in `PNP/SATCheck.lean`. Not on the board. The text below is the
+plan as it was.
+
+Statement: `sat_mem_np` in `lean/LeanBoard/Statements/SATInNP.lean`, with the definitions of `Defs/SAT.lean`.
 
 ## 1. The code, and why it is fair
 
@@ -46,12 +49,12 @@ checker accept. The checker is defined for every string, also for those that are
 | Table machines, one step, loops | have: `tableTM`, `tableStep`, `loopRun` (`PNP/TableMachine.lean`) |
 | NP is closed under "and"; P lies in NP | have: `np_union_inter`, `p_in_np` |
 | The code of a formula can be read back | have: `decode_encode`, `encode_of_decode` (`PNP/SATCode.lean`) |
-| The scan that recognises codes says the same as `CNF.decode` | to do |
-| One walk through the list finds a name exactly when it is there | to do |
-| One round of the lookup machine, with its count of steps | to do |
-| All rounds together, with a polynomial bound | to do |
-| The scan of the values agrees with "every clause has a true literal" | to do |
-| The list of true names is not longer than the formula | to do |
+| The scan that recognises codes says the same as `CNF.decode` | done |
+| One walk through the list finds a name exactly when it is there | done |
+| One round of the lookup machine, with its count of steps | done |
+| All rounds together, with a polynomial bound | done |
+| The scan of the values agrees with "every clause has a true literal" | done |
+| The list of true names is not longer than the formula | done |
 
 From Mathlib: only the machines and the notion of polynomial time. Its formulas for SAT solvers (`Sat.Fmla` in
 `Mathlib/Tactic/Sat/FromLRAT.lean`) and those of Lean's own library (`Std.Sat.CNF`) are made for proofs by computation:
