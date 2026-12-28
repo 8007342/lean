@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_start_decides as H  # noqa: E402  (the hero: its hut and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -58,7 +59,9 @@ def build():
     assert spans[0][0] > 0 and all(b[0] > a[1] for a, b in zip(spans, spans[1:])), "farther and farther apart, from pair to pair"
     gap = min(curve(j, k + 1, i / 60) - curve(j, k, i / 60) for j in range(3) for k in range(CURVES - 1) for i in range(61))
     assert GROW[2] < 0.9 * gap, "it is clear which two curves belong together"
-    C.tla((-0.52, 0.72, 0), 1.62, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-50, head_tilt=4)
+    S.box("step", (-0.5, 1.2, 0.5), (1.4, 0.46, 1.0), H.OAK, bevel=0.012)
+    C.tla((-0.5, 1.18, 1.0), 0.78, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-50, head_tilt=4)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.3, radius2=0.14, depth=0.46)
     o = S._finish(bpy.context.active_object, "tla-cape", H.CAPE)
