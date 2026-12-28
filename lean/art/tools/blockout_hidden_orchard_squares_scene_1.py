@@ -67,12 +67,11 @@ def build():
         Y.front(f"tag{p}", [(tx + a, z + b) for a, b in outline(p, 0.125)], ty - 0.050, ty - 0.032, GOLD)
         C.tube(f"string{p}", [(tx - 0.004, ty - 0.041, z + 0.12), (tx - 0.02, ty - 0.03, z + 0.19), (tx + 0.004, ty - 0.02, z + 0.24)], 0.005, (0.95, 0.93, 0.86))
         tags += [f"tag{p}", f"string{p}"]
-    C.mac((0.98, -0.78, 0), 0.62, facing=-38, aim_l=(18, 14, 0), mood="happy")
-    print("mac hand", Y.reach(-1, (0.5 * STEP + 0.125, -0.60, 0.56), "mac"))
-    C.tla((-1.52, -0.45, 0), 1.10, facing=42, tail=-66)        # he looks along the front row
+    C.mac((1.30, -0.72, 0), 0.62, facing=-38, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
+    C.tla((-1.52, -0.45, 0), 1.10, facing=42, tail=-66)        # it looks along the front row
     C.torus("scarf", (-1.52, -0.45, 0.655), 0.13, 0.035, (0.42, 0.52, 0.28))     # a moss green scarf
     every = tags
-    return {"every": every, "over": every, "bare": every, "held": [(-1, "mac")], "least": {n: 0.3 if "string" in n else 0.99 for n in every},
+    return {"every": every, "over": every, "bare": every, "gap": 40, "least": {n: 0.3 if "string" in n else 0.99 for n in every},
             "out": {"trees": 4, "tags": 4, "cornersOfTheTags": {f"{i},{j}": p for (i, j), p in PRIME.items()}}}
 
 

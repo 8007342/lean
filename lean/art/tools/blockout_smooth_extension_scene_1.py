@@ -41,23 +41,16 @@ def build():
             S.box(f"board{n}", (x + GAP / 2, 0.016 + s / 2, 0.045), (0.028, s + 0.02, 0.09), BOARD, bevel=0.004)
             boards.append(f"board{n}")
             x += GAP
-    C.mac((first - 0.30, 0.34, 0), 0.62, facing=30, aim_r=(24, 14, 0), aim_l=(52, 0, 0), mood="happy")
-    h = Y.world("mac-hand_l")                               # the roller stands on the first patch
+    C.mac((first - 0.48, 0.46, 0), 0.60, facing=30, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
     r = Vector((first + 0.22, 0.36, 0.135))
     o = S.cyl("roller", r, 0.09, 0.26, (0.44, 0.48, 0.54), verts=48)
     o.rotation_euler = (math.radians(90), 0, 0)
-    S.capsule("roller-stick", h, r + Vector((0, -0.15, 0)), 0.012, (0.66, 0.46, 0.28))
+    S.capsule("roller-stick", (first + 0.62, 0.20, 0.058), r + Vector((0, -0.15, 0)), 0.012, (0.66, 0.46, 0.28))
     S.capsule("roller-axle", r + Vector((0, -0.15, 0)), r, 0.012, (0.66, 0.46, 0.28))
-    C.tla((1.18, 0.72, 0), 1.16, facing=-14, tail=-66)
+    C.tla((1.18, 1.04, 0), 1.16, facing=-14, tail=-66)
     Y.look_down(-5)
-    print("hand left", Y.reach(-1, (0.88, 0.28, 0.42)))
-    h = Y.world("tla-hand-1")
-    e = h + Vector((-0.02, -0.07, 0.0))
-    o = S.cyl("reel", e, 0.085, 0.05, (0.30, 0.50, 0.56), verts=48)
-    o.rotation_euler = (math.radians(90), 0, 0)
-    S.capsule("reel-string", e + Vector((-0.08, 0, 0)), (e.x - 0.14, 0.0, 0.026), 0.006, CHALK)
     every = patches + boards
-    return {"held": [(1, "mac")], "every": every, "over": every + ["line", "roller", "roller-stick", "roller-axle", "reel-string"], "bare": every + ["roller", "roller-stick", "roller-axle"], "least": {"patch0": 0.5, "board0": 0.4},
+    return {"gap": 40, "every": every, "over": every + ["line", "roller", "roller-stick", "roller-axle"], "bare": every + ["roller", "roller-stick", "roller-axle"], "least": {"patch0": 0.5, "board0": 0.4},
             "out": {"patches": COUNT, "areaOfEachToTheLast": 0.5, "boards": len(boards)}}
 
 
