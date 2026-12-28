@@ -17,6 +17,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_max_spin as H  # noqa: E402  (the hero: its pool and room)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -53,7 +54,8 @@ def build():
     tiles, hottest = H.pool()
     over = patch(tiles)
     water, bed = H.TOP - H.WATER, H.TOP - H.WATER - H.DEPTH
-    C.tla((-1.0, 1.4, 0), 1.15, facing=8, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=-50, head_tilt=8)
+    C.tla((-1.03, 1.55, 0), 1.15, facing=8, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=-50, head_tilt=8)
+    Y.tail_out(1)
     foot, top = Vector((CORNER.x, CORNER.y, bed)), Vector((CORNER.x, CORNER.y, water + 0.09))
     S.capsule("peg", foot, top, 0.016, H.OAK_D)
     S.sphere("peg-knob", top, (0.024, 0.024, 0.024), H.CLOTH)
@@ -75,7 +77,8 @@ if __name__ == "__main__":
     C.shot(NAME, (-0.18, -2.8, 2.4), (-0.18, 0.4, 0.52), 39)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, [over[0], "peg", "peg-knob"], over, bare=over).items()}
     print(seen)
-    assert min(seen.values()) > 0.9, "the middle of the patch and the peg are seen"
+    assert min(seen[over[0]], seen["peg-knob"]) > 0.9, "the middle of the patch and the head of the peg are seen"
+    assert seen["peg"] > 0.7, "only its own knob hides the top of the peg"
     gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump({"warmPatches": 1, "pegs": 1, "tilesOfThePatch": len(over) - 2, "partSeen": seen, "greatestWarmthOverHero": PEAK, "distanceInTheHeroM": was, "distanceNowM": now, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)

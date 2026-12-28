@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_enstrophy_plane as E  # noqa: E402  (the garden, the basin and the cape of the hero)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -58,6 +59,7 @@ def build():
     S.capsule("w-string", tip, top, 0.005, (0.95, 0.92, 0.84))
     over += ["w-string", "w-rod", "w-post"]
     C.tla((-0.78, 1.02, 0), 1.3, facing=20, aim_r=(22, 12, 0), aim_l=(104, 0, 0), tail=-52)
+    Y.tail_out(1, lift=(24, 8, 24))
     E.cape()
     print("wheel", [round(v, 2) for v in c], "water", E.WATER_Z)
     assert c.z - 0.09 > E.WATER_Z + 0.02, "out of the water"

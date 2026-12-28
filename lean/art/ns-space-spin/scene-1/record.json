@@ -1,7 +1,7 @@
 {
  "theme": "ns-space-spin",
  "item": "scene-1",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "status": "block-out ready, not painted; not chosen; not canon",
  "says": "Step 2 of the page: take means of a derivative around one point, at every scale r from very small up to 6. Between the scales the mean changes by at most 6W/r for each unit of r, and adding up 1/r gives only a logarithm.",
  "standsFor": {
@@ -10,13 +10,13 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_space_spin_scene_1.py",
-  "sha256": "7651d2535c0a4c7c8f26c77f3523807b68db536eb974c094d601a3b8096eeb34",
+  "sha256": "90699e0f18e0ac438e4ba16b7302534cd086bbf73a0ac0bf01c5af2243101f6c",
   "run": "blender-python lean/art/tools/blockout_ns_space_spin_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-spin/scene-1/layout.webp", "sha256": "1b620f09f6176580221f857683147e4a6bc46dfae46b8a4f4d0b671ed41d7ee3"},
-   "layout-bare": {"file": "lean/art/ns-space-spin/scene-1/layout-bare.webp", "sha256": "cc1b430f283c4da6cf10714cf16bf85e93346543bf31b7fcbdd52235995f29d9"},
-   "overlay": {"file": "lean/art/ns-space-spin/scene-1/overlay.webp", "sha256": "d1079dd756d72f1ac73e17fcbfab0565354a369ea37788410ce2f681a5ae5281"},
-   "mask": {"file": "lean/art/ns-space-spin/scene-1/mask.webp", "sha256": "75a2521b166b43717bbac3cb1844e99c752d5160099d05b8790666b0ce416611"}
+   "layout": {"file": "lean/art/ns-space-spin/scene-1/layout.webp", "sha256": "06df1c89dffe4dcf17f7f21b49279e3480c8dda799c2db70017bfaad5ac3b9e2"},
+   "layout-bare": {"file": "lean/art/ns-space-spin/scene-1/layout-bare.webp", "sha256": "044965c4ba83acc9af58453a3c61b1699df2faa050bb9e9bd8871128aa17e395"},
+   "overlay": {"file": "lean/art/ns-space-spin/scene-1/overlay.webp", "sha256": "725de553d19838bfbf1476dfa4a62e2e8f46f8c28ce5614ffd9b1319a44824e0"},
+   "mask": {"file": "lean/art/ns-space-spin/scene-1/mask.webp", "sha256": "c1bad05ae1cddfbbe08887c2e9b381f0b03dd44ff5f485488f3cfab83a9a1917"}
   }
  },
  "counts": {
@@ -31,7 +31,11 @@
  "partSeen": {
   "ring0": 0.948,
   "ring1": 0.976,
-  "ring2": 0.978
+  "ring2": 0.991
+ },
+ "gapToTheFriends_px": {
+  "tla": 71,
+  "mac": 79
  },
  "size_px": [
   1200,
@@ -41,9 +45,9 @@
  "mustBeTrue": [
   {"what": "Three rings with one centre", "layout": "yes, asserted", "painting": null},
   {"what": "Each ring is clearly larger than the one inside it", "layout": "yes, asserted: more than twice as wide", "painting": null},
-  {"what": "Mācron holds the widest ring", "layout": "yes, asserted: the hand is on it", "painting": null}
+  {"what": "No friend touches a ring", "layout": "yes, asserted: the program stops when a friend is nearer than 40 pixels to the layer", "painting": null}
  ],
- "checkThePainting": "The hands that hold a thing of the layer are in the layer and in the bare layout: the painted arm must end there, and there is no third arm. Paint over layout-bare.webp, where the pinwheel and the string are missing, and lay overlay.webp over the painting: the pinwheel on its pole, the three rings, and the ball of string on Tlatoāni's hand. Mācron's hand must stay where the layout has it, or it no longer touches the ring. The caption: averages at every scale; the three sizes are only examples.",
+ "checkThePainting": "Paint over layout-bare.webp, where the pinwheel and the string are missing, and lay overlay.webp over the painting: the pinwheel on its pole, the three rings, and the ball of string on the slabs. No hand holds them. The caption: averages at every scale; the three sizes are only examples.",
  "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-spin/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
  "steps": [
   {
@@ -53,7 +57,7 @@
    "models": "lean/art/models.json",
    "seeds": [2061, 2062, 2063, 2064],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a roof terrace of large pale stone slabs with a grey metal railing, in grey-gold light before rain; the terrace is still in the sun, soft dark clouds hang very far off, with green hills and a few red roofs below, and green plants in terracotta pots at the edges. On the left on the slabs stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a blue wind scarf round the neck; it holds one open hand forward, and the hand is empty. On the right on top of the railing stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it stretches one arm out to the left, and the hand is empty. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the railing beside the robot: no pinwheel, no pole, no ring, no hoop, no string, no ball. No lightning, no rain.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a roof terrace of large pale stone slabs with a grey metal railing, in grey-gold light before rain; the terrace is still in the sun, soft dark clouds hang very far off, with green hills and a few red roofs below, and green plants in terracotta pots at the edges. On the left on the slabs stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a blue wind scarf round the neck; it holds one open hand forward, and the hand is empty. On the right on top of the railing stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the railing beside the robot: no pinwheel, no pole, no ring, no hoop, no string, no ball. No lightning, no rain.",
    "negative_prompt": "pinwheel, windmill, pole, ring, hoop, circle, string, ball, lightning, rain, puddle, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }

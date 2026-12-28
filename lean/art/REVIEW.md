@@ -1381,3 +1381,32 @@ Please look at the edge of the patch: its tiles must meet the painted tiles with
 - `tail_out` is not used yet, so in many scenes a table still hides the tail, although the prompt names its side.
 - The orchestrator changed the briefs of `ns-plane-max-spin/scene-1` and `ns-space-frictionless-short/scene-1`. Those of the other six scenes above still say that a friend holds the thing; here the layout is right.
 - The mound of `ns-ladyzhenskaya` (hero) is not repaired.
+
+## 28 December 2026: the eight redesigned `ns-` scenes are rendered (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each. These are the first renders of the scripts of the section above; the files and records in `scene-*/` fit the scripts again for these eight.
+
+Least distance of each friend from the layer, in pixels of the 1200 x 750 picture (the program stops under 40):
+
+| Scene | Tlatoāni | Mācron | Tail in the picture |
+|---|---|---|---|
+| `ns-clay-definitions/scene-1` | 50 | 73 | left, above the table |
+| `ns-enstrophy-plane/scene-1` | 164 | 77 | right |
+| `ns-plane-max-spin/scene-1` | 51 | 84 | right |
+| `ns-space-continuation/scene-2` | 227 | 69 | right |
+| `ns-space-frictionless-short/scene-1` | 100 | 52 | left, behind the arm, above the table |
+| `ns-space-slow/scene-2` | 305 | 56 | left |
+| `ns-space-spin/scene-1` | 71 | 79 | left |
+| `ns-space-spin/scene-2` | 73 | 80 | left |
+
+**Changed after the first look:**
+- All eight use `tail_out` of `courtyard.py`, on the side that the prompt names. Before, the tail was hidden or only its tip was seen.
+- `ns-plane-max-spin/scene-1`: Tlatoāni stands farther back. The check of the peg was wrong: its own knob hides the top of it (74 % is seen), and both are in the layer. The knob and the middle of the patch must still be seen to more than 90 %.
+- `ns-space-frictionless-short/scene-1`: Mācron is smaller, so that the edge of the picture does not cut the hand.
+- `ns-space-spin/scene-1` and `scene-2`: the feet of the poles are in the layer too. They stood alone on the bare railing.
+
+**The mathematics is not moved and not made smaller** in any of the eight after the redesign.
+
+**Please look at:** the edge of the warm patch in `ns-plane-max-spin/scene-1`, where its tiles must meet the painted ones without a step; and the tail in `ns-space-continuation/scene-2`, whose tip is near Mācron, so a painter could join them.
+
+**Tools:** `render.sh` uses `blender-python`, which gets the graphics card, and renders three scenes at a time (`BLOCKOUT_JOBS`). Seven scenes take three minutes.

@@ -254,7 +254,7 @@ local S = {
   { theme = "ns-space-spin", item = "scene-1", script = "ns_space_spin_scene_1", layers = true, seeds = "2061, 2062, 2063, 2064",
     says = "Step 2 of the page: take means of a derivative around one point, at every scale r from very small up to 6. Between the scales the mean changes by at most 6W/r for each unit of r, and adding up 1/r gives only a logarithm.",
     stands = { {"the three rings of string", "three of the scales r round the same point; the proof uses all of them"}, {"the hub of the pinwheel", "the point"} },
-    must = { {"Three rings with one centre", "yes, asserted"}, {"Each ring is clearly larger than the one inside it", "yes, asserted: more than twice as wide"}, {"No friend touches a ring", "the program stops when a friend is nearer than 40 pixels; not rendered yet"} },
+    must = { {"Three rings with one centre", "yes, asserted"}, {"Each ring is clearly larger than the one inside it", "yes, asserted: more than twice as wide"}, {"No friend touches a ring", "yes, asserted: the program stops when a friend is nearer than 40 pixels to the layer"} },
     check = "Paint over layout-bare.webp, where the pinwheel and the string are missing, and lay overlay.webp over the painting: the pinwheel on its pole, the three rings, and the ball of string on the slabs. No hand holds them. The caption: averages at every scale; the three sizes are only examples.",
     prompt = "Setting: a roof terrace of large pale stone slabs with a grey metal railing, in grey-gold light before rain; the terrace is still in the sun, soft dark clouds hang very far off, with green hills and a few red roofs below, and green plants in terracotta pots at the edges. On the left on the slabs stands " .. TLA .. ", and a blue wind scarf round the neck; it holds one open hand forward, and the hand is empty. On the right on top of the railing stands " .. MAC .. "; its arms hang down." .. TAIL.left .. NO .. " Nothing stands on the railing beside the robot: no pinwheel, no pole, no ring, no hoop, no string, no ball. No lightning, no rain.",
     neg = "pinwheel, windmill, pole, ring, hoop, circle, string, ball, lightning, rain, puddle" .. NEG },
@@ -504,7 +504,7 @@ if (" " .. table.concat(arg, " ", 2) .. " "):find(" " .. key .. " ", 1, true) th
   for _, x in ipairs(s.must) do mu[#mu + 1] = ('  {"what": %s, "layout": %s, "painting": null}'):format(J(x[1]), J(x[2])) end
   local script, wf = "lean/art/tools/blockout_" .. s.script .. ".py", "lean/art/workflows/qwen-edit-layout.json"
   local out = "{\n" .. table.concat({
-    ' "theme": ' .. J(s.theme), ' "item": ' .. J(s.item or "hero"), ' "date": "2026-12-27"', ' "status": "block-out ready, not painted; not chosen; not canon"', ' "says": ' .. J(s.says),
+    ' "theme": ' .. J(s.theme), ' "item": ' .. J(s.item or "hero"), ' "date": "' .. os.date("!%Y-%m-%d") .. '"', ' "status": "block-out ready, not painted; not chosen; not canon"', ' "says": ' .. J(s.says),
     ' "standsFor": {\n' .. table.concat(st, ",\n") .. "\n }",
     ' "blockout": {\n  "script": ' .. J(script) .. ',\n  "sha256": "' .. sha(script) .. '",\n  "run": ' .. J("blender-python " .. script .. " OUT_DIR") .. ',\n  "files": {\n' .. table.concat(fl, ",\n") .. "\n  }\n }",
     ' "counts": ' .. read(OUT .. "/" .. s.script .. "/counts.json"),

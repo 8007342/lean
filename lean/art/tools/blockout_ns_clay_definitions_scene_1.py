@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -96,7 +97,8 @@ def build():
     assert len(sides) == 5 and fits == [True, True, True, False, True], "four tiles fit into a compartment, one is too large"
     assert all(f for f, t in zip(fits, TILES) if t[2]) and sum(t[2] for t in TILES) == 3, "three stamps, all on tiles that fit"
     assert all(b[0] - a[0] > (p + q) / 2 + 0.02 for a, b, p, q in zip(TILES, TILES[1:], sides, sides[1:]))
-    C.tla((-1.15, 0.8, 0), 1.0, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    C.tla((-1.08, 0.8, 0), 1.0, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    Y.tail_out(-1, long=1.8, lift=(26, 4, 10))
     # the stamp stands beside the tray, ready for the next tile; no hand holds it
     C.mac((1.08, 0.22, TOP), 0.58, facing=-30, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     x, y = 0.8, -0.36

@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_slow as H  # noqa: E402  (the hero: its kitchen, jar and lathe)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -40,6 +41,7 @@ def build():
     over, small = thimble(Vector((0.37, -0.25, H.TOP)))      # it stands on the counter between Mācron and the jar; no hand holds it
     big = math.pi * (H.JR - 0.012) ** 2 * H.LEVEL
     C.tla((-0.8, 0.6, 0.2), 1.25, facing=26, aim_r=(20, 12, 0), aim_l=(84, -34, 0), tail=30, head_tilt=4)
+    Y.tail_out(-1, lift=(24, 8, 24))
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.12, depth=0.24)
     o = S._finish(bpy.context.active_object, "tla-shawl", H.SHAWL)
