@@ -1852,3 +1852,42 @@ Read against the page steps and the Lean statements there, and the numbers were 
 - `reduction-to-p`, step 2: put one flat arrow between the first and the second tray and one between the second and the third, in the exact layer. Then three moments are not read as three piles. The caption stays.
 - `schur-fermat-mod-p`, step 2: in the example the kind is 0, so there is nothing to cancel. Caption, added: "For another kind one divides by the common factor first." The prime 19 is large enough: 17 points already give a triangle of one colour for three colours.
 - `erdos-889-v0-gt-1`, step 4: right as it is. The Lean lemma is for all t from 2 on, and the picture shows t = 2.
+
+## 28 December 2026: the second six second scenes are rendered (host `memo`)
+
+Built from the checked briefs, with the small additions of `lean-forge` (they are in `art-inventory.json` and in the records). Not painted. The mathematics is in the exact layer, both friends stand behind it, the robot shows its front, and the tail is on the right.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `mathlib-sperner/scene-2` | three doors, exactly on the pieces with two colours; an odd number for all rows of 2 to 14 studs | 104 / 110 | 2597 to 2600 |
+| `hidden-orchard-squares/scene-2` | bands at 10, 20 and 21; 20 is the first place, the next one is 210 further | 61 / 84 | 2601 to 2604 |
+| `prime-polynomial/scene-2` | 17 tiles in one row, 26 in two rows of 13; all divisors tried | 94 / 119 | 2605 to 2608 |
+| `reduction-to-p/scene-2` | the piles come from moving the tokens one by one, 8 steps | 114 / 129 | 2609 to 2612 |
+| `schur-fermat-mod-p/scene-2` | 7 + 11 = 18, all of kind 0 modulo 19 for the exponent 3, cubes of 4, 5 and 18 | 162 / 177 | 2613 to 2616 |
+| `erdos-889-v0-gt-1/scene-2` | the same 15 seeds as 4 · 4 − 1 and as 3 · 5; twelve stay where they are | 115 / 141 | 2617 to 2620 |
+
+**Please look at these points:**
+- `prime-polynomial`: the trays lie one behind the other and not side by side, so that the tiles can be larger. The brief says so now.
+- `reduction-to-p`: the two arrows are in the layer. The piles are seen from above at an angle, so the top token looks thicker than the others; all have the same height.
+- `schur-fermat-mod-p`: 16 free marks are seen. The other three are under the pegs.
+- `hidden-orchard-squares`: the trees have no leaves, and a cord is a broad band, so that its colour can be seen.
+
+## 28 December 2026: the last six briefs for this window, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** With these there are 19 sets. Each is for a step without a figure of its own.
+
+| Theme | Step | Idea | Lean | Checked by a program |
+|---|---|---|---|---|
+| `mertens-first` | 1, count each prime power | a board of 12 numbers and 8 prime powers with 19 pebbles | `sum_log_eq`, read | rows 6, 4, 3, 2, 1, 1, 1, 1; the product in each column |
+| `loomis-whitney` | 1, the tool | 16 of 25 places for the steps 1, 2 and 2, 1 | `sq_lintegral_mul_le`, read | 16, 25, and the difference 9 |
+| `np-union` | 2, one machine with two inside | a pointer to the right box, the left box is empty | `branchVerifier`, read | the branch for the hint 1, 1, 0 |
+| `np-complete-fast` | 4, exactly the questions that reduce to B | six bowls with a cord to B inside a rope, two outside | `NPComplete.mem_NP_iff`, read | nothing: there is no number to check |
+| `zeta-zeros-near-height` | 1, a series that reaches further left | eight golden pieces above the curve 1/√t, pushed into one frame | `term`, `norm_term_le`, read | the areas; 0.371 for eight, 0.5393 for two million |
+| `bar-tiling` | 5, one definition for reading, one for proving | the same tiling as six bars and as six sets of squares | `CanTile`, `canTile_iff`, first lines read | each of 24 squares once |
+
+**Not checked:** the proofs of these steps; I read the statements and the page texts. The value ζ(1/2) = −1.46035… is from memory; the sum of two million pieces agrees with it to three places.
+
+**Please look at three of them with care:**
+- `zeta-zeros-near-height` is the hardest one. It shows the real point s = 1/2, and the page needs complex s.
+- `np-complete-fast`: two bowls outside say that some questions are not in NP. That is true, but the page does not prove it. If it is too much, the two bowls can go.
+- `reduction-to-np` has no brief: its free step 3 already has the film brief with the same content.
