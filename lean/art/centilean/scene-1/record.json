@@ -1,8 +1,8 @@
 {
  "theme": "centilean",
  "item": "scene-1",
- "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "An outline: the moves are planned, and each still has to be played.",
  "standsFor": {
   "the three cards": "three planned steps",
@@ -15,24 +15,24 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_centilean_scene_1.py",
-  "sha256": "29b35c29788f6c522fbcd961b6a9c0bb5335bd2579062104689630fce08e30c5",
+  "sha256": "dca86e03ae4db9b2d2bf0a6b464657432802a63cad43e79c5ba0edb452054396",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+   "sha256": "b8a78297ff913ade743261a47300f3f5580c1c67d0a75463665b96731b6eed56"
   },
   "run": "blender-python lean/art/tools/blockout_centilean_scene_1.py OUT_DIR",
   "files": {
    "layout": {
     "file": "lean/art/centilean/scene-1/layout.webp",
-    "sha256": "911f43a377e8da843541e5d6b9480f53e08c45c48d798a28576f1ceee2f00a3d"
+    "sha256": "ab0e2e9927066ac2864f49e59a7368287ab67f19a72a49e1c4f90316e2f15b7c"
    },
    "layout-bare": {
     "file": "lean/art/centilean/scene-1/layout-bare.webp",
-    "sha256": "b61c94a267653ebcba338dc33414c8c6dbdffcf0cc644a1cca010a4a8526c70f"
+    "sha256": "b9d40bb436d87feb8b740e8970d3b8193cd7cf7baae2e8801c2f72ffa33abeb9"
    },
    "overlay": {
     "file": "lean/art/centilean/scene-1/overlay.webp",
-    "sha256": "f29bfaf73157bdc8e633931d98936a0459338168cd96107d945ff72ea0a2fe3e"
+    "sha256": "220a02a0728ffdb8e42f057bf6a65290aa9e1cd4598c76652cf95cd52d6b0df4"
    },
    "mask": {
     "file": "lean/art/centilean/scene-1/mask.webp",
@@ -62,6 +62,10 @@
    "f1-c4"
   ],
   "opposite": 0,
+  "gapToTheFriends_px": {
+   "tla": 113,
+   "mac": 59
+  },
   "seen": {
    "piece00": 0.737,
    "piece10": 0.359,
@@ -74,18 +78,18 @@
    "piece60": 0.486,
    "piece60-neck": 0.756,
    "piece60-head": 0.962,
-   "piece70": 1.0,
+   "piece70": 1,
    "piece01": 0.846,
    "piece11": 0.874,
    "piece21": 0.907,
    "piece31": 0.94,
    "piece41": 0.961,
    "piece51": 0.988,
-   "piece61": 1.0,
-   "piece71": 1.0,
-   "card0": 1.0,
-   "card1": 1.0,
-   "card2": 1.0
+   "piece61": 1,
+   "piece71": 1,
+   "card0": 1,
+   "card1": 1,
+   "card2": 1
   },
   "centre_px": {
    "piece00": [
@@ -93,7 +97,7 @@
     273.9
    ],
    "piece10": [
-    505.0,
+    505,
     324.5
    ],
    "piece10-neck": [
@@ -158,7 +162,7 @@
    ],
    "piece51": [
     541.6,
-    472.0
+    472
    ],
    "piece61": [
     539.4,
@@ -178,7 +182,7 @@
    ],
    "card2": [
     653.6,
-    362.0
+    362
    ]
   }
  },
@@ -237,5 +241,44 @@
    "command": "magick PAINTING -resize '1200x750!' lean/art/centilean/scene-1/overlay.webp -composite OUT"
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3021,
+   "verdict": "recommended",
+   "checked": "board, pieces and the three cards from the exact layer; nobody opposite",
+   "render": "8876ab3db1e20bc8fcc722bb70b9536f3fccf0b5b2613cfc2423572fd81fb252",
+   "overlay": "overlay.webp",
+   "overlaySha256": "220a02a0728ffdb8e42f057bf6a65290aa9e1cd4598c76652cf95cd52d6b0df4",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "2373e6e80cfbcd89a6d9956549903346879010d0c807905a8b117da1a3841107"
+  },
+  {
+   "n": 2,
+   "seed": 3022,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "6093fcf019ebd53c9283862f85e274a0e90f11eb0f9637ee3efc7bc8830ff519",
+   "overlay": "overlay.webp",
+   "overlaySha256": "220a02a0728ffdb8e42f057bf6a65290aa9e1cd4598c76652cf95cd52d6b0df4",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "34fe5e3727f233d60993f7aa97a778cbce3318d4693e9e698050e42670711db2"
+  }
+ ],
+ "rejected": {
+  "3023": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

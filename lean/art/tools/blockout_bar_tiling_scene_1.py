@@ -36,22 +36,20 @@ def build():
     assert B.shade(0, 1) == B.shade(1, 0)
     C.start(False)
     yard()
-    x0, y0, stones = -0.72, 0.80, []
+    x0, y0, stones = -0.52, 0.80, []
     for n, p in parts.items():
         dx, dy = (APART if n == "right" else 0), (-APART if n == "front" else 0)
         for r, c in p:
             S.box(f"stone{r}{c}", (x0 + U * c + dx, y0 - U * r + dy, H / 2), (U - 0.010, U - 0.010, H), B.SHADE[B.shade(r, c)], bevel=0.008)
             stones.append(f"stone{r}{c}")
-    C.tla((-1.32, 0.86, -0.13), 1.14, facing=34, tail=-60)
+    C.tla((-1.46, 0.80, -0.13), 1.10, facing=34, tail=-60)
     P.kneel()
     Y.look_down(-4)
-    print("hand left", Y.reach(1, (-0.92, 0.62, 0.16)))
     ex = x0 + U * 5 + APART + U / 2                         # the right edge of the strip
-    C.mac((ex + 0.24, 0.16, 0), 0.60, facing=-58, mood="happy")
-    print("mac hands", Y.reach(-1, (ex + 0.03, 0.02, 0.12), "mac"), Y.reach(1, (ex + 0.05, 0.30, 0.12), "mac"))
-    return {"every": stones, "over": stones, "bare": stones, "least": {n: 0.5 for n in stones}, "out": {"stones": 36, "shades": count, "corner": [2, 2], "strips": [[6, 4], [4, 2]]}}
+    C.mac((ex + 0.50, 0.10, 0), 0.60, facing=-40, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
+    return {"gap": 40, "every": stones, "over": stones, "bare": stones, "least": {n: 0.5 for n in stones}, "out": {"stones": 36, "shades": count, "corner": [2, 2], "strips": [[6, 4], [4, 2]]}}
 
 
 if __name__ == "__main__":
     C.SKY = (0.96, 0.86, 0.72)
-    hero.run(NAME, build, ((0.0, -3.4, 3.0), (0.0, 0.26, 0.24), 38), (0.6, -0.3, 0.7), size=hero.SCENE)
+    hero.run(NAME, build, ((0.06, -3.4, 3.0), (0.06, 0.26, 0.24), 38), (0.6, -0.3, 0.7), size=hero.SCENE)

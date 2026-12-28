@@ -71,7 +71,7 @@ def build():
     S.box("bench-top", (0, 0, TOP - 0.04), (2.7, 0.95, 0.08), WOOD, bevel=0.012)
     for x in (-1.18, 1.18):
         S.box(f"bench-leg{x}", (x, 0, (TOP - 0.08) / 2), (0.12, 0.78, TOP - 0.08), (0.28, 0.18, 0.12), bevel=0.01)
-    a, b = Vector((-0.42, -0.06, 0)), Vector((0.52, -0.10, 0))
+    a, b = Vector((-0.04, -0.08, 0)), Vector((0.61, -0.14, 0))
     every = heap("large", a.x, a.y, BIG) + heap("small", b.x, b.y, small)
     r, h = small + 0.045, 0.30                              # an upturned glass, drawn by its edges
     glass = []
@@ -84,17 +84,11 @@ def build():
         d = side * s
         S.capsule(f"glass-side{k}", (b.x + r * d.x, b.y + r * d.y, TOP + 0.008), (b.x + 0.86 * r * d.x, b.y + 0.86 * r * d.y, TOP + h), 0.007, (0.74, 0.90, 0.88))
         glass.append(f"glass-side{k}")
-    C.mac((0.93, 0.08, TOP), 0.50, facing=-38, aim_r=(64, 4, 0), aim_l=(24, 18, 0), mood="proud")
-    print("guard", Y.reach(-1, (b.x + 0.12, b.y + 0.03, TOP + h + 0.04), "mac"))
-    C.tla((-0.40, 0.80, 0), 1.20, facing=0, tail=92)
+    C.mac((1.20, 0.16, TOP), 0.45, facing=-38, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
+    C.tla((-1.00, 0.80, 0), 1.16, facing=12, tail=-80)
     Y.apron((0.86, 0.80, 0.64), (0.76, 0.68, 0.50))
     Y.look_down(-6)
-    print("hand left", Y.reach(1, (0.05, 0.42, TOP + 0.20)))
-    q = Y.world("tla-hand1")
-    S.capsule("scoop-handle", q, q + Vector((0.03, -0.17, -0.05)), 0.014, (0.70, 0.50, 0.30))
-    o = Y.lathe("scoop", (0, 0, 0), [(0, 0), (0.035, 0.005), (0.058, 0.035), (0.052, 0.036), (0.030, 0.012), (0, 0.010)], (0.70, 0.50, 0.30), 28)
-    o.location = q + Vector((0.035, -0.22, -0.09))
-    return {"every": every, "over": every + glass, "bare": every, "least": {"large": 0.0, "small": 0.0, "small-seeds": 0.5},
+    return {"gap": 40, "every": every, "over": every + glass, "bare": every, "least": {"large": 0.0, "small": 0.0, "small-seeds": 0.5},
             "out": {"primesUpTo": X, "sumOfOneOverP": round(main, 5), "sumOfTheRest": round(rest, 5), "heaps": 2, "volumeRatio": round(main / rest, 3), "radii": [BIG, round(small, 4)], "glasses": 1}}
 
 

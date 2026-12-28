@@ -2,7 +2,7 @@
  "theme": "example-exists-prime-ge",
  "item": "scene-1",
  "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layout",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The claim of the page: for every n there is a prime at n or after it. Somebody else chooses the stone.",
  "standsFor": {
   "the stones from the left": "1, 2, 3 and so on",
@@ -17,7 +17,7 @@
   "sha256": "562acc409649eda1cab2cbb5e83b8eec74341716888a792bc55f1b72d938746f",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+   "sha256": "b8a78297ff913ade743261a47300f3f5580c1c67d0a75463665b96731b6eed56"
   },
   "run": "blender-python lean/art/tools/blockout_example_exists_prime_ge_scene_1.py OUT_DIR",
   "files": {
@@ -31,11 +31,11 @@
    },
    "overlay": {
     "file": "lean/art/example-exists-prime-ge/scene-1/overlay.webp",
-    "sha256": "53b3d501505c21262dcb3506482c4df800a9b6ed5ae2635fb5754a63759bb617"
+    "sha256": "66824251df323438117b609ccc8cf79862756f932f30b24a083548f9d6c7506f"
    },
    "mask": {
     "file": "lean/art/example-exists-prime-ge/scene-1/mask.webp",
-    "sha256": "5be973e662cfff69f721f5008abc2501686a802bbafe4eea9f532f4b638f9103"
+    "sha256": "904d8704b7fd3907b90d503b404e9bd0cf183cf48f09866d72a1588c159148db"
    }
   }
  },
@@ -166,7 +166,7 @@
   ],
   "command": "magick PAINTING -resize '1200x750!' lean/art/example-exists-prime-ge/scene-1/overlay.webp -composite OUT",
   "limits": "The hand of Tlatoāni stands in front of stone 8 and is cut out of the overlay. The stones after 13 are not in the overlay.",
-  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+  "checked": "The arms in the layer have an outline of 3 pixels and the clear colours of the paintings. They are at the same place as before. So layout.webp, which keeps the grey arms, differs from the overlay on layout-bare.webp there."
  },
  "steps": [
   {
@@ -193,9 +193,32 @@
    "command": "magick PAINTING -resize '1200x750!' lean/art/example-exists-prime-ge/scene-1/overlay.webp -composite OUT"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2852,
+   "verdict": "recommended",
+   "checked": "one pebble on a dark stone, the next bright stone is the third after it (exact layer)",
+   "render": "0c9069f97fc62cfc3d2aaa245571adf1c462681570d9ce121f979897d6e7bdc6",
+   "overlay": "overlay.webp",
+   "overlaySha256": "66824251df323438117b609ccc8cf79862756f932f30b24a083548f9d6c7506f",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "28805feea8a8d10d64c81fdde39f0bd3e441d0c6932b2a3b705fe47533f79922"
+  },
+  {
+   "n": 2,
+   "seed": 2851,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "86c8fce746259b96c901dc648236c808236b479d8b2578304e8863ca46c171bd",
+   "overlay": "overlay.webp",
+   "overlaySha256": "66824251df323438117b609ccc8cf79862756f932f30b24a083548f9d6c7506f",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "d3b3389a29584b93ae88bac293aae7b091a79c061d8afeee3548ba32de8b93fd"
+  }
+ ],
  "rejected": {
-  "all": "painting right; the arm of the layer is grey and has no outline. Only a new layer is needed: 2852 is the best one"
+  "2853": "right as well"
  },
  "painted": {
   "date": "2026-12-28",
@@ -209,5 +232,10 @@
    1200,
    750
   ]
+ },
+ "newLayer": {
+  "date": "2026-12-28",
+  "what": "only overlay.webp and mask.webp are new; layout-bare.webp is the same, so the painting stays",
+  "painting": 2852
  }
 }

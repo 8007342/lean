@@ -47,30 +47,21 @@ def build():
     for k, (x, y) in enumerate(((-1.5, 2.6), (-3.0, 5.2), (-4.5, 7.8)), 1):                 # the row goes on behind, at the same height
         every += post(k, x, y)
     hoops = [C.torus("hoop-small", (0, 0, 0.012), SMALL, 0.016, (0.86, 0.48, 0.30)).name, C.torus("hoop-wide", (0, 0, 0.012), WIDE, 0.020, (0.24, 0.52, 0.56)).name]
-    a = math.radians(195)
-    mx, my = 0.825 * math.cos(a), 0.825 * math.sin(a)
+    a = math.radians(222)
+    mx, my = 1.62 * math.cos(a), 1.62 * math.sin(a)
     assert WIDE == 2 * SMALL, "the radii R and 2R of the page"
-    assert SMALL + 0.02 < math.hypot(mx, my) - 0.20 and math.hypot(mx, my) + 0.20 < WIDE - 0.02, "the pad lies between the hoops"
+    assert math.hypot(mx, my) - 0.20 > WIDE + 0.02, "the pad lies outside the hoops"
     pad("pad", mx, my, 0.20)
-    C.mac((mx, my, 0.016), 0.48, facing=66, aim_l=(22, 14, 0), mood="curious")
-    bpy.data.objects["mac-body"].rotation_euler.x += math.radians(20)
-    g = Vector((SMALL * math.cos(a), SMALL * math.sin(a), 0.02))
-    print("mac hand", Y.reach(1, g, "mac"))
-    S.capsule("small-handle", Y.world("mac-hand_l"), g, 0.010, (0.86, 0.48, 0.30))
+    C.mac((mx, my, 0.016), 0.48, facing=40, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
     for i in range(7):                                      # the pier, on the right
         S.box(f"plank{i}", (1.95, -1.25 + 0.21 * i, 0.16), (1.10, 0.19, 0.05), PIER if i % 2 else (0.60, 0.48, 0.37), bevel=0.008)
     for i, (x, y) in enumerate(((1.46, -1.2), (1.46, 0.0), (2.42, 0.0))):
         S.cyl(f"pile{i}", (x, y, 0.06), 0.05, 0.30, (0.40, 0.31, 0.25))
-    C.tla((1.78, -0.38, 0.185), 1.12, facing=-40, tail=70)
+    C.tla((1.74, -0.38, 0.185), 1.12, facing=-40, tail=70)
     Y.dress((0.86, 0.80, 0.78))
-    bpy.data.objects["tla-body"].rotation_euler.x += math.radians(16)
     Y.look_down(-4)
-    b = math.radians(-14)
-    g = Vector((WIDE * math.cos(b), WIDE * math.sin(b), 0.02))
-    print("hand left", Y.reach(-1, g + Vector((0.12, 0, 0.35))))
-    S.capsule("wide-handle", Y.world("tla-hand-1"), g, 0.013, (0.24, 0.52, 0.56))
     every += hoops
-    return {"held": [(-1, "tla"), (1, "mac")], "every": every, "over": every + ["small-handle", "wide-handle"], "bare": hoops + ["small-handle", "wide-handle"], "least": {n: 0.3 for n in every},
+    return {"gap": 40, "every": every, "over": every, "bare": hoops, "least": {n: 0.3 for n in every},
             "out": {"hoops": 2, "radii": [SMALL, WIDE], "wideIsTwiceTheSmall": True, "sameCentre": True, "water": "one level surface", "posts": 4}}
 
 
