@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_frictionless as H  # noqa: E402  (the hero: its pond, trace and stone)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -59,9 +60,10 @@ def build():
         flags.append(o)
     assert len(flags) == 4 and len({o.data.name for o in flags}) == 1 and all(tuple(o.scale) == (1, 1, 1) for o in flags), "the same flag four times"
     assert AT[0] < AT[1] < AT[2] < H.STONE_AT, "three earlier places, in order"
-    C.tla((-1.38, 0.98, 0.03), 1.15, facing=40, aim_r=(20, 14, 0), aim_l=(52, 8, 0), tail=42, head_tilt=-2)
+    C.tla((-1.25, 1.2, 0.03), 1.12, facing=40, aim_r=(20, 14, 0), aim_l=(52, 8, 0), tail=42, head_tilt=-2)
+    Y.tail_out(-1, 1.3)
     H.scarf()
-    C.mac((1.02, 0.24, 0), 0.48, facing=-34, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
+    C.mac((1.62, 2.2, 0.05), 0.52, facing=-24, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     for o in bpy.data.objects:
         if o.name.startswith("flag"):
             o.display.show_shadows = False
@@ -78,6 +80,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, [f"flag{k}" for k in range(4)] + ["trace"], over, bare=over).items()}
     print(seen)
     assert min(v for k, v in seen.items() if k != "trace") > 0.9
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"flagsOnTheIce": 3, "flagsOnTheStone": 1, "traces": 1, "stones": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"flagsOnTheIce": 3, "flagsOnTheStone": 1, "traces": 1, "stones": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (workshop and colours of the hero)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -86,6 +87,18 @@ def comb(mid):
     return names + ["c-cloth-top", "c-cloth-hem"]
 
 
+def comb_on_its_stand(mid):
+    """The comb lies on two forked posts at the back of the table, so that no hand is needed."""
+    names = comb(mid)
+    for s in (-1, 1):
+        x = mid.x + s * 0.42
+        S.cyl(f"c-foot{s}", (x, mid.y, TOP + 0.01), 0.05, 0.02, WOOD_D)
+        S.capsule(f"c-post{s}", (x, mid.y, TOP + 0.02), (x, mid.y, mid.z + 0.06), 0.014, WOOD_D)
+        S.capsule(f"c-peg{s}", (x, mid.y, mid.z), (x - s * 0.05, mid.y, mid.z), 0.014, WOOD_D)
+        names += [f"c-foot{s}", f"c-post{s}", f"c-peg{s}"]
+    return names
+
+
 def world(name):
     bpy.context.view_layer.update()
     return bpy.data.objects[name].matrix_world.translation.copy()
@@ -98,7 +111,7 @@ def workshop():
     for o in list(bpy.data.objects):
         if o.name.startswith(("floorpot", "basket")):
             bpy.data.objects.remove(o, do_unlink=True)
-    S.bench(TOP, (2.9, 1.05), y=-0.1)
+    S.bench(TOP, (3.2, 1.05), y=-0.1)
 
 
 def build():
@@ -108,11 +121,10 @@ def build():
     crests = sum(h[i - 1] < h[i] >= h[i + 1] for i in range(1, 1000))
     assert crests == WAVES and max(h) < DEPTH / 2, "five broad waves in shallow water"
     over = tray(wave, -0.2)
-    C.tla((-0.12, 0.74, 0), 1.45, facing=0, aim_r=(86, -26, 0), aim_l=(86, -26, 0), tail=58)
-    a, b = world("tla-hand-1"), world("tla-hand1")
-    over += comb((a + b) / 2 + Vector((0, -0.06, 0.02)))
-    C.mac((1.2, 0.3, TOP), 0.52, facing=-34, aim_r=(24, 18, 0), aim_l=(24, 18, 0), mood="curious")
-    print("hands", [round(v, 2) for v in a], [round(v, 2) for v in b])
+    C.tla((0.6, 1.8, 0), 1.2, facing=-6, aim_r=(24, 12, 0), aim_l=(24, 12, 0), tail=58)
+    Y.tail_out(1, 1.4)
+    over += comb_on_its_stand(Vector((-0.55, 0.31, TOP + 0.33)))
+    C.mac((1.46, 0.3, TOP), 0.44, facing=-34, aim_r=(24, 18, 0), aim_l=(24, 18, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("c-", "water", "tray", "shelf", "pot")):
             o.display.show_shadows = False
@@ -130,6 +142,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
     print(seen)
     assert min(seen[f"c-wide{k}"] for k in range(WAVES)) > 0.6 and max(seen[f"c-fine{k}"] for k in range(12)) == 0, "five teeth are seen, no fine one"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"waves": crests, "openTeeth": WAVES, "coveredTeeth": 12, "trays": 1, "combs": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"waves": crests, "openTeeth": WAVES, "coveredTeeth": 12, "trays": 1, "combs": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

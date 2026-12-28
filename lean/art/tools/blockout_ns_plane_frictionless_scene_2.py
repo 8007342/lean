@@ -2,7 +2,7 @@
 
     blender-python lean/art/tools/blockout_ns_plane_frictionless_scene_2.py OUT_DIR
 
-Asserted: every point of the spiral lies on the ice, it gets tighter all the way and ends at Mācron; only the chalk line reaches the bank.
+Asserted: every point of the spiral lies on the ice, it gets tighter all the way and has an end; Mācron stands beside it; only the chalk line reaches the bank.
 """
 import json
 import math
@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_frictionless as H  # noqa: E402  (the hero: its garden and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -55,13 +56,14 @@ def build():
     line = [FROM.lerp(TO, i / 80) for i in range(81)]
     band("chalk-line", line, 0.02, CHALK)
     assert H.on_ice(FROM, 0.1) and not H.on_ice(TO), "the chalk line starts on the ice and ends in the bank"
-    C.tla((-1.28, 1.5, 0.05), 1.15, facing=20, aim_r=(20, 14, 0), aim_l=(40, 4, 0), tail=-46, head_tilt=3)
+    C.tla((-1.1, 1.62, 0.05), 1.12, facing=20, aim_r=(20, 14, 0), aim_l=(40, 4, 0), tail=-46, head_tilt=3)
+    Y.tail_out(-1, 1.3)
     H.scarf()
     h = H.world("tla-hand1")
     S.capsule("chalk-stick", h + Vector((-0.01, 0.0, 0.03)), h + Vector((0.02, -0.02, -0.09)), 0.016, CHALK)
     end = pts[-1]
-    a = math.atan2(end.y - MID.y, end.x - MID.x) + math.pi / 2             # Mācron looks along the spiral
-    C.mac(end + Vector((0, 0.0, 0)), 0.44, facing=-20, aim_r=(30, 60, 0), aim_l=(30, 60, 0), mood="happy")
+    a = math.atan2(end.y - MID.y, end.x - MID.x) + math.pi / 2             # where the spiral would go on
+    C.mac((1.86, 0.12, 0), 0.46, facing=-30, aim_r=(20, 30, 0), aim_l=(20, 30, 0), mood="happy")   # beside its trace, so that no figure hides a turn
     print("spiral ends at", [round(v, 2) for v in end], "heading", round(math.degrees(a)) % 360)
     for o in bpy.data.objects:
         if o.name.startswith(("spiral", "chalk")):
@@ -79,6 +81,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
     assert seen["spiral"] > 0.85
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"spirals": 1, "turns": TURNS, "lastRadiusM": R1, "chalkLines": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"spirals": 1, "turns": TURNS, "lastRadiusM": R1, "chalkLines": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

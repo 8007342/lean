@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_friction_arrow as H  # noqa: E402  (the hero: its hill top and colours)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -71,7 +72,8 @@ def build():
         over += n
         lengths.append(round(ln, 2))
     assert lengths[0] > 2 * lengths[1] > 0 and lengths[2] == 0, "less and less stirred, and nothing in the third"
-    C.tla((-0.62, 0.62, ground(-0.62, 0.62)), 1.25, facing=10, aim_r=(108, 24, 0), aim_l=(20, 12, 0), tail=44, head_tilt=3)
+    C.tla((-0.62, 0.85, ground(-0.62, 0.85)), 1.25, facing=10, aim_r=(108, 24, 0), aim_l=(20, 12, 0), tail=44, head_tilt=3)
+    yard.tail_out(-1)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.14, depth=0.56)
     o = S._finish(bpy.context.active_object, "tla-coat", H.UMBER_D)
@@ -82,7 +84,7 @@ def build():
     h = H.world("tla-hand-1")
     S.capsule("spoon", h + Vector((0.02, 0.0, -0.1)), h + Vector((-0.06, -0.03, 0.3)), 0.011, H.POLE)      # out of the bowls
     S.sphere("spoon-bowl", h + Vector((-0.068, -0.033, 0.34)), (0.036, 0.016, 0.052), H.POLE)
-    mx, my = 1.27, 0.02
+    mx, my = 1.4, 0.9
     C.mac((mx, my, ground(mx, my)), 0.56, facing=-40, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     near = [abs(mx - x) for x, _ in BOWLS]
     assert min(near) == near[2], "Mācron stands at the still bowl"
@@ -101,6 +103,7 @@ if __name__ == "__main__":
     C.shot(NAME, (0.0, -2.9, 1.65), (0.0, 0.2, 0.5), 37)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["tea0", "tea1", "tea2", "streaks0", "streaks1"], over, bare=over).items()}
     print(lengths, seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"bowls": 3, "stirring": [s for _, s in BOWLS], "streakLengthM": lengths, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"bowls": 3, "stirring": [s for _, s in BOWLS], "streakLengthM": lengths, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

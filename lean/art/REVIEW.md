@@ -1352,3 +1352,209 @@ The layouts without an arm work very well. No layer cuts through a figure in the
 | `ns-spin-grows-smooth-scene-1` | 51 | 25 |
 | `ns-square-blowup-scene-1` | 0 | 79 |
 | `ns-start-decides-scene-1` | 0 | 63 |
+
+## 28 December 2026: scripts and prompts of the 37 `ns-` scenes (host `memo`)
+
+**Script changed, not rendered: all 37 scenes.** This computer has no graphics card for Blender, so I have seen none of the new layouts. The scripts were only parsed, and the positions of the moved things were calculated with the camera of each scene.
+The files in `scene-*/` and the records are the old ones. They no longer fit the scripts until the next render.
+
+**All 37:**
+- `exact.apart` (new, in `exact.py`) calls `gaps` after `layers`, writes the distances into `counts.json`, and stops the program under 40 pixels. In `ns-comes-to-rest` it measures all four figures.
+- Each prompt says "The axolotl has exactly one tail" and on which side of the picture. The side comes from the angle of the tail in the script. "Almost hidden" is gone.
+
+**No hand is in a layer now.** The mathematics needed none of the seven:
+- `ns-clay-definitions/scene-1`: the stamp stands beside the tray.
+- `ns-enstrophy-plane/scene-1`: the wheel hangs from a post on the rim.
+- `ns-space-continuation/scene-2`: the chalk stick leans at the wall. The bands begin right of both friends, so that none runs behind a figure.
+- `ns-space-frictionless-short/scene-1`: the fifth ring lies beside the full peg.
+- `ns-space-slow/scene-2`: the thimble stands on the counter.
+- `ns-space-spin/scene-1`: the ball of string lies on the slabs, and Mācron does not touch the widest ring.
+- `ns-space-spin/scene-2`: the ribbon hangs from the railing.
+
+In most of these the friends are also smaller or stand farther away.
+
+**`ns-plane-max-spin/scene-1` has a layer now:** the warm patch and a small peg. The peg stands where the finger was, because the finger cannot keep 40 pixels. Cool tiles lie under the patch, so the bare layout shows only a cool pool.
+Please look at the edge of the patch: its tiles must meet the painted tiles without a step.
+
+**Still open:**
+- The other 29 scenes have only the check and the new prompt. By the table above, nearly all of them will stop at the check until the friends or the layer move.
+- `tail_out` is not used yet, so in many scenes a table still hides the tail, although the prompt names its side.
+- The orchestrator changed the briefs of `ns-plane-max-spin/scene-1` and `ns-space-frictionless-short/scene-1`. Those of the other six scenes above still say that a friend holds the thing; here the layout is right.
+- The mound of `ns-ladyzhenskaya` (hero) is not repaired.
+
+## 28 December 2026: the `ns-` scenes, group 1 (lenovinha)
+
+**Ready for painting: 6 scenes.** I looked at each layout and each bare layout. Every friend keeps at least 40 pixels from the layer, and the one tail lies out at the side that the prompt names.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | What is different |
+|---|---|---|---|
+| `ns-plane-frictionless/scene-1` | 121 | 70 | Mācron stands on the snow behind the pond, so the ice ahead of the stone is free. |
+| `ns-plane-frictionless/scene-2` | 41 | 52 | Mācron stands on the ice beside the spiral and hides no turn. **Please check:** the brief says that it follows the spiral round. |
+| `ns-plane-friction-to-zero/scene-1` | 67 | 41 | Tlatoāni stands farther back, and its feet are seen. |
+| `ns-plane-global/scene-1` | 51 | 47 | **The layer changed:** the comb lies on a small stand at the back of the table. Its five open teeth, the cloth and the five waves are the same. The brief says that Tlatoāni holds it up. |
+| `ns-plane-global/scene-2` | 46 | 80 | Mācron stands on a crate behind the table and does not touch the card. The brief says that it tries to stand the card up. |
+| `ns-space-certificate/scene-1` | 56 | 169 | Only the tail. |
+
+In the other five scenes the layer did not move or shrink. I did not change the briefs.
+
+## 28 December 2026: group 1 of the `ns-` scenes is right (orchestrator)
+
+**All six are ready to paint.** I compared each layout with its page notes and brief, and each bare layout is free of the layer.
+- `ns-plane-global/scene-1`: right. The mathematics is in the teeth, not in the hand: five open teeth, five waves, the fine teeth covered. The brief now has the stand. The caption says "finitely many waves", not five.
+- `ns-plane-global/scene-2`: right. The card lies flat, and nobody has to touch it. Brief changed.
+- `ns-plane-frictionless/scene-2`: right. The spiral has an end on the ice and the chalk line reaches the bank; that is the point. Brief changed. In the painting I will watch that the stick of chalk stays in the hand and draws nothing.
+- `ns-plane-friction-to-zero/scene-1`: right. The blue traces are the same, the strings are in the ratio 0.4 of the frictions.
+- `ns-plane-frictionless/scene-1` and `ns-space-certificate/scene-1`: right, only the friends and the tail moved.
+
+## 28 December 2026: the eight redesigned `ns-` scenes are rendered (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each. These are the first renders of the scripts of the section above; the files and records in `scene-*/` fit the scripts again for these eight.
+
+Least distance of each friend from the layer, in pixels of the 1200 x 750 picture (the program stops under 40):
+
+| Scene | Tlatoāni | Mācron | Tail in the picture |
+|---|---|---|---|
+| `ns-clay-definitions/scene-1` | 50 | 73 | left, above the table |
+| `ns-enstrophy-plane/scene-1` | 164 | 77 | right |
+| `ns-plane-max-spin/scene-1` | 51 | 84 | right |
+| `ns-space-continuation/scene-2` | 227 | 69 | right |
+| `ns-space-frictionless-short/scene-1` | 100 | 52 | left, behind the arm, above the table |
+| `ns-space-slow/scene-2` | 305 | 56 | left |
+| `ns-space-spin/scene-1` | 71 | 79 | left |
+| `ns-space-spin/scene-2` | 73 | 80 | left |
+
+**Changed after the first look:**
+- All eight use `tail_out` of `courtyard.py`, on the side that the prompt names. Before, the tail was hidden or only its tip was seen.
+- `ns-plane-max-spin/scene-1`: Tlatoāni stands farther back. The check of the peg was wrong: its own knob hides the top of it (74 % is seen), and both are in the layer. The knob and the middle of the patch must still be seen to more than 90 %.
+- `ns-space-frictionless-short/scene-1`: Mācron is smaller, so that the edge of the picture does not cut the hand.
+- `ns-space-spin/scene-1` and `scene-2`: the feet of the poles are in the layer too. They stood alone on the bare railing.
+
+**The mathematics is not moved and not made smaller** in any of the eight after the redesign.
+
+**Please look at:** the edge of the warm patch in `ns-plane-max-spin/scene-1`, where its tiles must meet the painted ones without a step; and the tail in `ns-space-continuation/scene-2`, whose tip is near Mācron, so a painter could join them.
+
+**Tools:** `render.sh` uses `blender-python`, which gets the graphics card, and renders three scenes at a time (`BLOCKOUT_JOBS`). Seven scenes take three minutes.
+
+## 28 December 2026: the eight redesigned `ns-` scenes are right (orchestrator)
+
+**All eight are ready to paint**, and their bare layouts are free of the layer. The briefs of five scenes now say what stands where the hand was.
+- `ns-plane-max-spin/scene-1`: right. The patch fades into cool tiles inside the layer, so its edge has no step in the layout. In the painting I will compare the painted joints of the tiles with those of the layer. The looser check of the peg is fine: its knob and the middle of the patch are what matters.
+- `ns-space-continuation/scene-2`: right. The third band ends exactly at the chalk. The tail is clear of Mācron; in the painting I will look at its tip first.
+- `ns-enstrophy-plane/scene-1`: right. The wheel hangs flat, on an upright axle.
+- `ns-space-slow/scene-2`: right. The jar is painted and the thimble is exact; the small amount is the point.
+- `ns-space-spin/scene-1` and `scene-2`: right. Three rings, one centre; then three still wheels and a ribbon that hangs straight down.
+- `ns-space-frictionless-short/scene-1` and `ns-clay-definitions/scene-1`: right. Four rings fill the peg; three tiles of five are stamped and one is too large for the box.
+
+## 28 December 2026: the `ns-` scenes, group 2 (lenovinha)
+
+**Ready for painting: 7 scenes.** I looked at each layout and each bare layout. No layer moved or shrank, and every tail lies out on the left.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | What is different |
+|---|---|---|---|
+| `ns-scaling/scene-1` | 54 | 65 | Tlatoāni stands farther back, and the brush hangs in its hand. The brief says that it marks the levels. |
+| `ns-sobolev-six/scene-1` | 52 | 48 | Tlatoāni stands on a low bench behind the table. |
+| `ns-space-continuation/scene-1` | 148 | 132 | Mācron stands on the grass before the gate and holds its stick upright, so that nothing crosses the red band. |
+| `ns-space-frictionless-short/scene-2` | 526 | 49 | Tlatoāni stands on a low bench at the left, so that the cloth does not hide its tail. |
+| `ns-space-friction-to-zero/scene-1` | 69 | 59 | Tlatoāni stands on a low bench behind the table. |
+| `ns-space-helicity/scene-1` | 68 | 41 | Tlatoāni stands on a chest at the wall, above the rings. |
+| `ns-space-same-height/scene-1` | 93 | 43 | Tlatoāni stands farther back. The prompt does not say "rain" any more. |
+
+I did not change the briefs.
+
+## 28 December 2026: the `ns-` scenes, group 3 (lenovinha)
+
+**Ready for painting: 7 scenes.** With these, all 20 scenes of this host are done. I looked at each layout and each bare layout. No layer moved or shrank.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | Tail | What is different |
+|---|---|---|---|---|
+| `ns-space-short-time/scene-1` | 89 | 53 | left | Tlatoāni stands on a chest behind the table, above the tanks. |
+| `ns-space-short-time/scene-2` | 86 | 47 | left | Tlatoāni stands on a low bench behind the table. The brief says that both stand before the tank. |
+| `ns-space-slow/scene-1` | 56 | 87 | left | Tlatoāni stands on a low bench behind the counter, left of the balance. |
+| `ns-space-trouble-early/scene-1` | 116 | 68 | left | Mācron stands nearer to the end of the boat. The prompt does not say "rain" any more. |
+| `ns-spin-grows-smooth/scene-1` | 84 | 41 | left | Tlatoāni stands farther back, and its feet are seen. |
+| `ns-square-blowup/scene-1` | 43 | 79 | right | Tlatoāni is smaller and stands between the pole and the mirror. It still points at the mirror. |
+| `ns-start-decides/scene-1` | 48 | 63 | left | Tlatoāni stands on a chest before the window, above the maps. The prompt does not say "rain" any more. |
+
+I did not change the briefs.
+
+## 28 December 2026: groups 2 and 3 of the `ns-` scenes are right (orchestrator)
+
+**All 14 are ready to paint.** The layers are the ones reviewed before; the friends moved, and every bare layout is free of the layer.
+- `ns-scaling/scene-1`: right. The marks are in the layer, so nobody has to draw them. Brief changed.
+- `ns-space-continuation/scene-1`: right. The boat starts before the gate, and that is the idea: begin a little earlier. Brief changed.
+- `ns-space-short-time/scene-2`: right. What matters is that nobody lifts the cloth. Brief changed.
+- `ns-space-frictionless-short/scene-2`: right. The cloth in front of one foot does no harm; in the painting I will look for a third foot.
+- In four scenes Tlatoāni stands high on a chest. In the paintings I will look at the chest: it must stay plain, without a drawer that looks like a sign.
+
+## 28 December 2026: nine more `ns-` scenes rendered with the 40 pixels (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each.
+
+| Scene | Tlatoāni | Mācron | Tail in the picture |
+|---|---|---|---|
+| `ns-clay-definitions/scene-2` | 45 | 46 | left |
+| `ns-comes-to-rest/scene-1`, first moment | 42 | 90 | right |
+| `ns-comes-to-rest/scene-1`, later moment | 122 | 372 | right |
+| `ns-energy-cancellation/scene-1` | 47 | 77 | left |
+| `ns-film-backwards/scene-1` | 69 | 58 | left |
+| `ns-friction-arrow/scene-1` | 58 | 87 | left |
+| `ns-ladyzhenskaya/scene-1` | 60 | 60 | right, the rake is on the left |
+| `ns-mirror-walls/scene-1` | 89 | 76 | left |
+| `ns-periodic-uniqueness/scene-1` | 69 | 92 | left |
+| `ns-periodic-uniqueness/scene-2` | 54 | 70 | left |
+
+**Please check against the page, because more than a friend moved:**
+- `ns-clay-definitions/scene-2`: the boxes are the same in the scene, but the camera sees more, so in the picture they are about 13 % smaller. Tlatoāni stood behind them and now stands at the left beside the table.
+- `ns-energy-cancellation/scene-1`: no hand holds the balance now. It hangs at the same place, on a wooden post that stands on the jetty; the post is in the layer. Tlatoāni stands on the far bank. The camera is 0.2 m further left.
+- `ns-periodic-uniqueness/scene-2`: no hand holds the second jar. It stood 3 cm over the table between the hands; now it stands on the table at the same place. The camera is 0.25 m further left.
+- `ns-periodic-uniqueness/scene-1`: Tlatoāni stood behind the boards and now stands at the left. The boards are the same; the camera is 0.3 m further left.
+- `ns-comes-to-rest/scene-1`: the two groups stand 14 cm further apart, so that the pale strip is clear. Tlatoāni stands on a low step behind the trolley, so that the gills are above the streaks.
+
+**Only the friends moved:** `ns-film-backwards` (Tlatoāni is smaller and stands on a step that the table nearly hides), `ns-friction-arrow` (both stand farther back; Mācron is still nearest to the still bowl, asserted), `ns-ladyzhenskaya`, `ns-mirror-walls` (only the tail).
+
+The prompts and the checks of these scenes say the same as the layouts now. A brief that still says that a friend holds the balance or the jar is older than the layout.
+
+## 28 December 2026: the last nine `ns-` scenes are right (orchestrator)
+
+**All nine are ready to paint**, and every bare layout is free of the layer. With them all 37 `ns-` scenes have a right layout.
+- `ns-film-backwards/scene-1`: right. The lower strip has the same three pictures in the opposite order, each upside down; I compared them one by one.
+- `ns-periodic-uniqueness/scene-1`: right. The boards open like a book, so the line on the paper is the groove upside down. Brief changed.
+- `ns-periodic-uniqueness/scene-2` and `ns-energy-cancellation/scene-1`: right. The jar stands and the balance hangs by itself. Briefs changed.
+- `ns-comes-to-rest/scene-1`: right. The white line between the halves is only in the layer. In the paintings I will look at the place under it: no friend and no tail may cross it.
+- `ns-clay-definitions/scene-2`: right. Smaller boxes do no harm; the levels are still easy to compare.
+- `ns-friction-arrow`, `ns-ladyzhenskaya`, `ns-mirror-walls`, scene 1 of each: right, only the friends moved.
+
+## 28 December 2026: a repaired layout for the main picture of `ns-ladyzhenskaya` (host `memo`)
+
+**A proposal, not a replacement.** The operator chose candidate 1 of the older layout (picture 45). Its files, its record and its script are not touched. The repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`.
+
+- The cause: the teeth of the rake stood before the low mound and the trowel before the tall one, so the layer had notches and a bite there.
+- Now nothing stands before a mound. Of the low mound 99 % is seen (the tall one hides the rest), of the tall one all (asserted). Tlatoāni with the rake keeps 42 pixels and Mācron with the trowel 40, at 1600 x 1000; what a friend holds is measured too.
+- The mounds are the same. Tlatoāni is smaller and stands farther left and farther back, with the tail on the right. The camera is 0.13 m further left.
+- Mācron holds the trowel beside the mound and does not pat it. If this layout is painted and chosen, the alt text must change: it says "pats the tall one".
+
+## 28 December 2026: the repaired main picture of `ns-ladyzhenskaya` (orchestrator)
+
+The layout `hero-clean` is right: both mounds have whole edges, and they are the same mounds. It is painted in this window as a candidate. Picture 45 stays on the page until the operator prefers another one.
+
+## 28 December 2026: `ns-comes-to-rest/scene-1`, both glasses in the exact layer (host `memo`)
+
+`lean-forge` found in the first paintings: the painter moves the glass by some pixels and the streaks stick out of it, the tea has two colours, and the rails turn towards the viewer.
+
+- Both glasses with their tea are in the layer now, with the streaks in the first and a plain level surface in the second. The tea is the same colour in both. `layout-bare` has two empty places on the trolleys.
+- Gaps from the whole glass and the strip, in pixels: Tlatoāni 41 and 46, Mācron 63 and 79. Seen from the camera, Tlatoāni would stand behind the second glass, so in the second half the place is 38 cm further right on the step. All else is the same in both (asserted).
+- The second group stands 7 cm nearer to the strip than before.
+- The prompt names no glass and no tea, says what the empty place is ("bare smooth planks"), and says that the rails run along the picture. New seeds: 2475 to 2478.
+- `NO` still says "No writing, no digits, no marks, no arrows, no crown"; I did not change it, because all scenes share it.
+
+## Painted on 28 December 2026: 43 scenes and a second main picture
+
+All 43 scenes have a good painting, and so has `ns-ladyzhenskaya/hero-clean`. The numbers 110 to 154 wait for the choice of the operator; 154 is the picture for the CentiLEAN page. The reasons for each rejected painting are in the `record.json` of the scene.
+
+What the paintings taught us about prompts:
+
+- The painter paints the words that it reads. "No rain" gave rain, "no tail on the other side" gave a second tail.
+- Say what an empty place is ("bare planks", "plain pale earth"), not what is missing from it.
+- An empty stretch of water attracts a swimmer. Describe the surface that one sees, for example "a flat mosaic of blue glazed tiles".
+- "In the finished picture each friend appears exactly once" helps against extra figures.
+- Streaks, levels and other marks must be in the exact layer together with the glass that holds them. If the painter draws the glass, it moves by some pixels, and the marks stick out.

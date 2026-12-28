@@ -2,7 +2,7 @@
  "theme": "ns-square-blowup",
  "item": "scene-1",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 1 of the page: if u' = u², then 1/u falls at a steady rate: 1/u(t) = 1/a - t. It reaches 0 at the time 1/a, and there u has grown without bound.",
  "standsFor": {
   "the vine": "u, which grows without bound",
@@ -11,50 +11,129 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_square_blowup_scene_1.py",
-  "sha256": "d6aa2a17be1a104513640e50e0e0c0ba6240b56c8943f3caa3ae4061eba0edb4",
+  "sha256": "166ecd13cd30e91e7efda4f7c3fb1da6ada857fba6a6e6cc2a5ecbce8e0f613c",
   "run": "blender-python lean/art/tools/blockout_ns_square_blowup_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-square-blowup/scene-1/layout.webp", "sha256": "58bd6dc8e6d51d8bc0a5c0ec9a8fb75155bdc61faaa6d4db5d14179ca6919e7a"},
-   "layout-bare": {"file": "lean/art/ns-square-blowup/scene-1/layout-bare.webp", "sha256": "8865e0f18a5fe9512f98d0b7f2f8004a466335eb407405a0145a860a988c6663"},
-   "overlay": {"file": "lean/art/ns-square-blowup/scene-1/overlay.webp", "sha256": "2547c66616e3c051a8d560801eb3e243ea6e467bbf00fbfd881f9e426914a0df"},
-   "mask": {"file": "lean/art/ns-square-blowup/scene-1/mask.webp", "sha256": "535fdbd871c58d3d82ca51ec8c9b656428fa7ffdb46d700fdcfef97c06528c82"}
+   "layout": {
+    "file": "lean/art/ns-square-blowup/scene-1/layout.webp",
+    "sha256": "1d169e839e57e8623fd73df2865e9680908dba6c48880b8df47b30d8f7d752ac"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-square-blowup/scene-1/layout-bare.webp",
+    "sha256": "ad149672501b2ed7eca324010ac2cac87f4795d617dea90388b1a3f5536f78b5"
+   },
+   "overlay": {
+    "file": "lean/art/ns-square-blowup/scene-1/overlay.webp",
+    "sha256": "3df9c88b6a801db1114b8bcaba9f76a4ed1ed8a4e961ac492760e81817c33e17"
+   },
+   "mask": {
+    "file": "lean/art/ns-square-blowup/scene-1/mask.webp",
+    "sha256": "15dd99031510b5464b950fff6327e2c587454ede741829e48a3116b78ac20737"
+   }
   }
  },
  "counts": {
- "vines": 1,
- "mirrors": 1,
- "poles": 1,
- "lineInTheMirror": "straight, meets the floor at the pole",
- "partSeen": {
-  "vine": 0.824,
-  "m-vine": 0.999,
-  "m-pole": 0.979,
-  "m-glass": 0.695
+  "vines": 1,
+  "mirrors": 1,
+  "poles": 1,
+  "lineInTheMirror": "straight, meets the floor at the pole",
+  "partSeen": {
+   "vine": 0.824,
+   "m-vine": 0.999,
+   "m-pole": 0.979,
+   "m-glass": 0.695
+  },
+  "gapToTheFriends_px": {
+   "tla": 43,
+   "mac": 79
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The line in the mirror is straight", "layout": "yes, asserted: its height is computed as 1/u, and the slope is the same everywhere. Its scale is chosen for the picture; it has leaves, so that it is a vine and not a part of a letter", "painting": null},
-  {"what": "It meets the floor exactly below the pole", "layout": "yes, asserted: at the foot of the pole", "painting": null},
-  {"what": "The vine leaves the picture and does not reach the pole", "layout": "yes, asserted", "painting": null}
+  {
+   "what": "The line in the mirror is straight",
+   "layout": "yes, asserted: its height is computed as 1/u, and the slope is the same everywhere. Its scale is chosen for the picture; it has leaves, so that it is a vine and not a part of a letter",
+   "painting": null
+  },
+  {
+   "what": "It meets the floor exactly below the pole",
+   "layout": "yes, asserted: at the foot of the pole",
+   "painting": null
+  },
+  {
+   "what": "The vine leaves the picture and does not reach the pole",
+   "layout": "yes, asserted",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the pot is empty and the wall is bare, and lay overlay.webp over the painting: the vine, the pole and the whole mirror. The mirror shows 1/u, not a true reflection; the caption should say 'turned upside down', as the page does.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-square-blowup/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-square-blowup/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-square-blowup/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-square-blowup/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1941, 1942, 1943, 1944],
+   "seeds": [
+    1941,
+    1942,
+    1943,
+    1944
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet potting corner in clear cool morning light from the left, with a wall of pale bricks and a floor of light stone flags. On the left stands one empty terracotta pot with dark earth. In the middle stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; one arm points up to the right, at the bare wall. On the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. No writing, no digits, no marks, no arrows, no crown. The wall is bare: no mirror, no window, no picture, no pole, no trellis. No plant in the pot, no other plant.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet potting corner in clear cool morning light from the left, with a wall of pale bricks and a floor of light stone flags. On the left stands one empty terracotta pot with dark earth. In the middle stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, a loose cream tunic with teal stepped trim; one arm points up to the right, at the bare wall. On the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The small robot has only a boxy head, a small body, two arms and two legs, and to the right of it stands the bare sunny wall. No writing, no digits, no marks, no arrows, no crown. The wall is bare: no mirror, no window, no picture, no pole, no trellis. No plant in the pot, no other plant.",
    "negative_prompt": "mirror, window, picture on the wall, pole, stick, trellis, plant, vine, second pot, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3822,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "20ad09d282d51d4c6ae4dca8093bd83a38b9c2cb88184e5922ba80793f45099b",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3df9c88b6a801db1114b8bcaba9f76a4ed1ed8a4e961ac492760e81817c33e17",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "be328b1cee34c8dc5d720dbdda248d752a1fafea9b2bb37d617d81aaf4c556f7"
+  },
+  {
+   "n": 2,
+   "seed": 3823,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "e1d595dca3ac43a270a00299ae14a572a093f996cfbe7cfa9924d5b35c074742",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3df9c88b6a801db1114b8bcaba9f76a4ed1ed8a4e961ac492760e81817c33e17",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "63dd32885bf7e7986afe1d50eedbc4a8beb854a6e4a5d8c950c4452418f462a7"
+  }
+ ],
+ "rejected": {
+  "3821": "the plant grows out of the side of a large pot",
+  "seeds 3781 to 3783": "the robot has a tail"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

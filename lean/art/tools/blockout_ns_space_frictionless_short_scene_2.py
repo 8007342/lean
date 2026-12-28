@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_frictionless_short as H  # noqa: E402  (the hero: its room and globes)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -101,12 +102,14 @@ def build():
     H.room()
     cloth()
     over = letter()
-    C.tla((-0.42, 0.56, 0), 1.42, facing=6, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    S.box("step", (-0.95, 1.0, 0.2), (1.4, 0.46, 0.4), H.OAK, bevel=0.012)
+    C.tla((-1.17, 0.98, 0.4), 1.0, facing=6, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.CREAM, rot=(8, 0, 0))
         o.parent = body
-    C.mac((1.1, -0.02, H.TOP), 0.5, facing=-30, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    C.mac((1.32, 0.06, H.TOP), 0.5, facing=-30, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("letter", "cloth", "frost", "bar", "window", "plank", "lamp")):
             o.display.show_shadows = False
@@ -123,6 +126,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["letter-seal", "letter-seal-rim"], over, bare=over).items()}
     print(seen)
     assert seen["letter-seal"] + 0.3 > 1 and seen["letter-seal-rim"] > 0.95, "the whole seal is seen (the rim lies on it)"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"cloths": 1, "coveredGlobes": 2, "letters": 1, "wholeSeals": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"cloths": 1, "coveredGlobes": 2, "letters": 1, "wholeSeals": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

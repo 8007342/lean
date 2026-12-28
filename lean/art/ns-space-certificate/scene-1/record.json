@@ -2,7 +2,7 @@
  "theme": "ns-space-certificate",
  "item": "scene-1",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 3 of the page: the distance between the exact flow and the approximate one stays below a curve B that grows with time and never goes over 16ν².",
  "standsFor": {
   "the three hoops, from narrow to wide": "the curve B at three times, one after the other",
@@ -10,51 +10,125 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_space_certificate_scene_1.py",
-  "sha256": "514de8a7e58aefe12318d0b7755b185ed84341aa2d63146fdb53ac723cb15561",
+  "sha256": "2cd88b372037c985ff10ff4c4a06c5f43c112eba920eb815d4a2e24012f8eda6",
   "run": "blender-python lean/art/tools/blockout_ns_space_certificate_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-certificate/scene-1/layout.webp", "sha256": "a900b467519f28b8d8cc9e6ab31825fac2657e75cfa9c49db52df6c166add106"},
-   "layout-bare": {"file": "lean/art/ns-space-certificate/scene-1/layout-bare.webp", "sha256": "8356249c34db11213daf0f3c01d3a73fa98c5125d0cfa8fc32b5e9a64b4c5d0d"},
-   "overlay": {"file": "lean/art/ns-space-certificate/scene-1/overlay.webp", "sha256": "c2a163460728852200a87f1d272621d1644c11f1ec2c5f099367147f383e1096"},
-   "mask": {"file": "lean/art/ns-space-certificate/scene-1/mask.webp", "sha256": "e2f21e72ee717d320b87579ad232e154e79b7a3fb82ca4cffaf16666eac83973"}
+   "layout": {
+    "file": "lean/art/ns-space-certificate/scene-1/layout.webp",
+    "sha256": "51b5a7ae4c66080f65dfaef37496c64c824a6e5c72e84207da6c95b71da0a615"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-certificate/scene-1/layout-bare.webp",
+    "sha256": "dc03aa994d7b8ff8b65bb822f7bddbef1a52c41287ef9933ef7c10339e10c632"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-certificate/scene-1/overlay.webp",
+    "sha256": "3cb18c57bfb7ae7d3c378065ec6d7a72bd263e31922333568a818ed48b96da49"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-certificate/scene-1/mask.webp",
+    "sha256": "121e46a55e376851d0bb3166508a1d50134e00e1ac30863b3f7b1f9647b57dff"
+   }
   }
  },
  "counts": {
- "hoops": 3,
- "hoopRadiiM": [
-  0.13,
-  0.21,
-  0.32
- ],
- "troughHalfWidthM": 0.45,
- "partSeen": {
-  "hoop0": 1.0,
-  "hoop1": 1.0,
-  "hoop2": 1.0
+  "hoops": 3,
+  "hoopRadiiM": [
+   0.13,
+   0.21,
+   0.32
+  ],
+  "troughHalfWidthM": 0.45,
+  "partSeen": {
+   "hoop0": 1,
+   "hoop1": 1,
+   "hoop2": 1
+  },
+  "gapToTheFriends_px": {
+   "tla": 56,
+   "mac": 169
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "Three hoops, in order of size", "layout": "yes, asserted: each at least 1.3 times as wide as the one before", "painting": null},
-  {"what": "Each is narrower than the trough", "layout": "yes, asserted: the widest has less than four fifths of its inner width", "painting": null}
+  {
+   "what": "Three hoops, in order of size",
+   "layout": "yes, asserted: each at least 1.3 times as wide as the one before",
+   "painting": null
+  },
+  {
+   "what": "Each is narrower than the trough",
+   "layout": "yes, asserted: the widest has less than four fifths of its inner width",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the floor is empty, and lay overlay.webp over the painting: the three hoops. The trough is painted: it must not be narrower than in the layout. Do not say that the bound is the distance itself: the distance is somewhere below it.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-certificate/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-certificate/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-certificate/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-certificate/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2121, 2122, 2123, 2124],
+   "seeds": [
+    2121,
+    2122,
+    2123,
+    2124
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a stone terrace in the blue hour, with a deep blue sky, dark blue hills, a low parapet with green plants in terracotta pots and one small warm brass lamp that stands on it. The floor is of large plain square slabs in two greys. On the right one long wide stone trough runs away from the viewer; its outside is covered with small square blue tiles, its rim is pale stone, and inside it is a flat, smooth, matt dark blue surface. On the left on the slabs stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a plum-coloured woollen shawl; both hands are empty. On the left rim of the trough stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks down to the floor on the left. No writing, no digits, no marks, no arrows, no crown. The floor in front is empty: no hoops, no rings, no circles, no rope. The dark blue surface is empty: no boat, no rings, no ripples.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a stone terrace in the blue hour, with a deep blue sky, dark blue hills, a low parapet with green plants in terracotta pots and one small warm brass lamp that stands on it. The floor is of large plain square slabs in two greys. On the right one long wide stone trough runs away from the viewer; its outside is covered with small square blue tiles, its rim is pale stone, and inside it is a flat, smooth, matt dark blue surface. On the left on the slabs stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a plum-coloured woollen shawl; both hands are empty. On the left rim of the trough stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks down to the floor on the left. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. The floor in front is empty: no hoops, no rings, no circles, no rope. The dark blue surface is empty: no boat, no rings, no ripples.",
    "negative_prompt": "hoop, ring on the floor, circle, rope, paper boat, toy boat, ripples, splashes, seal, diploma, stamp, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3412,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "5901d06abc46bfd7e9cbd3e9486968503ca7da2af59c4b6a5e4d255634c806b1",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3cb18c57bfb7ae7d3c378065ec6d7a72bd263e31922333568a818ed48b96da49",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "7404cd72c7dde5ec030eb83355853030f0f9aa4acca5d72d541ff0ee483efe09"
+  },
+  {
+   "n": 2,
+   "seed": 3411,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "d1040fa7d98bb8ac34fee232ce45c7d2de11173567575cc7be459d0fc8337fff",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3cb18c57bfb7ae7d3c378065ec6d7a72bd263e31922333568a818ed48b96da49",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "9f87d8faed8cfdbe57e32303fc11f7f4082f9710891f3cd9642b198efd9cd3ee"
+  }
+ ],
+ "rejected": {
+  "3413": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

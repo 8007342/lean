@@ -15,6 +15,7 @@ from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (the same workshop)
 import blockout_ns_space_slow as L  # noqa: E402  (its lathe)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -62,12 +63,12 @@ def build():
     S.bench(TOP, (2.6, 0.9), y=0.0)
     over, mouth = tap()
     over += jar("one", JAR)
-    C.tla((-0.62, 0.62, 0), 1.32, facing=4, aim_r=(76, -8, 0), aim_l=(76, -8, 0), tail=-60)
-    a, b = world("tla-hand-1"), world("tla-hand1")
-    two = Vector(((a.x + b.x) / 2, min(a.y, b.y) - 0.13, TOP + 0.03))
+    C.tla((-1.6, 1.2, 0), 0.92, facing=20, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=60)      # beside the jars, not behind them
+    yard.tail_out(-1)
+    two = Vector((-0.595, 0.1, TOP + 0.004))                 # on the table; no hand holds it
     over += jar("two", two)
     C.mac((0.88, -0.12, TOP), 0.52, facing=-40, aim_r=(62, 40, 0), aim_l=(62, 40, 0), mood="curious")
-    print("hands", [round(v, 2) for v in a], [round(v, 2) for v in b], "second jar", [round(v, 2) for v in two])
+    print("second jar", [round(v, 2) for v in two])
     for o in bpy.data.objects:
         if o.name.startswith(("one-", "two-", "t-", "shelf", "potleaf")):
             o.display.show_shadows = False
@@ -86,9 +87,10 @@ if __name__ == "__main__":
     over = build()
     C.SKY = LIGHT
     bpy.context.scene.display.light_direction = Vector((0.1, 0.15, 0.98)).normalized()
-    C.shot(NAME, (0.02, -2.85, 1.5), (0.02, 0.1, 0.86), 38)
+    C.shot(NAME, (-0.23, -2.85, 1.5), (-0.23, 0.1, 0.86), 38)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["one-wall", "two-wall", "t-mouth", "t-handle"], over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"jars": 2, "emptyJars": 2, "taps": 1, "drops": 0, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"jars": 2, "emptyJars": 2, "taps": 1, "drops": 0, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

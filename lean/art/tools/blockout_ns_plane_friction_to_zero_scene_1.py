@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_friction_to_zero as H  # noqa: E402  (the hero: its workshop and colours)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -59,12 +60,13 @@ def build():
         length[name] = (u - v).length
         over += [f"{k}-{name}" for k in ("sheet", "blue", "brown", "start", "end-blue", "end-brown", "string")]
     assert abs(length["thin"] / length["thick"] - SHEETS[1][2] / SHEETS[0][2]) < 1e-3, "the distance shrinks with the friction, in the same ratio"
-    C.tla((-0.5, 1.08, 0), 1.3, facing=10, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    C.tla((-0.5, 1.98, 0), 1.14, facing=10, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.CREAM, rot=(8, 0, 0))
         o.parent = body
-    C.mac((0.62, 0.58, H.TOP), 0.5, facing=-14, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
+    C.mac((0.66, 0.69, H.TOP), 0.5, facing=-14, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     for o in bpy.data.objects:
         if o.name in over or o.name.startswith(("plank", "shelf", "pot", "leaf")):
             o.display.show_shadows = False
@@ -81,6 +83,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over, bare=over).items()}
     print(seen)
     assert min(seen.values()) > 0.7
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({**facts, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({**facts, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)
