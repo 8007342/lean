@@ -66,6 +66,9 @@ def run(name, build, cam, light, after=None, size=(1600, 1000)):
     every = got["every"]
     over, bare = list(got.get("over", every)), list(got.get("bare", every))
     free = [t for t in touching(over) if t[:2] not in held]
+    left = [n for n in over if n not in bare]
+    if left:
+        print("NOTE: in the layer and also in the bare layout, so a painter may draw it a second time:", left)
     if free:
         print("NOTE: a hand at a thing of the layer, and not in held:", free)
     arms = [n for n in C.HELD if n in bpy.data.objects]     # some parts are joined now

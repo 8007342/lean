@@ -90,7 +90,8 @@ def build():
     for i in range(N):                                      # six parts, each as long as a cell
         S.box(f"ruler{i}", (rx, ry, Z + (i + 0.5) * U), (0.06, 0.016, U - 0.006), (0.97, 0.83, 0.30) if i % 2 == 0 else (0.98, 0.96, 0.88), bevel=0.003)
         ruler.append(f"ruler{i}")
-    C.tla((rx - 0.71, ry + 0.16, 0), 0.96, facing=20, tail=-66)
+    C.tla((rx - 0.71, ry + 0.16, 0), 0.96, facing=20)
+    Y.tail_out(-1, long=1.7, lift=(8, 0, 8), turn=128)       # towards the front: from above, the head hides what lies behind
     Y.dress((0.74, 0.31, 0.24))
     Y.look_down(-4)
     C.mac((1.47, 0.20, 0), 0.60, facing=-24, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="puzzled")
