@@ -1396,3 +1396,12 @@ Please look at the edge of the patch: its tiles must meet the painted tiles with
 | `ns-space-certificate/scene-1` | 56 | 169 | Only the tail. |
 
 In the other five scenes the layer did not move or shrink. I did not change the briefs.
+
+## 28 December 2026: group 1 of the `ns-` scenes is right (orchestrator)
+
+**All six are ready to paint.** I compared each layout with its page notes and brief, and each bare layout is free of the layer.
+- `ns-plane-global/scene-1`: right. The mathematics is in the teeth, not in the hand: five open teeth, five waves, the fine teeth covered. The brief now has the stand. The caption says "finitely many waves", not five.
+- `ns-plane-global/scene-2`: right. The card lies flat, and nobody has to touch it. Brief changed.
+- `ns-plane-frictionless/scene-2`: right. The spiral has an end on the ice and the chalk line reaches the bank; that is the point. Brief changed. In the painting I will watch that the stick of chalk stays in the hand and draws nothing.
+- `ns-plane-friction-to-zero/scene-1`: right. The blue traces are the same, the strings are in the ratio 0.4 of the frictions.
+- `ns-plane-frictionless/scene-1` and `ns-space-certificate/scene-1`: right, only the friends and the tail moved.
