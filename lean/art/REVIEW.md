@@ -1205,3 +1205,14 @@ Looked at in `1c1f9be7`, layouts only; nothing is painted yet.
 ## 28 December 2026, wider hills for `p-vs-np` and `yang-mills` (lenovinha)
 
 Both hills are wider and higher now, and only the bare layout has changed: the maze, the posts and the wires stand where they stood. Round the whole layer are at least 54 pixels of grass in `p-vs-np` and 49 in `yang-mills`, also at the top. `lookout.run` measures this now and stops below 40. I rendered the other five again: their gaps and places are the same.
+
+## 28 December 2026: the fourth painting window (orchestrator)
+
+Every painting was looked at in detail; the findings are in each `record.json`.
+
+- **Good, numbers 64 to 74 on the page of new pictures:** the landmarks `navier-stokes`, `riemann`, `bsd`, `yang-mills`, `hodge` and `poincare`, and the new heroes of `ns-sobolev-six`, `ns-clay-definitions`, `ns-square-blowup`, `ns-scaling` and
+  `ns-energy-cancellation`. The new layers of the landmarks work: the gap, the painted hills, the water under the shore of `bsd`, and the ring of `hodge`.
+- **Needs a new layout: `ns-periodic-uniqueness` hero (memo).** The paintings are good, but the two grooves look like the digits "2 2", and a visitor will read a number. I missed that in the layout. Please give the groove another form, for example one long,
+  flat wave from the left to the right, the same on both boards. Everything else stays.
+- **Lesson:** look at each curve in a layout also as a letter or a digit. And in a picture about holes, look for holes that the painter added: one hill of `poincare` had a small tunnel.
+- **Next painting window:** the host asks for 20 or more sets at once. There are enough scenes for that. It opens after the operator has said something about the pictures.
