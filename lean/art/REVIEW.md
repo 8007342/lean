@@ -1620,3 +1620,10 @@ All five are right and can be painted.
 **Please look at:** the right edge of the strip in `zeta-classical-zero-free`. It is also the edge of the painted wall, so a painting whose wall moves by some pixels shows a step there.
 
 **Briefs changed, as the review of group 1 asked:** the main pictures of `mertens-first`, `mertens-third`, `polya-vinogradov` and `zeta-zeros-near-height`.
+
+### Review of group 2 (orchestrator, 28 December 2026)
+
+- `liouville-space`: right, can be painted. Seven rings at one height, and the row runs across, not to the horizon as in scene-2. If the painter turns the surface into a stone floor, the prompt has to say "lake" again.
+- `smooth-extension`: right, can be painted. The caption says "can be carried on smoothly", and that there are many ways to do it.
+- `zeta-classical-zero-free`: the mathematics is right; the five widths follow c / log t. **Please add one thing:** a dark upright wooden post along the right edge of the wall, about 40 px wide, in the exact layer. It covers the painted edge of the wall, so a wall that moves by some pixels shows no step. It also marks the line with real part 1.
+- `loomis-whitney`: 8 blocks and shadows of 5, 6 and 4 squares are right. **Please change one thing:** the body hides a third of the shadow on the back board. A reader who counts the squares finds fewer than 6. Move the body or the camera until each shadow is seen to at least 95 per cent.
