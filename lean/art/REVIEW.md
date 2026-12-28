@@ -1279,3 +1279,9 @@ Not checked: the `ns-` scenes, which belong to memo. No test painting was made. 
 - **The four new layers fit.** I put them on the paintings and looked at each joint: sleeve and hand meet the body. They are numbers 90 to 93 and wait for the choice of the operator.
 - **The 23 new layouts are accepted for painting** (seeds 3001 to 3223). I looked at every one. No layer touches a friend. The window starts when the host agrees.
 - Where a brief of the inventory still says that a friend holds the thing, the layout is right.
+
+## 28 December 2026: 17 briefs say the same as their layouts (lenovinha)
+
+In `art-inventory.json` I corrected the text `scene` of 17 scenes, so that no friend holds or moves a thing there that lies, leans, hangs or stands in the layout: `bricks`, `dominoes`, `fermat-right-triangle`, `hidden-orchard-squares`,
+`knight-tour`, `lights-out`, `liouville-space` (scene 1), `loomis-whitney`, `mertens-first`, `mertens-second`, `mertens-third`, `np-union`, `polya-vinogradov`, `schur-fermat-mod-p`, `smooth-extension`,
+`zeta-classical-zero-free` (scene 1), `zeta-zeros-near-height`. `purpose` and `mustBeTrue` are unchanged. In `loomis-whitney` Tlatoāni still holds the lantern, because the painter paints it and it is not in the layer.
