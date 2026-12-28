@@ -1,0 +1,143 @@
+{
+ "theme": "np-complete-fast",
+ "item": "scene-2",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 4 of the page: one NP-complete question B is enough to say what NP is: all questions that reduce to B, and no others.",
+ "standsFor": {
+  "the large bowl on the table": "the question B",
+  "the rope": "NP",
+  "a small bowl with a cord": "a question that reduces to B",
+  "the two small bowls outside": "questions that do not reduce to B"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_np_complete_fast_scene_2.py",
+  "sha256": "a66d48410b491ca6717569810ea916d46a1fe2cfe2fba2d07fde7764c9385b7a",
+  "run": "blender-python lean/art/tools/blockout_np_complete_fast_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/np-complete-fast/scene-2/layout.webp", "sha256": "055812f528ce9b986dc2025b086e3ebd2299a5f19613fd422facb0a465cfd016"},
+   "layout-bare": {"file": "lean/art/np-complete-fast/scene-2/layout-bare.webp", "sha256": "6bca3dcac223ac8ce95960af20373b4ac416f83b687bbb0210cc9303b5b8c94f"},
+   "overlay": {"file": "lean/art/np-complete-fast/scene-2/overlay.webp", "sha256": "a8b73c3944156f3e1e56fa5022217039ef5e6b21ef6293d7a052d735f316ebb7"},
+   "mask": {"file": "lean/art/np-complete-fast/scene-2/mask.webp", "sha256": "f24c7b632b5cb0cb41eaaa4999902d72721a8fc48ef9b869fb59b6b68d2c66d5"}
+  }
+ },
+ "counts": {
+ "size_px": [
+  1200,
+  750
+ ],
+ "inside": 6,
+ "outside": 2,
+ "cords": 6,
+ "gapToTheFriends_px": {
+  "tla": 141,
+  "mac": 160
+ },
+ "seen": {
+  "small0": 0.982,
+  "small1": 0.991,
+  "small2": 0.993,
+  "small3": 0.995,
+  "small4": 0.996,
+  "small5": 0.997,
+  "outside0": 1.0,
+  "outside1": 1.0,
+  "cord0": 0.929,
+  "cord1": 0.992,
+  "cord2": 0.998,
+  "cord3": 0.998,
+  "cord4": 0.999,
+  "cord5": 1.0,
+  "large": 0.993,
+  "rope": 1.0
+ },
+ "centre_px": {
+  "small0": [
+   658.8,
+   392.6
+  ],
+  "small1": [
+   484.3,
+   417.9
+  ],
+  "small2": [
+   370.9,
+   474.6
+  ],
+  "small3": [
+   360.2,
+   548.4
+  ],
+  "small4": [
+   469.5,
+   615.3
+  ],
+  "small5": [
+   669.0,
+   648.4
+  ],
+  "outside0": [
+   948.4,
+   431.4
+  ],
+  "outside1": [
+   1006.2,
+   577.2
+  ],
+  "cord0": [
+   676.1,
+   424.2
+  ],
+  "cord1": [
+   580.3,
+   443.7
+  ],
+  "cord2": [
+   522.7,
+   476.2
+  ],
+  "cord3": [
+   518.3,
+   516.1
+  ],
+  "cord4": [
+   575.2,
+   553.1
+  ],
+  "cord5": [
+   683.8,
+   574.8
+  ],
+  "large": [
+   703.4,
+   483.2
+  ],
+  "rope": [
+   538.3,
+   548.2
+  ]
+ }
+},
+ "mustBeTrue": [
+  {"what": "Six small bowls and the large one are inside the rope, two are outside", "layout": "yes, asserted with the size of the bowls", "painting": null},
+  {"what": "Each small bowl inside has one cord, and it ends at the large bowl", "layout": "yes: built so", "painting": null},
+  {"what": "No cord crosses the rope", "layout": "yes: both ends are inside, and the rope is an ellipse", "painting": null},
+  {"what": "All small bowls look alike", "layout": "yes: one form, one size, one colour", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the floor is empty, and lay overlay.webp over the painting: the rope, the table with the large bowl, the small bowls and the six cords. The caption: inside the rope is NP. A cord is a rule that turns a question into one of B. The picture shows a few questions as examples and says nothing about how hard they are, or whether P and NP are equal. The two bowls outside stand for questions that do not reduce to B. That there are such questions is known, but this page does not prove it.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/np-complete-fast/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/np-complete-fast/scene-2/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2633, 2634, 2635, 2636],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet room in clear winter light, seen from above: a plain pale wall at the upper edge, and one wide floor of smooth light brown wood. On the floor on the left behind stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one sees its front: the dark face, the round cyan light on its chest, two arms and two short legs. On the floor on the right behind stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and it looks down to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. The axolotl and the robot are the only two figures, at the places where picture 2 has them. The robot has a smooth plain back. The whole middle and the whole front of the floor, down to the lower edge and into both corners, is one even area of bare smooth wood. Every surface is plain and unmarked.",
+   "negative_prompt": "bowls, cords, ropes, ring, table, chair, balls, chutes, carpet, sun, spider, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}
