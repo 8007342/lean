@@ -21,7 +21,7 @@ import scene as S  # noqa: E402
 
 import itertools  # noqa: E402
 
-NAME, N, U, CX, CY, Z = "bricks-scene-1", 6, 0.155, 0.10, 0.05, 0.04
+NAME, N, U, CX, CY, Z = "bricks-scene-1", 6, 0.155, 0.16, 0.05, 0.04
 TONE = {"x": (0.86, 0.47, 0.33), "y": (0.72, 0.29, 0.21), "z": (0.98, 0.86, 0.60)}
 WOOD = (0.80, 0.66, 0.46)
 
@@ -82,7 +82,7 @@ def build():
             S.box(f"edge{a}{u}{v}", at((0, 0, 0)) + Vector(c), d, WOOD, bevel=0.004)
             frame.append(f"edge{a}{u}{v}")
     S.box("floor", (CX, CY, Z - t / 2), (w, w, t), WOOD, bevel=0)
-    loose = Vector((1.02, -0.56, U / 2 + 0.004))            # the 27th brick lies beside the cube, 4 by 2 cells
+    loose = Vector((1.08, -0.56, U / 2 + 0.004))            # the 27th brick lies beside the cube, 4 by 2 cells
     S.box("loose", loose, (4 * U, 2 * U, U), TONE["x"], bevel=0.008)
     marks = [S.box(f"mark{i}", loose + Vector(((i - 2) * U, 0, U / 2)), (0.007, 2 * U, 0.002), (0.55, 0.27, 0.18), bevel=0).name for i in (1, 2, 3)]
     marks.append(S.box("mark-long", loose + Vector((0, 0, U / 2)), (4 * U, 0.007, 0.002), (0.55, 0.27, 0.18), bevel=0).name)
@@ -90,17 +90,16 @@ def build():
     for i in range(N):                                      # six parts, each as long as a cell
         S.box(f"ruler{i}", (rx, ry, Z + (i + 0.5) * U), (0.06, 0.016, U - 0.006), (0.97, 0.83, 0.30) if i % 2 == 0 else (0.98, 0.96, 0.88), bevel=0.003)
         ruler.append(f"ruler{i}")
-    C.tla((rx - 0.46, ry + 0.06, 0), 1.0, facing=20, tail=-66)
+    C.tla((rx - 0.71, ry + 0.16, 0), 0.96, facing=20, tail=-66)
     Y.dress((0.74, 0.31, 0.24))
     Y.look_down(-4)
-    print("tla hand", Y.reach(1, (rx - 0.035, ry - 0.035, Z + 3.3 * U)))
-    C.mac((1.42, 0.10, 0), 0.60, facing=-24, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="puzzled")
+    C.mac((1.47, 0.20, 0), 0.60, facing=-24, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="puzzled")
     every = bricks + lining + frame + ["floor", "loose"] + marks + ruler
     top = [f"brick{i}" for i in range(20, 24)]
-    return {"every": top + ["loose"] + ruler, "over": every, "bare": every, "held": [(1, "tla")],
+    return {"every": top + ["loose"] + ruler, "over": every, "bare": every, "gap": 40,
             "out": {"cube": [6, 6, 6], "bricksInTheCube": len(B), "looseBricks": 1, "brick": [1, 2, 4], "cellsLeft": 8, "hole": [2, 2, 2], "partsOfTheRuler": N}}
 
 
 if __name__ == "__main__":
     C.SKY = (0.80, 0.77, 0.78)
-    hero.run(NAME, build, ((0.02, -2.75, 3.75), (0.02, 0.06, 0.44), 42), (-0.5, -0.45, 0.8), size=hero.SCENE)
+    hero.run(NAME, build, ((-0.03, -2.75, 3.75), (-0.03, 0.06, 0.44), 42), (-0.5, -0.45, 0.8), size=hero.SCENE)

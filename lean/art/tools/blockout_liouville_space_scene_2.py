@@ -63,8 +63,8 @@ def build():
     S.capsule("level-glass", m + Vector((-0.06, -0.022, 0.004)), m + Vector((0.06, -0.022, 0.004)), 0.014, (0.66, 0.86, 0.60))
     S.sphere("bubble", m + Vector((0, -0.036, 0.007)), (0.014, 0.006, 0.008), WHITE)
     pad("pad", 0.42, -1.05, 0.23)
-    C.mac((0.42, -1.05, 0.016), 0.46, facing=40, aim_r=(20, 14, 0), aim_l=(70, 8, 0), mood="curious")
-    return {"every": every, "over": every + more, "bare": every + more, "least": {n: 0.3 for n in every}, "out": {"posts": COUNT, "postsMeasured": 12, "ringHeight": RING}}
+    C.mac((0.35, -1.18, 0.016), 0.35, facing=40, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
+    return {"gap": 40, "every": every, "over": every + more, "bare": every + more, "least": {n: 0.3 for n in every}, "out": {"posts": COUNT, "postsMeasured": 12, "ringHeight": RING}}
 
 
 def after():

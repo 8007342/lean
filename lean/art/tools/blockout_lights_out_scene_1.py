@@ -46,13 +46,20 @@ def build():
     for n in ("finger", "finger-tip"):
         bpy.data.objects.remove(bpy.data.objects[n])
     bpy.data.objects["mac-arm_l"].rotation_euler = (math.radians(-20), 0, math.radians(18))
+    to = Vector((-1.02, 0.30, 0.34)) - bpy.data.objects["drum-red"].location
+    for n in ("drum-stick", "drum-red", "drum-white"):      # the drum stands in a small wooden foot
+        bpy.data.objects[n].location += to
+    S.box("drum-foot", (-1.02, 0.30, 0.02), (0.15, 0.11, 0.04), (0.50, 0.33, 0.20), bevel=0.008)
+    bpy.data.objects["tla-arm_r"].rotation_euler = (math.radians(-20), math.radians(14), 0)
+    bpy.data.objects["tla-root"].location.x += 0.07
+    bpy.data.objects["mac-root"].location.y -= 0.12
     rims = []
     for r, c in sorted(Q[0]):
         x, z = L.at(r, c)
         rims.append(Y.front(f"rim{r}{c}", L.arch(x, z, 0.318, 0.358), L.WY - 0.008, L.WY + 0.05, RIM).name)
-    drum = ["drum-stick", "drum-red", "drum-white"]
+    drum = ["drum-stick", "drum-red", "drum-white", "drum-foot"]
     every = rims + niches + lamps
-    return {"every": rims + lamps, "over": every + drum, "bare": every + drum, "held": [(-1, "tla")], "least": {n: 0.15 for n in rims},
+    return {"every": rims + lamps, "over": every + drum, "bare": every + drum, "gap": 40, "least": {n: 0.15 for n in rims},
             "out": {"niches": 25, "lit": sorted(lit), "rims": len(rims), "set": sorted(Q[0]), "litInTheSet": len(lit & Q[0]), "sideOfTheDrum": "red, odd"}}
 
 

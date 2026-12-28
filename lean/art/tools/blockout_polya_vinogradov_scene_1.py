@@ -57,13 +57,10 @@ def build():
         arrows.append(f"arrow{k}")
     s = pts[0]
     S.sphere("ball", (s.x, s.y, 0.075), (0.052,) * 3, (0.95, 0.50, 0.18))                  # the start, and the end
-    C.tla((0.05, r + 0.42, 0), 1.10, facing=0, tail=72)
+    C.tla((0.05, r + 0.70, 0), 0.94, facing=0, tail=72)
     F.ring("scarf", bpy.data.objects["tla-body"], (0, -0.01, 0.71), 0.125, 0.036, (0.92, 0.62, 0.30))
-    bpy.data.objects["tla-body"].rotation_euler.x += math.radians(12)
     Y.look_down(-6)
-    c = Vector((0, -0.02, 0.10))                             # the dial over the middle of the ring, on a long handle
-    print("hands left", Y.reach(-1, (-0.05, r + 0.10, 0.50)), Y.reach(1, (0.12, r + 0.12, 0.56)))
-    S.capsule("dial-handle", c + Vector((0, 0.15, 0.0)), Y.world("tla-hand-1") + Vector((0.01, 0.0, 0)), 0.013, (0.55, 0.38, 0.24))
+    c = Vector((0, -0.02, 0.028))                            # the dial lies on the ground, in the middle of the ring
     ring = lambda r: [(c.x + r * math.cos(2 * math.pi * (k + 0.5) / N), c.y + r * math.sin(2 * math.pi * (k + 0.5) / N)) for k in range(N)]
     Y.prism("dial", ring(0.175), c.z - 0.012, c.z + 0.010, (0.62, 0.44, 0.28))              # a board with seven sides: it must not look like a clock
     Y.prism("dial-face", ring(0.155), c.z + 0.010, c.z + 0.014, (0.97, 0.94, 0.86), bevel=0)
@@ -75,7 +72,7 @@ def build():
     Y.prism("pointer", [(c.x + x, c.y + y) for x, y in ((-0.05, -0.008), (0.07, -0.008), (0.07, -0.028), (0.125, 0), (0.07, 0.028), (0.07, 0.008), (-0.05, 0.008))], c.z + 0.020, c.z + 0.028, TEAL, bevel=0)
     C.mac((-1.22, 0.02, 0.01), 0.52, facing=50, aim_r=(20, 16, 0), aim_l=(66, 8, 0), mood="happy")
     every = arrows + marks
-    return {"held": [(-1, "tla")], "every": every, "over": every + ["ball", "dial", "dial-face", "pointer", "dial-handle"], "bare": arrows + ["ball", "dial", "dial-face", "pointer", "dial-handle"] + marks, "least": {**{n: 0.5 for n in arrows}, **{n: 0.3 for n in marks}, "mark0": 0.1},
+    return {"gap": 40, "every": every, "over": every + ["ball", "dial", "dial-face", "pointer"], "bare": arrows + ["ball", "dial", "dial-face", "pointer"] + marks, "least": {**{n: 0.5 for n in arrows}, **{n: 0.3 for n in marks}, "mark0": 0.1},
             "out": {"arrows": N, "lengthOfEach": STEP, "turnDegrees": round(360 / N, 4), "endsWhereItBegan": True, "marksOnTheDial": N}}
 
 

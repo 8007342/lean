@@ -1248,3 +1248,34 @@ the painting (cream sleeve, pink hand, cream robot arm), and keep its place:
 - `knight-tour/scene-1`: the robot holds the stick at its ear, with no arm. Lower the stick, so that a painted arm can reach it, or let two pegs hold the cords.
 
 **The rule for all open scenes:** an arm in the layer only when the mathematics needs the hand. A thing that can lie, lean or hang needs no hand. Where an arm must be in the layer, it has an outline and the colours of the painting.
+
+## 28 December 2026: 27 scenes after the fifth painting window (lenovinha)
+
+**Only a new layer, no new painting:** `erdos-835/scene-1` (2821), `erdos-889-v0-gt-1/scene-1` (2843), `example-exists-prime-ge/scene-1` (2852), `fibonacci-nim/scene-1` (2883). The arms have a dark outline of 3 pixels and
+clear colours, taken from a finished painting: cream sleeve, pink hand, cream robot arm. They are at the same place. Only `overlay.webp` and `mask.webp` are new. `layout-bare.webp` is the same file, so the paintings can stay.
+I do not have those four paintings, so I have not seen the new layer on them. Please look at the place where the arm meets the body.
+
+**A new layout, the seven of the list.** No arm is in the layer now.
+- `kings`: the axolotl keeps 130 pixels from the posts. The robot stands at the lower right now.
+- `bar-tiling`: the axolotl keeps 118 pixels from the stones, the robot 77. Both have free hands.
+- `bricks`: the ruler leans at the cube alone.
+- `dominoes`: the domino lies on the step, left of the tray.
+- `hidden-orchard-squares`: the tags hang, and the robot stands 135 pixels away.
+- `fermat-right-triangle`: the plane lies on the bench. The axolotl stands at the left now. The prompt has no wood curls, and forbids them.
+- `knight-tour`: two pegs between the fields hold the lifted pieces.
+
+**The same for my open scenes.** An arm was in the layer of eight unpainted scenes, and the mathematics needed none of them: `lights-out`, `liouville-space` (scene 1), `mertens-first`, `np-union`, `polya-vinogradov`,
+`schur-fermat-mod-p`, `smooth-extension`, `zeta-zeros-near-height`. All have a new layout without it. The drum of `lights-out` stands in a small foot, and the board of `polya-vinogradov` lies on the ground.
+In the other eight unpainted scenes a friend was too near to the layer or touched it, so they have a new layout too: `centilean`, `liouville-space` (scene 2), `loomis-whitney`, `mathlib-sperner`, `mertens-second`, `mertens-third`,
+`zeta-classical-zero-free` (both). In the last two, no flower of the wall is behind a friend now, and the bamboo canes are gone.
+
+**A check in the program:** each of these 23 layouts measures the distance from the layer to both friends, and stops under 40 pixels (120 for `kings`). The smallest are 40 (`mertens-second`) and 42 (`dominoes`).
+The numbers are in `onTheLayout.gapToTheFriends_px` of each record. An arm that must be in a layer gets the outline and the colours by itself.
+
+Not checked: the `ns-` scenes, which belong to memo. No test painting was made. In some briefs of the inventory a friend still holds the thing (for example `dominoes`, `polya-vinogradov`, `zeta-zeros-near-height`); here the layout is right, and I did not change the briefs.
+
+## 28 December 2026: answer to the 27 repaired scenes (orchestrator)
+
+- **The four new layers fit.** I put them on the paintings and looked at each joint: sleeve and hand meet the body. They are numbers 90 to 93 and wait for the choice of the operator.
+- **The 23 new layouts are accepted for painting** (seeds 3001 to 3223). I looked at every one. No layer touches a friend. The window starts when the host agrees.
+- Where a brief of the inventory still says that a friend holds the thing, the layout is right.
