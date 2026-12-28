@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T22:29:51Z",
+  "checkedAt": "2026-12-28T02:33:19Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -64,6 +64,7 @@
     "LeanBoard/Defs/PeriodicSolutionOn.lean": "ebdfe6cebc0852dda6fc3b9a7f7ee6cfa33c6a9bd014e4db776e99095caac50a",
     "LeanBoard/Defs/Reductions.lean": "35125d7120c18cbd1f6b2b62a55335dcc522e30da87255c0c9ed5ecba73a19ca",
     "LeanBoard/Defs/RegularPolygon.lean": "48e5e3c69c99ec3853bacea782f545d05a6583de343c2471ee46839a66fb5364",
+    "LeanBoard/Defs/SAT.lean": "2cd28065dc42e1872284cfa52f075fbccf231507cec060648082af81d59b4e97",
     "LeanBoard/Defs/Soldiers.lean": "7031c1cd1a2824042fafc3eaceb0387473f9c09723fb6ef42071550ffd845b97",
     "LeanBoard/Defs/Vorticity.lean": "4f96771711bf41d92e8a682976336e2cb32082f523605f94bc6fe0e02ea2977e",
     "LeanBoard/Drafts/BKM.lean": "e5f2f760919b00be50119604935c6d8f9014f1e894eb64c8768653a04c4bf25f",
@@ -217,6 +218,10 @@
     "LeanBoard/PNP/Intersection.lean": "b522bc1cac112cb6d1488b9ec4aa3b2e4f61f62121ec952715f7b690d2444250",
     "LeanBoard/PNP/ReductionExample.lean": "4e8ba6945a09f995be73fe44a18ed46e3aac15f5a48d08e2b180d58bb1e2fd8c",
     "LeanBoard/PNP/Reductions.lean": "1371f5773912b41244ee5bdad1fdfaa9feec1622076527fb6ec632274bc9b8d1",
+    "LeanBoard/PNP/SATCheck.lean": "7026bdf3e48d8e390e52a7a61d4fc5437eabc23b72b72ebac779f905426b4cdb",
+    "LeanBoard/PNP/SATCode.lean": "b457767d2cd12eb4de9135d5792d48c205fa853413030b23f2a90a897d681499",
+    "LeanBoard/PNP/SATLookup.lean": "9027ffebc40188c674df2a472c889b52e0361a625bdb988d0fd3b1484413326b",
+    "LeanBoard/PNP/SATTest.lean": "6dc1582f98c1d76f2218072c1fcdc398c2fc3bf0f56b66919068704e8caca1d6",
     "LeanBoard/PNP/Scan.lean": "54fccd6827c75a91e9b546dbf05c42e87eba05da520809bc91da0749940bc857",
     "LeanBoard/PNP/TableMachine.lean": "7b31e4a8a0ceecba2c35dc028a6a5c21cc652969ed26632cc7f8735f2d7554d4",
     "LeanBoard/PNP/Test.lean": "766eaf891264fd7015f0c166a51618f757edf74f3df6a698ffab21ab9936b6c0",
@@ -353,6 +358,7 @@
     "LeanBoard/Proofs/PrimePolynomial.lean": "64fa4b5358575c23eda21182dd4a9df36b6fb0c6d503002d48dd78a1550709bb",
     "LeanBoard/Proofs/ReductionToNP.lean": "163d6caac71fbd1f121c9392fe26574a33e9a05675b554618b7c58f7bf817d43",
     "LeanBoard/Proofs/ReductionToP.lean": "2b41f13f39728d08edb0cb504a9746e7dac5ae26e8007657992599fcf5ca528b",
+    "LeanBoard/Proofs/SATInNP.lean": "9abbadf9f25896d5c8f50e425fcfb25a23b2dd689586c8733efe19b504582334",
     "LeanBoard/Proofs/SchurFermat.lean": "2ff27ac50a91369bc84bc876c5293cbc517d5360e6af93c653be130f52993f2f",
     "LeanBoard/Proofs/SchurFermat/Cosets.lean": "0906f831fe0c8a4e596e3263aa38beb0173bf6333e5563cdd746f4fb9c04c199",
     "LeanBoard/Proofs/SchurFermat/Ramsey.lean": "bfac922c250e94d83ea3b278fb4a61b3374a98f3b829031c71a0e32269cf19d4",
@@ -453,6 +459,7 @@
     "LeanBoard/Statements/PrimePolynomial.lean": "4c3dfc07a66896d182ae44fe8d84f96a25c34c6041e8469ba6b973cb3bb0f0ca",
     "LeanBoard/Statements/ReductionToNP.lean": "1decc24250b94ed85805f4c887041536bdec281089047475b831f4a49e1261d0",
     "LeanBoard/Statements/ReductionToP.lean": "2ed2f5bd44eee94cc436884591fc9a535942cfbff081ef083859363f9fd38ae6",
+    "LeanBoard/Statements/SATInNP.lean": "08b3216d264cf08dc7550429f1066d1736e5bc490ee9fa5c96675db28a8104db",
     "LeanBoard/Statements/SchurFermat.lean": "cdf1a41126866d1bc498f1a65b4229b75db8751701c7ed0e014ff650ca6347e1",
     "LeanBoard/Statements/SmoothExtension.lean": "ba8854999ef31ba9e121c2b4c7add6764c0d372ad8e9b5a02e9209868039a83e",
     "LeanBoard/Statements/SobolevSix.lean": "0ba4a796b92682508197a5f1b4965922f3f05ff9d900dde145a51ba761e16616",
@@ -477,7 +484,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "02f1fc67f896f0b8c456471614a21a22a85dd6a5205347bd49aa512c22b449a5"
+    "statements.lock": "6a1960233a63cd7b440d793e880829b1e9092b213fb62048094578f458421ee8"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -756,6 +763,13 @@
     "np-complete-fast": {
       "decl": "ComplexityClasses.np_complete_fast",
       "module": "NPCompleteFast",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "sat-in-np": {
+      "decl": "ComplexityClasses.sat_mem_np",
+      "module": "SATInNP",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
