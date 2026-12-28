@@ -1871,3 +1871,23 @@ Built from the checked briefs, with the small additions of `lean-forge` (they ar
 - `reduction-to-p`: the two arrows are in the layer. The piles are seen from above at an angle, so the top token looks thicker than the others; all have the same height.
 - `schur-fermat-mod-p`: 16 free marks are seen. The other three are under the pegs.
 - `hidden-orchard-squares`: the trees have no leaves, and a cord is a broad band, so that its colour can be seen.
+
+## 28 December 2026: the last six briefs for this window, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** With these there are 19 sets. Each is for a step without a figure of its own.
+
+| Theme | Step | Idea | Lean | Checked by a program |
+|---|---|---|---|---|
+| `mertens-first` | 1, count each prime power | a board of 12 numbers and 8 prime powers with 19 pebbles | `sum_log_eq`, read | rows 6, 4, 3, 2, 1, 1, 1, 1; the product in each column |
+| `loomis-whitney` | 1, the tool | 16 of 25 places for the steps 1, 2 and 2, 1 | `sq_lintegral_mul_le`, read | 16, 25, and the difference 9 |
+| `np-union` | 2, one machine with two inside | a pointer to the right box, the left box is empty | `branchVerifier`, read | the branch for the hint 1, 1, 0 |
+| `np-complete-fast` | 4, exactly the questions that reduce to B | six bowls with a cord to B inside a rope, two outside | `NPComplete.mem_NP_iff`, read | nothing: there is no number to check |
+| `zeta-zeros-near-height` | 1, a series that reaches further left | eight golden pieces above the curve 1/√t, pushed into one frame | `term`, `norm_term_le`, read | the areas; 0.371 for eight, 0.5393 for two million |
+| `bar-tiling` | 5, one definition for reading, one for proving | the same tiling as six bars and as six sets of squares | `CanTile`, `canTile_iff`, first lines read | each of 24 squares once |
+
+**Not checked:** the proofs of these steps; I read the statements and the page texts. The value ζ(1/2) = −1.46035… is from memory; the sum of two million pieces agrees with it to three places.
+
+**Please look at three of them with care:**
+- `zeta-zeros-near-height` is the hardest one. It shows the real point s = 1/2, and the page needs complex s.
+- `np-complete-fast`: two bowls outside say that some questions are not in NP. That is true, but the page does not prove it. If it is too much, the two bowls can go.
+- `reduction-to-np` has no brief: its free step 3 already has the film brief with the same content.

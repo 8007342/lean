@@ -11,6 +11,7 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   - The 22 layouts of 28 December 2026: 19 are pictures 155 to 173 and wait for the operator, two come with the page of `sat-in-np`, and `knight-tour/scene-2` (repaired) waits for the next painting window.
   - The operator has answered on pictures 110 to 173 (told by `lean-forge`, 28 December 2026); the style stays. **The six second scenes** of `kings`, `fibonacci-nim`, `lattice-polygons`, `anning-erdos`, `conway-soldiers` and `bonse` are rendered. `lean-forge` checks them; they get painted with `knight-tour/scene-2`.
   - The second six (`scene-2` of `mathlib-sperner`, `hidden-orchard-squares`, `prime-polynomial`, `reduction-to-p`, `schur-fermat-mod-p`, `erdos-889-v0-gt-1`) are rendered too, seeds 2597 to 2620. `lean-forge` checks them. A painting window wants about 20 sets.
+  - **Six briefs, not checked yet, no layouts:** `scene-2` of `mertens-first`, `loomis-whitney`, `np-union`, `np-complete-fast`, `zeta-zeros-near-height` and `bar-tiling`. With them there are 19 sets for one window.
   - Films wait: the operator has not answered on their style and speed.
   - For a new brief: write it in `art-inventory.json` first and let `lean-forge` check it against the proof before you build the layout.
   - Light stripes on a wall or hedge, or a faint extra shadow: pass `False` as the fourth value of the camera in `hero.run`. Put only what must be measured in `every`; each name costs one render.
