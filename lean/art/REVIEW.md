@@ -1783,3 +1783,15 @@ Item `scene-2` of each theme in `art-inventory.json`. **No layout is built**; th
 - `conway-soldiers`: the tubes are new in this place. The brief of the theme does not name them.
 
 **Shared prompt text:** "a smooth plain back" instead of "a smooth machine with a round back", also in `graph`. `records.lua` has the prompts of `l-tiles/scene-2` and `dominoes/scene-2` that gave good paintings. No record is changed.
+
+### Check of six more briefs (orchestrator, 28 December 2026)
+
+Read against the page texts, and the numbers worked out a second time. Four are right as written, one needs a correction, one can be simpler. No layout before the operator has seen pictures 110 to 173.
+
+- `fibonacci-nim`, step 6: **limit 4 instead of 3.** After a move the limit is twice the number taken, so it is even. With 11 coins on the table a limit of 3 never comes up in a game, and the caption speaks of a moment of a game. Limit 2 comes from 12 coins after taking 1, limit 4 from 13 coins after taking 2. The smallest part 3 lies between them, so left loses and right wins, as before. The right rake is as wide as four coins. The caption can say where the two moments come from.
+- `anning-erdos`, step 2: right. The equation is 23 r² − 86 r − 145 = 0, with the solutions 5 and −29/23. Seven rings in seven colours are many: take r = 3 to 7, five rings and five beads. The bead for 5 is then in the middle. The rings for 3 and 4 pass through the pegs B and C; that is correct.
+- `kings`, step 5: right.
+- `lattice-polygons`, step 5: right, areas 3 and 5.
+- `conway-soldiers`, step 6: right. The weight of the 28 pegs is 0.7001.
+- `bonse`, step 5: right, and the caption says honestly that the proof splits like this only from 10 primes on.
+- `l-tiles/scene-2`: the good painting, seed 4083, does come from the prompt in the record, with "far back near the wall, small". The same prompt gave a tiny second axolotl in 4081 and 4082. So the record stays, and for new layouts the sentence is not used.
