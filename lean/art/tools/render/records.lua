@@ -218,6 +218,7 @@ local S = {
     check = "Paint over layout-bare.webp, where the bench is empty, and lay overlay.webp over the painting: the board with its grooves and rods, and the brick with its three coloured edges. The caption: this works for harmonic bricks. For the brick 1 by 2 by 3 and the box 1 by 5 by 6, the sides 2 and 3 both want the 6.",
     prompt = "Setting: a shady arcade of a courtyard in soft light from the side, with a pale rose-grey plaster wall and a smooth warm grey stone floor. In the middle stands one low broad wooden bench of brown wood, seen from above; its whole top is bare smooth planks. On the left beside the bench stands " .. TLA:gsub("a loose cream tunic", "a loose brick red work shirt") .. "; its arms hang down, and it looks to the right. On the right end of the bench stands " .. MAC .. "; it looks down to the left." .. TAIL.left .. NO,
     neg = "bricks, blocks, rods, bars, ruler, board, box, tools" .. NEG },
+  -- The words "far back near the wall, small" stay here, because the good painting (seed 4083) came from this prompt. Do not use them again: twice they made a tiny second axolotl.
   { theme = "l-tiles", item = "scene-2", script = "l_tiles_scene_2", layers = true, seeds = "2561, 2562, 2563, 2564",
     says = "Step 3 of the page: every tile covers three squares. A board of 3 by 4 without one square has 11, and 11 is not a multiple of 3.",
     stands = { {"the flowerpot", "the missing square"}, {"an L-shaped slab", "a tile of three squares"}, {"the two bare squares", "the remainder of 11 after division by 3"} },
