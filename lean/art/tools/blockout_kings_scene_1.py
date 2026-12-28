@@ -66,15 +66,15 @@ def build():
         s = side.normalized() * half
         Y.mesh(f"pennant{win}{los}", [p + s, p - s, q], [(0, 1, 2)], K.CHALK, 0.012)
         pennants.append(f"pennant{win}{los}")
-    C.tla((1.86, 0.80, 0), 1.10, facing=-26, tail=66)
+    C.tla((2.42, 0.62, 0), 1.04, facing=-26, tail=66)
     Y.dress(K.CHALK)
     Y.look_down(-6)
-    C.mac((-1.50, -0.98, 0), 0.54, facing=34, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
+    C.mac((1.95, -1.05, 0), 0.54, facing=-34, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
     every = posts + ribbons + pennants
-    return {"every": every, "over": every + wreaths, "bare": every + wreaths, "least": {n: 0.3 if n.startswith("post") else 0.6 for n in every},
+    return {"gap": 120, "every": every, "over": every + wreaths, "bare": every + wreaths, "least": {n: 0.3 if n.startswith("post") else 0.6 for n in every},
             "out": {"posts": 4, "ribbons": 6, "wreaths": 3, "kings": list(KINGS), "noKing": "C", "games": [f"{a} beat {b}" for a, b in games]}}
 
 
 if __name__ == "__main__":
     C.SKY = (0.74, 0.87, 0.95)
-    hero.run(NAME, build, ((0.12, -3.9, 3.5), (0.12, 0.10, 0.36), 37), (-0.4, -0.5, 0.85), size=hero.SCENE)
+    hero.run(NAME, build, ((0.72, -3.9, 3.5), (0.72, 0.10, 0.36), 37), (-0.4, -0.5, 0.85), size=hero.SCENE)

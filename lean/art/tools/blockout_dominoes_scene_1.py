@@ -22,7 +22,7 @@ import re  # noqa: E402
 
 import blockout_dominoes as D  # noqa: E402
 
-NAME, M, N, U, CX, CY = "dominoes-scene-1", 4, 6, 0.29, -0.05, 0.02
+NAME, M, N, U, CX, CY = "dominoes-scene-1", 4, 6, 0.29, 0.06, 0.02
 
 
 def check_numbers():
@@ -64,11 +64,10 @@ def build():
         q = (U - 0.022) / 2
         ring.append(S.box(f"ring{i}", p + Vector((x * q, y * q, 0)), (a, b, 0.006), (0.97, 0.76, 0.28), bevel=0).name)
     corner = at(0, 0, 0)
-    C.mac((corner.x - 0.56, corner.y + 0.10, 0.09), 0.62, facing=20, aim_r=(20, 14, 0), mood="puzzled")
-    m = Vector((corner.x - 0.02, corner.y + 0.12, 0.50))
+    C.mac((corner.x - 0.72, corner.y + 0.28, 0.09), 0.62, facing=20, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="puzzled")
+    m = Vector((corner.x - 0.72, corner.y - 0.62, 0.09 + 0.029))
     S.box("domino", m, (2 * U - 0.075, U - 0.075, 0.056), D.WALNUT, bevel=0.02)
-    print("mac hand", Y.reach(1, m + Vector((-U + 0.05, -0.05, 0.0)), "mac"))
-    C.tla((0.62, CY + d / 2 + 0.50, 0.09), 1.02, facing=-12, tail=-66)
+    C.tla((0.62, CY + d / 2 + 0.76, 0.09), 0.98, facing=-12, tail=-66)
     Y.dress((0.93, 0.88, 0.78))
     Y.waistcoat(D.PINE, (0.28, 0.48, 0.38))
     Y.look_down(-10)
@@ -83,7 +82,7 @@ def build():
             pebbles.append(f"pebble{k}-{i}")
     bowls = [o.name for o in bpy.data.objects if o.name.startswith("bowl")]
     every = tray + squares + ring + ["domino"] + bowls + pebbles
-    return {"every": squares + ["domino"] + pebbles, "over": every, "bare": every, "held": [(1, "mac")], "least": {n: 0.6 if n == "sq00" else 0.75 for n in squares + pebbles},
+    return {"every": squares + ["domino"] + pebbles, "over": every, "bare": every, "gap": 40, "least": {n: 0.6 if n == "sq00" else 0.75 for n in squares + pebbles},
             "out": {"rows": M, "columns": N, "holes": H, "darkLeft": 10, "lightLeft": 10, "pebbles": [10, 10], "dominoes": 1}}
 
 

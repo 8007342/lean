@@ -55,21 +55,18 @@ def build():
     for n, p in (("bead-middle", c), ("bead-edge", c + Vector((big * U, 0, 0)))):
         S.sphere(n, p + Vector((0, -0.01, 0)), (0.042,) * 3, (0.86, 0.94, 0.95))
     foot = CZ - big * U
-    S.capsule("stand", (CX, -0.05, 0), (CX, -0.05, foot), 0.018, IRON)                       # a rod carries the weight, Mācron holds them upright
-    a = math.radians(-48)
-    g = Vector((CX + big * U * math.cos(a), -0.08, CZ + big * U * math.sin(a)))
+    S.capsule("stand", (CX, -0.05, 0), (CX, -0.05, foot), 0.018, IRON)                       # a rod carries them
+    g = Vector((1.04, -0.08, 0))
     S.cyl("stool", (g.x + 0.20, -0.06, 0.31), 0.16, 0.04, (0.46, 0.32, 0.22))
     for k in range(3):
         b = 2 * math.pi * k / 3 + 0.5
         S.capsule(f"stool-leg{k}", (g.x + 0.20 + 0.09 * math.cos(b), -0.06 + 0.09 * math.sin(b), 0.30), (g.x + 0.20 + 0.14 * math.cos(b), -0.06 + 0.14 * math.sin(b), 0), 0.016, (0.40, 0.27, 0.18))
-    C.mac((g.x + 0.20, -0.06, 0.33), 0.46, facing=-20, aim_l=(20, 14, 0), mood="happy")
-    print("mac hand", Y.reach(-1, g, "mac"))
-    C.tla((1.68, 0.10, 0), 1.18, facing=-24, tail=70)
+    C.mac((g.x + 0.20, -0.06, 0.33), 0.46, facing=-20, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
+    C.tla((1.96, 0.10, 0), 1.18, facing=-24, tail=70)
     Y.dress((0.86, 0.84, 0.78))
-    bpy.data.objects["tla-arm_r"].rotation_euler = [math.radians(v) for v in (-24, 64, 0)]        # he points at the bead on the edge
     every = hoops + inside
     more = [n for n in lamps if n not in inside]
-    return {"held": [(-1, "mac")], "every": every, "over": every + more + ["pole", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
+    return {"gap": 40, "every": every, "over": every + more + ["pole", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
             "out": {"hoops": 2, "radii": [big, small], "distanceOfThePoleFromTheCentre": off, "lampsInTheSmallHoop": len(inside), "lampsBetweenTheHoops": 0, "distanceOfTheLamps": round(d, 4), "atTheHeight": T}}
 
 

@@ -51,11 +51,11 @@ def build():
         S.capsule(f"rail-post{p}", (x1(p) + 0.05, 2.24, 0), (x1(p) + 0.05, 2.24, 0.55 * math.log(p + 0.3) + 0.42), 0.014, (0.62, 0.20, 0.18))
     every = []
     for i, (p, e) in enumerate(ex.items()):                 # the piles, from left to right
-        x = -1.42 + 0.47 * i
+        x = -1.66 + 0.40 * i
         for k in range(e):
             S.box(f"tile{p}-{k}", (x + 0.012 * (-1) ** k, -0.55, 0.036 + 0.072 * k), (0.27, 0.27, 0.066), TILE[i], rot=(0, 0, 4 * (-1) ** k), bevel=0.010)
             every.append(f"tile{p}-{k}")
-    sx, sy = 1.18, -0.10                                    # the hanging scale: a post with an arm, a dial without digits, a pan on three cords
+    sx, sy = 1.40, -0.10                                    # the hanging scale: a post with an arm, a dial without digits, a pan on three cords
     S.box("scale-post", (sx + 0.66, sy + 0.12, 0.98), (0.09, 0.09, 1.96), (0.50, 0.35, 0.23), bevel=0.01)
     S.box("scale-arm", (sx + 0.30, sy + 0.12, 1.92), (0.86, 0.08, 0.08), (0.50, 0.35, 0.23), bevel=0.01)
     S.capsule("hook", (sx, sy + 0.10, 1.90), (sx, sy, 1.72), 0.012, (0.35, 0.35, 0.38))
@@ -78,15 +78,12 @@ def build():
         a, r = 2 * math.pi * j / m + 0.5 * ring, (0.205, 0.125, 0.055, 0.0)[ring]
         S.box(f"heap{i}", (sx + r * math.cos(a), sy + 0.82 * r * math.sin(a), pan + 0.085 + 0.080 * ring + 0.01 * (j % 2)), (0.16, 0.16, 0.05), TILE[order[i]], rot=(14 * math.sin(a), -14 * math.cos(a), 31 * i), bevel=0.008)
         heap.append(f"heap{i}")
-    x = -1.42 + 0.47
-    C.mac((x + 0.02, -0.02, 0), 0.62, facing=2, aim_r=(20, 14, 0), aim_l=(60, 10, 0))
-    print("chalk hand", Y.reach(1, (x + 0.17, -0.42, 0.33), "mac"))
+    C.mac((0.50, -0.62, 0), 0.50, facing=-24, aim_r=(20, 14, 0), aim_l=(60, 10, 0))
     hand = Y.world("mac-hand_l")
     S.capsule("chalk", hand, hand + Vector((-0.03, -0.06, -0.05)), 0.014, (0.98, 0.98, 0.96))
-    C.tla((0.48, 0.30, 0), 1.16, facing=20, tail=-78)
-    print("hand left", Y.reach(1, (sx - 0.34, sy + 0.02, pan + 0.14)))
+    C.tla((0.14, 0.72, 0), 1.16, facing=14, tail=-78)
     Y.look_down(2)
-    return {"held": [(1, "tla")], "every": every, "over": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "bare": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "least": {n: 0.35 for n in every},
+    return {"gap": 40, "every": every, "over": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "bare": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "least": {n: 0.35 for n in every},
             "out": {"n": N, "piles": ex, "tilesInThePiles": sum(ex.values()), "tilesInTheHeap": len(heap), "scales": 1, "heaps": 1}}
 
 

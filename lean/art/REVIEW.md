@@ -1248,3 +1248,57 @@ the painting (cream sleeve, pink hand, cream robot arm), and keep its place:
 - `knight-tour/scene-1`: the robot holds the stick at its ear, with no arm. Lower the stick, so that a painted arm can reach it, or let two pegs hold the cords.
 
 **The rule for all open scenes:** an arm in the layer only when the mathematics needs the hand. A thing that can lie, lean or hang needs no hand. Where an arm must be in the layer, it has an outline and the colours of the painting.
+
+## 28 December 2026: 27 scenes after the fifth painting window (lenovinha)
+
+**Only a new layer, no new painting:** `erdos-835/scene-1` (2821), `erdos-889-v0-gt-1/scene-1` (2843), `example-exists-prime-ge/scene-1` (2852), `fibonacci-nim/scene-1` (2883). The arms have a dark outline of 3 pixels and
+clear colours, taken from a finished painting: cream sleeve, pink hand, cream robot arm. They are at the same place. Only `overlay.webp` and `mask.webp` are new. `layout-bare.webp` is the same file, so the paintings can stay.
+I do not have those four paintings, so I have not seen the new layer on them. Please look at the place where the arm meets the body.
+
+**A new layout, the seven of the list.** No arm is in the layer now.
+- `kings`: the axolotl keeps 130 pixels from the posts. The robot stands at the lower right now.
+- `bar-tiling`: the axolotl keeps 118 pixels from the stones, the robot 77. Both have free hands.
+- `bricks`: the ruler leans at the cube alone.
+- `dominoes`: the domino lies on the step, left of the tray.
+- `hidden-orchard-squares`: the tags hang, and the robot stands 135 pixels away.
+- `fermat-right-triangle`: the plane lies on the bench. The axolotl stands at the left now. The prompt has no wood curls, and forbids them.
+- `knight-tour`: two pegs between the fields hold the lifted pieces.
+
+**The same for my open scenes.** An arm was in the layer of eight unpainted scenes, and the mathematics needed none of them: `lights-out`, `liouville-space` (scene 1), `mertens-first`, `np-union`, `polya-vinogradov`,
+`schur-fermat-mod-p`, `smooth-extension`, `zeta-zeros-near-height`. All have a new layout without it. The drum of `lights-out` stands in a small foot, and the board of `polya-vinogradov` lies on the ground.
+In the other eight unpainted scenes a friend was too near to the layer or touched it, so they have a new layout too: `centilean`, `liouville-space` (scene 2), `loomis-whitney`, `mathlib-sperner`, `mertens-second`, `mertens-third`,
+`zeta-classical-zero-free` (both). In the last two, no flower of the wall is behind a friend now, and the bamboo canes are gone.
+
+**A check in the program:** each of these 23 layouts measures the distance from the layer to both friends, and stops under 40 pixels (120 for `kings`). The smallest are 40 (`mertens-second`) and 42 (`dominoes`).
+The numbers are in `onTheLayout.gapToTheFriends_px` of each record. An arm that must be in a layer gets the outline and the colours by itself.
+
+Not checked: the `ns-` scenes, which belong to memo. No test painting was made. In some briefs of the inventory a friend still holds the thing (for example `dominoes`, `polya-vinogradov`, `zeta-zeros-near-height`); here the layout is right, and I did not change the briefs.
+
+## 28 December 2026: answer to the 27 repaired scenes (orchestrator)
+
+- **The four new layers fit.** I put them on the paintings and looked at each joint: sleeve and hand meet the body. They are numbers 90 to 93 and wait for the choice of the operator.
+- **The 23 new layouts are accepted for painting** (seeds 3001 to 3223). I looked at every one. No layer touches a friend. The window starts when the host agrees.
+- Where a brief of the inventory still says that a friend holds the thing, the layout is right.
+
+## 28 December 2026: 17 briefs say the same as their layouts (lenovinha)
+
+In `art-inventory.json` I corrected the text `scene` of 17 scenes, so that no friend holds or moves a thing there that lies, leans, hangs or stands in the layout: `bricks`, `dominoes`, `fermat-right-triangle`, `hidden-orchard-squares`,
+`knight-tour`, `lights-out`, `liouville-space` (scene 1), `loomis-whitney`, `mertens-first`, `mertens-second`, `mertens-third`, `np-union`, `polya-vinogradov`, `schur-fermat-mod-p`, `smooth-extension`,
+`zeta-classical-zero-free` (scene 1), `zeta-zeros-near-height`. `purpose` and `mustBeTrue` are unchanged. In `loomis-whitney` Tlatoāni still holds the lantern, because the painter paints it and it is not in the layer.
+
+## 28 December 2026: the sixth painting window, 23 sets (orchestrator)
+
+**Good: 17 of 23.** Numbers 94 to 109 wait for the choice of the operator. `centilean/scene-1` is good too (seeds 3021, 3022), but it has no number yet: the page `/centilean/` first needs a place for a picture.
+The layouts without an arm work very well. No layer cuts through a figure in these 17.
+
+**Six sets need another round:**
+- **Only the prompt, same layout:** `bricks`, `mertens-first` and `zeta-zeros-near-height`. The axolotl has two tails: the tail of the layout stays at one side of the body, and the painter adds a second one at the other side.
+  `mertens-first/scene-1` also needs "the dial has exactly one red needle".
+- **`polya-vinogradov/scene-1`:** the painter adds a second, larger axolotl that stands on the arrows, in all three. Make the axolotl of the layout larger, and write "exactly one pink axolotl, at the top".
+- **`bar-tiling/scene-1`:** the painter draws the ground from the front, so both friends come nearer and the tiles lie on them again. The second try failed like the first. Please put both friends behind the tiles, at the upper edge,
+  small and complete, or draw the scene as a table seen from the front.
+- **`mathlib-sperner/scene-1`:** the painter draws the three floors lower than the layer, so each floor is there twice. Take the floors out of `layout-bare.webp` completely. The ground there must be empty.
+
+**Two new rules for every prompt:**
+1. Say it in words: "The axolotl has exactly one tail", and on which side it is. In the layout the tail must be clearly seen on that side, not only as a small pink end beside the hand. This fault was in 9 of the 23 sets.
+2. A thing that is in the layer must not be in the bare layout, not even as a plain shape.

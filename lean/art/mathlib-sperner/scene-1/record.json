@@ -1,8 +1,8 @@
 {
  "theme": "mathlib-sperner",
  "item": "scene-1",
- "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "date": "2026-12-28",
+ "status": "painted, all rejected; needs a new layout",
  "says": "Step 2 of the page, for triangles: a tile with all three colours has exactly one door, and any other tile has none or two.",
  "standsFor": {
   "a stud": "the colour of a vertex",
@@ -14,24 +14,24 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_mathlib_sperner_scene_1.py",
-  "sha256": "184ac26472e657e5a514937bd2a0319a9fb339727e7abb5de161998cf0f4d213",
+  "sha256": "d0d18ef71cbc3bca719c8f90dd8c684d00b20bfa32d5cdc44580df4a15fc5464",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+   "sha256": "b8a78297ff913ade743261a47300f3f5580c1c67d0a75463665b96731b6eed56"
   },
   "run": "blender-python lean/art/tools/blockout_mathlib_sperner_scene_1.py OUT_DIR",
   "files": {
    "layout": {
     "file": "lean/art/mathlib-sperner/scene-1/layout.webp",
-    "sha256": "5fc18b7394d40e80b2a94361fab154971605b8d3f3aa6a889648494d363ec565"
+    "sha256": "87b11d96d59e2c5a3d179d17bcc843ad10a33c8343a77551e7a87e8e1cfb80cc"
    },
    "layout-bare": {
     "file": "lean/art/mathlib-sperner/scene-1/layout-bare.webp",
-    "sha256": "2bd929f138e0973c29aa29e07e74fc5b3ebf0a00016cfb4432a2778f2509bef1"
+    "sha256": "31b513bae8a939fe1bf427e1866c39cabd08d327c88bbefdf6b9d353520611d5"
    },
    "overlay": {
     "file": "lean/art/mathlib-sperner/scene-1/overlay.webp",
-    "sha256": "8adb92a7f6bffd4ce97913fced423f45ac68dff36471c85f0aac1d43e64efed0"
+    "sha256": "a26b13d4efa74d7571c51ae111b2dbdd678961201cf07cc71d4870188294b93d"
    },
    "mask": {
     "file": "lean/art/mathlib-sperner/scene-1/mask.webp",
@@ -75,27 +75,31 @@
     "red"
    ]
   },
+  "gapToTheFriends_px": {
+   "tla": 55,
+   "mac": 45
+  },
   "seen": {
    "stud-one0": 0.986,
-   "stud-one1": 1.0,
+   "stud-one1": 1,
    "stud-one2": 0.881,
    "stud-two0": 0.997,
    "stud-two1": 0.997,
    "stud-two2": 0.879,
-   "stud-none0": 1.0,
+   "stud-none0": 1,
    "stud-none1": 0.986,
    "stud-none2": 0.881,
    "door-one0-post-1": 0.623,
    "door-one0-post1": 0.877,
-   "door-one0-top": 1.0,
+   "door-one0-top": 1,
    "door-one0-leaf": 0.998,
    "door-two1-post-1": 0.876,
    "door-two1-post1": 0.848,
-   "door-two1-top": 1.0,
+   "door-two1-top": 1,
    "door-two1-leaf": 0.661,
    "door-two2-post-1": 0.638,
    "door-two2-post1": 0.876,
-   "door-two2-top": 1.0,
+   "door-two2-top": 1,
    "door-two2-leaf": 0.693,
    "tile-one": 0.822,
    "tile-two": 0.919,
@@ -111,8 +115,8 @@
     563.5
    ],
    "stud-one2": [
-    293.0,
-    422.0
+    293,
+    422
    ],
    "stud-two0": [
     448.4,
@@ -124,7 +128,7 @@
    ],
    "stud-two2": [
     599.5,
-    422.0
+    422
    ],
    "stud-none0": [
     809.8,
@@ -135,8 +139,8 @@
     563.4
    ],
    "stud-none2": [
-    906.0,
-    422.0
+    906,
+    422
    ],
    "door-one0-post-1": [
     194.4,
@@ -144,11 +148,11 @@
    ],
    "door-one0-post1": [
     268.6,
-    532.0
+    532
    ],
    "door-one0-top": [
-    225.0,
-    491.0
+    225,
+    491
    ],
    "door-one0-leaf": [
     205.1,
@@ -159,7 +163,7 @@
     474.2
    ],
    "door-two1-post1": [
-    652.0,
+    652,
     442.9
    ],
    "door-two1-top": [
@@ -167,7 +171,7 @@
     419.6
    ],
    "door-two1-leaf": [
-    707.0,
+    707,
     453.8
    ],
    "door-two2-post-1": [
@@ -195,7 +199,7 @@
     524.8
    ],
    "tile-none": [
-    945.0,
+    945,
     524.2
    ]
   }
@@ -250,5 +254,21 @@
    "command": "magick PAINTING -resize '1200x750!' lean/art/mathlib-sperner/scene-1/overlay.webp -composite OUT"
   }
  ],
- "candidates": []
+ "candidates": [],
+ "rejected": {
+  "all": "the painter draws the three floors lower than the layer, so each floor is there twice"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }
