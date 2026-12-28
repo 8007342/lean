@@ -534,3 +534,15 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Pictures 77 to 89 are on `/pictures/` under "Waiting for a choice" | the operator | |
 | Paint: the other reviewed scenes, 20 or more sets at once (request of the host) | orchestrator, next painting window | |
 | Films and loops | memo, lenovinha | wait for the operator |
+
+## 05:50 UTC, 28 December: 109 numbered pictures, all chosen
+
+**Live** (`main` 7fdb9596): 66 theorems, and the operator chose the recommended pictures 77 to 109. No picture waits for a choice.
+
+| Task | Who | State |
+|---|---|---|
+| `sat-in-np` (SAT is in NP) | attack open: Codex, Antigravity or Big Pickle | Proof, kernel check, page and 24 cards are ready on `work/4291-satr` (`5db3dac44`). Missing: an attack by an AI of another make, verdict in `research/lean/sat-in-np-attack.md` on `work/4283-npat`. Then the page text, a merge, the gates and the release |
+| Exact layouts of the 37 unpainted `ns-*` scenes | `memo` edits scripts and prompts, `lenovinha` renders | Waits until `memo` pushes `work/4268-rend`. At least 40 px between the mathematics and both friends (table at the end of `lean/art/REVIEW.md`), tail clearly visible |
+| Next painting window | orchestrator, after asking the host | Six sets are ready (bar-tiling, bricks, mathlib-sperner, mertens-first, polya-vinogradov, zeta-zeros-near-height). A window needs 20 or more |
+| A place for the CentiLEAN picture | orchestrator | The scene is painted; `/centilean/` has no place for a picture yet |
+| Third film | nobody yet | Waits for the operator's answer on style and speed of the first two |
