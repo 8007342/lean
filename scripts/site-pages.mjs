@@ -87,12 +87,11 @@ export function millennium(m, t, prog) {
   // Known theorems of ours about the same subject, each with what its title leaves out (may be empty) and what it does not say. Only those that Lean's full check accepted.
   const ours = (m.ours ?? []).map(([id, says, not]) => [get().problems.find((p) => p.id === id), says, not]).filter(([p]) => p && status(p).id === 'checked');
   const body = `<main id="main">
-<div class="hero"><div class="motif">${motif(t)}</div><div>
-<p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
-<h1>${esc(m.title)}</h1></div></div>
+${hero(m.id, t, `<p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
+<h1>${esc(m.title)}</h1>`)}
 <p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${day(m.asOf ?? prog.asOf)}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
 <h2 id="question">The question</h2><p class="lead">${esc(m.question)}</p>
-<h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
+${drawing(m.id, t)}<h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
 <h2 id="accepted">What is accepted</h2>${[m.accepted].flat().map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">${esc(prog.clayRules)}</p>
 ${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.${m.oursAbout ? ` ${esc(m.oursAbout)}` : ''}</p>
