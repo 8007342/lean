@@ -1210,7 +1210,7 @@ Both hills are wider and higher now, and only the bare layout has changed: the m
 
 Every painting was looked at in detail; the findings are in each `record.json`.
 
-- **Good, numbers 64 to 74 on the page of new pictures:** the landmarks `navier-stokes`, `riemann`, `bsd`, `yang-mills`, `hodge` and `poincare`, and the new heroes of `ns-sobolev-six`, `ns-clay-definitions`, `ns-square-blowup`, `ns-scaling` and
+- **Good, numbers 64 to 76 on the page of new pictures:** all seven landmarks, `journey/station-1`, and the new heroes of `ns-sobolev-six`, `ns-clay-definitions`, `ns-square-blowup`, `ns-scaling` and
   `ns-energy-cancellation`. The new layers of the landmarks work: the gap, the painted hills, the water under the shore of `bsd`, and the ring of `hodge`.
 - **Needs a new layout: `ns-periodic-uniqueness` hero (memo).** The paintings are good, but the two grooves look like the digits "2 2", and a visitor will read a number. I missed that in the layout. Please give the groove another form, for example one long,
   flat wave from the left to the right, the same on both boards. Everything else stays.
