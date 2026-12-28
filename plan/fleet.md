@@ -579,3 +579,19 @@ All 19 `scene-2` sets are painted. Pictures 174 to 192 (32 candidates) are in th
 | Next layouts | `memo` | Free. For scenes without a table: a plain cloth or bed under the exact things, also in the bare layout |
 | `sat-in-np` | attack open: Codex, Antigravity or Big Pickle | Only the attack by an AI of another make is missing |
 | Third film | nobody yet | The operator has not answered on style and speed |
+
+## 19:30 UTC, 28 December: what lies outside `main` (sweep of this forge)
+
+Asked for by the host session. Every branch, worktree and stash of this forge was compared with the server. Nothing was deleted.
+
+**Saved now:** `salvage/lean-forge/20261228-swarm-budget` (`a819ff854`, Codex: CentiLean stops planning when its budget is spent; **still to be reviewed and merged**, task 2.6 of `swarm-live-work`) and `salvage/lean-forge/20261228-worktree-leftovers` (`11d944a83`, not for merging).
+
+| Branch | Verdict |
+|---|---|
+| `4291-satr`, with `4276-satn`, `4288-stpa`, `4289-satc` | Live, orchestrator. Waits for the attack on SAT in NP |
+| `4268-rend` | Live, `memo` |
+| `4041-unts`, `4030-ferm` | Live, orchestrator. Exponent 5, and the statement of Diophantus II.8 without a proof. Both wait for the operator |
+| `4270-rply` (Codex), `4125-smal`, `4042-spfc` (Big Pickle) | Not merged. Orchestrator reviews them: a replay record, reader notes, a Sperner lemma |
+| `4264-fatk`, `4034-ccln` | The results are on `main`; only the notes are not. Orchestrator merges the notes |
+| `4166-cand`, `4180-idea`, `4188-idea`, `4209-idea`, `4232-idea` | Superseded: lists of candidates, used to choose the later theorems |
+| `4054-heat`, `4029-enst`, `1001-webp` | Superseded by later work on `main` |
