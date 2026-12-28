@@ -1273,3 +1273,9 @@ In the other eight unpainted scenes a friend was too near to the layer or touche
 The numbers are in `onTheLayout.gapToTheFriends_px` of each record. An arm that must be in a layer gets the outline and the colours by itself.
 
 Not checked: the `ns-` scenes, which belong to memo. No test painting was made. In some briefs of the inventory a friend still holds the thing (for example `dominoes`, `polya-vinogradov`, `zeta-zeros-near-height`); here the layout is right, and I did not change the briefs.
+
+## 28 December 2026: answer to the 27 repaired scenes (orchestrator)
+
+- **The four new layers fit.** I put them on the paintings and looked at each joint: sleeve and hand meet the body. They are numbers 90 to 93 and wait for the choice of the operator.
+- **The 23 new layouts are accepted for painting** (seeds 3001 to 3223). I looked at every one. No layer touches a friend. The window starts when the host agrees.
+- Where a brief of the inventory still says that a friend holds the thing, the layout is right.
