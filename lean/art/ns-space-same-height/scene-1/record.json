@@ -2,7 +2,7 @@
  "theme": "ns-space-same-height",
  "item": "scene-1",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The first two steps of the page: the flow stays the same at every height. Its two level components obey the equations of the plane by themselves, and the vertical speed is only carried along and smoothed.",
  "standsFor": {
   "the pillar": "a flow in space that is the same at every height",
@@ -14,50 +14,124 @@
   "sha256": "7c200f7212ee791213e1e1a35c7b13cf36dc1d2a2a564b1e56da21c865f474f2",
   "run": "blender-python lean/art/tools/blockout_ns_space_same_height_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-same-height/scene-1/layout.webp", "sha256": "15a329464b71f66b878afaa5d4fb3244a03ea7ffd878655ff96624edb0bcfba3"},
-   "layout-bare": {"file": "lean/art/ns-space-same-height/scene-1/layout-bare.webp", "sha256": "039b015c734103cda460f3adf729d46a5ce7c5eaa35ffeffd3a90fdf337577dd"},
-   "overlay": {"file": "lean/art/ns-space-same-height/scene-1/overlay.webp", "sha256": "53ce9cce358fc8b21e581fd1fa7b1d455bd0990adb3e15730ad7091db328a2d5"},
-   "mask": {"file": "lean/art/ns-space-same-height/scene-1/mask.webp", "sha256": "807a5c5b0483d5a0dd79d697c8f86f0a994028abd0235000fc6d2654887b2f49"}
+   "layout": {
+    "file": "lean/art/ns-space-same-height/scene-1/layout.webp",
+    "sha256": "15a329464b71f66b878afaa5d4fb3244a03ea7ffd878655ff96624edb0bcfba3"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-same-height/scene-1/layout-bare.webp",
+    "sha256": "039b015c734103cda460f3adf729d46a5ce7c5eaa35ffeffd3a90fdf337577dd"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-same-height/scene-1/overlay.webp",
+    "sha256": "53ce9cce358fc8b21e581fd1fa7b1d455bd0990adb3e15730ad7091db328a2d5"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-same-height/scene-1/mask.webp",
+    "sha256": "807a5c5b0483d5a0dd79d697c8f86f0a994028abd0235000fc6d2654887b2f49"
+   }
   }
  },
  "counts": {
- "ringsOnTheBench": 1,
- "pillars": 1,
- "basins": 1,
- "partSeen": {
-  "one-dye00": 0.972,
-  "one-dye01": 0.795,
-  "basin-dye0": 0.977,
-  "basin-dye1": 0.991
+  "ringsOnTheBench": 1,
+  "pillars": 1,
+  "basins": 1,
+  "partSeen": {
+   "one-dye00": 0.972,
+   "one-dye01": 0.795,
+   "basin-dye0": 0.977,
+   "basin-dye1": 0.991
+  },
+  "gapToTheFriends_px": {
+   "tla": 93,
+   "mac": 43
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "gapToTheFriends_px": {
-  "tla": 93,
-  "mac": 43
- },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "One ring on the bench", "layout": "yes, asserted", "painting": null},
-  {"what": "The column behind it is otherwise whole", "layout": "yes: the rings stand on each other without a gap, up to the top of the picture", "painting": null},
-  {"what": "The same whirl everywhere", "layout": "yes, asserted: in the ring, in the basin and in every ring of the pillar", "painting": null}
+  {
+   "what": "One ring on the bench",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "The column behind it is otherwise whole",
+   "layout": "yes: the rings stand on each other without a gap, up to the top of the picture",
+   "painting": null
+  },
+  {
+   "what": "The same whirl everywhere",
+   "layout": "yes, asserted: in the ring, in the basin and in every ring of the pillar",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the bench is empty and the pillar is missing, and lay overlay.webp over the painting: the pillar, the ring and the basin. The bench must stay where the layout has it, because its back edge lies before the foot of the pillar. The caption: only flows that do not change with the height; the fluid may rise and sink.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-same-height/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-same-height/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-same-height/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-same-height/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2311, 2312, 2313, 2314],
+   "seeds": [
+    2311,
+    2312,
+    2313,
+    2314
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the paved yard of a water workshop in soft grey light, with grey stone flags, a low pale wall, green trees behind it and green plants in terracotta pots. In front stands one low long grey stone bench; its top is empty. On the left on the stone flags, a little behind the bench, stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and a blue-grey cape with its hood down; its arms hang down. At the right end on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. The bench and the yard behind it are empty: no pillar, no column, no glass, no basin, no bowl, no ring, no spiral, no lamp post, no puddles.",
    "negative_prompt": "pillar, column, glass tower, basin, bowl, ring, plate, spiral, lamp post, fountain, puddles, hood up, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3563,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "4d68ddb51610bfafbb609633edb052b53fdf3115c16ca4a29340a08f45c08a9a",
+   "overlay": "overlay.webp",
+   "overlaySha256": "53ce9cce358fc8b21e581fd1fa7b1d455bd0990adb3e15730ad7091db328a2d5",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "ba3ea9bd490cd85a1fb1db74565aadf4b9a27a045b4e5594c71b5907765b861a"
+  },
+  {
+   "n": 2,
+   "seed": 3561,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "26160af5b752d1539d809b51e0d4b5d5f7fa487e9b491643df4de95c972742c3",
+   "overlay": "overlay.webp",
+   "overlaySha256": "53ce9cce358fc8b21e581fd1fa7b1d455bd0990adb3e15730ad7091db328a2d5",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "f49629c7ac34a16eb38854898a6c2c5a18d59b5f05f239d7c1fe392d96eda218"
+  }
+ ],
+ "rejected": {
+  "3562": "puddles on the ground"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

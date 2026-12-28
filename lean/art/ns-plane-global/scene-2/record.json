@@ -2,7 +2,7 @@
  "theme": "ns-plane-global",
  "item": "scene-2",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 3 of the page: in the plane the term that carries the flow along has no total effect on the enstrophy, so energy and enstrophy both never grow. In space this step fails.",
  "standsFor": {
   "the shallow water": "the plane: there is no third direction",
@@ -13,50 +13,109 @@
   "sha256": "4ba17ae6588e8c848a3cf8fcbae4ae14986c68bf02a3cfd8528d4c2bdbcc50a2",
   "run": "blender-python lean/art/tools/blockout_ns_plane_global_scene_2.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-plane-global/scene-2/layout.webp", "sha256": "36dfc0c05b42d70e0b1169bfe30375f49e2289536b7d5d4468daa8123a40422b"},
-   "layout-bare": {"file": "lean/art/ns-plane-global/scene-2/layout-bare.webp", "sha256": "4d55153ef772e047cd10a09c11e28469853121019a1217cf6ec010aef8b8e00b"},
-   "overlay": {"file": "lean/art/ns-plane-global/scene-2/overlay.webp", "sha256": "5213c407bc06e32323f6e816725aa9617a554e6af620dbd13c26e767d148a01c"},
-   "mask": {"file": "lean/art/ns-plane-global/scene-2/mask.webp", "sha256": "43fb4c935547a47f8822ded6da1e69220c3360b81880bd1816650e974897653a"}
+   "layout": {
+    "file": "lean/art/ns-plane-global/scene-2/layout.webp",
+    "sha256": "36dfc0c05b42d70e0b1169bfe30375f49e2289536b7d5d4468daa8123a40422b"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-plane-global/scene-2/layout-bare.webp",
+    "sha256": "4d55153ef772e047cd10a09c11e28469853121019a1217cf6ec010aef8b8e00b"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-global/scene-2/overlay.webp",
+    "sha256": "5213c407bc06e32323f6e816725aa9617a554e6af620dbd13c26e767d148a01c"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-global/scene-2/mask.webp",
+    "sha256": "43fb4c935547a47f8822ded6da1e69220c3360b81880bd1816650e974897653a"
+   }
   }
  },
  "counts": {
- "cards": 1,
- "trays": 1,
- "cardLengthOverDepth": 9.3,
- "card": "lies level on the water",
- "partSeen": {
-  "water": 0.817,
-  "k-card": 0.304,
-  "k-diamond": 1.0,
-  "pane-water": 0.948
+  "cards": 1,
+  "trays": 1,
+  "cardLengthOverDepth": 9.3,
+  "card": "lies level on the water",
+  "partSeen": {
+   "water": 0.817,
+   "k-card": 0.304,
+   "k-diamond": 1,
+   "pane-water": 0.948
+  },
+  "gapToTheFriends_px": {
+   "tla": 46,
+   "mac": 80
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "gapToTheFriends_px": {
-  "tla": 46,
-  "mac": 80
- },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The water is clearly shallow", "layout": "yes, asserted: the card is more than eight times as long as the water is deep; the low front pane shows it", "painting": null},
-  {"what": "The card lies flat", "layout": "yes, asserted: level on the water, inside the tray", "painting": null}
+  {
+   "what": "The water is clearly shallow",
+   "layout": "yes, asserted: the card is more than eight times as long as the water is deep; the low front pane shows it",
+   "painting": null
+  },
+  {
+   "what": "The card lies flat",
+   "layout": "yes, asserted: level on the water, inside the tray",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the tray with its water and the card. One card. No friend touches it. The card must have no letters and no digits.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-global/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-global/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-global/scene-2/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-global/scene-2/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2011, 2012, 2013, 2014],
+   "seeds": [
+    2011,
+    2012,
+    2013,
+    2014
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden workshop with warm light, plank walls and a plank floor, a shelf with green plants in terracotta pots behind. In front stands one long dark wooden table; its top is empty and dry. On the floor behind the table on the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down. On the floor behind the table on the right stands one plain wooden crate, and on the crate stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks down at the table. The axolotl has exactly one tail, and it is on the right side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. Nothing lies on the table: no tray, no bowl, no water, no card, no paper.",
    "negative_prompt": "tray, bowl, water, playing card, cards, paper, box, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3402,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "4d407e70bf6b8674886f01dd6d6d6deb86f1435d120c36194f4836d4a82b640f",
+   "overlay": "overlay.webp",
+   "overlaySha256": "5213c407bc06e32323f6e816725aa9617a554e6af620dbd13c26e767d148a01c",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "18705ab0566efa8ef7792fd7227f949818e703e6903d863848a668eec3ed90b9"
+  }
+ ],
+ "rejected": {
+  "3401, 3403": "the robot has a tail"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

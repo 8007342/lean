@@ -2,7 +2,7 @@
  "theme": "ns-clay-definitions",
  "item": "scene-2",
  "date": "2026-12-28",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "Step 2 of the page: the velocity v(x,t) = t c solves the equations without an outside force if the pressure is p(x) = −c·x. The whole fluid at rest would start to move by itself. This pressure does not repeat, so the definition asks that the pressure repeats too.",
  "standsFor": {
   "the level in a compartment": "the pressure in one box of the pattern",
@@ -14,66 +14,136 @@
   "sha256": "1921010b66b7266d289e66403a23570a0b8f97fe6dfa2bc52119f7fa857acc13",
   "run": "blender-python lean/art/tools/blockout_ns_clay_definitions_scene_2.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-clay-definitions/scene-2/layout.webp", "sha256": "b6be0ea562b146a50cad9466bade62571f90cb06f56580976aabd3e3dce37576"},
-   "layout-bare": {"file": "lean/art/ns-clay-definitions/scene-2/layout-bare.webp", "sha256": "94c2f2b09481172d782c24a9dab557166a53358ed9a76d33075f8d8ade39fbd2"},
-   "overlay": {"file": "lean/art/ns-clay-definitions/scene-2/overlay.webp", "sha256": "a7aa21f02b3e4fd2cf04cbae3526da25d1fa548cdfe24e71dc96b16ab8df1c65"},
-   "mask": {"file": "lean/art/ns-clay-definitions/scene-2/mask.webp", "sha256": "c5e1600dd292c15f7aee2b5d7ca32ade00971693951fffaaa1a64e640314babb"}
+   "layout": {
+    "file": "lean/art/ns-clay-definitions/scene-2/layout.webp",
+    "sha256": "b6be0ea562b146a50cad9466bade62571f90cb06f56580976aabd3e3dce37576"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-clay-definitions/scene-2/layout-bare.webp",
+    "sha256": "94c2f2b09481172d782c24a9dab557166a53358ed9a76d33075f8d8ade39fbd2"
+   },
+   "overlay": {
+    "file": "lean/art/ns-clay-definitions/scene-2/overlay.webp",
+    "sha256": "a7aa21f02b3e4fd2cf04cbae3526da25d1fa548cdfe24e71dc96b16ab8df1c65"
+   },
+   "mask": {
+    "file": "lean/art/ns-clay-definitions/scene-2/mask.webp",
+    "sha256": "c5e1600dd292c15f7aee2b5d7ca32ade00971693951fffaaa1a64e640314babb"
+   }
   }
  },
  "counts": {
- "boxes": 2,
- "compartmentsInEach": 4,
- "levelsM": {
-  "same": [
-   0.19,
-   0.19,
-   0.19,
-   0.19
-  ],
-  "stairs": [
-   0.07,
-   0.15,
-   0.23,
-   0.31
+  "boxes": 2,
+  "compartmentsInEach": 4,
+  "levelsM": {
+   "same": [
+    0.19,
+    0.19,
+    0.19,
+    0.19
+   ],
+   "stairs": [
+    0.07,
+    0.15,
+    0.23,
+    0.31
+   ]
+  },
+  "partSeen": {
+   "same-water0": 0.728,
+   "same-water1": 0.767,
+   "same-water2": 0.806,
+   "same-water3": 0.807,
+   "stairs-water0": 0.547,
+   "stairs-water1": 0.671,
+   "stairs-water2": 0.706,
+   "stairs-water3": 0.701
+  },
+  "gapToTheFriends_px": {
+   "tla": 45,
+   "mac": 46
+  },
+  "size_px": [
+   1200,
+   750
   ]
  },
- "partSeen": {
-  "same-water0": 0.728,
-  "same-water1": 0.767,
-  "same-water2": 0.806,
-  "same-water3": 0.807,
-  "stairs-water0": 0.547,
-  "stairs-water1": 0.671,
-  "stairs-water2": 0.706,
-  "stairs-water3": 0.701
- },
- "gapToTheFriends_px": {
-  "tla": 45,
-  "mac": 46
- },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The first box has four equal levels", "layout": "yes, asserted", "painting": null},
-  {"what": "The second has four different levels, rising", "layout": "yes, asserted: the same step each time", "painting": null}
+  {
+   "what": "The first box has four equal levels",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "The second has four different levels, rising",
+   "layout": "yes, asserted: the same step each time",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: both boxes with their levels. The level stands for the pressure, not for a height of water in the flow. Such a pressure pushes the fluid from the high side to the low side.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-clay-definitions/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-clay-definitions/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-clay-definitions/scene-2/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-clay-definitions/scene-2/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2251, 2252, 2253, 2254],
+   "seeds": [
+    2251,
+    2252,
+    2253,
+    2254
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the bright tile workshop of a water mill, with even daylight, a pale plaster wall with a band of teal and mint wall tiles, a wooden shelf with plain clay jars, and one long dark wooden table in front; the table top is empty. On the left beside the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its head is tilted a little to one side, and its arms hang down. At the right end on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. The axolotl has exactly one tail, and it is on the left side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no boxes, no water, no glasses, no tank, no cup, no stairs.",
    "negative_prompt": "boxes on the table, water, glass, tank, aquarium, cup, stairs, bar chart, medal, trophy, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3641,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "c1d9e92d86219ff353befc91501365bd45692ec984e69b430209fd9843a1c928",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a7aa21f02b3e4fd2cf04cbae3526da25d1fa548cdfe24e71dc96b16ab8df1c65",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "3b923c825a45e596309586035cd79cdb1eae8b817cd1dc93a27cd04e3b8a9b53"
+  },
+  {
+   "n": 2,
+   "seed": 3643,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "0ee7b4fffdc80c55abdd22aedaa78597d1a66590a3205ae704d43ff2c740492b",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a7aa21f02b3e4fd2cf04cbae3526da25d1fa548cdfe24e71dc96b16ab8df1c65",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "a8d45720bbe966c9cd18aa7e6a573e7bd200f2b7e8e054347a1d6455d5c7b8b4"
+  }
+ ],
+ "rejected": {
+  "3642": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
 }

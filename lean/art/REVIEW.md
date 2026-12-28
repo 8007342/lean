@@ -1546,3 +1546,15 @@ The layout `hero-clean` is right: both mounds have whole edges, and they are the
 - The second group stands 7 cm nearer to the strip than before.
 - The prompt names no glass and no tea, says what the empty place is ("bare smooth planks"), and says that the rails run along the picture. New seeds: 2475 to 2478.
 - `NO` still says "No writing, no digits, no marks, no arrows, no crown"; I did not change it, because all scenes share it.
+
+## Painted on 28 December 2026: 43 scenes and a second main picture
+
+All 43 scenes have a good painting, and so has `ns-ladyzhenskaya/hero-clean`. The numbers 110 to 154 wait for the choice of the operator; 154 is the picture for the CentiLEAN page. The reasons for each rejected painting are in the `record.json` of the scene.
+
+What the paintings taught us about prompts:
+
+- The painter paints the words that it reads. "No rain" gave rain, "no tail on the other side" gave a second tail.
+- Say what an empty place is ("bare planks", "plain pale earth"), not what is missing from it.
+- An empty stretch of water attracts a swimmer. Describe the surface that one sees, for example "a flat mosaic of blue glazed tiles".
+- "In the finished picture each friend appears exactly once" helps against extra figures.
+- Streaks, levels and other marks must be in the exact layer together with the glass that holds them. If the painter draws the glass, it moves by some pixels, and the marks stick out.
