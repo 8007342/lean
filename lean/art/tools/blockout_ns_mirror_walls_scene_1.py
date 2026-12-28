@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_mirror_walls as H  # noqa: E402  (the hero: its court, colours and petals)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -86,6 +87,7 @@ def build():
     court()
     over = rows()
     C.tla((-0.62, 1.42, 0), 1.08, facing=4, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58, head_tilt=4)
+    yard.tail_out(-1)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.14, depth=0.56)
     o = S._finish(bpy.context.active_object, "tla-cloak", H.GREEN)

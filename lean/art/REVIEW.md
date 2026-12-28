@@ -1410,3 +1410,31 @@ Least distance of each friend from the layer, in pixels of the 1200 x 750 pictur
 **Please look at:** the edge of the warm patch in `ns-plane-max-spin/scene-1`, where its tiles must meet the painted ones without a step; and the tail in `ns-space-continuation/scene-2`, whose tip is near Mācron, so a painter could join them.
 
 **Tools:** `render.sh` uses `blender-python`, which gets the graphics card, and renders three scenes at a time (`BLOCKOUT_JOBS`). Seven scenes take three minutes.
+
+## 28 December 2026: nine more `ns-` scenes rendered with the 40 pixels (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each.
+
+| Scene | Tlatoāni | Mācron | Tail in the picture |
+|---|---|---|---|
+| `ns-clay-definitions/scene-2` | 45 | 46 | left |
+| `ns-comes-to-rest/scene-1`, first moment | 42 | 90 | right |
+| `ns-comes-to-rest/scene-1`, later moment | 122 | 372 | right |
+| `ns-energy-cancellation/scene-1` | 47 | 77 | left |
+| `ns-film-backwards/scene-1` | 69 | 58 | left |
+| `ns-friction-arrow/scene-1` | 58 | 87 | left |
+| `ns-ladyzhenskaya/scene-1` | 60 | 60 | right, the rake is on the left |
+| `ns-mirror-walls/scene-1` | 89 | 76 | left |
+| `ns-periodic-uniqueness/scene-1` | 69 | 92 | left |
+| `ns-periodic-uniqueness/scene-2` | 54 | 70 | left |
+
+**Please check against the page, because more than a friend moved:**
+- `ns-clay-definitions/scene-2`: the boxes are the same in the scene, but the camera sees more, so in the picture they are about 13 % smaller. Tlatoāni stood behind them and now stands at the left beside the table.
+- `ns-energy-cancellation/scene-1`: no hand holds the balance now. It hangs at the same place, on a wooden post that stands on the jetty; the post is in the layer. Tlatoāni stands on the far bank. The camera is 0.2 m further left.
+- `ns-periodic-uniqueness/scene-2`: no hand holds the second jar. It stood 3 cm over the table between the hands; now it stands on the table at the same place. The camera is 0.25 m further left.
+- `ns-periodic-uniqueness/scene-1`: Tlatoāni stood behind the boards and now stands at the left. The boards are the same; the camera is 0.3 m further left.
+- `ns-comes-to-rest/scene-1`: the two groups stand 14 cm further apart, so that the pale strip is clear. Tlatoāni stands on a low step behind the trolley, so that the gills are above the streaks.
+
+**Only the friends moved:** `ns-film-backwards` (Tlatoāni is smaller and stands on a step that the table nearly hides), `ns-friction-arrow` (both stand farther back; Mācron is still nearest to the still bowl, asserted), `ns-ladyzhenskaya`, `ns-mirror-walls` (only the tail).
+
+The prompts and the checks of these scenes say the same as the layouts now. A brief that still says that a friend holds the balance or the jar is older than the layout.

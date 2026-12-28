@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402  (the same workshop)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -64,7 +65,8 @@ def build():
             bpy.data.objects.remove(o, do_unlink=True)
     S.bench(TOP, (2.6, 1.0), y=-0.02)
     over, up = boards()
-    C.tla((0, 0.72, 0), 1.42, facing=0, aim_r=(72, -26, 0), aim_l=(72, -26, 0), tail=60)
+    C.tla((-1.3, 0.72, 0), 1.04, facing=16, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=60)      # beside the boards, not behind them
+    yard.tail_out(-1)
     head = bpy.data.objects["tla-head"]
     S.capsule("tla-pencil", (0.3, -0.18, 0.12), (0.42, -0.02, 0.2), 0.014, START).parent = head
     C.mac((0.86, -0.12, TOP), 0.52, facing=-46, aim_r=(100, 0, 0), aim_l=(24, 20, 0), mood="curious")
@@ -80,7 +82,7 @@ if __name__ == "__main__":
     over = build()
     C.SKY = LIGHT
     bpy.context.scene.display.light_direction = Vector((0.1, 0.15, 0.98)).normalized()
-    C.shot(NAME, (0.1, -2.75, 1.85), (0.1, 0.1, 0.76), 38)
+    C.shot(NAME, (-0.2, -2.75, 1.85), (-0.2, 0.1, 0.76), 38)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
     assert min(seen["line"], seen["groove"]) > 0.85          # the line is a round cord, half sunk into the paper

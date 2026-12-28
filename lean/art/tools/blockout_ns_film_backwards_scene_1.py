@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_film_backwards as H  # noqa: E402  (the hero: its room, colours and film)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -71,7 +72,9 @@ def build():
     alike = min(max(abs(velocity(u, 0) + velocity(u, p)) for u in us) for p in range(360))
     assert alike > 0.08, "the wave upside down is no moved copy of the wave"
     assert [p for p, _ in second] == [p for p, _ in first][::-1] and all(a[1] == -b[1] for a, b in zip(first, second)), "opposite order, each turned"
-    C.tla((-0.98, 0.72, 0), 1.45, facing=20, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-50, head_turn=4)
+    S.box("step", (-1.25, 0.74, 0.125), (0.7, 0.45, 0.25), H.OAK_D, bevel=0.01)
+    C.tla((-1.25, 0.72, 0.25), 1.05, facing=20, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=50, head_turn=4)
+    yard.tail_out(-1, lift=(24, 8, 24))
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.14, depth=0.56)
     o = S._finish(bpy.context.active_object, "tla-coat", H.COAT)
