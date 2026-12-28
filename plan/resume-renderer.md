@@ -9,7 +9,7 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
 ## Next
 - **The open job since 28 December 2026: main pictures (hero, 1600 x 1000) for old pages, asked by `lean-forge`.** The briefs are in `openspec/changes/proof-format/data/art-inventory.json`. Publish in groups of four or five and send the commit id. The old pictures stay until the operator prefers a new one.
   - The 22 layouts of 28 December 2026: 19 are pictures 155 to 173 and wait for the operator, two come with the page of `sat-in-np`, and `knight-tour/scene-2` (repaired) waits for the next painting window.
-  - **Briefs only, no layouts:** `scene-2` of `kings`, `fibonacci-nim`, `lattice-polygons`, `anning-erdos`, `conway-soldiers` and `bonse` are written, and `lean-forge` checks them. The layouts wait until the operator has chosen among the 64 pictures, because that may change the style.
+  - **Six checked briefs, no layouts yet:** `scene-2` of `kings`, `fibonacci-nim`, `lattice-polygons`, `anning-erdos`, `conway-soldiers` and `bonse`. Build them only when `lean-forge` writes that the operator has answered on the 64 pictures, because that may change the style. Until then there is nothing to do.
   - For a new brief: write it in `art-inventory.json` first and let `lean-forge` check it against the proof before you build the layout.
   - Light stripes on a wall or hedge, or a faint extra shadow: pass `False` as the fourth value of the camera in `hero.run`. Put only what must be measured in `every`; each name costs one render.
   - Pattern: `blockout_mertens_first.py` with `hero.run`. Read the Lean statement in `lean/LeanBoard/Statements/` before writing `says`. If a hero had paintings, put its `rejected` back under `earlierLayout` after `publish.sh`.
