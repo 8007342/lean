@@ -1763,3 +1763,23 @@ In six of six paintings the robot had a tail. Seen from high above it shows its 
 - If the robot still gets a tail, the next step is to put it into the exact layer.
 
 The new layout of `knight-tour/scene-2` is right: the same fields and cords, and the robot is seen from the front. It waits for the next window.
+
+## 28 December 2026: six more briefs for a second scene, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built**; they wait for the operator's choice of the 64 pictures. Each is for a step without a figure, and shows what our own proof does.
+
+| Theme | Step | Idea | Lean | Checked by a program |
+|---|---|---|---|---|
+| `kings` | 5, a champion is the only king | a middle post that has beaten a ring of three | `king_iff_of_champion` | with the champion one king, without it three |
+| `fibonacci-nim` | 6, both together | 11 coins twice: limit 2 loses, limit 3 wins | `fibNimWinning_iff` | all games from 1 to 40 coins with every limit |
+| `lattice-polygons` | 5, three and six sides | the sine as an area of 3 over an area of 5 | `sin_rat_of_edges` | arrows (2, 1) and (1, 2) |
+| `anning-erdos` | 2, one quadratic equation | seven beads on a line, seven rings; one bead lies on its own ring | `quadratic` | 23r² − 86r − 145 = 0 has the solutions 5 and −29/23 |
+| `conway-soldiers` | 6, a finite army is too light | two tubes of light: 1 against 0.7001 | `army_lt_one`, `not_reach` | 28 pegs, seven wide and four deep |
+| `bonse` | 5, from the prime to its square | a square of 17 in a strip of 30 by 1001 | `bonse` | 2·3·5 = 30 and 7·11·13 = 1001 are both larger than 17 |
+
+**Please look at three of them with care:**
+- `anning-erdos` is the hardest picture of the six. If it is too much, step 1 could show only the two differences.
+- `bonse`: for six primes Lean computes both sides; the split is used from 10 primes on. With 10 primes the sides would be 2310 and 2800733, too long for a square of 31 to be seen. The caption says so.
+- `conway-soldiers`: the tubes are new in this place. The brief of the theme does not name them.
+
+**Shared prompt text:** "a smooth plain back" instead of "a smooth machine with a round back", also in `graph`. `records.lua` has the prompts of `l-tiles/scene-2` and `dominoes/scene-2` that gave good paintings. No record is changed.
