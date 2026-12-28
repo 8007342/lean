@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_frictionless_short as H  # noqa: E402  (the hero: its room and colours)
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -43,12 +44,13 @@ def build():
         over.append(f"ring{k}")
     top = z + 8 * THICK
     S.cyl("peg", (X, Y, (z + top - 0.012) / 2), RING - THICK - 0.014, top - 0.012 - z, BASE)
-    C.tla((-0.83, 0.5, 0), 1.15, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    C.tla((-0.74, 0.5, 0), 1.15, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    yard.tail_out(-1, lift=(38, 14, 30))
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.CREAM, rot=(8, 0, 0))
         o.parent = body
-    C.mac((1.3, -0.05, H.TOP), 0.56, facing=-10, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    C.mac((1.31, -0.05, H.TOP), 0.5, facing=-10, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     at = Vector((0.78, -0.2, H.TOP + THICK))                 # the fifth ring lies on the table beside the full peg; no hand holds it
     ring("ring4", at, COLOURS[4])
     over.append("ring4")

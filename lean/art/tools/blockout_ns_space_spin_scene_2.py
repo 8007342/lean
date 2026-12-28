@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_spin as H  # noqa: E402  (the hero: its terrace, clouds and pinwheels)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -49,8 +50,9 @@ def build():
         o = H.wheel(name, x, H.RAIL_Y - 0.05, H.HUB_Z, H.R, 0)
         o.rotation_euler = (0, math.radians(rest), 0)
         S.sphere(f"hub-{name}", (x, H.RAIL_Y - 0.06, H.HUB_Z), (0.026, 0.02, 0.026), H.AMBER_D)
-        over += [f"wheel-{name}", f"hub-{name}", f"pole-{name}"]
-    C.tla((-1.08, 0.3, 0), 1.08, facing=48, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=24, head_tilt=-6)
+        over += [f"wheel-{name}", f"hub-{name}", f"pole-{name}", f"foot-{name}"]
+    C.tla((-0.97, 0.3, 0), 1.08, facing=48, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=24, head_tilt=-6)
+    Y.tail_out(-1)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.SCARF_L, rot=(8, 0, 0))

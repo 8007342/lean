@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_spin as H  # noqa: E402  (the hero: its terrace and pinwheels)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -31,12 +32,13 @@ def build():
     S.sphere("foot", (HUB.x, H.RAIL_Y, H.RAIL_Z), (0.05, 0.05, 0.03), H.OAK)
     H.wheel("one", HUB.x, HUB.y, HUB.z, WHEEL, 0)
     S.sphere("hub", (HUB.x, HUB.y - 0.01, HUB.z), (0.02, 0.016, 0.02), H.AMBER_D)
-    over = ["wheel-one", "hub", "pole"]
+    over = ["wheel-one", "hub", "pole", "foot"]
     for k, r in enumerate(RINGS):                            # each ring is tied to the pole below the hub
         C.torus(f"ring{k}", (HUB.x, HUB.y - 0.03, HUB.z), r, 0.0085, STRING, rot=(90, 0, 0))
         S.sphere(f"knot{k}", (HUB.x, HUB.y - 0.03, HUB.z - r), (0.016, 0.014, 0.016), KNOT)
         over += [f"ring{k}", f"knot{k}"]
     C.tla((-1.02, 0.32, 0), 1.1, facing=22, aim_r=(22, 12, 0), aim_l=(74, 4, 0), tail=40, head_tilt=-4)
+    Y.tail_out(-1)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.SCARF_L, rot=(8, 0, 0))

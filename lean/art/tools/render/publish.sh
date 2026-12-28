@@ -20,7 +20,7 @@ python3 -I "$O/check.py" - "$@"
 for t in "$@"; do d=$t; [[ $t == */* ]] || d=$t/hero; s=${t//-/_}; git add "lean/art/$d" "lean/art/tools/blockout_${s//\//_}.py"; done
 git add lean/art/REVIEW.md lean/art/tools/render/records.lua
 git commit -q -m "$msg" -m "Block-outs, not painted." -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01ALj27P3khAgUzBMj9sQ3fq"
+Claude-Session: https://claude.ai/code/session_01ALj27Qg7FPK78WehN6Xhft"
 git fetch -q; git merge --no-edit origin/work/4268-rend 2>&1 | tail -1
 git push -q 2>&1 | grep -v trace: || true
 git fetch -q; [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/work/4268-rend)" ]

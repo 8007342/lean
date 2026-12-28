@@ -15,6 +15,7 @@ from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_continuation as H  # noqa: E402  (its colours and boots)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -62,6 +63,7 @@ def build():
     wall()
     deck()
     C.tla((-0.92, 0.26, DECK), 1.08, facing=16, aim_r=(16, 12, 0), aim_l=(16, 12, 0), tail=-54, head_tilt=-8)
+    Y.tail_out(1)
     H.boots()
     foot, tip = Vector((END + 0.06, 0.42, DECK)), Vector((END, WALL_Y - 0.035, BANDS[2]))      # the stick leans at the wall; no hand holds it
     over = bands(tip.x)
