@@ -399,7 +399,11 @@ test('every chosen picture is in the gallery and at its place, and no film start
   assert.ok(!Object.values(site).some((p) => p.trial), 'nothing is on trial');
   for (const c of list) {
     assert.ok(c.alt.length > 40 && c.candidates.includes(c.recommended), c.theme);
-    if (!c.chosen) { assert.ok(!html.includes(`id="n${c.n}"`)); continue; }
+    if (!c.chosen) { // only in the part "Waiting for a choice", with every candidate
+      assert.ok(html.indexOf(`id="n${c.n}"`) > html.indexOf('id="waiting"') && !Object.values(site).some((p) => p.n === c.n), c.theme);
+      for (const n of c.candidates) { assert.ok(html.includes(`src="/art/choose/${c.n}-${n}.webp"`)); assert.ok(existsSync(join(ROOT, `site/art/choose/${c.n}-${n}.webp`))); }
+      continue;
+    }
     assert.ok(c.candidates.includes(c.chosen) && c.chosenBy, c.theme);
     const [key, p] = Object.entries(site).find(([, x]) => x.n === c.n), scene = c.place.startsWith('scene');
     assert.equal(p.candidate, `${c.place}:${c.chosen}`);
