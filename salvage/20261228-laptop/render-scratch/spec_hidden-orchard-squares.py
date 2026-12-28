@@ -1,0 +1,15 @@
+says='The theorem says: for every number k there is a square of k by k trees that all cannot be seen from the corner. The picture shows the nearest one with k = 2.'
+stands={'the corner with Tlatoāni': 'the point (0, 0). The cord starts there', 'the 315 thin trees': 'the points (x, y) with x from 1 to 15 and y from 1 to 21', 'the four golden tags': 'the hidden square at (14, 20)', 'the cord to the tagged tree (15, 20)': 'the straight line on which the nearer tree (3, 4) stands before it', 'the four darker trees on the cord': '(3, 4), (6, 8), (9, 12) and (12, 16)'}
+source=['lean/LeanBoard/Statements/HiddenOrchardSquares.lean', 'lean/explain/hidden-orchard-squares.md']
+counts={'trees': 315, 'columns': 15, 'rows': 21, 'tags': 4, 'treesOnTheCordBeforeTheTag': 4, 'cords': 1, 'tlatoani': 1, 'macron': 1, 'digits': 0}
+check='Lay the overlay over the painting. The painted lawn must be plain: painted trees or bushes reject the candidate. The cord must start at his hand. One tail, three gills on each side. The picture is to scale.'
+over='315 trees, 4 tags and the cord'
+limits='The trees are thin, so scale the painting without sharpening before the overlay is laid. Their shadows are not in the overlay.'
+checked='The overlay on layout-bare.webp gives layout.webp back.'
+prompt='Setting: a wide open meadow behind a courtyard on a clear, cold late-autumn morning, with low clear light from the left. The ground is one large, plain, empty field of short moss green grass that fills nearly the whole picture. In the lower left corner, small, stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a moss green scarf. It holds out one hand to the right. Far away, near the upper right corner, very small, stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; one arm is raised a little. No trees, no trunks, no bushes, no stumps, no poles, no fence, no hedge, no rope, no string, no lines and no furrows on the field, no tags, no lamps, no fruit, no writing, no candle, no book, no crown.'
+neg='trees, trunks, bushes, stumps, poles, fence, hedge, rope, string, furrows, lines, tags, fruit'
+def must(C):
+    t=C['things']
+    return [('The trees stand in straight rows with equal gaps',f"yes: {C['columns']} columns and {C['rows']} rows, {C['trees']} trees, on whole points"),
+    ('The cord meets a nearer tree before it reaches a tagged one',f"yes: it goes to (15, 20) and meets (3, 4), (6, 8), (9, 12) and (12, 16) before; {t['cord']['part_seen']} of it is seen"),
+    ('Exactly four trees have tags',f"yes: (14, 20), (15, 20), (14, 21) and (15, 21). All four are hidden, with the common divisors 2, 5, 7 and 3. The program finds no other hidden square of 2 by 2 in this orchard. {min(v['part_seen'] for k,v in t.items() if k.startswith('tag'))} or more of each tag is seen")]

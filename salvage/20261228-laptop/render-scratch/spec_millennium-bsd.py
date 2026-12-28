@@ -1,0 +1,13 @@
+says='Points on a curve: the question of the page counts the points of such a curve that are fractions.'
+stands={'the shore': 'the curve y² = x³ − x', 'a boat': 'a rational point of this curve', 'to the right': 'x grows', 'away from us': 'y grows'}
+source=['site/millennium/bsd/index.html']
+counts={'partsOfTheShore': 2, 'boats': 3, 'tlatoani': 1, 'macron': 1, 'digits': 0}
+check='Lay the overlay over the painting. No painted boat; no water outside the exact shore line, and no grass inside it.'
+over='the shore line and the three boats; the near end of the shore fades out above the wall'
+limits='The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). The water is for the painter. Its edge must stay under the exact shore line. The unit of y is longer than that of x, because we look from the side. This curve has only these three rational points in the plane. That is a known theorem, but our page does not say it, and the program tries only small fractions. So the caption should not claim it without a source. It must not say that the conjecture is proved.'
+prompt='Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land. In the middle lies one small round blue lake, and at the right a large blue bay reaches from the wall to the horizon, with a narrow strip of pale sand at its near shore. The water is calm. No boats, no islands, no road, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.'
+neg='boats, islands, road, houses, trees'
+checked='The overlay on layout-bare.webp gives layout.webp back.'
+def must(C):
+    s=C["seen"]
+    return [("The shore has two parts: a closed loop and an open branch","yes: "+C["curve"]+", computed"),("A handful of boats, all on the shore line","yes: "+str(C["boats"])+", at (-1, 0), (0, 0) and (1, 0)")]

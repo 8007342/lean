@@ -1,0 +1,13 @@
+says='Step 6 of the page: the volume fits, 216 = 27 · 8, and still the bricks cannot fill the cube.'
+stands={'the cube of thin rods': 'the box of 6 by 6 by 6', 'the loose brick': 'the 27th brick', 'the dark hole': 'the eight cells that are left: as many as the brick has, but in another shape', 'the ruler': 'six cells. 4 does not divide 6'}
+source=['lean/explain/bricks.md', 'lean/figures/bricks-cube.html', 'lean/figures/bricks-colours.html']
+counts={'bricksInTheCube': 26, 'looseBricks': 1, 'holes': 1, 'partsOfTheRuler': 6, 'tlatoani': 1, 'macron': 1, 'digits': 0}
+check='Lay the overlay over the painting: the whole cube, the loose brick and the ruler are in it. The painted floor must be empty.'
+over='the cube with 26 bricks and its hole, the loose brick and the ruler, which leans at the cube'
+limits='The picture shows one try, and not why every try fails: that is the theorem. 26 is the most that is possible, because each brick takes two cells of each of the four colours and one colour has only 53. The page does not say this about 26, so a caption should not claim it without a proof there. Two bricks stand upright inside and are not seen; the walls of the hole are drawn dark, so that one sees it.'
+prompt='Setting: the shady arcade of a courtyard with a plain empty grey stone floor, seen from above, and soft light from the side. At the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, one tail, and a brick red work shirt with rolled sleeves; both arms hang down. At the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; both arms hang down. The floor between them is empty. The axolotl has exactly one tail: it lies on the left side of the picture, left of the body, on the floor; on the other side of the body there is no tail. No bricks, no box, no cube, no chest, no frame, no ruler, no blocks, no planks, no letters, no digits, no writing, no candle, no book, no crown.'
+neg='bricks, box, cube, chest, frame, ruler, blocks, planks'
+checked='The overlay on layout-bare.webp gives layout.webp back.'
+def must(C):
+    s=C["seen"]
+    return [("The cube has 6 cells along each edge, and the bricks have 1 by 2 by 4","yes: the ruler has "+str(C["partsOfTheRuler"])+" parts along an edge, and the loose brick shows its 4 by 2 cells"),("The cube is not full","yes: "+str(C["bricksInTheCube"])+" bricks fill 208 of 216 cells. "+str(C["cellsLeft"])+" are left"),("No brick fits into the gap","yes: the gap is 2 by 2 by 2, and the program tries every place and every turn")]

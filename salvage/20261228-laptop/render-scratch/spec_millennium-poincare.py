@@ -1,0 +1,13 @@
+says='The Poincaré conjecture. Perelman solved it, and Clay marks it as solved. It is the only one of the seven.'
+stands={'the rope': 'a loop that is drawn together, to a point in the end', 'the round hill': 'the sphere', 'the open gate and the path': 'others have been there'}
+source=['site/millennium/poincare/index.html']
+counts={'hills': 1, 'ropes': 1, 'gates': 1, 'tlatoani': 1, 'macron': 1, 'digits': 0}
+check='Lay the overlay over the painting. The rope must be on the hill, and the path must go through the gate. Nobody may be on the path or on the hill.'
+over='the rope and the open gate'
+limits='The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). Hill and path are for the painter. The rope must lie on the grass of the hill. The hill is a surface, one dimension lower than the question of the page: that is about three-dimensional shapes. The caption should say so. We did not solve it, and the caption must say that others did.'
+prompt='Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone, with one gap in the middle of the wall. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large, smooth, round grassy hill like half a ball. A narrow sandy path begins at the gap in the wall and leads to the hill. The hill has soft grass, light and shade, and nothing lies on it. No rope, no ring, no gate, no posts, no people on the path, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.'
+neg='rope, ring, gate, posts, houses, trees'
+checked='The overlay on layout-bare.webp gives layout.webp back.'
+def must(C):
+    s=C["seen"]
+    return [("One round hill","yes"),("The rope is one closed loop","yes: "+str(C["piecesOfTheRope"])+" pieces, the last one ends where the first begins"),("The friends are still at the lookout","yes, both are on the garden side of the wall")]

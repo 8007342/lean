@@ -1,0 +1,17 @@
+says='The theorem says: a regular polygon whose corners all have whole or fractional coordinates is a square. No other regular polygon fits on the crossings of a square net.'
+stands={'the net of cords': 'graph paper. The crossings are the points with whole coordinates', 'the four red rods with a weight on each corner': 'the square (0, 0), (3, 1), (2, 4), (-1, 3) of the statement, moved to (4, 1)', 'the blue frame with eight sides': 'a regular octagon. It fits on no net, so it is held up'}
+source=['lean/LeanBoard/Statements/LatticePolygons.lean', 'lean/explain/lattice-polygons.md']
+counts={'cords': [13, 8], 'rodsOfTheSquare': 4, 'weights': 4, 'sidesOfTheFrame': 8, 'looseRods': 3, 'tlatoani': 1, 'macron': 1, 'digits': 0}
+check='Lay the overlay over the painting. The painted ground inside the wooden frame must be plain stone: painted cords, rods or a grid beside the exact ones reject the candidate. The handle must end at the lower left corner of the octagon. One tail; the gills are partly behind the octagon, three on each side.'
+over='21 cords, 4 rods, 4 weights and the 8 sides of the octagon'
+limits='The octagon lies over the figure of Tlatoāni. If the painting moves the head, reject it. The shadows of the cords on the stones are not in the overlay.'
+checked='The overlay on layout-bare.webp gives layout.webp back.'
+prompt='Setting: the sunny corner of a courtyard at high summer noon, with strong light from above. The ground is large warm grey paving stones; at the back is a low cream wall with a terracotta foot, and two green plants in terracotta pots. In front lies one large empty rectangular frame of thin brown wood on four very short legs; inside it one sees only the paving stones. Behind the frame stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right, and a loose cream tunic with teal stepped trim. It wears a wide straw hat with a brick red band and looks at us. At its left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; it holds one long thin wooden stick that points up to the right. On the ground at the right lie three thin brick red rods. No net, no grid, no cords, no ropes, no threads, no wires, nothing in front of the axolotl, no window, no hoop, no triangle, no trees, no writing, no candle, no book, no crown.'
+neg='net, grid, mesh, cords, ropes, threads, wires, fence, window, hoop, polygon, triangle, chessboard'
+def must(C):
+    s=C['seen']
+    return [('The net has equal square gaps',f"yes: {C['cords'][0]} cords one way and {C['cords'][1]} the other, all at the same distance"),
+    ('All four corners of the square are on crossings: from one to the next it is three gaps one way and one gap the other way',f"yes, at {', '.join(str(tuple(p)) for p in C['corners'])}, column first, from the near left. The program checks that all sides are equal and all angles right; {min(v for k,v in s.items() if k.startswith(('rod','weight')))} or more of each rod and weight is seen"),
+    ('The eight-sided frame does not lie on the net','yes: it is a regular octagon, and Mācron holds it up on a long handle, behind the net')]
+
+limits += ' The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved. The same holds for its short legs.'
