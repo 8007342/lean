@@ -13,48 +13,79 @@
   "sha256": "7776812156f3893760a36b4a9e4297efa03f4eff481eb5285ad19bacf84c55d1",
   "run": "blender-python lean/art/tools/blockout_ns_plane_max_spin_scene_1.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-plane-max-spin/scene-1/layout.webp", "sha256": "45f9d6df7a1d112bb2c581916fd3d4a3c744a411962c26400c6867178cd890d6"},
-   "layout-bare": {"file": "lean/art/ns-plane-max-spin/scene-1/layout-bare.webp", "sha256": "d6ea400993a10abc21e13dae5c96d3db6f0128adbfd90bcc02f12dd368a52783"},
-   "overlay": {"file": "lean/art/ns-plane-max-spin/scene-1/overlay.webp", "sha256": "982cdc68b5bb1e8181415078ed993cee69c1434392a88a59ce02c235da08a3ba"},
-   "mask": {"file": "lean/art/ns-plane-max-spin/scene-1/mask.webp", "sha256": "f462e3e9411ea0ccd56abd81af87a225323419cafbe4c68d38fda396cc047db9"}
+   "layout": {
+    "file": "lean/art/ns-plane-max-spin/scene-1/layout.webp",
+    "sha256": "45f9d6df7a1d112bb2c581916fd3d4a3c744a411962c26400c6867178cd890d6"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-plane-max-spin/scene-1/layout-bare.webp",
+    "sha256": "d6ea400993a10abc21e13dae5c96d3db6f0128adbfd90bcc02f12dd368a52783"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-max-spin/scene-1/overlay.webp",
+    "sha256": "982cdc68b5bb1e8181415078ed993cee69c1434392a88a59ce02c235da08a3ba"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-max-spin/scene-1/mask.webp",
+    "sha256": "f462e3e9411ea0ccd56abd81af87a225323419cafbe4c68d38fda396cc047db9"
+   }
   }
  },
  "counts": {
- "warmPatches": 1,
- "pegs": 1,
- "tilesOfThePatch": 57,
- "partSeen": {
-  "patch55": 1.0,
-  "peg": 0.739,
-  "peg-knob": 1.0
+  "warmPatches": 1,
+  "pegs": 1,
+  "tilesOfThePatch": 57,
+  "partSeen": {
+   "patch55": 1,
+   "peg": 0.739,
+   "peg-knob": 1
+  },
+  "greatestWarmthOverHero": 0.9,
+  "distanceInTheHeroM": 0.72,
+  "distanceNowM": 0.41,
+  "gapToTheFriends_px": {
+   "tla": 51,
+   "mac": 84
+  },
+  "size_px": [
+   1200,
+   750
+  ]
  },
- "greatestWarmthOverHero": 0.9,
- "distanceInTheHeroM": 0.72,
- "distanceNowM": 0.41,
- "gapToTheFriends_px": {
-  "tla": 51,
-  "mac": 84
- },
- "size_px": [
-  1200,
-  750
- ]
-},
  "mustBeTrue": [
-  {"what": "The patch comes nearer to the peg", "layout": "yes, asserted: 0.41 m from it, in the hero 0.72 m; the peg is still in cool water", "painting": null},
-  {"what": "The patch is not hotter than before", "layout": "yes, asserted: its greatest warmth is 0.9 of that in the hero, and it is a little wider", "painting": null}
+  {
+   "what": "The patch comes nearer to the peg",
+   "layout": "yes, asserted: 0.41 m from it, in the hero 0.72 m; the peg is still in cool water",
+   "painting": null
+  },
+  {
+   "what": "The patch is not hotter than before",
+   "layout": "yes, asserted: its greatest warmth is 0.9 of that in the hero, and it is a little wider",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where all tiles are cool, and lay overlay.webp over the painting: the warm patch and the peg. Look at the edge of the patch: its tiles must meet the painted tiles without a step. There is one patch, near the peg but not at it, and not redder than in the hero. One picture cannot show the drift, so the caption must say that the patch comes towards the peg. It must also keep the plane: in space the theorem is false.",
- "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-max-spin/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/ns-plane-max-spin/scene-1/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-max-spin/scene-1/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-max-spin/scene-1/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2131, 2132, 2133, 2134],
+   "seeds": [
+    2131,
+    2132,
+    2133,
+    2134
+   ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright old bath house at noon, with cool white light from above, pale blue walls, stone floor slabs, a wooden bench with rolled cloths and a basket, green plants in terracotta pots. In front lies a wide shallow pool with a white marble rim, no deeper than a finger, and its floor of small square blue tiles shows clearly through the thin water everywhere. All tiles are the same cool blue. Behind the left back corner of the pool stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and its hands do not touch the water. On the back rim in the middle stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks at the pool. The axolotl has exactly one tail, and it is on the right side of its body in the picture; there is no tail on the other side. No writing, no digits, no marks, no arrows, no crown. The water is perfectly still: no rings, no ripples, no drops, no mirror picture. The stone floor is dry and clean. No red or warm tiles, no peg, no thermometer, no slate, no fire, no tap, no kettle, no paddle wheel, no leaves.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright old bath house at noon, with cool white light from above, pale blue walls, stone floor slabs, a wooden bench with rolled cloths and a basket, green plants in terracotta pots. In front lies a wide shallow pool with a white marble rim, no deeper than a finger, and its floor of small square blue tiles shows clearly through the thin water everywhere. All tiles are the same cool blue. Behind the left back corner of the pool stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and its hands do not touch the water. On the back rim in the middle stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks at the pool. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. The whole pool, from the left rim to the right rim, holds only clear water over small blue tiles. No writing, no digits, no marks, no arrows, no crown. The water is perfectly still: no rings, no ripples, no drops, no mirror picture. The stone floor is dry and clean. No red or warm tiles, no peg, no thermometer, no slate, no fire, no tap, no kettle, no paddle wheel, no leaves.",
    "negative_prompt": "thermometer, slate, blackboard, red patch, red tiles, peg, lava, fire, flames, tap, kettle, deep water, rings, ripples, paddle wheel, pinwheel, yellow leaves, arrow, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
