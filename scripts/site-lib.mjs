@@ -105,6 +105,8 @@ export function hero(key, t, text) {
   const under = pictures()[key]?.caption;
   return pic ? `<figure class="scene">${pic}${under ? `<figcaption>${esc(under)}</figcaption>` : ''}</figure><div class="under">${text}</div>` : `<div class="hero"><div class="motif">${motif(t)}</div><div>\n${text}</div></div>`;
 }
+// The pictures inside a proof, for one step: right under its title, so that no picture stands between a formula and its Lean text.
+export const stepPictures = (id, step) => Object.entries(pictures()).filter(([, p]) => p.on === id && p.step === step).map(([key, p]) => `<figure class="scene"><img src="/art/${key}-600.webp" srcset="/art/${key}-600.webp 600w, /art/${key}.webp 1200w" sizes="(min-width:50rem) 40rem, 100vw" width="1200" height="750" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join('');
 // The drawing, further down, for a page whose top is a picture.
 export const drawing = (key, t) => (pictures()[key] ? `<figure class="drawing"><div class="motif">${motif(t)}</div><figcaption class="small">${esc(t.caption)}</figcaption></figure>` : '');
 
@@ -115,7 +117,7 @@ export const set = (s) => { site = s; };
 export const get = () => site;
 export const WORKBENCHES = ['lean/measures.json', 'lean/fermat-margin.json'];
 const HUMAN = '/human-needed/';
-const EXTRA = [[HUMAN, 'Human Needed'], ['/findings/', 'Findings'], ['/graph/', 'Map of the theorems'], ['/pictures/', 'New pictures and films']];
+const EXTRA = [[HUMAN, 'Human Needed'], ['/findings/', 'Findings'], ['/graph/', 'Map of the theorems'], ['/pictures/', 'Pictures and films']];
 
 // The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
 // It says nothing about difficulty, and a Millennium problem has no marks, so it cannot look nearly done.

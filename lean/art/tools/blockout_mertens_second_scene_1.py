@@ -48,16 +48,14 @@ def build():
         S.capsule(f"flagstick{i}", (x, near, TOP + 0.016), (x, near + K * b, TOP + 0.016), 0.014, (0.88, 0.74, 0.52))
         C.poly(f"flag{i}", [(x + 0.012, near + K * b - 0.002, TOP + 0.022), (x + 0.012, near + K * b - 0.105, TOP + 0.022), (x + 0.085, near + K * b - 0.054, TOP + 0.022)], FLAG, 0.010)
         flags += [f"flagstick{i}", f"flag{i}"]
-    C.tla((-0.62, 0.86, 0), 1.16, facing=0, tail=88)
-    bpy.data.objects["tla-body"].rotation_euler.x += math.radians(10)
+    C.tla((-0.62, 1.04, 0), 1.16, facing=0, tail=88)
     Y.look_down(-2)
-    print("hand left", Y.reach(-1, (x0, far + 0.02, TOP + 0.05)))
     o = S.cyl("hat", (0, 0, 0), 0.24, 0.03, (0.92, 0.78, 0.46), verts=48)
     o.parent, o.location = bpy.data.objects["tla-body"], (0, 0.20, 0.58)
     o.rotation_euler = (math.radians(80), 0, 0)
-    C.mac((1.06, 0.10, TOP), 0.48, facing=-34, aim_r=(64, 8, 0), aim_l=(20, 14, 0), mood="proud")
+    C.mac((1.15, 0.16, TOP), 0.44, facing=-34, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
     every = ribbons + flags
-    return {"every": every, "least": {n: 0.4 for n in every}, "out": {"primes": PRIMES, "ribbons": 6, "flags": 6, "ribbonLengths": [round(a, 4) for a in down], "flagstickLengths": [round(b, 4) for b in up]}}
+    return {"gap": 40, "every": every, "least": {n: 0.4 for n in every}, "out": {"primes": PRIMES, "ribbons": 6, "flags": 6, "ribbonLengths": [round(a, 4) for a in down], "flagstickLengths": [round(b, 4) for b in up]}}
 
 
 if __name__ == "__main__":

@@ -37,8 +37,15 @@ def flower(name, c, r=0.062, flat=False):
     return [name, name + "-heart"]
 
 
-def wall(keep_free=(), seed=5, top=4.6, count=26):
-    """The wall with its strip. keep_free is a list of (x, z, r) without flowers. Returns the names of the flowers and of the strip."""
+def behind(cam, p, r):
+    """The circle on the wall that a ball at p with radius r hides from the camera, as (x, z, r)."""
+    k = (FRONT - 0.035 - cam[1]) / (p[1] - cam[1])
+    return cam[0] + k * (p[0] - cam[0]), cam[2] + k * (p[2] - cam[2]), k * r
+
+
+def wall(keep_free=(), seed=5, top=4.6, count=26, friends=()):
+    """The wall with its strip. keep_free is a list of (x, z, r) without flowers.
+    `friends` is the same for the places behind the friends: leaves grow there, but no flower may touch a friend. Returns the names of the flowers and of the strip."""
     S.box("wall", (RIGHT - 4, FRONT + 0.15, top / 2), (8, 0.3, top), LEAF, bevel=0)
     zs = [top * i / 30 for i in range(31)]
     ws = [width(z) for z in zs]
@@ -55,7 +62,7 @@ def wall(keep_free=(), seed=5, top=4.6, count=26):
     names, spots = [], []
     while len(spots) < count:
         x, z = rnd.uniform(-2.6, RIGHT), rnd.uniform(0.15, 3.0)
-        if x + 0.10 < RIGHT - width(z) and free(x, z, 0.10) and all((x - a) ** 2 + (z - b) ** 2 > 0.16 for a, b in spots):
+        if x + 0.10 < RIGHT - width(z) and free(x, z, 0.10) and all((x - a) ** 2 + (z - b) ** 2 > (r + 0.10) ** 2 for a, b, r in friends) and all((x - a) ** 2 + (z - b) ** 2 > 0.16 for a, b in spots):
             spots.append((x, z))
             names += flower(f"flower{len(spots)}", (x, FRONT - 0.035, z))
     assert all(x + 0.062 < RIGHT - width(z) for x, z in spots), "no flower in the bare strip"

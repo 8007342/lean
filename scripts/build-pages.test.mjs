@@ -393,14 +393,28 @@ test('a page with a painting names its licence once, and no other page does', as
   for (const [f, h] of pages) assert.equal(h.split('rel="license"').length - 1, h.includes('src="/art/') ? 1 : 0, f);
 });
 
-test('the page of new pictures shows every candidate, and no film starts by itself or loads before it is asked for', () => {
-  const list = JSON.parse(read('lean/art/choices.json')), chosen = JSON.parse(read('lean/art/pictures.json')), html = read('site/pictures/index.html');
+test('every chosen picture is in the gallery and at its place, and no film starts by itself or loads before it is asked for', () => {
+  const list = JSON.parse(read('lean/art/choices.json')), site = JSON.parse(read('lean/art/pictures.json')), html = read('site/pictures/index.html');
   assert.equal(new Set(list.map((c) => c.n)).size, list.length);
+  assert.ok(!Object.values(site).some((p) => p.trial), 'nothing is on trial');
   for (const c of list) {
     assert.ok(c.alt.length > 40 && c.candidates.includes(c.recommended), c.theme);
-    for (const n of c.candidates) { assert.ok(html.includes(`src="/art/choose/${c.n}-${n}.webp"`)); assert.ok(existsSync(join(ROOT, `site/art/choose/${c.n}-${n}.webp`))); }
+    if (!c.chosen) { // only in the part "Waiting for a choice", with every candidate
+      assert.ok(html.indexOf(`id="n${c.n}"`) > html.indexOf('id="waiting"') && !Object.values(site).some((p) => p.n === c.n), c.theme);
+      for (const n of c.candidates) { assert.ok(html.includes(`src="/art/choose/${c.n}-${n}.webp"`)); assert.ok(existsSync(join(ROOT, `site/art/choose/${c.n}-${n}.webp`))); }
+      continue;
+    }
+    assert.ok(c.candidates.includes(c.chosen) && c.chosenBy, c.theme);
+    const [key, p] = Object.entries(site).find(([, x]) => x.n === c.n), scene = c.place.startsWith('scene');
+    assert.equal(p.candidate, `${c.place}:${c.chosen}`);
+    for (const end of ['', scene ? '-600' : '-800']) assert.ok(existsSync(join(ROOT, `site/art/${key}${end}.webp`)), key);
+    assert.ok(html.includes(`src="/art/${key}-${scene ? 600 : 800}.webp"`), key);
+    if (scene) {
+      const at = read(`site/p/${c.theme}/index.html`).split(`id="proof-${c.step}"`)[1].split('class="pstep"')[0];
+      assert.ok(at.includes(`src="/art/${key}-600.webp"`), `${key} is not at step ${c.step}`);
+      assert.ok(at.indexOf('/art/') < at.indexOf('class="inlean"') && c.caption, key);
+    } else if (c.theme === 'millennium' && c.place !== 'hero') assert.ok(read(`site/millennium/${c.place}/index.html`).includes(`src="/art/${key}-800.webp"`), key);
   }
-  for (const [k, p] of Object.entries(chosen)) if (p.trial) assert.ok(list.some((c) => c.theme === k && c.place === 'hero' && p.candidate === `hero:${c.recommended}`), k);
   for (const f of pages()) for (const [v] of read(f).matchAll(/<video[\s\S]*?<\/video>/g)) {
     assert.match(v, /preload="none"/); assert.doesNotMatch(v, /autoplay/);
     for (const [, src] of v.matchAll(/(?:src|poster)="([^"]+)"/g)) assert.ok(existsSync(join(ROOT, 'site', src)), src);

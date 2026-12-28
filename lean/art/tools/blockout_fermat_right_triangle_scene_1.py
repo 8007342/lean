@@ -39,19 +39,18 @@ def build():
     for k in range(1, K):                                   # each strip has the same width, and each line the same slant
         lines.append(S.capsule(f"line{k}", (x0 + k * a * U, y0, h + t + 0.001), (x0, y0 + k * b * U, h + t + 0.001), 0.0055, LINE).name)
     small = tri("small", 0.46, y0 + 0.02, 1, 0.0, t, PALE)
-    p = Vector((x0 + 1.72 * a * U + 0.04, y0 + (K - 1.72) * b * U + 0.05, h))      # the plane, along the long side
+    p = Vector((x0 + 2.0 * a * U + 0.16, y0 + (K - 2.0) * b * U + 0.20, h))        # the plane lies on the bench, along the long side
     turn = -math.degrees(math.atan2(b, a))
     S.box("plane", p + Vector((0, 0, 0.055)), (0.32, 0.085, 0.09), (0.55, 0.33, 0.20), rot=(0, 0, turn), bevel=0.012)
     S.capsule("plane-grip", p + Vector((0.04, -0.03, 0.09)), p + Vector((0.055, -0.04, 0.19)), 0.022, (0.72, 0.42, 0.22))
     S.box("plane-iron", p + Vector((-0.03, 0.02, 0.12)), (0.05, 0.06, 0.07), (0.62, 0.66, 0.72), rot=(0, 0, turn), bevel=0.004)
-    C.mac((p.x + 0.27, p.y + 0.12, h), 0.56, facing=-34, aim_l=(20, 14, 0), mood="happy")
-    print("mac hand", Y.reach(-1, p + Vector((0.075, -0.035, 0.20)), "mac"))
-    C.tla((0.98, 1.02, 0), 1.08, facing=-22, tail=66)
+    C.mac((0.72, 0.16, h), 0.56, facing=-34, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
+    C.tla((-0.80, 1.08, 0), 1.08, facing=18, tail=-66)
     Y.apron((0.50, 0.31, 0.19), (0.62, 0.42, 0.28))
     Y.look_down(-8)
     every = [big, corner, small] + lines
     tool = ["plane", "plane-grip", "plane-iron"]
-    return {"every": every, "over": every + tool, "bare": every + tool, "held": [(-1, "mac")],
+    return {"every": every, "over": every + tool, "bare": every + tool, "gap": 40,
             "out": {"large": [16, 12, 20], "small": [4, 3, 5], "shared": K, "d": 2, "strips": K - 1}}
 
 

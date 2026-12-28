@@ -79,21 +79,23 @@ def build():
         hook += (P(a, 0) + P(b, 0)) / 4
     hook.x, hook.z = 0.0, 0.50
     for f, (a, b) in enumerate(got):                        # the lifted piece goes up to the hook and down again
-        p = hook + Vector(((-1, 1)[f] * 0.10, 0, 0))
+        p = hook + Vector(((-1, 1)[f] * 0.055, -0.017, 0))
         n = f"lifted{f}"
         S.capsule(n + "-a", a, p, R, LIFTED)
         S.capsule(n + "-b", p, b, R, LIFTED)
         lifted += [n + "-a", n + "-b"]
-    C.mac((0.40, 1.22, 0), 0.62, facing=-6, aim_l=(18, 14, 0), mood="proud")
-    print("mac hand", Y.reach(-1, (0.17, 1.02, 0.42), "mac"))
-    S.capsule("hook", Y.world("mac-hand_r"), hook + Vector((0, 0, 0.012)), 0.014, (0.36, 0.38, 0.44))
-    S.capsule("hook-bar", hook + Vector((-0.10, 0, 0.012)), hook + Vector((0.10, 0, 0.012)), 0.014, (0.36, 0.38, 0.44))
-    C.tla((-1.16, 1.36, 0), 1.12, facing=14, tail=-66)
+    C.mac((1.02, 1.42, 0), 0.62, facing=-12, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
+    pegs = []                                               # two pegs between the fields hold the lifted pieces
+    for f in (0, 1):
+        q = hook + Vector(((-1, 1)[f] * 0.055, 0, 0))
+        pegs.append(S.capsule(f"holder{f}", (q.x, q.y, 0), q + Vector((0, 0, 0.03)), 0.017, (0.36, 0.38, 0.44)).name)
+        pegs.append(S.sphere(f"holder-top{f}", q + Vector((0, 0, 0.045)), (0.030,) * 3, (0.36, 0.38, 0.44)).name)
+    C.tla((-1.16, 1.40, 0), 1.05, facing=14, tail=-66)
     Y.dress((0.44, 0.26, 0.50))
     Y.look_down(-6)
     every = slabs + cords + lifted
-    return {"every": cords + lifted, "over": every + ["hook", "hook-bar"], "bare": every + ["hook", "hook-bar"], "held": [(-1, "mac")], "least": {n: 0.3 for n in cords + lifted},
-            "out": {"fields": 2, "slabsOfEach": 30, "piecesOfEachCord": 30, "liftedOfEach": 1}}
+    return {"every": cords + lifted, "over": every + pegs, "bare": every + pegs, "gap": 40, "least": {n: 0.3 for n in cords + lifted},
+            "out": {"fields": 2, "slabsOfEach": 30, "piecesOfEachCord": 30, "liftedOfEach": 1, "pegs": 2}}
 
 
 if __name__ == "__main__":

@@ -62,12 +62,11 @@ def build():
     S.cyl("lantern", end + Vector((0, 0, -0.13)), 0.055, 0.13, (1.0, 0.86, 0.46), verts=32)
     for k, z in enumerate((-0.06, -0.20)):
         S.cyl(f"lantern-cap{k}", end + Vector((0, 0, z)), 0.062, 0.016, (0.34, 0.26, 0.22), verts=32)
-    C.mac((-1.36, 0.02, 0), 0.60, facing=30, aim_r=(20, 14, 0), mood="proud")
-    print("mac hand", Y.reach(1, (-1.06, -0.24, 0.34), "mac"))
+    C.mac((-1.60, 0.34, 0), 0.58, facing=30, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="proud")
     h = Y.world("mac-hand_l")
     S.capsule("charcoal", h + Vector((-0.02, 0, -0.02)), h + Vector((0.05, -0.03, 0.05)), 0.012, COAL)
     every = parts + body + shadows
-    return {"every": every, "over": every, "bare": every, "least": {n: 0.0 for n in every} | {"shadow-back": 0.5, "shadow-left": 0.4} | {n: 0.6 for n in lit},
+    return {"gap": 40, "every": every, "over": every, "bare": every, "least": {n: 0.0 for n in every} | {"shadow-back": 0.5, "shadow-left": 0.4} | {n: 0.6 for n in lit},
             "out": {"blocksOfTheBody": len(body), "blocksOfTheColumns": len(parts), "columns": len(HEIGHTS), "litColumnBlocks": n, "shadowsOfTheLitColumn": 2, "heights": {f"{i},{j}": v for (i, j), v in HEIGHTS.items()}}}
 
 
