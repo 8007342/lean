@@ -1902,3 +1902,21 @@ Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** Wi
 - `np-union`: no change. In `Union.lean` the bit 1 leads to the second checker, the one for B.
 - `zeta-zeros-near-height`: a real s is fine for a picture, and the caption says so. ζ(1/2) + 2 = 0.5396 agrees with our own sum. **One change:** a golden piece needs no new form. Piece n lies between the heights 1/√(n+1) and 1/√n, and these ranges do not overlap. So every piece only slides sideways into the frame, at its own height, with its form unchanged. Then one sees at once that all pieces together stay below the area 1. Please assert that, and let the pieces keep their heights.
 - `np-complete-fast`: keep the two bowls outside, because "and no others" is half of the claim. Caption, added: "The two bowls outside stand for questions that do not reduce to B. That there are such questions is known, but this page does not prove it."
+
+## 28 December 2026: the last six second scenes for this window are rendered (host `memo`)
+
+Built from the checked briefs, with the two changes of `lean-forge`. Not painted. With these there are 19 sets. Both friends stand behind the mathematics, the robot shows its front, and the tail is on the right.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `mertens-first/scene-2` | 19 pebbles in rows of 6, 4, 3, 2, 1, 1, 1, 1; the primes in each column multiply to its number | 91 / 116 | 2621 to 2624 |
+| `loomis-whitney/scene-2` | 16 of 25 places, the difference 9 | 166 / 189 | 2625 to 2628 |
+| `np-union/scene-2` | the hint 1, 1, 0 leads to B and leaves 1, 0; an empty hint is rejected | 122 / 143 | 2629 to 2632 |
+| `np-complete-fast/scene-2` | six bowls and B inside the rope, two outside, with the size of the bowls | 141 / 160 | 2633 to 2636 |
+| `zeta-zeros-near-height/scene-2` | each golden piece moves only sideways, the heights do not overlap, the areas are 0.1716 to 0.0104 and 0.371 together | 315 / 138 | 2637 to 2640 |
+| `bar-tiling/scene-2` | each of the 24 squares is covered once; bars and tiles come from one list | 131 / 156 | 2641 to 2644 |
+
+**Please look at these points:**
+- `zeta-zeros-near-height`: the boards lie flat on the terrace and do not stand on a ledge, so that both friends can stand behind them. The brief says so now.
+- `loomis-whitney`: the blocks in the tray are half as high as wide, so that the empty places behind them can be seen. The brief says "flat orange block".
+- The clothes are the plain cream tunic in the last twelve layouts.
