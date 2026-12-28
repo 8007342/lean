@@ -13,6 +13,7 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = args[0]
 W, H = (int(v) for v in (args[args.index("--size") + 1] if "--size" in args else "1600x560").split("x"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need_gpu  # noqa: E402,F401  (stops here on a computer without a graphics card)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 import figures  # noqa: E402  (after the factory reset, which clears the data the module builds into)
