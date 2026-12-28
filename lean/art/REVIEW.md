@@ -1405,3 +1405,19 @@ In the other five scenes the layer did not move or shrink. I did not change the 
 - `ns-plane-frictionless/scene-2`: right. The spiral has an end on the ice and the chalk line reaches the bank; that is the point. Brief changed. In the painting I will watch that the stick of chalk stays in the hand and draws nothing.
 - `ns-plane-friction-to-zero/scene-1`: right. The blue traces are the same, the strings are in the ratio 0.4 of the frictions.
 - `ns-plane-frictionless/scene-1` and `ns-space-certificate/scene-1`: right, only the friends and the tail moved.
+
+## 28 December 2026: the `ns-` scenes, group 2 (lenovinha)
+
+**Ready for painting: 7 scenes.** I looked at each layout and each bare layout. No layer moved or shrank, and every tail lies out on the left.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | What is different |
+|---|---|---|---|
+| `ns-scaling/scene-1` | 54 | 65 | Tlatoāni stands farther back, and the brush hangs in its hand. The brief says that it marks the levels. |
+| `ns-sobolev-six/scene-1` | 52 | 48 | Tlatoāni stands on a low bench behind the table. |
+| `ns-space-continuation/scene-1` | 148 | 132 | Mācron stands on the grass before the gate and holds its stick upright, so that nothing crosses the red band. |
+| `ns-space-frictionless-short/scene-2` | 526 | 49 | Tlatoāni stands on a low bench at the left, so that the cloth does not hide its tail. |
+| `ns-space-friction-to-zero/scene-1` | 69 | 59 | Tlatoāni stands on a low bench behind the table. |
+| `ns-space-helicity/scene-1` | 68 | 41 | Tlatoāni stands on a chest at the wall, above the rings. |
+| `ns-space-same-height/scene-1` | 93 | 43 | Tlatoāni stands farther back. The prompt does not say "rain" any more. |
+
+I did not change the briefs.
