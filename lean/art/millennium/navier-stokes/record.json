@@ -1,8 +1,8 @@
 {
  "theme": "millennium",
  "item": "navier-stokes",
- "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layout",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The question of the page: does a smooth flow stay smooth for all time? The picture shows a question and not an answer.",
  "standsFor": {
   "the river": "a flow",
@@ -13,7 +13,7 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_millennium_navier_stokes.py",
-  "sha256": "d744294ead276f840196ed41849d15205a5a6ec703b9338ef8ca15fa8f74d6e3",
+  "sha256": "fe8d16da7442799211947759a0e80f2eebb1e5fd6a5d57bb44e540f0ee637b1a",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
    "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
@@ -22,19 +22,19 @@
   "files": {
    "layout": {
     "file": "lean/art/millennium/navier-stokes/layout.webp",
-    "sha256": "bbe27147636c65efec2a5504b24dbb45fe94ae00af7edb7547a58700391e6d16"
+    "sha256": "3d0ed9d18f241bcaa93dceba44534352ba57e0125c07e04c4b986a5f7e00a139"
    },
    "layout-bare": {
     "file": "lean/art/millennium/navier-stokes/layout-bare.webp",
-    "sha256": "b5886f67bbcd78330f3b12e4194a9ac8c549ec92fa1b05168cfc04fb326239cf"
+    "sha256": "4d4fcad09f75b73826fe22e92bcd4687b767346a307041e4cdf23717b454f90a"
    },
    "overlay": {
     "file": "lean/art/millennium/navier-stokes/overlay.webp",
-    "sha256": "5908fcbb46227465ba2986dd72ff6d14a461278551be015ed7926b0935f1196a"
+    "sha256": "f5eb19b00df47a984bf5dfad8bad69da0f247494c873f4dcde180d969596cdf0"
    },
    "mask": {
     "file": "lean/art/millennium/navier-stokes/mask.webp",
-    "sha256": "fa5fcd8fc8366214a4bb6c36d6fd93c9043d7f8ba58addebf7cb684318b8c529"
+    "sha256": "f0918ef48ee636c66667fb73346b8f8b5267215d0275cfe9b4da041cc19ca56c"
    }
   }
  },
@@ -53,14 +53,21 @@
   "endsInTheHaze": true,
   "behindTheHaze": "not shown",
   "seen": {
-   "river": 0.23
+   "river": 0.312
   },
   "centre_px": {
    "river": [
-    774.5,
-    595.8
+    802.9,
+    561.9
    ]
-  }
+  },
+  "gapToTheFriends_px": 147,
+  "layerBox_px": [
+   622,
+   484,
+   979,
+   651
+  ]
  },
  "mustBeTrue": [
   {
@@ -76,7 +83,7 @@
  ],
  "checkThePainting": "Lay the overlay over the painting. In the haze there must be nothing: no water, no fall, no rocks, no light and no bridge.",
  "overlay": {
-  "what": "the river",
+  "what": "the river between the wall and the haze; it fades out at both ends",
   "how": [
    "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
    "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
@@ -84,7 +91,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/navier-stokes/overlay.webp -composite OUT",
-  "limits": "The haze is painted, so that it is soft; in the layout it stands as flat sheets, which must not become mountains. The caption must not say how the river goes on, and also not that nobody knows it: the page reports claims that are not checked.",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). The near part of the river belongs to the painter: it must reach the wall at the same place and with the same width. In the layout the haze stands as flat sheets, which must not become mountains. The caption must not say how the river goes on, and also not that nobody knows it: the page reports claims that are not checked.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [
@@ -103,8 +110,8 @@
     1704
    ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide green land with a soft round hill at each side, and behind it one broad bank of soft white haze that hides everything and melts into the sky. The haze is soft and has no edges. No river, no lake, no sea, no waterfall, no mountains, no bridge, no road, no houses, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
-   "negative_prompt": "river, lake, sea, waterfall, mountains, bridge, road, houses, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide green land with a soft round hill at each side. In the middle a blue river begins right behind the wall and runs away from us, and behind it one broad bank of soft white haze lies low on the land, hides everything and melts into the sky. The haze is soft and has no edges. No lake, no sea, no waterfall, no mountains, no bridge, no road, no houses, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "lake, sea, waterfall, mountains, bridge, road, houses, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
   },
   {
@@ -112,9 +119,41 @@
    "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/navier-stokes/overlay.webp -composite OUT"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2603,
+   "verdict": "recommended",
+   "checked": "the river winds away and is lost below the haze; no end, no fall",
+   "render": "4241845ab32126aa1c9cafc607aff67730cdc3954997037286f7181ef1162407",
+   "overlay": "overlay.webp",
+   "overlaySha256": "f5eb19b00df47a984bf5dfad8bad69da0f247494c873f4dcde180d969596cdf0",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "eb6e9bac22fb09d00d4681500413f4403674fa78c2974ed2695945090da11e90"
+  }
+ ],
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "the river of the layer ends in a hard edge on the meadow and runs over the top of the wall; 2522 shows a sea behind it"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
+ },
  "rejected": {
-  "all": "the river of the layer ends in a hard edge on the meadow and runs over the top of the wall; 2522 shows a sea behind it"
+  "2601": "a second, brighter arm of water beside the river; hedges like a maze behind the robot",
+  "2602": "the river dissolves in the meadow before it reaches the haze"
  },
  "painted": {
   "date": "2026-12-28",

@@ -9,7 +9,6 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402,F401  (before mathutils)
-import hero  # noqa: E402
 import lookout as L  # noqa: E402
 
 import random  # noqa: E402
@@ -37,8 +36,8 @@ def maze():
 def build():
     open_ = maze()
     L.ground()
-    H = L.Slope(6.5, 55, -5.0, 30)
-    hill = H.hill(COLS * U / 2 + 2.2, ROWS * U / 2 + 2.0, HILL)
+    H = L.Slope(2.3, 55, -2.6, 44)
+    hill = H.hill(COLS * U / 2 + 4.6, ROWS * U / 2 + 4.6, HILL)
     at = lambda c, r: ((c - COLS / 2) * U, (r - ROWS / 2) * U)
     floor = H.beam("floor", (at(0, 0)[0] + ROWS * U / 2, 0), (at(COLS, 0)[0] - ROWS * U / 2, 0), ROWS * U, 0.02, PATH)
     gates, walls = {((0, 0), (1, 0)), ((COLS - 1, ROWS), (COLS, ROWS))}, []
@@ -51,9 +50,9 @@ def build():
                 walls.append(H.beam(f"hedge{len(walls)}", at(c, r), at(*e), 0.34, 0.75, HEDGE))
     assert len(walls) == COLS * (ROWS + 1) + ROWS * (COLS + 1) - (COLS * ROWS - 1) - 2
     L.friends(H.at(0, 0))
-    every = [hill, floor] + walls
-    return {"every": [hill], "over": every, "bare": every, "least": {hill: 0.1}, "out": {"places": COLS * ROWS, "hedges": len(walls), "gates": 2, "markedPaths": 0, "peopleInTheMaze": 0}}
+    every = [floor] + walls
+    return {"every": [hill], "over": every, "bare": every, "least": {hill: 0.05}, "out": {"places": COLS * ROWS, "hedges": len(walls), "gates": 2, "markedPaths": 0, "peopleInTheMaze": 0}}
 
 
 if __name__ == "__main__":
-    hero.run(NAME, build, L.CAM, L.LIGHT)
+    L.run(NAME, build, on="hill")

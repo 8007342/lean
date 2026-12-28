@@ -1,8 +1,8 @@
 {
  "theme": "millennium",
  "item": "poincare",
- "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layout",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The Poincaré conjecture. Perelman solved it, and Clay marks it as solved. It is the only one of the seven.",
  "standsFor": {
   "the rope": "a loop that is drawn together, to a point in the end",
@@ -14,7 +14,7 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_millennium_poincare.py",
-  "sha256": "aca54783e4369d05ff253e3314f41282c21c06d56b196b4608c562a86d3de5d6",
+  "sha256": "58350e15fcc9ec13e6e3d44b0ee68d313fe4da647cf782688ad2b10769f5aa5e",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
    "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
@@ -23,19 +23,19 @@
   "files": {
    "layout": {
     "file": "lean/art/millennium/poincare/layout.webp",
-    "sha256": "96bdc0f2ce79bcb3a4193fba6e80c5c9c656d23b7a2325aecd472284d7324c25"
+    "sha256": "a7f42a5c4106d8fb971910da74ee9a4513008271d4cbb1096458e375382f1727"
    },
    "layout-bare": {
     "file": "lean/art/millennium/poincare/layout-bare.webp",
-    "sha256": "cbe9e714be064298bcb822ea3cfba6f72eac3ce02558aa65090413e97ad2b2f1"
+    "sha256": "402b6ac7bd9a5b0e20c184bdba6420706c90c42fe7ee7140b4b547348f0481c0"
    },
    "overlay": {
     "file": "lean/art/millennium/poincare/overlay.webp",
-    "sha256": "4af93bee8f0781d46a4566cf029cec295470ee464a3ed9320e8d6954156e1ac7"
+    "sha256": "fa3b7a226459e0ee47ab1e1653839ebc253c4b6c8cf6a34643d6f51f98ab2881"
    },
    "mask": {
     "file": "lean/art/millennium/poincare/mask.webp",
-    "sha256": "a16bfd19f0e36048a89b79021461e5225b5e4cdbe7da66cc7ffd4e0ad7ae6936"
+    "sha256": "7c2c333204dd04fdeb4e37ce1cf586844a2f9b96c1fd2e8924293587c9bb9006"
    }
   }
  },
@@ -59,14 +59,21 @@
   "gateOpen": true,
   "friendsAt": "the lookout",
   "seen": {
-   "hill": 0.894
+   "hill": 0.899
   },
   "centre_px": {
    "hill": [
-    954.7,
-    516.3
+    900.9,
+    516.9
    ]
-  }
+  },
+  "gapToTheFriends_px": 178,
+  "layerBox_px": [
+   786,
+   411,
+   1060,
+   880
+  ]
  },
  "mustBeTrue": [
   {
@@ -85,9 +92,9 @@
    "painting": null
   }
  ],
- "checkThePainting": "Lay the overlay over the painting: hill, rope, path and gate are in it. Nobody may be on the path or on the hill.",
+ "checkThePainting": "Lay the overlay over the painting. The rope must be on the hill, and the path must go through the gate. Nobody may be on the path or on the hill.",
  "overlay": {
-  "what": "the hill, the rope, the path and the open gate",
+  "what": "the rope and the open gate",
   "how": [
    "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
    "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
@@ -95,7 +102,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/poincare/overlay.webp -composite OUT",
-  "limits": "The hill is a surface, one dimension lower than the question of the page: that is about three-dimensional shapes. The caption should say so. We did not solve it, and the caption must say that others did.",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). Hill and path are for the painter. The rope must lie on the grass of the hill. The hill is a surface, one dimension lower than the question of the page: that is about three-dimensional shapes. The caption should say so. We did not solve it, and the caption must say that others did.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [
@@ -114,8 +121,8 @@
     1704
    ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone, with one gap in the middle of the wall. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide empty plain green land up to the horizon. The land is empty. No hill, no rope, no ring, no path, no road, no gate, no posts, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
-   "negative_prompt": "hill, rope, ring, path, road, gate, posts, houses, trees, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone, with one gap in the middle of the wall. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large, smooth, round grassy hill like half a ball. A narrow sandy path begins at the gap in the wall and leads to the hill. The hill has soft grass, light and shade, and nothing lies on it. No rope, no ring, no gate, no posts, no people on the path, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "rope, ring, gate, posts, houses, trees, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
   },
   {
@@ -123,9 +130,51 @@
    "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/poincare/overlay.webp -composite OUT"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2642,
+   "verdict": "recommended",
+   "checked": "one round hill with nothing in it, the rope is one closed loop (exact layer)",
+   "render": "32aa64ba523fc7b0fbc3e6106541052621fd540575bf565d86471990eac1564f",
+   "overlay": "overlay.webp",
+   "overlaySha256": "fa3b7a226459e0ee47ab1e1653839ebc253c4b6c8cf6a34643d6f51f98ab2881",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "4a583c8cd19e51303a22f09e2c95c5f3a0a8cccd782e8053025690c1dde87ceb"
+  },
+  {
+   "n": 2,
+   "seed": 2643,
+   "verdict": "right",
+   "checked": "as candidate 1; a darker hill",
+   "render": "79de4a7c0d2ac1aa67c590c195af190f832d073b7e71a96b0f69e4a293f3e9b3",
+   "overlay": "overlay.webp",
+   "overlaySha256": "fa3b7a226459e0ee47ab1e1653839ebc253c4b6c8cf6a34643d6f51f98ab2881",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "34373ab3a0fb9d11fdc42e9c3a822fc29cc0316bed6b4e365afbef69f8ff016f"
+  }
+ ],
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "the hill of the layer is a flat disc, and the robot has lost its spyglass"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
+ },
  "rejected": {
-  "all": "the hill of the layer is a flat disc, and the robot has lost its spyglass"
+  "2641": "a small dark opening at the foot of the hill, like a tunnel: wrong for this question"
  },
  "painted": {
   "date": "2026-12-28",

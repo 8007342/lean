@@ -2,7 +2,7 @@
  "theme": "ns-scaling",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "If u with the pressure p solves the Navier-Stokes equations, then so does the same flow zoomed by a factor and sped up: l u(l^2 t, l x) with the pressure l^2 p(l^2 t, l x). In n dimensions the energy changes by the factor l^(2-n).",
  "standsFor": {
   "the big plate": "a flow",
@@ -14,50 +14,125 @@
   "sha256": "91d4c7bcd2b4dec506fa216f3f26807eac1f4222feb98e855f1707bf6ad94b68",
   "run": "blender-python lean/art/tools/blockout_ns_scaling.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-scaling/hero/layout.webp", "sha256": "05209eb3232b481a7cc903870c2eae9812858e8acf2d1e5451de8df2009a7985"},
-   "layout-bare": {"file": "lean/art/ns-scaling/hero/layout-bare.webp", "sha256": "465b3f57f4b3d66da1d0b4dabed463635fdb74f83c8fe16a2b8b9dd6f1d8b8fa"},
-   "overlay": {"file": "lean/art/ns-scaling/hero/overlay.webp", "sha256": "712bedad60ecc370a2e95c0454f2ec93da6f4d75c7a6744ee89054e194936788"},
-   "mask": {"file": "lean/art/ns-scaling/hero/mask.webp", "sha256": "3cc694da9b4fbeacc510e5ea1a51f8989b23933ed42dd3e5e9e69d0b19a43318"}
+   "layout": {
+    "file": "lean/art/ns-scaling/hero/layout.webp",
+    "sha256": "05209eb3232b481a7cc903870c2eae9812858e8acf2d1e5451de8df2009a7985"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-scaling/hero/layout-bare.webp",
+    "sha256": "465b3f57f4b3d66da1d0b4dabed463635fdb74f83c8fe16a2b8b9dd6f1d8b8fa"
+   },
+   "overlay": {
+    "file": "lean/art/ns-scaling/hero/overlay.webp",
+    "sha256": "712bedad60ecc370a2e95c0454f2ec93da6f4d75c7a6744ee89054e194936788"
+   },
+   "mask": {
+    "file": "lean/art/ns-scaling/hero/mask.webp",
+    "sha256": "3cc694da9b4fbeacc510e5ea1a51f8989b23933ed42dd3e5e9e69d0b19a43318"
+   }
   }
  },
  "counts": {
- "plates": 2,
- "armsOnEach": 3,
- "smallOverBig": 0.5,
- "lenses": 1,
- "dividers": 1,
- "partSeen": {
-  "big-arm0": 1.0,
-  "big-arm1": 1.0,
-  "big-arm2": 1.0,
-  "small-arm0": 1.0,
-  "small-arm1": 1.0,
-  "small-arm2": 1.0
+  "plates": 2,
+  "armsOnEach": 3,
+  "smallOverBig": 0.5,
+  "lenses": 1,
+  "dividers": 1,
+  "partSeen": {
+   "big-arm0": 1,
+   "big-arm1": 1,
+   "big-arm2": 1,
+   "small-arm0": 1,
+   "small-arm1": 1,
+   "small-arm2": 1
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
  },
- "size_px": [
-  1600,
-  1000
- ]
-},
  "mustBeTrue": [
-  {"what": "Two plates", "layout": "yes, asserted", "painting": null},
-  {"what": "Both spirals have three arms and turn the same way", "layout": "yes, asserted", "painting": null},
-  {"what": "The small one is a copy of the big one", "layout": "yes, asserted: the same shapes, used twice, at half the size, without a turn", "painting": null}
+  {
+   "what": "Two plates",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "Both spirals have three arms and turn the same way",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "The small one is a copy of the big one",
+   "layout": "yes, asserted: the same shapes, used twice, at half the size, without a turn",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: both plates, the ring of the lens with its handle, the dividers, and the two hands that hold a thing. The painted arms must end at these hands; there is no third arm. The ring shows what is behind it, without a change of size: a faint shine may be painted there, no picture. The picture does not show that the small flow is also faster; the caption must say it.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-scaling/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-scaling/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-scaling/hero/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-scaling/hero/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2361, 2362, 2363, 2364],
+   "seeds": [
+    2361,
+    2362,
+    2363,
+    2364
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a warm wooden potter's workshop seen a little from above: walls of honey-coloured planks, a floor of brown boards, a shelf at the upper edge, soft window light from the right; one long dark wooden table in front, its top is empty. Behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim; it holds one empty closed hand forward on the right side, the other arm hangs down. On the table at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it has exactly two arms: it holds one empty hand forward to the left, the other hangs down. No writing, no digits, no marks, no arrows, no crown. The table top is empty: no plates, no bowls, no spirals, no lens, no ring, no compasses, no brushes.",
    "negative_prompt": "plates, bowls, spirals, magnifying glass, ring, compasses, dividers, brushes, water, pinwheel, third arm, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2364,
+   "verdict": "recommended",
+   "checked": "both plates from the exact layer; the robot measures the small one",
+   "render": "ab31f92952a36c629be8e5cd63fee9f9ac1398ae7b88878b9b1962c286209a2b",
+   "overlay": "overlay.webp",
+   "overlaySha256": "712bedad60ecc370a2e95c0454f2ec93da6f4d75c7a6744ee89054e194936788",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "54c7b6ba81e07fd1ba18b627f499f92c12a0eb9428e585755ba44cb2fe86ffed"
+  },
+  {
+   "n": 2,
+   "seed": 2361,
+   "verdict": "right",
+   "checked": "as candidate 1; the tail can be seen under the table",
+   "render": "5d8acb3b81eb7d983f31fed86d90d31cffb4ebc2a027513a4cf9bc8eb9558029",
+   "overlay": "overlay.webp",
+   "overlaySha256": "712bedad60ecc370a2e95c0454f2ec93da6f4d75c7a6744ee89054e194936788",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "7e9ecd33ca45ca1f0b8b5c55cc86b6d6941045fcd05153ca97ba42e3785b5966"
+  }
+ ],
+ "rejected": {
+  "2362": "a flaw in one eye of the robot",
+  "2363": "spots on the forehead"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }

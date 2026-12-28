@@ -16,7 +16,7 @@ import hero  # noqa: E402
 import lookout as L  # noqa: E402
 import scene as S  # noqa: E402
 
-NAME, U, FAR, CREST = "millennium-riemann", 0.44, 74.0, 0.6
+NAME, U, FAR, CREST = "millennium-riemann", 0.80, 74.0, 0.6
 ZEROS = [14.13, 21.02, 25.01, 30.42, 32.94, 37.59, 40.92, 43.33, 48.01, 49.77, 52.97, 56.45, 59.35, 60.83, 65.11, 67.08, 69.55, 72.07, 75.70, 77.14, 79.34, 82.91, 84.74, 87.43]
 RIDGE, GLOW = (0.33, 0.34, 0.48), (1.0, 0.87, 0.48)
 
@@ -29,19 +29,19 @@ def build():
     lights = []
     for i, t in enumerate(ZEROS):
         for s in (-1, 1):
-            lights.append(S.sphere(f"light{'-' if s < 0 else ''}{i + 1}", (s * U * t, FAR - 0.1, CREST + 0.30), (0.42,) * 3, GLOW).name)
+            lights.append(S.sphere(f"light{'-' if s < 0 else ''}{i + 1}", (s * U * t, FAR - 0.1, CREST + 0.62), (0.80,) * 3, GLOW).name)
     mist = L.mist("mist", 59, 55, 6.4, 2.4, (0.45, 0.43, 0.57), (0.62, 0.58, 0.68))
     L.friends((4, FAR, CREST), spy=False)
-    assert mist                                             # it is not in the layer: soft mist is for the painter
-    every = ["ridge"] + lights
-    return {"every": ["ridge"], "over": every, "bare": every, "least": {"ridge": 0.15}, "out": {"zeros": ZEROS, "lights": len(lights), "scale": U, "crest": "straight"}}
+    assert mist                                             # ridge and mist are for the painter; only the lights are in the layer
+    return {"every": ["ridge"], "over": lights, "bare": lights, "least": {"ridge": 0.15}, "out": {"zeros": ZEROS, "lights": len(lights), "scale": U, "crest": "straight"}}
 
 
 def after():
     half = [hero.on_picture((U * t, FAR, CREST))[0] for t in ZEROS]
     assert half[0] < 1 < half[-1], "the row leaves the picture on both sides"
-    return {"lightsInThePicture": 2 * sum(h < 1 for h in half)}
+    y = round((1 - hero.on_picture((0, FAR, CREST))[1]) * S.H)
+    return {"crestAtRow_px": y, "lightsInThePicture": 2 * sum(h < 1 for h in half)}
 
 
 if __name__ == "__main__":
-    hero.run(NAME, build, L.CAM, L.LIGHT, after)
+    L.run(NAME, build, after, glow=(GLOW, 13, 1.0))

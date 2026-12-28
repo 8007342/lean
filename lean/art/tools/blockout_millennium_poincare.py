@@ -12,11 +12,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402,F401  (before mathutils)
 from mathutils import Vector  # noqa: E402
 import courtyard as Y  # noqa: E402
-import hero  # noqa: E402
 import lookout as L  # noqa: E402
 import scene as S  # noqa: E402
 
-NAME, X0, Y0, R, GATE = "millennium-poincare", 5.0, 52.0, 10.0, 0.55
+NAME, X0, Y0, R, GATE = "millennium-poincare", 3.2, 52.0, 10.0, 0.55
 HILL, PATH, ROPE, WOOD = (0.50, 0.67, 0.44), (0.90, 0.83, 0.66), (0.80, 0.36, 0.20), (0.50, 0.34, 0.22)
 
 
@@ -30,7 +29,7 @@ def build():
     c = Vector((X0, Y0, L.LAND))
     P = [c + (R + 0.10) * (math.cos(w) * mid + math.sin(w) * (math.cos(2 * math.pi * i / n) * a + math.sin(2 * math.pi * i / n) * b)) for i in range(n)]
     rope = [S.capsule(f"rope{i}", P[i], P[(i + 1) % n], 0.26, ROPE).name for i in range(n)]
-    way = lambda t: Vector((GATE + (X0 + 1.0 - GATE) * t + 3.2 * math.sin(1.7 * math.pi * t), 1.0 + (Y0 - R + 0.6 - 1.0) * t))
+    way = lambda t: Vector((GATE + (8.0 - GATE) * t + 3.2 * math.sin(1.7 * math.pi * t), 1.0 + (Y0 - R + 0.6 - 1.0) * t))
     v, m = [], 60
     for i in range(m + 1):
         t = i / m
@@ -46,9 +45,10 @@ def build():
     for i, z in enumerate((0.20, 0.54)):
         gate.append(S.box(f"gate-rail{i}", (GATE + 0.36, L.WALL - 0.50, z), (0.045, 0.56, 0.05), (0.56, 0.39, 0.25), bevel=0.006).name)
     L.friends((X0, Y0, -4))
-    every = [hill, path] + rope + gate
+    assert path                                             # hill and path are for the painter
+    every = rope + gate
     return {"every": [hill], "over": every, "bare": every, "least": {hill: 0.3}, "out": {"hills": 1, "ropes": 1, "ropeIsClosed": True, "piecesOfTheRope": n, "gateOpen": True, "friendsAt": "the lookout"}}
 
 
 if __name__ == "__main__":
-    hero.run(NAME, build, L.CAM, L.LIGHT)
+    L.run(NAME, build)
