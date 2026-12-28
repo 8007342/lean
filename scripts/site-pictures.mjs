@@ -19,7 +19,7 @@ export function film(id) {
 }
 
 export function picturesPage(problems, shell) {
-  const all = JSON.parse(readFileSync(join(ROOT, 'lean/art/choices.json'), 'utf8')), list = all.filter((c) => c.chosen), open = all.filter((c) => !c.chosen);
+  const all = JSON.parse(readFileSync(join(ROOT, 'lean/art/choices.json'), 'utf8')), list = all.filter((c) => c.chosen), open = all.filter((c) => !c.chosen && !c.closed);
   const programme = JSON.parse(readFileSync(join(ROOT, 'lean/programme.json'), 'utf8')).problems;
   const names = { journey: 'The garden', millennium: 'The seven Millennium problems' };
   // pages that are not a proof: no step; `at` is the place of a scene
