@@ -1,0 +1,243 @@
+{
+ "theme": "mathlib-sperner",
+ "item": "scene-2",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Step 6 of the page: the outer doors are the pieces of one side of the triangle that have both colours. By the same lemma for a segment their number is odd.",
+ "standsFor": {
+  "the strip with eight studs": "one side of the big triangle, cut into seven pieces",
+  "a door": "a piece whose two ends have different colours"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_mathlib_sperner_scene_2.py",
+  "sha256": "04318d96c46d5770582f3d9891bf1fed32eb86a73e9362cee6e74777fda23743",
+  "run": "blender-python lean/art/tools/blockout_mathlib_sperner_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/mathlib-sperner/scene-2/layout.webp",
+    "sha256": "84beb51519bfa57aef3f1022fe121f614f2494a478e082bdc0200456a7143963"
+   },
+   "layout-bare": {
+    "file": "lean/art/mathlib-sperner/scene-2/layout-bare.webp",
+    "sha256": "ac32eaf1152f27eed5c4723f0b3c9b06333e7d0986a4fac8fe1bb7cf5f063e18"
+   },
+   "overlay": {
+    "file": "lean/art/mathlib-sperner/scene-2/overlay.webp",
+    "sha256": "3d8bd8b219bc477cde7a018ccd06433576a1e0a7fb20506ffd891b8907328155"
+   },
+   "mask": {
+    "file": "lean/art/mathlib-sperner/scene-2/mask.webp",
+    "sha256": "418cb89868d0be0c621fa4035157d7894590cd536bdb38f37eb8161e2e8cacf4"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "studs": "RTTRRRTT",
+  "doorsAfterStud": [
+   0,
+   2,
+   5
+  ],
+  "doors": 3,
+  "gapToTheFriends_px": {
+   "tla": 104,
+   "mac": 110
+  },
+  "seen": {
+   "stud0": 0.985,
+   "stud1": 0.999,
+   "stud2": 0.999,
+   "stud3": 1,
+   "stud4": 1,
+   "stud5": 0.999,
+   "stud6": 0.999,
+   "stud7": 0.997,
+   "post0-1": 0.883,
+   "post01": 0.883,
+   "lintel0": 1,
+   "post1-1": 0.873,
+   "post11": 0.875,
+   "lintel1": 1,
+   "post2-1": 0.876,
+   "post21": 0.878,
+   "lintel2": 1,
+   "leaf0": 0.872,
+   "leaf1": 0.648,
+   "leaf2": 0.367
+  },
+  "centre_px": {
+   "stud0": [
+    170.7,
+    490.3
+   ],
+   "stud1": [
+    293.5,
+    490.3
+   ],
+   "stud2": [
+    415.9,
+    490.3
+   ],
+   "stud3": [
+    538.3,
+    490.4
+   ],
+   "stud4": [
+    660.7,
+    490.4
+   ],
+   "stud5": [
+    783.1,
+    490.3
+   ],
+   "stud6": [
+    905.5,
+    490.3
+   ],
+   "stud7": [
+    1028,
+    490.2
+   ],
+   "post0-1": [
+    195.2,
+    463
+   ],
+   "post01": [
+    254.5,
+    462.8
+   ],
+   "lintel0": [
+    213.9,
+    423
+   ],
+   "post1-1": [
+    445,
+    463.3
+   ],
+   "post11": [
+    504.3,
+    463.4
+   ],
+   "lintel1": [
+    470.8,
+    423
+   ],
+   "post2-1": [
+    819.6,
+    463.2
+   ],
+   "post21": [
+    878.9,
+    463.1
+   ],
+   "lintel2": [
+    856.6,
+    423
+   ],
+   "leaf0": [
+    264.3,
+    437.4
+   ],
+   "leaf1": [
+    510.5,
+    435.4
+   ],
+   "leaf2": [
+    875.9,
+    429.6
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Red at the left end, teal at the right end, no third colour",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "A door stands exactly on the pieces with two colours",
+   "layout": "yes, asserted: three doors",
+   "painting": null
+  },
+  {
+   "what": "The number is always odd",
+   "layout": "yes: checked for all rows of 2 to 14 studs with these ends",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the paving is empty, and lay overlay.webp over the painting: the strip with its studs and the three doors. The caption: this row is an example. However one colours the studs between a red end and a teal end, the colour changes an odd number of times.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/mathlib-sperner/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/mathlib-sperner/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2597,
+    2598,
+    2599,
+    2600
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a sunny courtyard at noon, seen from above: one wide floor of smooth sand-coloured stone. On the stone on the left behind stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one sees its front: the dark face, the round cyan light on its chest, two arms and two short legs. On the stone on the right behind stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and it looks down to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. The axolotl and the robot are the only two figures, at the places where picture 2 has them. The robot has a smooth plain back. On the floor lies a flat strip of pale stone with eight round studs and three small open wooden doors, all exactly at the places of picture 2 and with the same outlines. The axolotl and the robot stand behind these things, and both feet of the axolotl are farther back than all of them. The rest of the floor is one even area. Every surface is plain and unmarked.",
+   "negative_prompt": "doors, gates, studs, balls, strip, tiles, mosaic, triangle, walls, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 4341,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "04fc744d0553842563d872284317c33f6907ef36c7a1cb0057f6ae8ba6b7a7da",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3d8bd8b219bc477cde7a018ccd06433576a1e0a7fb20506ffd891b8907328155",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "e09e067d698c6561c0166efc6447156f526e375aa3572de4bd7f661c31b85f9c"
+  },
+  {
+   "n": 2,
+   "seed": 4343,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "a038ca149e2f33424d4c51e40fc5fb75500c92c75c412a5be202bed1cdbfa243",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3d8bd8b219bc477cde7a018ccd06433576a1e0a7fb20506ffd891b8907328155",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "47f3b4b5581814c88bfb124caa9d7321af78a89e778d254abb155f312c77028e"
+  }
+ ],
+ "rejected": {
+  "4342": "shadows that fall in two directions",
+  "seeds 4171 to 4173": "the axolotl is too large and stands in the mathematics, or there are two of them"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ },
+ "paintedOver": {
+  "file": "layout.webp",
+  "why": "with the bare layout the painter made the axolotl too large"
+ }
+}

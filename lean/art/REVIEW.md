@@ -1795,3 +1795,148 @@ Read against the page texts, and the numbers worked out a second time. Four are 
 - `conway-soldiers`, step 6: right. The weight of the 28 pegs is 0.7001.
 - `bonse`, step 5: right, and the caption says honestly that the proof splits like this only from 10 primes on.
 - `l-tiles/scene-2`: the good painting, seed 4083, does come from the prompt in the record, with "far back near the wall, small". The same prompt gave a tiny second axolotl in 4081 and 4082. So the record stays, and for new layouts the sentence is not used.
+
+## 28 December 2026: six second scenes are rendered (host `memo`)
+
+Built from the checked briefs, after the operator had answered on the pictures. Not painted. All mathematics is in the exact layer, both friends stand behind it, and the robot is seen from the front. The tail is on the right in all six.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `kings/scene-2` | six games; M has beaten all, A, B and C are a ring; kings as in `Defs/Kings.lean`: only M, and without M all three | 109 / 145 | 2573 to 2576 |
+| `fibonacci-nim/scene-2` | the rule for all games from 1 to 40 coins; 8 + 3 on each side; rakes as wide as 2 and 4 coins; both moments follow a real move | 54 / 65 | 2577 to 2580 |
+| `lattice-polygons/scene-2` | areas 3 and 5, sine 3/5, all corners on crossings | 47 / 74 | 2581 to 2584 |
+| `anning-erdos/scene-2` | the two linear equations and 23r² − 86r − 145 = 0 with fractions; only the bead for r = 5 lies on its own ring | 132 / 79 | 2585 to 2588 |
+| `conway-soldiers/scene-2` | 28 pegs, weight 0.7001; the light in the right tube has this part of the height | 45 / 61 | 2589 to 2592 |
+| `bonse/scene-2` | 30 = 2·3·5, 1001 = 7·11·13; 17 by 17 pale stones; the strip leaves the picture | 48 / 74 | 2593 to 2596 |
+
+**Please look at these points:**
+- `lattice-polygons`: the square lies directly at the parallelogram, because one rod is a side of both. The boards lie under the cords, so that one can count the squares of the net.
+- `anning-erdos`: the near part of the rings is outside the picture. The bead for r = 3 lies near the ring for 4, and the bead for 7 near the ring for 6; the colours tell them apart.
+- `conway-soldiers`: the brightness of the tiles has the right order, but it is not to scale. With the true scale the last tiles would be dark. The tubes are to scale.
+- `bonse`: all stones are the same size, but too small to be counted at a glance. The caption has to give the numbers 30 and 17.
+- Left out against the briefs' theme: the rain cape in `bonse`, which cannot be seen from above.
+
+### The check of these six against the proofs (orchestrator, 28 December 2026)
+
+All six are right and wait for the next painting window. The numbers were worked out again by hand: the ring of three kings, 8 + 3 with the limits 2 and 4, the areas 3 and 5, 23r² − 86r − 145 = 0 with the root 5, the weight 0.700, and 17 of 30 rows.
+
+- `conway-soldiers`: brightness in the right order is enough. The caption says that brighter means heavier, and gives no scale.
+- `anning-erdos`: the caption must say that a bead belongs to the ring of its colour, and that only the red one lies on its own ring.
+- `lattice-polygons`: the square may touch the parallelogram. They share a rod, and that is the point.
+- `bonse`: the caption gives 30 and 17. Leaving out the rain cape is fine.
+- `fibonacci-nim`: the prompt of `3da4df2e7` is the one to use.
+## 28 December 2026: six new briefs for a second scene, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** Each is for a step without a figure. The numbers were worked out by a program; the texts were read against the page and not against the Lean files.
+
+| Theme | Step | Idea | Lean names of the step | Checked by a program |
+|---|---|---|---|---|
+| `mathlib-sperner` | 6, one dimension lower | one side of the triangle: three doors between studs of two colours | `sperner_simplex` | all rows of 2 to 14 studs: the number of changes is odd |
+| `hidden-orchard-squares` | 3, the Chinese remainder theorem | trees 1 to 24: a multiple of 10, and a multiple of 21 directly after it | `exists_hidden_square` | 20 is the first such place |
+| `prime-polynomial` | 4, from two prime factors to the claim | 17 tiles in one row, 26 tiles as 2 by 13 | `composite_of_two` | n² + 1 at n = 4 and 5 |
+| `reduction-to-p` | 2, carry the question over | a pile of three, turned round twice | `handoffRun` | 8 = 2 · 3 + 2 steps |
+| `schur-fermat-mod-p` | 2, from triangles to sums | three pegs on a rail of 19 marks: 7 + 11 = 18, all cubes modulo 19 | `fermat_of_triangleRamsey` | the colours of 7, 11 and 18 are 0; 4³, 5³, 18³ |
+| `erdos-889-v0-gt-1` | 4, just below a power of four | 4 · 4 − 1 seeds laid as 3 by 5 | `exists_two_primes_dvd_two_pow_even_sub_one` | the factors for 4² to 4⁸ have no common divisor |
+
+**Please look at two of them with care:**
+- `reduction-to-p`: one pile at three moments looks like three piles. The caption says it.
+- `prime-polynomial`: tiles cannot show the sign, and the claim is about size. The caption says it.
+
+### The check of the six briefs of `6a929d5a3` (orchestrator, 28 December 2026)
+
+Read against the page steps and the Lean statements there, and the numbers were computed again. **All six are right and may be built.** Four need a small addition:
+
+- `mathlib-sperner`, step 6: right as it is. In Lean the lemma is used one dimension lower on the side without the last colour; here that colour is yellow.
+- `hidden-orchard-squares`, step 3: say which trees these are, because on this page a tree is a point (x, y). They are the trees of one straight line of the orchard, with y = 1 to 24. Caption: "Tree number y stands at the height y."
+- `prime-polynomial`, step 4: the Lean lemma of this step starts from two different prime factors. Caption: "2 and 13 are two different primes, so 26 is such a product."
+- `reduction-to-p`, step 2: put one flat arrow between the first and the second tray and one between the second and the third, in the exact layer. Then three moments are not read as three piles. The caption stays.
+- `schur-fermat-mod-p`, step 2: in the example the kind is 0, so there is nothing to cancel. Caption, added: "For another kind one divides by the common factor first." The prime 19 is large enough: 17 points already give a triangle of one colour for three colours.
+- `erdos-889-v0-gt-1`, step 4: right as it is. The Lean lemma is for all t from 2 on, and the picture shows t = 2.
+
+## 28 December 2026: the second six second scenes are rendered (host `memo`)
+
+Built from the checked briefs, with the small additions of `lean-forge` (they are in `art-inventory.json` and in the records). Not painted. The mathematics is in the exact layer, both friends stand behind it, the robot shows its front, and the tail is on the right.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `mathlib-sperner/scene-2` | three doors, exactly on the pieces with two colours; an odd number for all rows of 2 to 14 studs | 104 / 110 | 2597 to 2600 |
+| `hidden-orchard-squares/scene-2` | bands at 10, 20 and 21; 20 is the first place, the next one is 210 further | 61 / 84 | 2601 to 2604 |
+| `prime-polynomial/scene-2` | 17 tiles in one row, 26 in two rows of 13; all divisors tried | 94 / 119 | 2605 to 2608 |
+| `reduction-to-p/scene-2` | the piles come from moving the tokens one by one, 8 steps | 114 / 129 | 2609 to 2612 |
+| `schur-fermat-mod-p/scene-2` | 7 + 11 = 18, all of kind 0 modulo 19 for the exponent 3, cubes of 4, 5 and 18 | 162 / 177 | 2613 to 2616 |
+| `erdos-889-v0-gt-1/scene-2` | the same 15 seeds as 4 · 4 − 1 and as 3 · 5; twelve stay where they are | 115 / 141 | 2617 to 2620 |
+
+**Please look at these points:**
+- `prime-polynomial`: the trays lie one behind the other and not side by side, so that the tiles can be larger. The brief says so now.
+- `reduction-to-p`: the two arrows are in the layer. The piles are seen from above at an angle, so the top token looks thicker than the others; all have the same height.
+- `schur-fermat-mod-p`: 16 free marks are seen. The other three are under the pegs.
+- `hidden-orchard-squares`: the trees have no leaves, and a cord is a broad band, so that its colour can be seen.
+
+## 28 December 2026: the last six briefs for this window, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** With these there are 19 sets. Each is for a step without a figure of its own.
+
+| Theme | Step | Idea | Lean | Checked by a program |
+|---|---|---|---|---|
+| `mertens-first` | 1, count each prime power | a board of 12 numbers and 8 prime powers with 19 pebbles | `sum_log_eq`, read | rows 6, 4, 3, 2, 1, 1, 1, 1; the product in each column |
+| `loomis-whitney` | 1, the tool | 16 of 25 places for the steps 1, 2 and 2, 1 | `sq_lintegral_mul_le`, read | 16, 25, and the difference 9 |
+| `np-union` | 2, one machine with two inside | a pointer to the right box, the left box is empty | `branchVerifier`, read | the branch for the hint 1, 1, 0 |
+| `np-complete-fast` | 4, exactly the questions that reduce to B | six bowls with a cord to B inside a rope, two outside | `NPComplete.mem_NP_iff`, read | nothing: there is no number to check |
+| `zeta-zeros-near-height` | 1, a series that reaches further left | eight golden pieces above the curve 1/√t, pushed into one frame | `term`, `norm_term_le`, read | the areas; 0.371 for eight, 0.5393 for two million |
+| `bar-tiling` | 5, one definition for reading, one for proving | the same tiling as six bars and as six sets of squares | `CanTile`, `canTile_iff`, first lines read | each of 24 squares once |
+
+**Not checked:** the proofs of these steps; I read the statements and the page texts. The value ζ(1/2) = −1.46035… is from memory; the sum of two million pieces agrees with it to three places.
+
+**Please look at three of them with care:**
+- `zeta-zeros-near-height` is the hardest one. It shows the real point s = 1/2, and the page needs complex s.
+- `np-complete-fast`: two bowls outside say that some questions are not in NP. That is true, but the page does not prove it. If it is too much, the two bowls can go.
+- `reduction-to-np` has no brief: its free step 3 already has the film brief with the same content.
+
+### The check of the six layouts of `ab2805c51` and the six briefs of `d74e70787` (orchestrator, 28 December 2026)
+
+**Layouts: all six are right** and wait for the painting window. Counted in the pictures: three doors between eight studs; 24 trees with bands at 10, 20 and 21; 17 and 2 · 13 tiles; the pile turned round twice, with both arrows; pegs at 0, 7 and 18; 15 seeds in both trays, three of them moved. The trays of `prime-polynomial` one behind the other are better than side by side.
+
+**Briefs: all six are right and may be built.** Compared with the page steps and the Lean statements there; the numbers were computed again.
+
+- `mertens-first`, `loomis-whitney`, `bar-tiling`: no change.
+- `np-union`: no change. In `Union.lean` the bit 1 leads to the second checker, the one for B.
+- `zeta-zeros-near-height`: a real s is fine for a picture, and the caption says so. ζ(1/2) + 2 = 0.5396 agrees with our own sum. **One change:** a golden piece needs no new form. Piece n lies between the heights 1/√(n+1) and 1/√n, and these ranges do not overlap. So every piece only slides sideways into the frame, at its own height, with its form unchanged. Then one sees at once that all pieces together stay below the area 1. Please assert that, and let the pieces keep their heights.
+- `np-complete-fast`: keep the two bowls outside, because "and no others" is half of the claim. Caption, added: "The two bowls outside stand for questions that do not reduce to B. That there are such questions is known, but this page does not prove it."
+
+## 28 December 2026: the last six second scenes for this window are rendered (host `memo`)
+
+Built from the checked briefs, with the two changes of `lean-forge`. Not painted. With these there are 19 sets. Both friends stand behind the mathematics, the robot shows its front, and the tail is on the right.
+
+| Layout | What the program asserts | Gap to Tlatoāni / Mācron (px) | Seeds |
+|---|---|---|---|
+| `mertens-first/scene-2` | 19 pebbles in rows of 6, 4, 3, 2, 1, 1, 1, 1; the primes in each column multiply to its number | 91 / 116 | 2621 to 2624 |
+| `loomis-whitney/scene-2` | 16 of 25 places, the difference 9 | 166 / 189 | 2625 to 2628 |
+| `np-union/scene-2` | the hint 1, 1, 0 leads to B and leaves 1, 0; an empty hint is rejected | 122 / 143 | 2629 to 2632 |
+| `np-complete-fast/scene-2` | six bowls and B inside the rope, two outside, with the size of the bowls | 141 / 160 | 2633 to 2636 |
+| `zeta-zeros-near-height/scene-2` | each golden piece moves only sideways, the heights do not overlap, the areas are 0.1716 to 0.0104 and 0.371 together | 315 / 138 | 2637 to 2640 |
+| `bar-tiling/scene-2` | each of the 24 squares is covered once; bars and tiles come from one list | 131 / 156 | 2641 to 2644 |
+
+**Please look at these points:**
+- `zeta-zeros-near-height`: the boards lie flat on the terrace and do not stand on a ledge, so that both friends can stand behind them. The brief says so now.
+- `loomis-whitney`: the blocks in the tray are half as high as wide, so that the empty places behind them can be seen. The brief says "flat orange block".
+- The clothes are the plain cream tunic in the last twelve layouts.
+
+### The check of the last six layouts, `a55a1e592` (orchestrator, 28 December 2026)
+
+**All six are right.** Counted in the pictures: 19 pebbles in rows of 6, 4, 3, 2, 1, 1, 1, 1; 16 of 25 places filled, with stairs 1, 2 and 2, 1; the pointer to the right box, which holds three beads and the rest of the hint; six cords to B inside the rope and two bowls outside; eight golden pieces at their own heights in the frame; the same six bars as bars and as sets of four squares. Boards that lie flat (`zeta-zeros-near-height`) and lower blocks (`loomis-whitney`) are better than in the briefs.
+
+19 sets wait for the next painting window.
+
+## 28 December 2026: the 19 second scenes are painted (orchestrator, on `macuahuitl`)
+
+32 candidates for 19 scenes, numbers 174 to 192 in `lean/art/choices.json`. The operator chooses. Seeds, reasons and the prompts that were really used are in each `record.json`; `paintedOver` says which drawing the painter got when it was not `layout-bare.webp`.
+
+**What we learned, for the next layouts and prompts:**
+
+- **An empty floor or lawn in front** often makes the painter enlarge the axolotl until it stands in the mathematics, or add a second one. Ten of the 19 scenes had to be painted again for this. A table, bench or counter in front usually prevents it; fibonacci-nim is the exception.
+- **Where there is no table, draw a plain shape at the place of the exact things**: a cloth, a bed of earth, a slab, in one colour, without any detail. The prompt names it. This gave good paintings in six scenes of seven (anning-erdos, erdos-889-v0-gt-1, bar-tiling, prime-polynomial, hidden-orchard-squares, bonse), and not in fibonacci-nim.
+- **Painting over the full layout** keeps the friends right, but the painter draws thin or small things again, a few pixels beside the exact layer. It works for large, simple things (lattice-polygons, mathlib-sperner, mertens-first). In fibonacci-nim the painting was right by itself, counted by eye, and is used without the exact layer.
+- **Do not write about the feet of the axolotl.** With the words "both feet" we got loose feet at the edges of the picture; without them there were none. "Stands well behind it" is enough.
+- Look for a second antenna on the robot, or two balls on one antenna. This was the most frequent small fault.
+
+**For `memo`:** please put such a plain shape into the layout itself, and into `layout-bare.webp`, for every scene without a table.

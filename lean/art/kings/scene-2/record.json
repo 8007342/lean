@@ -1,0 +1,231 @@
+{
+ "theme": "kings",
+ "item": "scene-2",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Step 5 of the page: a team that has beaten all others is the only king. Nobody has beaten it, so no other team comes to it in one step or in two.",
+ "standsFor": {
+  "the four posts": "four teams",
+  "a ribbon with a pennant": "a game; the pennant hangs near the loser and points to it",
+  "the wreath": "a king"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_kings_scene_2.py",
+  "sha256": "6918b97db3b18d0dcb63d9b6853d5a8bcc8633aabc44210cb481cc25682fbd87",
+  "run": "blender-python lean/art/tools/blockout_kings_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/kings/scene-2/layout.webp",
+    "sha256": "8b24b43c7715bf7721646f92511453d846b1d7f4c4303626175c820b39203724"
+   },
+   "layout-bare": {
+    "file": "lean/art/kings/scene-2/layout-bare.webp",
+    "sha256": "a13afbd9379c4ad0eaae23e0b65b1a4f846784b10ec582a6589192e74e744283"
+   },
+   "overlay": {
+    "file": "lean/art/kings/scene-2/overlay.webp",
+    "sha256": "ee5fd10e0f4b5b6aa4cb5853a49c68b6d3ecb8b43bd623a626fa1e86d58adb2f"
+   },
+   "mask": {
+    "file": "lean/art/kings/scene-2/mask.webp",
+    "sha256": "59967731af59820e96ffc45f949a171c77dd74574bcfcd5ae95c230c3486202f"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "games": [
+   [
+    "M",
+    "A"
+   ],
+   [
+    "M",
+    "B"
+   ],
+   [
+    "M",
+    "C"
+   ],
+   [
+    "A",
+    "B"
+   ],
+   [
+    "B",
+    "C"
+   ],
+   [
+    "C",
+    "A"
+   ]
+  ],
+  "kings": [
+   "M"
+  ],
+  "wreaths": 1,
+  "gapToTheFriends_px": {
+   "tla": 109,
+   "mac": 145
+  },
+  "seen": {
+   "postM": 0.831,
+   "postA": 0.751,
+   "postB": 0.986,
+   "postC": 0.989,
+   "ribbonMA": 0.635,
+   "ribbonMB": 0.829,
+   "ribbonMC": 0.835,
+   "ribbonAB": 0.879,
+   "ribbonBC": 0.912,
+   "ribbonCA": 0.898,
+   "pennantMA": 1,
+   "pennantMB": 1,
+   "pennantMC": 1,
+   "pennantAB": 1,
+   "pennantBC": 1,
+   "pennantCA": 1
+  },
+  "centre_px": {
+   "postM": [
+    563.9,
+    434.4
+   ],
+   "postA": [
+    657,
+    205.4
+   ],
+   "postB": [
+    237.9,
+    562.4
+   ],
+   "postC": [
+    952.8,
+    584.7
+   ],
+   "ribbonMA": [
+    613.5,
+    294.8
+   ],
+   "ribbonMB": [
+    406.5,
+    477.3
+   ],
+   "ribbonMC": [
+    746.5,
+    486.5
+   ],
+   "ribbonAB": [
+    450.7,
+    363.2
+   ],
+   "ribbonBC": [
+    580.4,
+    557.8
+   ],
+   "ribbonCA": [
+    811.7,
+    385.6
+   ],
+   "pennantMA": [
+    631.9,
+    238.4
+   ],
+   "pennantMB": [
+    332.9,
+    495.9
+   ],
+   "pennantMC": [
+    856,
+    518.7
+   ],
+   "pennantAB": [
+    366.3,
+    422.8
+   ],
+   "pennantBC": [
+    769.4,
+    554.1
+   ],
+   "pennantCA": [
+    732.8,
+    275
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Six ribbons, one between every two posts, with one pennant each",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "The middle post has beaten the three others, and these have beaten each other in a ring",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "One wreath, on the middle post",
+   "layout": "yes: the kings are worked out as in Defs/Kings.lean; without the champion all three others would be kings",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the lawn is empty, and lay overlay.webp over the painting: the four posts, the ribbons with their pennants, and the wreath. The caption: if some team has beaten all others, it is the only king. The other three answer each other, but not the champion.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/kings/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/kings/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2573,
+    2574,
+    2575,
+    2576
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a courtyard lawn on a bright afternoon, seen from above: one wide smooth area of short green grass, and at the upper edge a narrow strip of a sand-coloured path. On the grass on the left behind stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one sees its front: the dark face, the round cyan light on its chest, two arms and two short legs. On the grass on the right behind stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose white tunic with a brick red sash and with teal stepped trim; its arms hang down, and it looks down to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. The axolotl and the robot are the only two figures, at the places where picture 2 has them. The robot has a smooth plain back. The whole middle and the whole front of the lawn, down to the lower edge and into both corners, is one even area of short grass. Every surface is plain and unmarked.",
+   "negative_prompt": "posts, poles, ribbons, flags, pennants, wreath, throne, ropes, flowers, path in the grass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 4111,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "456b120802c365c72cf0630ba73e12a39619ed356f5f516dc83d2736aec06c53",
+   "overlay": "overlay.webp",
+   "overlaySha256": "ee5fd10e0f4b5b6aa4cb5853a49c68b6d3ecb8b43bd623a626fa1e86d58adb2f",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "80f88cf39748d3407e6a0d4b39568309ec89cf845315a7741c583d36cb55cbff"
+  }
+ ],
+ "rejected": {
+  "4112, 4113": "a second axolotl, one without a head"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
+}
