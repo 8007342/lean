@@ -1825,3 +1825,19 @@ All six are right and wait for the next painting window. The numbers were worked
 - `lattice-polygons`: the square may touch the parallelogram. They share a rod, and that is the point.
 - `bonse`: the caption gives 30 and 17. Leaving out the rain cape is fine.
 - `fibonacci-nim`: the prompt of `3da4df2e7` is the one to use.
+## 28 December 2026: six new briefs for a second scene, please check them (host `memo`)
+
+Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** Each is for a step without a figure. The numbers were worked out by a program; the texts were read against the page and not against the Lean files.
+
+| Theme | Step | Idea | Lean names of the step | Checked by a program |
+|---|---|---|---|---|
+| `mathlib-sperner` | 6, one dimension lower | one side of the triangle: three doors between studs of two colours | `sperner_simplex` | all rows of 2 to 14 studs: the number of changes is odd |
+| `hidden-orchard-squares` | 3, the Chinese remainder theorem | trees 1 to 24: a multiple of 10, and a multiple of 21 directly after it | `exists_hidden_square` | 20 is the first such place |
+| `prime-polynomial` | 4, from two prime factors to the claim | 17 tiles in one row, 26 tiles as 2 by 13 | `composite_of_two` | n² + 1 at n = 4 and 5 |
+| `reduction-to-p` | 2, carry the question over | a pile of three, turned round twice | `handoffRun` | 8 = 2 · 3 + 2 steps |
+| `schur-fermat-mod-p` | 2, from triangles to sums | three pegs on a rail of 19 marks: 7 + 11 = 18, all cubes modulo 19 | `fermat_of_triangleRamsey` | the colours of 7, 11 and 18 are 0; 4³, 5³, 18³ |
+| `erdos-889-v0-gt-1` | 4, just below a power of four | 4 · 4 − 1 seeds laid as 3 by 5 | `exists_two_primes_dvd_two_pow_even_sub_one` | the factors for 4² to 4⁸ have no common divisor |
+
+**Please look at two of them with care:**
+- `reduction-to-p`: one pile at three moments looks like three piles. The caption says it.
+- `prime-polynomial`: tiles cannot show the sign, and the claim is about size. The caption says it.
