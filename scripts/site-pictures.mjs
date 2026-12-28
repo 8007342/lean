@@ -19,7 +19,7 @@ export function film(id) {
 }
 
 export function picturesPage(problems, shell) {
-  const list = JSON.parse(readFileSync(join(ROOT, 'lean/art/choices.json'), 'utf8')).filter((c) => c.chosen);
+  const all = JSON.parse(readFileSync(join(ROOT, 'lean/art/choices.json'), 'utf8')), list = all.filter((c) => c.chosen), open = all.filter((c) => !c.chosen);
   const programme = JSON.parse(readFileSync(join(ROOT, 'lean/programme.json'), 'utf8')).problems;
   const names = { journey: 'The garden', millennium: 'The seven Millennium problems' };
   const landmark = (c) => c.theme === 'millennium' && c.place !== 'hero', scene = (c) => c.place.startsWith('scene');
@@ -34,6 +34,12 @@ export function picturesPage(problems, shell) {
     const label = `${c.n}. ${esc(name)}${scene(c) ? `, step ${c.step}` : ''}`;
     return `<figure class="pick" id="n${c.n}"><img src="/art/${key}-${scene(c) ? 600 : 800}.webp" width="800" height="500" alt="${esc(c.alt)}" loading="lazy"><figcaption>${href ? `<a href="${href}">${label}</a>` : label}</figcaption></figure>`;
   };
+  const waiting = (c) => {
+    const p = problems.find((x) => x.id === c.theme), name = p?.title ?? names[c.theme];
+    if (!name) throw new Error(`lean/art/choices.json: ${c.theme} has no title`);
+    return `<section class="pick" id="n${c.n}"><h3>${c.n}. ${p ? `<a href="/p/${p.id}/${scene(c) ? `#proof-${c.step}` : ''}">${esc(name)}</a>` : esc(name)}${scene(c) ? `, step ${c.step}` : ', top of the page'}</h3>${c.caption ? `<p>${esc(c.caption)}</p>` : ''}
+<div class="pair">${c.candidates.map((n) => `<figure><img src="/art/choose/${c.n}-${n}.webp" width="800" height="500" alt="${n === c.recommended ? esc(c.alt) : `Another painting of the same scene as ${c.n}${'AB'[c.recommended - 1]}.`}" loading="lazy"><figcaption><b>${c.n}${'AB'[n - 1]}</b>${n === c.recommended ? ' · our suggestion' : ''}</figcaption></figure>`).join('')}</div></section>`;
+  };
   const part = (id, head, text, test) => `<h2 id="${id}">${head}</h2><p>${text}</p>\n<div class="pair">${list.filter(test).map(entry).join('\n')}</div>`;
   return shell({
     title: 'Pictures and films · Lean progress board', current: PICTURES, assets: FILM_ASSETS,
@@ -41,8 +47,8 @@ export function picturesPage(problems, shell) {
     body: `<main id="main"><h1>Pictures and films</h1>
 <p class="lead">Every picture belongs to one theorem or one question. The link under it leads there.</p>
 <p>A program placed the parts that carry the mathematics, and an image model painted the rest. A picture helps you to imagine a claim. It proves nothing.</p>
-<nav class="onpage" aria-label="On this page"><a href="#films">Films</a><a href="#landmarks">The seven Millennium problems</a><a href="#top-pictures">Theorems</a><a href="#inside">Pictures inside a proof</a><a href="#garden">The garden</a></nav>
-<h2 id="films">Films</h2><p>A film starts only when you press play. The buttons below it go one jump forward or back.</p>
+<nav class="onpage" aria-label="On this page">${open.length ? '<a href="#waiting">Waiting for a choice</a>' : ''}<a href="#films">Films</a><a href="#landmarks">The seven Millennium problems</a><a href="#top-pictures">Theorems</a><a href="#inside">Pictures inside a proof</a><a href="#garden">The garden</a></nav>
+${open.length ? `<h2 id="waiting">Waiting for a choice</h2><p>These pictures are new. They are not on their pages yet. Where there are two, A and B show the same scene, painted twice.</p>\n${open.map(waiting).join('\n')}\n` : ''}<h2 id="films">Films</h2><p>A film starts only when you press play. The buttons below it go one jump forward or back.</p>
 ${films.map((p) => `<section><h3><a href="/p/${p.id}/">${esc(p.title)}</a></h3>${film(p.id)}</section>`).join('\n')}
 ${part('landmarks', 'The seven Millennium problems', 'These are pictures of the questions, not of answers.', landmark)}
 ${part('top-pictures', 'Theorems', 'Each of these stands at the top of its page.', (c) => c.place === 'hero' && !names[c.theme])}

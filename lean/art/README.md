@@ -8,7 +8,8 @@ The brief is `plan/art-brief.md`. **The operator chooses; no picture here is can
   then `node scripts/build-pages.mjs`.
 - `choices.json`: the pictures that were painted in sets, with the one we suggest (`recommended`) and the one that the operator chose (`chosen`, `chosenBy`).
   Only a chosen one goes on the site. `node lean/art/tools/show.mjs` puts it at its place: a hero at the top of its page, a scene at its step, a landmark on
-  the page of its Millennium problem. The gallery `/pictures/` lists them all, with the films. New sets: add the entry without `chosen`; the operator decides first.
+  the page of its Millennium problem. The gallery `/pictures/` lists them all, with the films. New sets: add the entry without `chosen`. It is then in the part
+  "Waiting for a choice" of the gallery only, until the operator decides.
 - `workflows/`: from macron.dev, with our size. Picture 1 is the characters (a canon picture of macron.dev), picture 2 the layout.
 - `tools/finish.mjs` crops and exports the renders, and draws the crates and drops of light of `erdos-269-infinite`, whose sizes must be exact:
   the image model kept drawing them the wrong way round.

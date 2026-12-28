@@ -2,9 +2,10 @@
 //   node lean/art/tools/show.mjs        then: node scripts/build-pages.mjs
 // lean/art/choices.json lists the pictures that were painted in sets. `recommended` is our suggestion, `chosen` is the candidate that the operator chose.
 // Only a chosen one goes on the site: a hero at the top of its page, a scene at its step (`step`), a landmark on the page of its Millennium problem.
-// The others, for the garden, are in the gallery /pictures/ only (scripts/site-pictures.mjs). An entry without `chosen` is not shown.
+// The others, for the garden, are in the gallery /pictures/ only (scripts/site-pictures.mjs). An entry without `chosen` is only in the part
+// "Waiting for a choice" of the gallery, with all its candidates (site/art/choose/, made new by each run).
 // Every folder lean/art/<theme>/film/ goes to site/films/<theme>/.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -12,8 +13,11 @@ import sharp from 'sharp';
 const ART = join(dirname(fileURLToPath(import.meta.url)), '..'), ROOT = join(ART, '../..');
 const read = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const pictures = read('lean/art/pictures.json'), problems = new Set(read('lean/problems.json').problems.map((p) => p.id));
+const small = (from, to) => sharp(from).resize(800, 500).webp({ quality: 80, effort: 6 }).toFile(to);
+rmSync(join(ROOT, 'site/art/choose'), { recursive: true, force: true });
+mkdirSync(join(ROOT, 'site/art/choose'), { recursive: true });
 for (const c of read('lean/art/choices.json')) {
-  if (!c.chosen) continue;
+  if (!c.chosen) { for (const n of c.candidates) await small(join(ART, c.theme, c.place, `candidate-${n}.webp`), join(ROOT, `site/art/choose/${c.n}-${n}.webp`)); continue; }
   const key = c.place === 'hero' && problems.has(c.theme) ? c.theme : c.theme === 'millennium' && c.place !== 'hero' ? c.place : `${c.theme}--${c.place}`;
   const scene = c.place.startsWith('scene'), [w, h] = scene ? [1200, 750] : [1600, 1000];
   const from = join(ART, c.theme, c.place, `candidate-${c.chosen}.webp`), to = (end) => join(ROOT, `site/art/${key}${end}.webp`);
