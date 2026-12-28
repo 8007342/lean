@@ -57,7 +57,8 @@ def build():
         arrows.append(f"arrow{k}")
     s = pts[0]
     S.sphere("ball", (s.x, s.y, 0.075), (0.052,) * 3, (0.95, 0.50, 0.18))                  # the start, and the end
-    C.tla((0.05, r + 0.70, 0), 0.94, facing=0, tail=72)
+    C.tla((0.05, r + 0.74, 0), 1.14, facing=0)
+    Y.tail_out(1)
     F.ring("scarf", bpy.data.objects["tla-body"], (0, -0.01, 0.71), 0.125, 0.036, (0.92, 0.62, 0.30))
     Y.look_down(-6)
     c = Vector((0, -0.02, 0.028))                            # the dial lies on the ground, in the middle of the ring
@@ -78,4 +79,4 @@ def build():
 
 if __name__ == "__main__":
     C.SKY = (0.80, 0.91, 0.97)
-    hero.run(NAME, build, ((0.0, -3.3, 2.85), (0.0, 0.22, 0.30), 41), (-0.5, -0.4, 0.8), size=hero.SCENE)
+    hero.run(NAME, build, ((0.0, -3.3, 2.85), (0.0, 0.34, 0.44), 40), (-0.5, -0.4, 0.8), size=hero.SCENE)
