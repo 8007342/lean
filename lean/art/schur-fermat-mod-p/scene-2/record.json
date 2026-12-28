@@ -1,0 +1,261 @@
+{
+ "theme": "schur-fermat-mod-p",
+ "item": "scene-2",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Step 2 of the page: a triangle of one colour among the points gives three distances a, b and a + b of one kind, and so a solution in remainders.",
+ "standsFor": {
+  "the nineteen marks": "the points 0 to 18, for the prime 19 (three of them are under the pegs)",
+  "the pegs": "the points 0, 7 and 18",
+  "the three red threads": "the distances 7, 11 and 18, all of the same kind"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_schur_fermat_mod_p_scene_2.py",
+  "sha256": "11bbde83f0f716d8e4980ca4238fa732aa5bbd8d3cea91d8dca3079bcc4953c5",
+  "run": "blender-python lean/art/tools/blockout_schur_fermat_mod_p_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/schur-fermat-mod-p/scene-2/layout.webp",
+    "sha256": "0c5f213953947f36a45c4ea61c2290267e0b2dc6504821cfdbf2101077a73dee"
+   },
+   "layout-bare": {
+    "file": "lean/art/schur-fermat-mod-p/scene-2/layout-bare.webp",
+    "sha256": "b5d683e85e982563e92fe21315b9904ea8b9229698b88c85a232e5b17bfbc8af"
+   },
+   "overlay": {
+    "file": "lean/art/schur-fermat-mod-p/scene-2/overlay.webp",
+    "sha256": "677845e14b6ab967d24b26eb42aaa50943852e85b8a62b4fa9192388d97401b2"
+   },
+   "mask": {
+    "file": "lean/art/schur-fermat-mod-p/scene-2/mask.webp",
+    "sha256": "8121b3f8d11af944f8b1515dc4af06270022664563dec4cebe90c4a9791cd67f"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "prime": 19,
+  "exponent": 3,
+  "pegs": [
+   0,
+   7,
+   18
+  ],
+  "distances": [
+   7,
+   11,
+   18
+  ],
+  "kind": 0,
+  "roots": [
+   4,
+   5,
+   18
+  ],
+  "marks": 19,
+  "gapToTheFriends_px": {
+   "tla": 162,
+   "mac": 177
+  },
+  "seen": {
+   "mark01": 0.984,
+   "mark02": 0.974,
+   "mark03": 0.973,
+   "mark04": 0.973,
+   "mark05": 0.984,
+   "mark06": 0.984,
+   "mark08": 0.979,
+   "mark09": 0.979,
+   "mark10": 0.979,
+   "mark11": 0.978,
+   "mark12": 0.984,
+   "mark13": 0.984,
+   "mark14": 0.973,
+   "mark15": 0.973,
+   "mark16": 0.974,
+   "mark17": 0.984,
+   "peg00": 1,
+   "peg07": 1,
+   "peg18": 1,
+   "thread0": 0.882,
+   "thread1": 0.93,
+   "thread2": 0.955
+  },
+  "centre_px": {
+   "mark01": [
+    185.3,
+    557.9
+   ],
+   "mark02": [
+    237.1,
+    557.9
+   ],
+   "mark03": [
+    288.8,
+    557.8
+   ],
+   "mark04": [
+    340.6,
+    557.9
+   ],
+   "mark05": [
+    392.4,
+    557.8
+   ],
+   "mark06": [
+    444.3,
+    557.9
+   ],
+   "mark08": [
+    547.7,
+    557.8
+   ],
+   "mark09": [
+    599.5,
+    557.9
+   ],
+   "mark10": [
+    651.3,
+    557.8
+   ],
+   "mark11": [
+    703,
+    557.9
+   ],
+   "mark12": [
+    754.7,
+    557.9
+   ],
+   "mark13": [
+    806.6,
+    557.8
+   ],
+   "mark14": [
+    858.4,
+    557.9
+   ],
+   "mark15": [
+    910.2,
+    557.8
+   ],
+   "mark16": [
+    961.9,
+    557.9
+   ],
+   "mark17": [
+    1013.7,
+    557.9
+   ],
+   "peg00": [
+    126.6,
+    543.3
+   ],
+   "peg07": [
+    494.4,
+    542.9
+   ],
+   "peg18": [
+    1072.4,
+    543.3
+   ],
+   "thread0": [
+    309.9,
+    514.9
+   ],
+   "thread1": [
+    783.8,
+    500.3
+   ],
+   "thread2": [
+    598.3,
+    447.2
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "7 + 11 = 18",
+   "layout": "yes, asserted: the two short threads follow each other",
+   "painting": null
+  },
+  {
+   "what": "All three distances are of one kind",
+   "layout": "yes: the exponents of the generator 2 are worked out for all remainders; all three are 0 modulo 3",
+   "painting": null
+  },
+  {
+   "what": "They are cubes",
+   "layout": "yes, asserted: 4³, 5³ and 18³ leave 7, 11 and 18",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the bench is empty, and lay overlay.webp over the painting: the rail with its marks, the three pegs and the three threads. The caption: this gives 4³ + 5³ ≡ 18³ modulo 19. The marks are the numbers 0 to 18 on a line, not on a circle. For another kind one divides by the common factor first.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/schur-fermat-mod-p/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/schur-fermat-mod-p/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2613,
+    2614,
+    2615,
+    2616
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old workshop in warm lamp light, seen from above: a plain brown wooden wall at the upper edge, a smooth dark wooden floor, and in front one long low bench of light wood; its whole top is bare smooth planks. On the floor on the left behind the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one sees its front: the dark face, the round cyan light on its chest, two arms and two short legs. On the floor on the right behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; its arms hang down, and it looks down to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. The axolotl and the robot are the only two figures, at the places where picture 2 has them. The robot has a smooth plain back. The whole middle and the whole front of the bench, from its left end to its right end, is one even area of bare smooth wood. Every surface is plain and unmarked.",
+   "negative_prompt": "threads, strings, pegs, ruler, rail, clock, gears, tools, bow, lamp, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 4212,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "aa3309af6536c1a8746890061645e06bb6c48fc8437717d1080509877fbc5cfc",
+   "overlay": "overlay.webp",
+   "overlaySha256": "677845e14b6ab967d24b26eb42aaa50943852e85b8a62b4fa9192388d97401b2",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "8a73177c381ac9379c55ad2842c69484b608b7440018ce762edaa01b37e7a2df"
+  },
+  {
+   "n": 2,
+   "seed": 4211,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "05e2205c251a695096bd1758eebd473e931357fbdd41f7441a633fd5737ae5c1",
+   "overlay": "overlay.webp",
+   "overlaySha256": "677845e14b6ab967d24b26eb42aaa50943852e85b8a62b4fa9192388d97401b2",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "521a3c1b22d0e2067b055c6b71f23a2bb1a50c4b108b36cf5bd5123b5457ce09"
+  }
+ ],
+ "rejected": {
+  "4213": "a pink spot behind the robot"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ }
+}

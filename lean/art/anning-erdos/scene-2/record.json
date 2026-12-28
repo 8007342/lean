@@ -1,0 +1,272 @@
+{
+ "theme": "anning-erdos",
+ "item": "scene-2",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Step 2 of the page: for one pair of differences the points lie on a line, and the distance r from the peg A decides the place. The point must also be at the distance r, and this is a quadratic equation for r.",
+ "standsFor": {
+  "the three pegs": "A, B and C, a triangle with the sides 3, 4 and 5",
+  "a ring": "all points at the distance r from A, for r = 3 to 7",
+  "a bead": "the point on the line for r, in the colour of its ring"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_anning_erdos_scene_2.py",
+  "sha256": "b3fd90fc3c22e60b02c3ef81f6f8f2091e386b92724930bb4b42eb4d6255a358",
+  "run": "blender-python lean/art/tools/blockout_anning_erdos_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/anning-erdos/scene-2/layout.webp",
+    "sha256": "c66a87de16e5a4dd3891eef415e5efc2b6e7e6e2f81f8e64b679e1d733891e72"
+   },
+   "layout-bare": {
+    "file": "lean/art/anning-erdos/scene-2/layout-bare.webp",
+    "sha256": "79dd98ea311e45f391a451ebac4acfa38f33b50bf727a8850aa7c73646d89e20"
+   },
+   "overlay": {
+    "file": "lean/art/anning-erdos/scene-2/overlay.webp",
+    "sha256": "291fddec6f138c03db23fde5dbc3eef83f1c38186ad7151c100959cb9a1ec156"
+   },
+   "mask": {
+    "file": "lean/art/anning-erdos/scene-2/mask.webp",
+    "sha256": "547f10cda667b5394ee2af6f3ae0188baeb7d9e7451531a492f49fd54545d454"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "pegs": {
+   "A": [
+    0,
+    0
+   ],
+   "B": [
+    3,
+    0
+   ],
+   "C": [
+    0,
+    4
+   ]
+  },
+  "pair": [
+   1,
+   2
+  ],
+  "beads": {
+   "3": [
+    "7/3",
+    "3"
+   ],
+   "4": [
+    "8/3",
+    "7/2"
+   ],
+   "5": [
+    "3",
+    "4"
+   ],
+   "6": [
+    "10/3",
+    "9/2"
+   ],
+   "7": [
+    "11/3",
+    "5"
+   ]
+  },
+  "solutions": [
+   "5",
+   "-29/23"
+  ],
+  "onItsOwnRing": [
+   5
+  ],
+  "gapToTheFriends_px": {
+   "tla": 132,
+   "mac": 79
+  },
+  "seen": {
+   "bead3": 0.97,
+   "bead4": 0.97,
+   "bead5": 0.966,
+   "bead6": 0.968,
+   "bead7": 0.967,
+   "pegA": 0.994,
+   "pegB": 0.977,
+   "pegC": 0.869,
+   "ring3": 0.942,
+   "ring4": 0.965,
+   "ring5": 0.983,
+   "ring6": 0.998,
+   "ring7": 1,
+   "string0": 0.9,
+   "string1": 0.912,
+   "string2": 0.87
+  },
+  "centre_px": {
+   "bead3": [
+    635.9,
+    438.8
+   ],
+   "bead4": [
+    657.1,
+    412.9
+   ],
+   "bead5": [
+    677.6,
+    387.9
+   ],
+   "bead6": [
+    697.3,
+    363.6
+   ],
+   "bead7": [
+    716.6,
+    340
+   ],
+   "pegA": [
+    466.7,
+    612.1
+   ],
+   "pegB": [
+    689.7,
+    611.6
+   ],
+   "pegC": [
+    483.9,
+    383.4
+   ],
+   "ring3": [
+    460.4,
+    576.3
+   ],
+   "ring4": [
+    469.7,
+    548.9
+   ],
+   "ring5": [
+    471.9,
+    518.2
+   ],
+   "ring6": [
+    477.7,
+    490.8
+   ],
+   "ring7": [
+    603.9,
+    426.9
+   ],
+   "string0": [
+    578,
+    615.5
+   ],
+   "string1": [
+    585,
+    499.3
+   ],
+   "string2": [
+    476.3,
+    496.2
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The beads are at ((4 + r)/3, (3 + r)/2)",
+   "layout": "yes: from the two linear equations, asserted with fractions, for k = 1 and m = 2",
+   "painting": null
+  },
+  {
+   "what": "Only the bead for r = 5 lies on its own ring",
+   "layout": "yes, asserted: 23r² − 86r − 145 = 0 has the solutions 5 and −29/23",
+   "painting": null
+  },
+  {
+   "what": "That bead has whole distances",
+   "layout": "yes, asserted: 5, 4 and 3",
+   "painting": null
+  },
+  {
+   "what": "The rings for 3 and 4 go through B and C",
+   "layout": "yes: the pegs stand on them",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the gravel is empty, and lay overlay.webp over the painting: the rings, the pegs with their string, and the beads. The near part of the rings lies outside the picture. The caption: at most two points belong to one pair, here only one. The row and the rings go on; the picture shows those from 3 to 7.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1200x750!' lean/art/anning-erdos/scene-2/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/anning-erdos/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2585,
+    2586,
+    2587,
+    2588
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a garden in even bright forenoon light, seen from above: one wide smooth area of fine pale grey gravel, freshly levelled. On the gravel on the left behind stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one sees its front: the dark face, the round cyan light on its chest, two arms and two short legs. On the gravel on the right behind stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose indigo tunic with teal stepped trim; its arms hang down, and it looks down to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. The axolotl and the robot are the only two figures, at the places where picture 2 has them. The robot has a smooth plain back. On the gravel in front lies one plain round flat cloth of pale linen, empty and smooth, and it goes on beyond the lower edge of the picture, exactly at the place of picture 2 and with the same outline. The axolotl and the robot stand behind it, and both feet of the axolotl are farther back than its far edge. The rest of the gravel is one even area. Every surface is plain and unmarked.",
+   "negative_prompt": "rings, circles, raked lines, spiral, pegs, string, beads, balls, stones, zen garden, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 4401,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "02e7835933f1835ed8cd7dd1948de82ac4cd10f5b3f8f36bbda17da488fcf5d3",
+   "overlay": "overlay.webp",
+   "overlaySha256": "291fddec6f138c03db23fde5dbc3eef83f1c38186ad7151c100959cb9a1ec156",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "602114301033e6b93ac22e87b24d97d2d63a3133c9c522137edb0230334f74c7"
+  },
+  {
+   "n": 2,
+   "seed": 4403,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "4bf4391f8104469982f8bd8c6657c6eca7fe8993a96c91d6f28337a92c8b9b30",
+   "overlay": "overlay.webp",
+   "overlaySha256": "291fddec6f138c03db23fde5dbc3eef83f1c38186ad7151c100959cb9a1ec156",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "eaef2f34dd847f1d18f0fe1776424c8aae0ea4b1f495d1856caa99cc2a2a70ad"
+  }
+ ],
+ "rejected": {
+  "4402": "loose legs at the upper edge",
+  "seeds 4141 to 4143": "the axolotl is too large and stands in the mathematics, or there are two of them",
+  "seeds 4321 to 4323": "extra beads and strings, and all rings twice"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1200,
+   750
+  ]
+ },
+ "paintedOver": {
+  "file": "layout-bare.webp",
+  "fill": "#e2dccb",
+  "draw": "ellipse 497,650 525,412 0,360",
+  "why": "a plain shape at the place of the exact things: with the bare layout the painter made the axolotl too large, and with the full layout it drew thin things twice"
+ }
+}
