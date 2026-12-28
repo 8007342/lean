@@ -528,8 +528,9 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 
 | Task | Who | Where |
 |---|---|---|
-| SAT is in NP: formulas as bits, then the statement | Codex | `work/4276-satn` |
-| New groove for `ns-periodic-uniqueness`: the old one looks like the digits 2 2 | memo | `work/4268-rend` |
+| SAT is in NP: formulas as bits, then the statement (Codex did not answer; Codex attacks it later on `work/4283-npat`) | Claude (prover) | `work/4276-satn` |
+| Four new layers and seven new layouts of scenes: `lean/art/REVIEW.md`, 28 December, fifth window | lenovinha | `work/4271-lnvo` |
 | Paint again: the edge of `ns-ladyzhenskaya` | orchestrator, next painting window | |
-| Paint: the reviewed scenes of both art branches, 20 or more sets at once (request of the host) | orchestrator, next painting window | |
+| Pictures 77 to 89 are on `/pictures/` under "Waiting for a choice" | the operator | |
+| Paint: the other reviewed scenes, 20 or more sets at once (request of the host) | orchestrator, next painting window | |
 | Films and loops | memo, lenovinha | wait for the operator |
