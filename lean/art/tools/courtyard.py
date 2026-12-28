@@ -130,6 +130,22 @@ def arm(side, prefix="tla"):
     return [o.name for o in top.children_recursive if o.type == "MESH"]
 
 
+def tail_out(side, long=1.6, lift=(12, 4, 22), turn=100):
+    """Lays the one tail out to a side of the figure, past the hand, with the tip up (side -1: his right, on the left of a picture from the front).
+
+    A painter who sees only the end of a tail beside a hand draws a second one on the other side. So the whole outer half must be seen.
+    """
+    for i, up in enumerate(lift):
+        bpy.data.objects[f"tla-tail{i}"].rotation_euler = (math.radians(up), 0, math.radians(-side * turn) if i == 0 else 0)
+    bpy.data.objects["tla-tail0"].scale = (long,) * 3
+    for i, d in enumerate(((0.0, 0.18, -0.08), (0.06, 0.16, -0.02), (0.08, 0.14, 0.06))):      # each fin lies along its own part, so that the end is one tip
+        fin = bpy.data.objects[f"tla-f{i}"]
+        fin.location = Vector(d) * 0.46 + Vector((0, 0, 0.030 - 0.008 * i))
+        fin.rotation_euler = (math.atan2(d[2], math.hypot(d[0], d[1])), 0, -math.atan2(d[0], d[1]))
+        fin.scale.y *= 0.72
+        fin.scale.z *= 0.72
+
+
 def look_down(deg):
     bpy.data.objects["tla-head"].rotation_euler.x += math.radians(deg)
 

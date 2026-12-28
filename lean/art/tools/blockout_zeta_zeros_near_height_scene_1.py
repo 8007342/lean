@@ -62,11 +62,12 @@ def build():
         b = 2 * math.pi * k / 3 + 0.5
         S.capsule(f"stool-leg{k}", (g.x + 0.20 + 0.09 * math.cos(b), -0.06 + 0.09 * math.sin(b), 0.30), (g.x + 0.20 + 0.14 * math.cos(b), -0.06 + 0.14 * math.sin(b), 0), 0.016, (0.40, 0.27, 0.18))
     C.mac((g.x + 0.20, -0.06, 0.33), 0.46, facing=-20, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
-    C.tla((1.96, 0.10, 0), 1.18, facing=-24, tail=70)
+    C.tla((1.90, 0.10, 0), 1.10, facing=-14)
+    Y.tail_out(1)
     Y.dress((0.86, 0.84, 0.78))
     every = hoops + inside
     more = [n for n in lamps if n not in inside]
-    return {"gap": 40, "every": every, "over": every + more + ["pole", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
+    return {"gap": 40, "every": every, "over": every + more + ["pole", "pole-foot", "stand", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["pole", "pole-foot", "stand", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
             "out": {"hoops": 2, "radii": [big, small], "distanceOfThePoleFromTheCentre": off, "lampsInTheSmallHoop": len(inside), "lampsBetweenTheHoops": 0, "distanceOfTheLamps": round(d, 4), "atTheHeight": T}}
 
 
