@@ -75,6 +75,7 @@ if __name__ == "__main__":
     C.shot(NAME, (0.02, -2.75, 1.75), (0.02, 0.1, 0.72), 38)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["water", "k-card", "k-diamond", "pane-water"], over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"cards": 1, "trays": 1, "cardLengthOverDepth": round(CARD_L / G.DEPTH, 1), "card": "lies level on the water", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"cards": 1, "trays": 1, "cardLengthOverDepth": round(CARD_L / G.DEPTH, 1), "card": "lies level on the water", "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

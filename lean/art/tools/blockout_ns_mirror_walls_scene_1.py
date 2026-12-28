@@ -111,6 +111,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, petals, over, bare=over).items()}
     print("petals", len(petals), "least seen", min(seen.values()))
     assert min(seen.values()) > 0.6
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"channels": 2, "rowsInEach": len(STARTS), "petalsInARow": ACROSS, "left": "same speed everywhere", "right": "parabola, 0 at the edge", "leastSeen": min(seen.values()), "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"channels": 2, "rowsInEach": len(STARTS), "petalsInARow": ACROSS, "left": "same speed everywhere", "right": "parabola, 0 at the edge", "leastSeen": min(seen.values()), "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

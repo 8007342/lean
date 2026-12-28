@@ -58,6 +58,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["boat-peak", "band-1", "band1"], over, bare=over).items()}
     print(seen)
     assert seen["boat-peak"] > 0.7
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"boats": 1, "gates": 1, "alongTheChannelM": {"boat": BOAT.y, "gate": H.GATE_Y, "tlatoani": WAIT_Y}, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"boats": 1, "gates": 1, "alongTheChannelM": {"boat": BOAT.y, "gate": H.GATE_Y, "tlatoani": WAIT_Y}, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

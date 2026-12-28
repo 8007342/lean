@@ -79,6 +79,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
     assert seen["spiral"] > 0.85
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"spirals": 1, "turns": TURNS, "lastRadiusM": R1, "chalkLines": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"spirals": 1, "turns": TURNS, "lastRadiusM": R1, "chalkLines": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

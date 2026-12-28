@@ -108,6 +108,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["jar-water", "jar-hole", "drop0", "bowl"], over, bare=over).items()}
     print(seen)
     assert seen["jar-hole"] > 0.4, "the hole is seen"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"jars": 1, "holes": 1, "bowls": 1, "drops": 4, "levelPartOfTheStart": round(LOW / FULL, 2), "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"jars": 1, "holes": 1, "bowls": 1, "drops": 4, "levelPartOfTheStart": round(LOW / FULL, 2), "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

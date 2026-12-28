@@ -36,9 +36,8 @@ def build():
     H.kitchen()
     H.JR, H.JH, H.LEVEL, H.MOUND = 0.25, 0.47, 0.36, 0.0
     H.jar(*JAR)
-    C.mac((0.12, -0.12, H.TOP), 0.54, facing=-8, aim_r=(112, -34, 0), aim_l=(20, 16, 0), mood="happy")
-    m = H.world("mac-hand_r")
-    over, small = thimble(m + Vector((0, -0.012, 0.022)))
+    C.mac((0.02, -0.12, H.TOP), 0.54, facing=14, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
+    over, small = thimble(Vector((0.37, -0.25, H.TOP)))      # it stands on the counter between Mācron and the jar; no hand holds it
     big = math.pi * (H.JR - 0.012) ** 2 * H.LEVEL
     C.tla((-0.8, 0.6, 0.2), 1.25, facing=26, aim_r=(20, 12, 0), aim_l=(84, -34, 0), tail=30, head_tilt=4)
     body = bpy.data.objects["tla-body"]
@@ -49,7 +48,7 @@ def build():
     for o in bpy.data.objects:
         if o.name.startswith(("thimble", "honey", "jar", "lamp", "shelf", "crock", "bowl", "hook")):
             o.display.show_shadows = False
-    print("hands", [round(v, 2) for v in H.world("tla-hand1")], [round(v, 2) for v in m], "jar over thimble", round(big / small))
+    print("hands", [round(v, 2) for v in H.world("tla-hand1")], "jar over thimble", round(big / small))
     assert big > 100 * small, "the thimble is far smaller than the jar"
     return over, big / small
 
@@ -58,12 +57,12 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over, times = build()
-    hands = [C.holding("mac", -1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.WALL_D
     bpy.context.scene.display.light_direction = Vector((0.4, 0.2, 0.89)).normalized()
     C.shot(NAME, (0.05, -2.7, 1.62), (0.05, 0.1, 0.95), 35)
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["thimble-cup", "thimble-honey", "honey"], over + hands, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["thimble-cup", "thimble-honey", "honey"], over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"jars": 1, "thimbles": 1, "honeyInJarOverHoneyInThimble": round(times), "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"jars": 1, "thimbles": 1, "honeyInJarOverHoneyInThimble": round(times), "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)
