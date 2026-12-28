@@ -18,6 +18,7 @@ from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import numpy as np  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import courtyard as yard  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -109,6 +110,7 @@ def build():
     boat()
     # Tlatoāni sits in the boat, looks ahead, the pole across the knees
     C.tla((BOAT.x - 0.3, BOAT.y + 0.06, WATER - 0.02), 1.08, facing=42, aim_r=(48, 4, 0), aim_l=(48, 4, 0), tail=20, head_turn=8)
+    yard.tail_out(-1, lift=(34, 12, 28))                     # over the rim of the boat, so that one sees it
     for o in list(bpy.data.objects):
         if o.name.startswith(("tla-toe", "tla-foot", "tla-thigh")):
             bpy.data.objects.remove(o, do_unlink=True)
@@ -169,6 +171,7 @@ if __name__ == "__main__":
     parts = [f"post{k}" for k in range(6)] + ["post-top"]
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, parts, parts, bare=parts).items()}
     assert min(seen.values()) > 0.75, f"the whole post is seen: {seen}"
+    got["gapToTheFriends_px"] = exact.apart(C.OUT, NAME)     # from the post; the mist ends there
     left_edge = got["px"]["post"][0]                    # the post itself stands in front of the mist
     lay_mist(left_edge)
     got["mistEndsAtPx"] = left_edge

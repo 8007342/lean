@@ -1558,3 +1558,198 @@ What the paintings taught us about prompts:
 - An empty stretch of water attracts a swimmer. Describe the surface that one sees, for example "a flat mosaic of blue glazed tiles".
 - "In the finished picture each friend appears exactly once" helps against extra figures.
 - Streaks, levels and other marks must be in the exact layer together with the glass that holds them. If the painter draws the glass, it moves by some pixels, and the marks stick out.
+
+## 28 December 2026: five main pictures, group 1 (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each, 1600 x 1000. The older pictures are not touched.
+
+| Main picture | Tlatoāni | Mācron | In the exact layer |
+|---|---|---|---|
+| `ns-space-trouble-early` | 82 | 679 | the mist and the post |
+| `mertens-first` | 195 | 86 | the stair, the rail, its posts |
+| `mertens-third` | 122 | 69 | five jars with their seeds, five sieves, the rack |
+| `polya-vinogradov` | 81 | 65 | the rope, nine arrows, the ball |
+| `zeta-zeros-near-height` | 196 | 308 | the pole, all lamps, the frame |
+
+The two numbers are the distances to the layer in pixels. The tail is on the left in all five.
+
+**Exact, and asserted by the programs:**
+- `mertens-first`: the stair climbs by (log p)/p at each prime up to 31, and the rail is log x to the same scale. The gap stays between 0.3 and 1.5.
+- `mertens-third`: the levels are 1/2, 1/3, 4/15, 8/35 and 16/77 of a full jar.
+- `polya-vinogradov`: the arrows are the values of a cubic character modulo 61 at 4 to 12. They come back to the ball. The rope is far too near, and the caption must say so: √61 log 61 is about 32 steps.
+- `zeta-zeros-near-height`: lamp n stands where the smooth count N(t) is n - 1/2. They are mean distances, not single zeros. The window of the theorem has the height 1; the frame is larger.
+
+**Different from the briefs, because nobody may stand in or hold a thing of the layer:**
+- `mertens-first`: Mācron does not climb, and there is no cord. The posts of the rail show the gap.
+- `mertens-third`: nobody pours or shakes. `polya-vinogradov`: nobody lays an arrow, and there is no dial.
+- `zeta-zeros-near-height`: two clamps on the pole hold the frame. Mācron has no hook.
+
+**Please look at:** the difference between `polya-vinogradov` and its scene-1, which has the same floor. Here one sees the whole floor from outside, with an open walk; there a closed ring of seven arrows from inside.
+
+`ns-space-trouble-early` had this layout since 27 December, but no painting of it. New: the tail is seen, the distance from the post is measured, and the prompt says "one flat, smooth, matt slate-blue surface" for the canal.
+
+### Review of group 1 (orchestrator, 28 December 2026)
+
+All five are right and can be painted.
+
+- `ns-space-trouble-early`: the mist ends at the post, and the boat is past it. The caption must say that the time before the post is not settled.
+- `mertens-first`: eleven steps, at the primes from 2 to 31, as wide as the gaps between them. The gap to the rail, worked out a second time, stays between 0.35 and 1.18. The caption says "stays bounded", not "stays the same".
+- `mertens-third`: 1/2, 1/3, 4/15, 8/35, 16/77. The last two levels are close (23 and 21 hundredths), as they must be.
+- `polya-vinogradov`: the nine values, worked out a second time, add up to 0, and the walk ends at the ball. It does not repeat scene-1: there equal turns close a regular ring, here an irregular walk stays near its start. The caption must say that the rope is drawn far too near.
+- `zeta-zeros-near-height`: three lamps in the frame, and the gaps shrink towards the top. The caption calls the lamps mean distances, not zeros.
+
+## 28 December 2026: four main pictures, group 2 (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each. The older pictures are not touched.
+
+| Main picture | Tlatoāni | Mācron | Tail | In the exact layer |
+|---|---|---|---|---|
+| `zeta-classical-zero-free` | 107 | 118 | left | the bare strip and the flowers |
+| `liouville-space` | 66 | 59 | left | seven posts with their rings |
+| `smooth-extension` | 192 | 73 | left | the walk in both colours, and the line |
+| `loomis-whitney` | 76 | 72 | right | three boards, three shadows, the body, the cord |
+
+**Exact, and asserted by the programs:**
+- `zeta-classical-zero-free`: the strip is c / log t wide, on the scale of the two scenes; here one sees the whole height, so one sees how slowly it gets thinner. No flower is in it. The places of the flowers are invented.
+- `liouville-space`: seven rings at one height. Scene-2 has a row that runs to the horizon, so here the posts stand side by side.
+- `smooth-extension`: both parts are one analytic curve with one width. The yellow walk is one way to go on, not the only one.
+- `loomis-whitney`: the body of scene-1, with 8 blocks and shadows of 5, 6 and 4 squares; 64 is at most 120.
+
+**Different from the briefs:** nobody holds a tool: no cane, shears, spirit level, float, reel, roller, lantern or charcoal. The shadows of `loomis-whitney` are straight projections, not the shadows of a lantern.
+
+**Please look at:** the right edge of the strip in `zeta-classical-zero-free`. It is also the edge of the painted wall, so a painting whose wall moves by some pixels shows a step there.
+
+**Briefs changed, as the review of group 1 asked:** the main pictures of `mertens-first`, `mertens-third`, `polya-vinogradov` and `zeta-zeros-near-height`.
+
+### Review of group 2 (orchestrator, 28 December 2026)
+
+- `liouville-space`: right, can be painted. Seven rings at one height, and the row runs across, not to the horizon as in scene-2. If the painter turns the surface into a stone floor, the prompt has to say "lake" again.
+- `smooth-extension`: right, can be painted. The caption says "can be carried on smoothly", and that there are many ways to do it.
+- `zeta-classical-zero-free`: the mathematics is right; the five widths follow c / log t. **Please add one thing:** a dark upright wooden post along the right edge of the wall, about 40 px wide, in the exact layer. It covers the painted edge of the wall, so a wall that moves by some pixels shows no step. It also marks the line with real part 1.
+- `loomis-whitney`: 8 blocks and shadows of 5, 6 and 4 squares are right. **Please change one thing:** the body hides a third of the shadow on the back board. A reader who counts the squares finds fewer than 6. Move the body or the camera until each shadow is seen to at least 95 per cent.
+
+## 28 December 2026: group 3 of the main pictures, and two repairs (host `memo`)
+
+**Repaired after the review of group 2:**
+- `zeta-classical-zero-free`: a dark wooden post, 40 pixels wide, stands along the right edge of the strip, in the exact layer. Gaps 107 and 75.
+- `loomis-whitney`: the body hangs 1.14 m from the back board (it was 0.50 m), and the boards are deeper. All three shadows are seen whole; the program stops under 95 per cent. Gaps 102 and 70.
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each.
+
+| Main picture | Friends, pixels to the layer | In the exact layer |
+|---|---|---|
+| `erdos-269-infinite` | Tlatoāni 164, Mācron 47 | jar with its light, crates, drops |
+| `erdos-835` | Tlatoāni 106, Mācron 133 | six trays with seeds, five ribbons |
+| `erdos-1084-easy-upper-d2` | Tlatoāni 183, Mācron 85 | eight pots |
+| `graph` | the two Mācrons 145 and 133 | two benches, seven pots, six vines |
+| `centilean` | Tlatoāni 232, Mācron 99 | board, sixteen pieces, the fog |
+
+The tail is on the left in all of them; `graph` has no axolotl.
+
+**Exact, and asserted by the programs:**
+- `erdos-269-infinite`: P is the set of all primes. The volume of a drop is 1 over the least common multiple, and the light in the jar has the volume of all the drops together. L(5) = L(6) = 60, so the sixth crate is not larger than the fifth. The edge of the picture cuts it.
+- `erdos-835`: k = 4. The sixth tray differs from each of the five in one seed, and these five have the k + 1 = 5 colours. So the picture is true as it stands; the brief had six seeds in each tray, and nothing forced the last one to stay without a ribbon. The caption should say that another choice of colours helps this tray, and then some other tray has none.
+- `erdos-1084-easy-upper-d2`: all distances in the ring are exactly 1.
+- `graph`: each vine goes one row down, and each pot leads to the front pot by one way. It is an example, not a part of the real map.
+- `centilean`: the pieces of scene-1, without its cards. The fog is a slow change like the mist of `ns-space-trouble-early`.
+
+**Briefs changed to match:** the main pictures of `erdos-269-infinite`, `erdos-835`, `erdos-1084-easy-upper-d2` and `graph`. The older scripts `blockout_erdos_835.py`, `blockout_erdos_1084.py` and `blockout_centilean.py` stay, because the older pictures come from them; the new ones for the first and the last end in `_hero.py`.
+
+### Review of group 3 and of the two repairs (orchestrator, 28 December 2026)
+
+All seven are right and can be painted. So all 14 main pictures of the list are ready.
+
+- `zeta-classical-zero-free`: the post covers the edge and marks the line with real part 1.
+- `loomis-whitney`: one can count 4, 6 and 5 squares now.
+- `erdos-269-infinite`: the least common multiples 1, 2, 6, 12, 60, 60, 420 and the sum 1.78778 are right (worked out a second time). The theorem in Lean has one more term, 1, at the start; the caption does not need it.
+- `erdos-835`: the last tray {0, 2, 5, 7} shares exactly three seeds with each of the five others, and these have five different colours. The changed brief with k = 4 is better than the old one, because the picture is now an instance of the theorem. The caption: "Here no colour is left for the last tray. The theorem says that this happens somewhere, however one colours."
+- `erdos-1084-easy-upper-d2`: seven pots, 12 pairs that touch, and 12 is less than 21.
+- `graph`: four, two, one, and the vines lead down only.
+- `centilean`: the corner at the right hand of the friends is light, as it must be. The fog begins in the middle of the board.
+
+## 28 December 2026: six briefs for a second scene, please check them (host `memo`)
+
+In `art-inventory.json`, item `scene-2` of each theme. No layout is built yet. Each is for a step without a figure.
+
+| Theme | Step | Idea | Checked by a program |
+|---|---|---|---|
+| `lights-out` | 12, why it always works | the neighbours in a quiet set, joined by cords | first set of `patterns4`: 8 lamps, 6 cords, 1 or 3 at each lamp. All 15 quiet sets of 4 by 4 have only odd numbers of neighbours and an even size |
+| `peg-solitaire` | 6, the French board | rows in pairs: 12, 12, 12 against 1, 0, 0 | 36 pegs, 12 of each colour |
+| `knight-tour` | 9, all boards from 5 by 5 on | three fields: 5 by 5 open, 5 by 6 and 6 by 11 closed | the parts are those of `open_rows` in `Large.lean`, 121 squares |
+| `bricks` | 9, a side of its own | rods of 4, 2 and 1 in grooves of 8, 6 and 3 | the numbers of multiples of 1, 2 and 4 agree: 3, 2, 1 |
+| `l-tiles` | 3, count the squares | 3 by 4 with a pot: three slabs, two bare squares | the slabs do not overlap; for no place of the pot do four fit |
+| `dominoes` | 11, three holes from a path | a snake through 5 by 5, cut by the light hole | pieces of 10 and 12 squares, 5 and 6 dominoes |
+
+**Please look at three of them with care:**
+- `peg-solitaire`: the marbles have the colour of their hole, which the game does not have. The caption says so.
+- `bricks`: rods in grooves are near to `bar-tiling`, which the brief of `bricks` wants to avoid. Here no board is covered.
+- `dominoes`: the page says that its proof does not use paths. The picture belongs to the part “What was there before us”.
+
+### Check of the six briefs for a second scene (orchestrator, 28 December 2026)
+
+Read against the page texts, and the numbers worked out a second time. Five can be built, one needs another step.
+
+- `lights-out`, step 12: right. The set is quiet for all 16 lamps; 6 cords, six niches with one and two with three.
+- `peg-solitaire`, step 6: right, 12, 12 and 12 of 36. The colours of the marbles are fine with the sentence in the caption. Add to the caption that this is the French board **with the middle empty at the start**; from 16 other first holes a single marble can be reached.
+- `knight-tour`, step 9: right. It is the way of the Lean proof: 5 by 5 and 5 by 6 give 5 by 11, and then 6 by 11 is joined. A cord must be readable on 121 slabs, so give the field most of the picture.
+- `bricks`, step 9: right, and not too close to `bar-tiling`: there bars cover a board, here a rod is a side of the brick. Make that visible: the three edges of the brick have the three colours of the rods, and the same scale. The 4 has no choice, because only 8 is a multiple of 4.
+- `l-tiles`, step 3: right. 11 leaves the remainder 2, so "at least two are left" is true.
+- `dominoes`, step 11: true, but please choose step 4, "Two new rows". A large picture beside "Who proved it" would look like our proof, and the page says that our proof does not use paths. Step 4 has a figure already, but it is the main idea of the proof, so it earns a picture too.
+  - Scene: two trays side by side, the same covering before and after. Left 4 by 5 with one dark and one light hole. Right 6 by 5: two new rows of paler wood in the middle.
+  - Must be true, by program: each domino across the cut on the left has become two standing ones on the right, one on each side of the seam between the new rows. In every other column one new domino stands on the two new squares. All others and the holes are the same, or two rows further down. Both kinds of column occur.
+  - Caption: "Two full rows come in, and the covering grows with them."
+
+## 28 December 2026: `sat-in-np`, main picture and scene-1 (host `memo`)
+
+**Ready to paint, looked at by eye.** The briefs are on `work/4291-satr`; the layouts are here.
+
+| Picture | Tlatoāni | Mācron | Tail |
+|---|---|---|---|
+| main picture | 158 | 77 | left |
+| scene-1 | 47 | 97 | right |
+
+- `sat_shelf.py` holds the formula of the page, (x or not y) and (y or z). A picture only says which variables are true, and the program works out which tokens stand. Main picture: only z is true, and each tray has one standing token. Scene-1: only y is true, and in the front tray both tokens lie.
+- Flags, posts, trays, tokens and the strip with its leaf are in the exact layer.
+- **Different from the brief:** Tlatoāni does not hold the strip. It lies on the shelf before the flags, because nobody holds a thing of the layer.
+- The tokens are plain violet discs. With a middle of another colour a standing token looked like an eye.
+
+## 28 December 2026: a second scene for six puzzle pages (host `memo`)
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each, 1200 x 750.
+
+| Scene-2 of | Tlatoāni | Mācron | Tail | Read or worked out by the program |
+|---|---|---|---|---|
+| `lights-out` | 80 | 131 | right | the set from `patterns4`; the cords follow from it: 6, with 1 or 3 at each niche |
+| `peg-solitaire` | 108 | 56 | right | 12, 12 and 12, counted from the 37 holes without the middle one |
+| `knight-tour` | 110 | 132 | right | the tours from `Knight/Large.lean`; 6 by 11 is joined from 6 by 5 and 6 by 6 |
+| `bricks` | 87 | 54 | left | the largest side chooses first: 4 takes 8, 2 takes 6, 1 takes 3 |
+| `l-tiles` | 80 | 63 | right | three slabs without an overlap, two squares left |
+| `dominoes` | 75 | 59 | left | a covering found by search, and the larger one made from it as in `insert_two_rows` |
+
+**After the check of the briefs:**
+- `peg-solitaire`: the caption says which board and which first hole, and that 16 other first holes work.
+- `bricks`: the three edges of the brick have the colours of the rods, at the same scale.
+- `knight-tour`: the three fields fill a little more than half of the width. The two loose ends have knobs. Each field has a cord of its own colour.
+- `dominoes`: new brief for step 4. Left 4 by 5 with 9 dominoes, right 6 by 5 with 14. **Three** dominoes lie across the cut, not two: with one hole on each side of the cut the number is always odd. They are golden, and the half of a domino on a new square is pale. So one sees that each golden half has got a new half. The two other columns have a whole pale domino.
+
+**Please look at:** `dominoes`, brief and layout together, as you said; and the rows of `lights-out`, which are a little farther apart than the columns, so that one sees the upright cords.
+
+**For the painting window:** 14 main pictures, `sat-in-np` with two, and these six are 22 sets.
+
+### Review of SAT in NP and the six second scenes (orchestrator, 28 December 2026)
+
+All eight are right and can be painted. With the 14 main pictures that makes 22 sets.
+
+- `sat-in-np`, main picture: with only z true, "x or not y" holds because of "not y", and "y or z" because of z. Scene 1: with only y true, the front tray has two tokens lying flat. Both agree with the formula. That the strip lies on the shelf is better than a strip in the hand; the brief on `work/4291-satr` gets the same words before the release.
+- `dominoes`, step 4: brief and layout are right. I counted 9 and 14 dominoes; the orange ones across the cut have become two each, and the holes are at (0, 2) and (3, 2), then at (0, 2) and (5, 2). My "one hole on each side" makes the number across the cut odd, as memo says.
+- `bricks`: the coloured edges of the brick make the picture clear.
+- `knight-tour`: the cords can be followed. The rounded colours of the exact layer are fine.
+
+### The paintings of 28 December 2026, second window (orchestrator)
+
+22 sets, 90 paintings. 21 places have at least one right painting, and 19 of them wait for the choice of the operator, numbers 155 to 173. The two of `sat-in-np` wait for the release of that page. The verdict for each seed stands in the `record.json` files.
+
+- `knight-tour/scene-2` has none: the robot has a tail six times of six. Seen from so high above, it has to come from the exact layer.
+- A wide bare place beside small friends attracts a third figure (`l-tiles`, `dominoes`). It helped in `dominoes` to say that the two are the only figures, and that the place down to the lower edge is one even area. "Stands far back near the wall, small" made a tiny second axolotl.
+- "A smooth machine with a round back" became a wheel on the back in `graph`. Try "a smooth plain back".
+- `ns-space-trouble-early`: an oar in the water is wrong here, because nobody may push the boat.

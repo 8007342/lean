@@ -1,0 +1,201 @@
+{
+ "theme": "liouville-space",
+ "item": "hero",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Liouville's theorem: a smooth function on n-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant.",
+ "standsFor": {
+  "the height of a white ring": "the value of the function at that place",
+  "the seven posts": "seven places in space",
+  "the lake without a ripple": "the balance: the Laplacian is 0 everywhere"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_liouville_space.py",
+  "sha256": "742fb36c9467f225e88bc7c9303dbe1f206024ca465a3a012a4d3387c301e803",
+  "run": "blender-python lean/art/tools/blockout_liouville_space.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/liouville-space/hero/layout.webp",
+    "sha256": "fdc94c2d172cacfc6384fe7a5eeb9c3bef64bba95823c9b010abdbfea8c32f31"
+   },
+   "layout-bare": {
+    "file": "lean/art/liouville-space/hero/layout-bare.webp",
+    "sha256": "4a6540067ca04f230ad91bc468813b1773863f3f929a937b72ee302046f03a5c"
+   },
+   "overlay": {
+    "file": "lean/art/liouville-space/hero/overlay.webp",
+    "sha256": "d4fdefd16f77f21552446841bc2a6b320920463ca646c5f2482c76a491391e67"
+   },
+   "mask": {
+    "file": "lean/art/liouville-space/hero/mask.webp",
+    "sha256": "139bb036690c0c61d0cbef285504837aa844cc4fc300c39f0e79fe4df0eac548"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "posts": 7,
+  "rings": 7,
+  "heightOfEveryRing": 0.98,
+  "water": "one level surface",
+  "gapToTheFriends_px": {
+   "tla": 66,
+   "mac": 59
+  },
+  "seen": {
+   "post0": 0.915,
+   "ring0": 0.923,
+   "post1": 0.914,
+   "ring1": 0.92,
+   "post2": 0.913,
+   "ring2": 0.921,
+   "post3": 0.915,
+   "ring3": 0.923,
+   "post4": 0.915,
+   "ring4": 0.922,
+   "post5": 0.915,
+   "ring5": 0.924,
+   "post6": 0.915,
+   "ring6": 0.926
+  },
+  "centre_px": {
+   "post0": [
+    536.6,
+    503
+   ],
+   "ring0": [
+    533.5,
+    406.5
+   ],
+   "post1": [
+    670.6,
+    503.1
+   ],
+   "ring1": [
+    669.1,
+    406.6
+   ],
+   "post2": [
+    804.6,
+    502.9
+   ],
+   "ring2": [
+    804.6,
+    406.5
+   ],
+   "post3": [
+    938.7,
+    502.9
+   ],
+   "ring3": [
+    940.3,
+    406.4
+   ],
+   "post4": [
+    1072.7,
+    502.9
+   ],
+   "ring4": [
+    1075.8,
+    406.5
+   ],
+   "post5": [
+    1206.8,
+    502.9
+   ],
+   "ring5": [
+    1211.4,
+    406.5
+   ],
+   "post6": [
+    1340.8,
+    502.9
+   ],
+   "ring6": [
+    1347,
+    406.4
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The water is flat",
+   "layout": "yes: one level surface",
+   "painting": null
+  },
+  {
+   "what": "Every post has one ring, all at the same height",
+   "layout": "yes, asserted",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the lake is empty, and lay overlay.webp over the painting: the seven posts with their rings. The painting must have no post of its own except the two short ones of the pier. The caption: bounded everywhere and in balance everywhere, so the same everywhere. Seven places are only examples.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/liouville-space/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/liouville-space/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2505,
+    2506,
+    2507,
+    2508
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a very wide view at first light, with a soft peach sky and long low blue-grey hills far off. From the hills to the lower edge of the picture lies one flat, smooth, matt silver-grey surface, like polished stone, plain and bare. On the left a short wooden pier of planks on two short round piles reaches in, and on it stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, with a pale grey morning tunic; its arms hang down, and it looks to the right. On the right on one flat round green lily pad stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the left. The tail of the axolotl is on the left side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked. Between the two friends there is only the bare silver-grey surface.",
+   "negative_prompt": "posts in the lake, poles, rings, waves, ripples, boat, ice, birds, fish, reeds, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3924,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "d96053d00a2cacfc02c6d3a6f1335a9109c3dfeafad78082ff1d4418d25f15af",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d4fdefd16f77f21552446841bc2a6b320920463ca646c5f2482c76a491391e67",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "d305bf48f12c47be1e9957f4e8eb075b590e3e670910732f4d9076ea9d73f39d"
+  },
+  {
+   "n": 2,
+   "seed": 3921,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "366b2c8dd0efdc1d27339dcf42faf4e4ce358c8d9abd6a2a8c3c642d67553ec9",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d4fdefd16f77f21552446841bc2a6b320920463ca646c5f2482c76a491391e67",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "46d6d9d3883907d71eeb669e5017dacfc3cafd49437b477b286c1efd4546e4ae"
+  }
+ ],
+ "rejected": {
+  "3922, 3923": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}
