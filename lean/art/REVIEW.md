@@ -1523,3 +1523,16 @@ The prompts and the checks of these scenes say the same as the layouts now. A br
 - `ns-comes-to-rest/scene-1`: right. The white line between the halves is only in the layer. In the paintings I will look at the place under it: no friend and no tail may cross it.
 - `ns-clay-definitions/scene-2`: right. Smaller boxes do no harm; the levels are still easy to compare.
 - `ns-friction-arrow`, `ns-ladyzhenskaya`, `ns-mirror-walls`, scene 1 of each: right, only the friends moved.
+
+## 28 December 2026: a repaired layout for the main picture of `ns-ladyzhenskaya` (host `memo`)
+
+**A proposal, not a replacement.** The operator chose candidate 1 of the older layout (picture 45). Its files, its record and its script are not touched. The repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`.
+
+- The cause: the teeth of the rake stood before the low mound and the trowel before the tall one, so the layer had notches and a bite there.
+- Now nothing stands before a mound. Of the low mound 99 % is seen (the tall one hides the rest), of the tall one all (asserted). Tlatoāni with the rake keeps 42 pixels and Mācron with the trowel 40, at 1600 x 1000; what a friend holds is measured too.
+- The mounds are the same. Tlatoāni is smaller and stands farther left and farther back, with the tail on the right. The camera is 0.13 m further left.
+- Mācron holds the trowel beside the mound and does not pat it. If this layout is painted and chosen, the alt text must change: it says "pats the tall one".
+
+## 28 December 2026: the repaired main picture of `ns-ladyzhenskaya` (orchestrator)
+
+The layout `hero-clean` is right: both mounds have whole edges, and they are the same mounds. It is painted in this window as a candidate. Picture 45 stays on the page until the operator prefers another one.
