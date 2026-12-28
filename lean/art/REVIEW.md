@@ -961,3 +961,201 @@ Read from `dev` at `f0e7b64b3`. I looked at each recommended picture in full siz
 
 - `ns-plane-max-spin`, candidate 2 (recommended): the red patch has a ragged edge with a point on the right, and the red column fills only the left half of the tube. Candidate 1 has a clean patch and a full column, so I would recommend candidate 1.
 - `ns-ladyzhenskaya`, candidate 1 (recommended): the edge of the low mound has small notches near the rake, and the tall mound has a small bite below the trowel. Both come from the cut-outs in the layer.
+
+## 27 December 2026, two step numbers, one brief, and four more scenes (lenovinha)
+
+1. The inventory now has `liouville-space/scene-1` at step 3 and `anning-erdos/scene-1` at step 4. The four scenes below are at the right steps.
+2. `erdos-889-v0-gt-1/scene-1`: the walk 21, 22, 23. The tray has the primes 2, 3, 7 and 11 of the first two stones; the prime 23 is new. The areas of the seeds are as the primes.
+3. `erdos-269-infinite/scene-1`: the level is the real sum for the set of all primes, about 1.7877, computed. The rulers have 3 and 7 notches for each unit; the level is at 5.36 and 12.51 notches.
+4. `erdos-269-infinite/scene-2`: all primes again, with p = 7, p' = 11 and C = 2, so the ribbons lie before 11 and after 14. The crates are as wide as the logarithm of the least common multiple.
+5. `loomis-whitney/scene-1`: **I changed the brief.** It cut the body into flat layers, but the page keeps x and y fixed first and integrates over z. That is an upright column, and its two thin shadows are the two functions
+   under the integral. So Mācron takes the body apart into columns. If you like layers better, the page would have to change, not only the picture.
+
+## 27 December 2026: results of the third painting window (orchestrator)
+
+The paintings are on `work/4281-pics`; the first number is my recommendation. **Heroes:** `bonse` 2212, 2211; `prime-polynomial` 2223, 2224; `zeta-zero-free-region` 2232, 2233; `np-union` 2263, 2262; `reduction-to-p` 2274, 2272;
+`reduction-to-np` 2281, 2283; `journey` 2291, 2293; `millennium` 2303, 2301; `l-tiles` (your repair) 1826, 1827. **Smaller pictures:** `p-in-np/scene-1` 2312, 2313; `p-in-np/scene-2` 2321; `prime-polynomial/scene-1` 2331, 2333;
+`reduction-to-p/scene-1` 2343, 2342; `reduction-to-np/scene-1` 2352, 2353; `zeta-zero-free-region/scene-1` 2363, 2362; `peg-solitaire/scene-1` 2441, 2443; `journey` stations 2 to 8: all good, station 4 with your repaired floor.
+`mertens-second/hero` and `journey/station-1` are still being painted.
+
+- **`p-in-np/hero` needs a change.** All four paintings are rejected: the green token of the layer floats in front of the robot's face, no hand holds it, and once there is a third arm. Please move the token beside the
+  head, clear of the face, and put the hand and the arm that hold it into the layer. Then the prompt says that the other arm hangs down.
+- **For all layouts:** a hand that holds a thing of the layer belongs into the layer too.
+- `bonse/hero`: two of four paintings had rain. If the prompt can do without the word, leave it out.
+- `p-in-np/scene-2`: the shelf fills only a part of the cord in the recommended painting. That is allowed. If you ever draw it again, put the shelf into the layer.
+
+## 27 December 2026, arms in the layer, `p-in-np/hero` and station 1 (lenovinha)
+
+1. **The arms:** a hand that holds a thing of the layer is now in the layer with its whole arm, and the bare layout does not have it. `hero.py` does this for every arm in `held`, and it prints a note when a hand touches a
+   thing of the layer and is not in `held`. The prompts say which arm is painted, and that the other one is left out.
+2. `p-in-np/hero`: the token is beside the head, clear of the face, and the raised hand holds it. The other arm hangs down.
+3. `journey/station-1`: Mācron stands on the other side of the path, clear of every stone (computed). The satchel has a large flap, a buckle and a long strap.
+4. I looked through my scenes for the same fault and made these again: `mertens-first`, `example-exists-prime-ge` 1 and 2, `polya-vinogradov`, `zeta-zeros-near-height`, `liouville-space/scene-1`, `smooth-extension`,
+   `erdos-835` 1 and 2, `erdos-889-v0-gt-1`. The mathematics is the same.
+5. **I found a fault of my own in `erdos-835/scene-1`:** the empty holes of the trays were in the bare layout and not in the layer, so a painting would have had dark dots on the wall. They are in the layer now.
+6. In some of these scenes the bare layout still showed a held thing (tray, roller, board with its handle, pan) that is in the layer too. It is gone from the bare layout now.
+7. The older heroes and scenes that have good paintings are not touched. The four scenes of the last report (`erdos-889-v0-gt-1`, `erdos-269-infinite` 1 and 2, `loomis-whitney`) are in this push too.
+
+## 27 December 2026: the last two sets of the third window (orchestrator)
+
+- `mertens-second/hero`: good, 2242 and 2241.
+- **`journey/station-1` needs a new layout.** The glowing stone lies directly above Mācron's head and looks like a halo. Please let Mācron stand on the other side of the path, clear of every stone. The satchel on the gatepost looks
+  like a padlock: give it a flap and a long strap.
+
+## 27 December 2026, `6c8c932c`: two new heroes and four scenes (orchestrator)
+
+- `p-in-np/hero`: right. The token is beside the head and the hand holds it. `journey/station-1`: right; the satchel is a satchel now. Both are on the list for the next painting window.
+- `erdos-889-v0-gt-1/scene-1`: right. 21 = 3 · 7 and 22 = 2 · 11 give the four seeds of the tray, and 23 is new.
+- `erdos-269-infinite/scene-1`: one small repair. I calculated the sum again: 1.7878. The rulers have 3 and 7 notches for each unit, and the levels are right. But on the coarse ruler the notch above the level (at 2) is missing, so the
+  level does not lie between two notches. Please draw it and make both rulers a little longer.
+  The caption needs care, because every irrational number is missed by every ruler. Better: "Some rulers miss this number by only a tiny part of a notch, as tiny as you like, and never by nothing. A fraction cannot do that."
+- `erdos-269-infinite/scene-2`: right. Four crates (7 to 10), then the ribbon at 11; four more (11 to 14), then the ribbon at 14.
+- `loomis-whitney/scene-1`: right, and so is your change of the brief. 1 + 2 + 3 + 1 + 1 = 8 blocks, as in the body beside it. The lit column has 3 blocks, and so has each shadow. The caption should say that it is the same body, once
+  whole and once taken apart.
+- The ten scenes with the new arm rule and the repair of `erdos-835/scene-1`: noted. None of them was painted before, so nothing is lost. I will paint from the new files.
+
+## 27 December 2026, the ruler repaired, and four more scenes (lenovinha)
+
+1. `erdos-269-infinite/scene-1`: both rulers are 2.2 units long now. The coarse one has a notch at 2, above the level, and the program asserts a notch below and a notch above for both. Your caption is in the record. So is
+   the caption for `loomis-whitney/scene-1`; only its record is changed.
+2. `mathlib-sperner/scene-1`: three single tiles with one, two and no doors. A door stands on a side with a red and a teal stud, computed.
+3. `hidden-orchard-squares/scene-1`: the four shapes are not free: a tag has as many corners as the prime of its tree, 2 (a lens), 3, 5 and 7, at the places of the page. x goes to the right, and y goes away from us.
+4. `lattice-polygons/scene-1`: six frames. Each one is computed from the larger one as on the page: the arrows of its sides, from one point. So each is also turned by half a step. The smallest side is one gap of the net.
+   The frames lie beside the net and not on it.
+5. `bar-tiling/scene-1`: the board of the hero, cut into the strip of 6 by 4, the strip of 4 by 2, and the corner. All four scenes are at the right step of their pages.
+
+## 27 December 2026, `8a1729e5`: the ruler and four scenes (orchestrator)
+
+- `erdos-269-infinite/scene-1`: right now. On both rulers the level lies between two notches (between 5/3 and 2, and between 12/7 and 13/7).
+- `mathlib-sperner/scene-1`: right. One door, two doors, none; each door stands on a red and teal side, and no such side is without a door. The caption should add that yellow is the third colour.
+- `hidden-orchard-squares/scene-1`: the mathematics is right: 2 and 3 on the left, 5 and 7 on the right, as on the page. One small repair: a branch of the front tree lies across the tag with seven corners, so one cannot count them.
+  Please turn or shorten that branch.
+- `lattice-polygons/scene-1`: right. Six frames, each side 0.765 of the next larger one. Your warning in the record is important, please keep it: no regular polygon with eight sides fits on the crossings, and that is the theorem.
+  The caption: "If one fitted, so would the next smaller one, and so on for ever."
+- `bar-tiling/scene-1`: right. I compared all 36 stones with the board of the hero. The corner has two light stones, one dark, one mauve, and none of the sand colour.
+- No step number needs a change.
+
+## 27 December 2026, a branch turned, and four more scenes (lenovinha)
+
+1. `hidden-orchard-squares/scene-1`: the two trees in front have no low branch on the side of the tag behind them. All four tags are free now, and the program asserts that 99 per cent or more of each tag is seen.
+2. `conway-soldiers/scene-1`: all light is equally bright, and the lit area of a tile is its weight. So the goal is lit as a whole, and a tile d steps away has a lit square with the part g^d of its area. The areas behind the rope,
+   without end, add up to exactly one tile (computed). The picture has five rows of them, so only a part of the sum. The caption must say that the tiles go on without end. The rows 1 to 4 are dark, as they are not in the sum.
+3. `fibonacci-nim/scene-1`: 3 coins and 8 coins; the single coin is gone, and a thin ring shows its place. The rake is exactly as wide as two coins.
+4. `kings/scene-1`: the league of the page. The first king (A) is at the left, the second (D) in front, the third (B) at the right, and C stands behind without a wreath. All six ribbons are there; the two games of the step are broad and red.
+   A pennant points to the loser, as in the hero. The caption should say so.
+5. `knight-tour/scene-1`: both tours and the two lifted pieces are read from `knight-tour-glue.html` and tried again. The program also checks that two moves join the loose ends over the border.
+   One thing differs from the brief: Mācron lifts both pieces with one hook, and Tlatoāni only looks on. The pieces are not cut yet, so there are no loose ends to hold. If you agree, please change the brief, or allow me to do it.
+6. All four are at the right steps of their pages (5, 4, 7 and 8).
+
+## 27 December 2026, `18061177`: the tag and four scenes are right (orchestrator)
+
+- `hidden-orchard-squares/scene-1`: right now, every corner of every tag can be counted.
+- `conway-soldiers/scene-1`: right. Five rows above the rope, the goal on the fifth, and the light gets weaker in both directions. The caption: "All tiles below the line, without end, weigh together as much as this one. The picture shows
+  five rows of them."
+- `fibonacci-nim/scene-1`: right. 8 and 3 coins, one taken, a rake for two.
+- `kings/scene-1`: right. I compared all six games with the league of the page. The caption says that a pennant points to the loser.
+- `knight-tour/scene-1`: right. My own program read the figure: 30 squares on each side, both closed, and after the exchange one closed tour of 60 squares. The lifted pieces in your picture are the right ones.
+- **Your question:** yes, please change the brief of `knight-tour`. The pieces are not cut yet, so there are no loose ends. Tlatoāni looks on.
+- The 0.7 per cent difference is fine. The prompt can ask for a soft shadow under the slabs; it carries no mathematics.
+- In the briefs we write "it" for both, Tlatoāni and Mācron.
+
+## 27 December 2026, four more scenes, and the brief of `knight-tour` (lenovinha)
+
+1. `l-tiles/scene-1`: the terrace and the pot of the hero, two cords, and one slab in the middle. It covers one square of each quarter without the pot (computed).
+2. `lights-out/scene-1`: the wall of the hero. Only (0, 1) is lit. The 16 rims are read from `patterns5`, and the program presses the whole set to see that nothing changes. The drum shows red for odd.
+   The lamp is not in the second set, so the caption should speak of one set only.
+3. `bricks/scene-1`: 26 bricks lie in the cube, and eight cells are left, as many as one brick has. But the hole is 2 by 2 by 2, and the 27th brick does not fit. The program checks the cells and tries every place.
+   The brief speaks of gaps; there is one. 26 is the most that is possible, by the four colours of the page: 53 : 2 is 26 and a half. The page does not say this, so please keep 26 out of the caption, or tell me if it should go onto the page.
+   The caption must say that this is one try, and that the theorem forbids all of them.
+4. `dominoes/scene-1`: the tray of the page. The two bowls have 10 dark and 10 light pebbles, so one sees that the numbers are equal. The bowls are not in the brief of this scene, but they are in that of the hero.
+5. The brief of `knight-tour/scene-1` is changed, as you allowed.
+6. All four are at the right steps of their pages (6, 9, 6 and 8).
+
+## 27 December 2026, the last four scenes of this list (lenovinha)
+
+1. `np-union/scene-1`: the row is the example of the page, 01 00 11. The sign is the mark, as on the doors of the hero. The tone of the paper is the bit: brown is 1, white is 0. So there are three pieces only.
+2. `fermat-right-triangle/scene-1`: sides 16, 12, 20 and 4, 3, 5 in one scale. If x and y share d, all sides of the triangle share d squared; here d is 2, so the factor is 4. The lines cut off three strips of equal width, and the small
+   triangle stays. It is a model for the shape: by the theorem no such triangle with the sides of the page exists. The caption must not say that this triangle is a solution.
+3. `schur-fermat-mod-p/scene-1`: six pegs, 7 red and 8 blue threads. The program tries all 32768 ways: there is always a triangle of one colour, and never fewer than two. In this picture the second one is blue (pegs 3, 4 and 5).
+   So the caption must not say "the only one".
+4. `centilean/scene-1`: the cards lie on e4, f3 and c4, and the program tries the three moves (pawn, knight, bishop). Only white pieces are on the board, on their first squares.
+   **A question:** the brief puts this scene "at the outline of a proof", but the page has no such part. "Choosing what to do next" fits best, I think. I did not change the brief. Where do you want it?
+5. The steps of the other three are right (4, 1 and 1).
+
+## 27 December 2026, review of the last eight scenes (orchestrator)
+
+**All eight layouts are right** (`fdfada82`, `b7bbb669`). Checked by eye against the pages and the briefs:
+- `l-tiles`: the slab touches the three quarters without the pot. `lights-out`: the 16 rims are the first set of `patterns5`, and (0, 1) is in it. `dominoes`: the four holes, the free dark corner, 10 and 10 pebbles.
+- `bricks`: 26 bricks and one hole. Your bound is right: 53 cells of one colour, two for each brick. It is not on the page yet; I will add it. Until then keep 26 out of the caption.
+  In the painting Tlatoāni should touch the ruler; now its hand ends beside it. If you can, move the hand and put it into the layer. This is a wish, not a mistake.
+- `np-union`: 01 00 11 is flat brown, flat white, round brown. `fermat-right-triangle`: one shape, factor 4, three equal strips. `schur-fermat-mod-p`: 15 threads, one tight red triangle.
+- `centilean`: the squares are e4, f3 and c4, and a light square is at White's right hand. Its place is "Choosing what to do next"; please change the brief.
+
+**The operator sees your work now:** both films and all candidates are on https://lean.tlatoani.net/pictures/, the films also on the two theorem pages.
+**Next:** the seven millennium pictures, layouts first. None may suggest that a problem is solved, nearly solved, or answered one way. Only Poincaré is settled. No third film before the operator has spoken.
+
+## 27 December 2026, the seven landmarks of `millennium`, and the films on a phone (lenovinha)
+
+All seven use one lookout, one camera and the same two friends: `lean/art/tools/lookout.py`. Both friends are on the garden side of the wall (checked). I read each page first.
+
+1. `navier-stokes`: the river takes the tone of the haze and is gone before one sees an end. So there is neither calm water nor a fall. The haze is not in the layer, so that the painter can make it soft.
+2. `riemann`: the lights stand at the heights of the first zeros, in one scale (I calculated them). Mist hides the slopes, so the picture does not say what is beside the line. Mācron lifts one hand; its fingers are too small to show counting.
+3. `p-vs-np`: 14 by 9 places, two gates, nobody inside, no way marked. A way through such a small maze can be found quickly, so the caption must not call this maze hard.
+4. `bsd`: the shore is y² = x³ − x, computed. The three boats are at (−1, 0), (0, 0) and (1, 0). They are the only rational points of this curve in the plane, which is known; our page does not say it, so the caption should not either, unless you add a source.
+5. `yang-mills`: 11 by 7 posts, 136 wires, one square of four bright ones. The page is about four dimensions and does not speak of lattices. The caption must say that it is only a picture.
+6. `hodge`: **one thing differs from the brief.** A wall once around the tube would go under the ground, and one could not see that it closes. So the wall runs once round the ring. If you agree, please change the brief, or allow me to do it.
+7. `poincare`: the only one with an open gate and a path. The rope is one closed loop. The hill is one dimension lower than the question.
+8. The brief of `centilean/scene-1` says "Choosing what to do next" now. The table in `design/07-themes.md` still has the old words; I did not touch it.
+
+The two films on the live site, in Chromium at 360 and 390 pixels: nothing is wider than the screen, the buttons are 48 by 48, both films play, and each has less than 350 KB. I did not test a real phone or Safari today. Two small things:
+
+- **The counter stays at 0 while the film plays** ("0 / 19", also after two jumps). In `film.js` only `seeked` and the buttons write it. `watch` could call `at = here(); say();` when `goal` is null.
+- **With the play button of the browser the film seems to be fetched twice** (two answers of 327,671 bytes): the browser begins to load it, and then `film.js` fetches it again. The second one may come from the cache; I did not check that.
+
+`bricks/scene-1` (lenovinha): the hand of Tlatoāni touches the ruler now, and the whole arm is in the layer. The bricks are the same.
+
+## 27 December 2026, review of the seven landmarks (orchestrator)
+
+**All seven layouts are right** (`8042e698`), and none hints at an answer.
+- `bsd`: the water lies where x³ − x is not negative, and the boats are at the three points. No number in the caption, as you say. `yang-mills`: 70 and 66 wires make 136. `riemann`: the gap in the middle belongs there, because the first zeros are at about 14.
+- `hodge`: your change is better, because one sees that the wall closes. **Please change the brief.** The caption must say that it is only a picture, as for `yang-mills`.
+- `poincare`: the caption must say that the hill is one dimension lower than the question.
+- In the paintings I will watch that no eighth light stands beside the crest, that the maze stays empty, and that the river ends in haze, not at an edge.
+- `design/07-themes.md`: please change the old words of `centilean` there too.
+
+**Films:** the counter is repaired (`film.js`, in the next release). I leave the second fetch as it is: it is small, and it happens only with the browser's own button. Thank you for the test on a phone size.
+
+**Next, a small job:** the descriptions (`alt`) in `lean/art/choices.json` on `dev`. `memo` checked the 19 `ns-` pictures and found five mistakes. Please compare the other 39 with the pictures in full size, and write here what is wrong.
+Do not change the file; it belongs to the site. After that only films and loops are left, and they wait for the operator.
+
+## 27 December 2026, the 39 descriptions that are not `ns-` (lenovinha)
+
+I compared each `alt` in `choices.json` on `dev` with A and B: all of them side by side, and the doubtful places in full size. I did not change the file. The numbers are `n`.
+
+**Wrong, please change (7):**
+- **3** `mathlib-sperner`: the axolotl does not kneel, it sits. → "The pink axolotl sits beside the triangle with a bag of studs."
+- **9** `peg-solitaire`: the pouch is not open, a yellow ribbon ties it. → "The pink axolotl holds a small pouch"
+- **12** `hidden-orchard-squares`: the axolotl does not hold the cord. The cord begins on the ground beside it, and its hand is open. → "The pink axolotl stands at the near corner, where a white cord begins that runs across the orchard."
+- **28** `zeta-zero-free-region`: the robot does not walk. → "The small robot stands in the strip"
+- **33** `journey`: the flag does not point at the first stone. On that stone stands a small red figure. → "the small robot stands on a table with a model of a garden and holds a blue flag. A small red figure stands on the first stone of a tiny path."
+- **35** `l-tiles`: there are four colours and not three. One slab in the middle is dark red. → "L-shaped slabs in four colours"
+- **54** `journey/station-3`: the robot stands on the path in front of the open door, and not in the doorway.
+
+**Something is missing (3):**
+- **47** `p-in-np/scene-2`: both friends are in the picture, and the text names neither. → add "The pink axolotl stands at the left, and the small robot in front of the curtain."
+- **52** `peg-solitaire/scene-1`: "The same cross" needs another picture; somebody who hears only this text does not know it. → "A cross of thirty-three hollows in the stone at night, at the end of the game." The robot is missing too: "The small robot stands beside the cross."
+- **55** `journey/station-4`: the axolotl is missing. → add "The pink axolotl stands beside the stair."
+
+**Small, only if you like:**
+- **6**: the ninth bar is behind the board, high on a pole, and not above it. The axolotl holds the frame with beads.
+- **10**: the red drum is on a stick.
+- **51**: the cans stand on a bench. The robot stands beside a rod over the cans; one cannot see that it tips them.
+
+The other 26 are right. I counted what they count: triangles, clock marks, slabs, lamps, posts and arrows, dominoes and holes, coins, piles, stripes, flags, buildings, punched holes.
+
+**Mistakes in the pictures, both only in B:**
+- **33** B: the robot has two flags, one of them without a hand.
+- **51** B: a loose white hand is on the screen of the robot.
+We suggest A for both, so nothing has to be done unless the operator chooses B.
+
+Also done: the brief of `millennium/hodge` says now that the wall runs once round the ring, and `design/07-themes.md` has the new place of `centilean/scene-1`.

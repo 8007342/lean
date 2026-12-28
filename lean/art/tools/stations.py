@@ -35,10 +35,19 @@ def bushes(spots, r=0.4):
         S.sphere(f"bush{i}", (x, y, 0.28), (r, 0.8 * r, 0.9 * r), (C.GREEN, C.GREEN_D, (0.50, 0.68, 0.42))[i % 3])
 
 
-def satchel(p):
-    F.rbox("satchel", None, p, (0.10, 0.05, 0.085), 0.02, (0.74, 0.62, 0.42))
-    S.box("satchel-flap", Vector(p) + Vector((0, -0.052, 0.03)), (0.17, 0.012, 0.09), (0.62, 0.50, 0.33), bevel=0.004)
-    C.tube("satchel-strap", [Vector(p) + Vector((-0.08, 0, 0.07)), Vector(p) + Vector((0, 0.03, 0.36)), Vector(p) + Vector((0.08, 0, 0.07))], 0.012, (0.58, 0.44, 0.28))
+def shoulder_bag(x, y, z, top):
+    """A soft shoulder bag with a large rounded flap, a buckle and a long strap over a peg at the height `top`."""
+    def plate(name, pts, y0, y1, c):
+        o = Y.front(name, [(x + a, z + b) for a, b in pts], y0, y1, c)
+        m = o.modifiers.new("round", "BEVEL")
+        m.width, m.segments, m.limit_method = 0.010, 3, "ANGLE"
+    low = [(0.17 * math.cos(t), 0.055 + 0.055 * math.sin(t)) for t in [math.pi + math.pi * i / 16 for i in range(17)]]
+    plate("bag", low + [(0.145, 0.25), (-0.145, 0.25)], y - 0.05, y + 0.05, (0.74, 0.62, 0.42))
+    tongue = [(0.155 * math.cos(t), 0.150 + 0.075 * math.sin(t)) for t in [math.pi + math.pi * i / 16 for i in range(17)]]
+    plate("bag-flap", tongue + [(0.150, 0.262), (-0.150, 0.262)], y - 0.070, y - 0.045, (0.56, 0.38, 0.24))
+    S.box("bag-buckle", (x, y - 0.076, z + 0.10), (0.036, 0.012, 0.045), (0.90, 0.74, 0.36), bevel=0.004)
+    C.tube("bag-strap", [(x - 0.145, y, z + 0.22), (x - 0.10, y, z + 0.45), (x - 0.02, y, top + 0.005), (x + 0.02, y, top + 0.005), (x + 0.10, y, z + 0.45), (x + 0.145, y, z + 0.22)], 0.014, (0.56, 0.38, 0.24))
+    return ["bag", "bag-flap", "bag-buckle", "bag-strap"]
 
 
 def one():
@@ -55,7 +64,7 @@ def one():
     for z in (0.34, 0.98):
         S.box(f"bar{z}", (-1.05, 1.58, z), (0.96, 0.04, 0.08), (0.20, 0.40, 0.32), bevel=0.01)
     S.capsule("peg", (-0.50, 1.46, 1.38), (-0.50, 1.36, 1.40), 0.014, WOOD_D)
-    satchel((-0.50, 1.38, 1.04))
+    bag = shoulder_bag(-0.50, 1.38, 0.66, 1.41)
     way, names = [(-1.02, 0.98), (-0.86, 0.48), (-0.56, 0.02), (-0.14, -0.40), (0.38, -0.76), (0.98, -1.06), (1.66, -1.30)], []
     for i, (x, y) in enumerate(way):
         S.cyl(f"step{i}", (x, y, 0.025), 0.21, 0.06, (1.0, 0.80, 0.36) if i == 0 else (0.60, 0.60, 0.66), verts=40)
@@ -64,9 +73,11 @@ def one():
     C.torus("halo", (*way[0], 0.030), 0.222, 0.016, (1.0, 0.90, 0.60))
     C.tla((0.45, 0.42, 0), 1.15, facing=-10, aim_r=(40, 30, 0), tail=66)
     Y.look_down(-6)
-    C.mac((-0.72, -0.72, 0), 0.50, facing=22, aim_r=(20, 14, 0), aim_l=(20, 14, 0))
-    every = names + ["halo", "satchel"]
-    return every, {"halo": 0.4, "satchel": 0.5}, {"steps": len(way), "glowing": 1, "satchels": 1}, ((0.1, -4.4, 2.0), (0.1, 0.2, 0.72), 36), (-0.5, -0.4, 0.8)
+    m = (1.42, -0.22)                                       # on the other side of the path, clear of every stone
+    assert min(math.dist(m, p) for p in way) > 0.21 + 0.25
+    C.mac((*m, 0), 0.52, facing=-24, aim_r=(20, 14, 0), aim_l=(20, 14, 0))
+    every = names + ["halo"] + bag
+    return every, {"halo": 0.4, "bag": 0.2, "bag-strap": 0.5}, {"steps": len(way), "glowing": 1, "satchels": 1}, ((0.1, -4.4, 2.0), (0.1, 0.2, 0.72), 36), (-0.5, -0.4, 0.8)
 
 
 def on_wall(corner, d, u, z, out):

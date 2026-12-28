@@ -421,7 +421,7 @@ Rendered pictures missing: 145. Loops missing: 12. Stepped pictures missing: 67.
 | findings | hero | hero | E hq | /findings/ | Two kinds of result, kept apart. |
 | graph | hero | hero | E old | /graph/ | What rests on what. |
 | centilean | hero | hero | E old | /centilean/ | We play against what we do not know. |
-| centilean | scene-1 | scene | M | /centilean/, at the outline of a proof | An outline: the moves are planned, and each still has to be played. |
+| centilean | scene-1 | scene | M | /centilean/, at “Choosing what to do next” | An outline: the moves are planned, and each still has to be played. |
 | fermat-margin | hero | hero | E hq | /fermat-margin/ | The workbench as a whole. |
 | fermat-margin | library | hero | E hq | /fermat-margin/library/ | What the era library holds, and what it leaves out. |
 | fermat-margin | checker | hero | E hq | /fermat-margin/checker/ | The check that lets only old tools through. |

@@ -1,0 +1,154 @@
+{
+ "theme": "fermat-right-triangle",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 1 of the page: divide out what x and y share. The triangle gets smaller, and its shape stays.",
+ "standsFor": {
+  "the large triangle": "the sides y², z and x² before the division",
+  "the small triangle": "the sides after it",
+  "the light corner": "the same small triangle, still in the large one"
+ },
+ "source": [
+  "lean/explain/fermat-right-triangle.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_fermat_right_triangle_scene_1.py",
+  "sha256": "c241c395c628f206e51aac118fc172d4ccbf4058c31684dcf2d9c9227e6d289f",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_fermat_right_triangle_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/fermat-right-triangle/scene-1/layout.webp",
+    "sha256": "709184b963ef36781b9db3338ac6f5431be574e698939e833548e12d6e6a0e30"
+   },
+   "layout-bare": {
+    "file": "lean/art/fermat-right-triangle/scene-1/layout-bare.webp",
+    "sha256": "ce853e2c1a628fc438463ad5474c32d0edb3d5809375ebcdc98b14a24e385346"
+   },
+   "overlay": {
+    "file": "lean/art/fermat-right-triangle/scene-1/overlay.webp",
+    "sha256": "860b4af74d7c295695c53361d9ef4a8df467c76822b9d6aec9075bb363c68fe4"
+   },
+   "mask": {
+    "file": "lean/art/fermat-right-triangle/scene-1/mask.webp",
+    "sha256": "c7ace001d29aab6537267bf745d803e5cd60aac51d1a843b02e3c8f1aee580eb"
+   }
+  }
+ },
+ "counts": {
+  "triangles": 2,
+  "strips": 3,
+  "planes": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "large": [
+   16,
+   12,
+   20
+  ],
+  "small": [
+   4,
+   3,
+   5
+  ],
+  "shared": 4,
+  "d": 2,
+  "strips": 3,
+  "seen": {
+   "large": 0.887,
+   "corner": 0.941,
+   "small": 1.0,
+   "line1": 0.89,
+   "line2": 0.976,
+   "line3": 0.968
+  },
+  "centre_px": {
+   "large": [
+    405.0,
+    534.6
+   ],
+   "corner": [
+    267.3,
+    581.5
+   ],
+   "small": [
+    820.5,
+    582.2
+   ],
+   "line1": [
+    289.9,
+    571.0
+   ],
+   "line2": [
+    352.3,
+    543.7
+   ],
+   "line3": [
+    414.5,
+    518.8
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Two triangles of the same shape, one smaller",
+   "layout": "yes: sides 16, 12, 20 and 4, 3, 5, in one scale; both have a right angle",
+   "painting": null
+  },
+  {
+   "what": "The strips have equal width",
+   "layout": "yes: 3 strips between parallel lines at equal distances, and what stays in the corner is the small triangle",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting: both triangles, the lines and the plane are in it. A few painted curls of wood are welcome, but not on the triangles.",
+ "overlay": {
+  "what": "both triangles, the three lines, the plane, and the arm of Mācron that holds it",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/fermat-right-triangle/scene-1/overlay.webp -composite OUT",
+  "limits": "If x and y share d, all sides of the triangle share d². In the picture d is 2, so the sides are divided by 4. The triangle 3, 4, 5 is a model for the shape only: its sides 4 and 5 are not both squares, and by the theorem no triangle with the sides y², z and x² exists.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/fermat-right-triangle/scene-1/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old workshop in dusty morning light with a plain warm brown wooden wall. In front stands one long plain dark wooden bench, seen from above, with an empty top and only a few small curls of pale wood at its far right end. Behind the bench at the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which is mostly hidden behind the bench, and a cream tunic with a leather carpenter's apron. On the bench near the middle stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; of its two arms only the one at the right of the picture is painted, and it hangs down; the other arm is left out. The rest of the bench is empty. No triangles, no boards, no set squares, no plane, no tools, no ruler, no tiles, no staircase, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "triangles, boards, set squares, plane, tools, ruler, tiles, staircase, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/fermat-right-triangle/scene-1/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

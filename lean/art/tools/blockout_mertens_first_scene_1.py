@@ -86,7 +86,7 @@ def build():
     C.tla((0.48, 0.30, 0), 1.16, facing=20, tail=-78)
     print("hand left", Y.reach(1, (sx - 0.34, sy + 0.02, pan + 0.14)))
     Y.look_down(2)
-    return {"every": every, "over": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "bare": every, "least": {n: 0.35 for n in every},
+    return {"held": [(1, "tla")], "every": every, "over": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "bare": every + heap + ["pan", "pan-cord0", "pan-cord1", "pan-cord2"], "least": {n: 0.35 for n in every},
             "out": {"n": N, "piles": ex, "tilesInThePiles": sum(ex.values()), "tilesInTheHeap": len(heap), "scales": 1, "heaps": 1}}
 
 
