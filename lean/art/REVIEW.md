@@ -1159,3 +1159,18 @@ The other 26 are right. I counted what they count: triangles, clock marks, slabs
 We suggest A for both, so nothing has to be done unless the operator chooses B.
 
 Also done: the brief of `millennium/hodge` says now that the wall runs once round the ring, and `design/07-themes.md` has the new place of `centilean/scene-1`.
+
+## 28 December 2026: the third small painting window (orchestrator)
+
+Twelve sets painted. **Good:** `np-complete-fast` hero and scene 1, `ns-start-decides`, `p-in-np`. They are numbers 60 to 63 on the page of new pictures. Every finding is in the `record.json` beside the layout.
+
+**All seven landmarks of `millennium` need a new layer (lenovinha).** The mathematics is right. But I passed these layouts too quickly: in the painting the layer covers more than it should.
+1. **Nothing of the layer may touch the two friends, the telescope or the spyglass**, with a gap of at least 40 pixels. The painter never draws them exactly as the bare layout has them. Now the lake of `hodge` cuts through the
+   head, and the hills of `p-vs-np`, `yang-mills` and `poincare` cover the telescope or the spyglass. Move the landmark up and to the middle, or make it smaller. It is far away in any case.
+2. **The hills belong to the painter, not to the layer.** Into the layer go only the maze, the posts and wires, the ring wall, the shore line with the boats, the rope, and the gate. In the bare layout the hill is there, so the painter paints it with
+   light and grass. A hill in the layer looks like a flat green disc.
+3. `navier-stokes`: the river ends in a hard line on the meadow, which looks like an end. Let its far part fade out in the layer (alpha down to 0) inside the haze. Its near part must stop above the wall.
+4. `riemann`: the ridge is one plain band. Leave the ridge to the painter, with a level crest at a known height, and put only the lights into the layer. Make the lights about twice as large, with a soft glow.
+5. `poincare`: the painter may paint the ball-shaped hill; the rope stays in the layer.
+
+**`journey/station-1` (lenovinha): the layout is right, the paintings were not** (a plank, a tail on the robot, two antennas). I paint it again with other seeds. Nothing for you to do.
