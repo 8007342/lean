@@ -14,6 +14,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_slow as H  # noqa: E402  (the hero: its kitchen, colours and lathe)
+import courtyard as K  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -75,7 +76,9 @@ def feather(p):
 def build():
     C.start(False)
     H.kitchen()
-    C.tla((-0.86, 0.66, 0.2), 1.25, facing=20, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=30, head_tilt=3)
+    S.box("step", (-1.55, 1.5, 0.18), (1.2, 0.46, 0.36), H.OAK_D, bevel=0.012)
+    C.tla((-1.38, 1.48, 0.36), 0.97, facing=20, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=30, head_tilt=3)
+    K.tail_out(-1, 1.3)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.285, radius2=0.12, depth=0.24)
     o = S._finish(bpy.context.active_object, "tla-shawl", H.SHAWL)

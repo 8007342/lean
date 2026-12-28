@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_same_height as H  # noqa: E402  (the hero: its yard and pillar)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -70,14 +71,15 @@ def build():
     S.box("bench", (0.32, -0.2, BENCH - 0.04), (1.95, 0.86, 0.08), H.STONE_D, bevel=0.014)
     for x in (-0.45, 1.1):
         S.box(f"bench-leg{x}", (x, -0.2, (BENCH - 0.08) / 2), (0.16, 0.7, BENCH - 0.08), H.STONE, bevel=0.012)
-    C.tla((-1.0, 0.18, 0), 1.24, facing=16, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-58)
+    C.tla((-1.34, 0.85, 0), 1.06, facing=16, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=-58)
+    Y.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=0.3, radius2=0.14, depth=0.46)
     o = S._finish(bpy.context.active_object, "tla-cape", H.CAPE)
     o.parent, o.location, o.scale = body, (0, 0.0, 0.51), (1, 0.88, 1)
     o = C.torus("tla-hood", (0, 0.03, 0.74), 0.17, 0.055, H.CAPE_D, rot=(-8, 0, 0))
     o.parent = body
-    C.mac((1.08, -0.1, BENCH), 0.5, facing=-34, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
+    C.mac((1.19, -0.1, BENCH), 0.5, facing=-34, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     over = one + ["one-top"] + tall + ["basin", "basin-water", "basin-rim", "basin-dye0", "basin-dye1"]
     for o in bpy.data.objects:
         if o.name in over or o.name.startswith(("wall", "leaf", "tree")):

@@ -16,6 +16,7 @@ from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_plane_global as P  # noqa: E402
 import blockout_ns_plane_global_scene_1 as G  # noqa: E402  (its tray)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -55,8 +56,10 @@ def build():
     over += card(c, 14)
     assert CARD_L > 8 * G.DEPTH, "the water is far too shallow for the card to stand"
     assert abs(c.x) + CARD_L / 2 < G.LONG / 2 and abs(c.y - Y0) + CARD_W / 2 + 0.06 < G.WIDE / 2, "it lies in the tray"
-    C.tla((-0.42, 0.74, 0), 1.4, facing=12, aim_r=(26, 14, 0), aim_l=(30, 14, 0), tail=-58)
-    C.mac((1.2, 0.02, G.TOP), 0.54, facing=-64, aim_r=(66, 0, 0), aim_l=(58, 0, 0), mood="curious")
+    C.tla((-0.5, 2.05, 0), 1.24, facing=12, aim_r=(26, 14, 0), aim_l=(30, 14, 0), tail=-58)
+    Y.tail_out(1, 1.4)
+    S.box("crate", (0.98, 1.35, 0.17), (0.5, 0.42, 0.34), G.WOOD, bevel=0.012)
+    C.mac((0.98, 1.33, 0.34), 0.5, facing=-28, aim_r=(66, 0, 0), aim_l=(58, 0, 0), mood="curious")
     print("mac hand", [round(v, 2) for v in G.world("mac-hand_r")], "card", [round(v, 2) for v in c])
     for o in bpy.data.objects:
         if o.name.startswith(("k-", "water", "tray", "pane", "shelf", "pot")):

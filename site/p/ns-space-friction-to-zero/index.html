@@ -32,13 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="To the right, the friction. Upwards, how far the two flows can be apart at most. The curve goes down to 0 as the friction does." focusable="false">
-<path class="si" d="M24 12 V84 H150 M20 18 L24 12 L28 18 M144 80 L150 84 L144 88"/>
-<path class="sa" d="M24 84 C24 60 60 36 140 24"/>
-<circle class="sa" cx="24" cy="84" r="4"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>In space, a flow with little friction stays close to the one without, for a short time</h1></div></div>
+<figure class="scene"><img src="/art/ns-space-friction-to-zero-800.webp" srcset="/art/ns-space-friction-to-zero-800.webp 800w, /art/ns-space-friction-to-zero.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Three tall jars stand on a table: one with yellow liquid, one almost clear, one clear. In each hangs a violet ribbon in loose turns, and the second ribbon looks more like the third than the first does. Beside them an hourglass runs. The pink axolotl wears a scarf, and the small robot holds a long spoon."></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In space, a flow with little friction stays close to the one without, for a short time</h1></div>
 <section aria-label="The result in words"><p class="lead">Start the same flow in space many times, each time with less friction, and once with none. No outside force acts. Two things could go wrong. The flows with little friction might live for shorter and shorter times. Or they might not come close to the flow without friction. The theorem says that neither happens at first. There is one stretch of time in which all these flows are smooth. In it, at every place, the distance to the flow without friction is at most a fixed number times the square root of the friction. The number depends on the start. The stretch may be very short, and nothing is said about later. The flows repeat in every direction, so there are no walls. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -371,7 +366,11 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (35 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 85.</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#ns-space-friction-to-zero">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#ns-space-friction-to-zero">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="To the right, the friction. Upwards, how far the two flows can be apart at most. The curve goes down to 0 as the friction does." focusable="false">
+<path class="si" d="M24 12 V84 H150 M20 18 L24 12 L28 18 M144 80 L150 84 L144 88"/>
+<path class="sa" d="M24 84 C24 60 60 36 140 24"/>
+<circle class="sa" cx="24" cy="84" r="4"/>
+</svg></div><figcaption class="small">To the right, the friction. Upwards, how far the two flows can be apart at most. The curve goes down to 0 as the friction does.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a smooth flow <math><msub><mi>u</mi><mn>0</mn></msub></math> in space, without divergence, that repeats with period <math><mn>1</mn></math> in every direction. For each viscosity <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math> it starts a flow <math><msup><mi>v</mi><mi class="tml-sml-pad">ν</mi></msup></math>. The theorem says two things. There is one time <math><mrow><mi>T</mi><mo>&gt;</mo><mn>0</mn></mrow></math> up to which all these flows are smooth. And there is one number <math><mi>C</mi></math> with</p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><msup><mi>v</mi><mi class="tml-sml-pad">ν</mi></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msup><mi>v</mi><mn class="tml-sml-pad">0</mn></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mi>C</mi><msqrt><mrow><mi>ν</mi><mspace width="0pt" height="0.5em"></mspace></mrow></msqrt></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>|v^\nu(x,t) - v^0(x,t)| \le C\sqrt{\nu}</code></pre></details></div>
 <p class="cont">at every place <math><mi>x</mi></math> and every time <math><mi>t</mi></math> up to <math><mi>T</mi></math>.</p>
@@ -1928,5 +1927,5 @@ lua scripts/check_proofs.lua</code></pre>
 <pre class="plain stmt"><code>private lemma young (x y : Fin 3 → ℂ) {s : ℝ} (hs : 0 &lt; s) :
     -2 * (vecInner3 x y).re ≤ s * vecNormSq3 y + s⁻¹ * vecNormSq3 x := by</code></pre>
 <p><a href="#decl-young">Full code, in UniformModes.lean</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

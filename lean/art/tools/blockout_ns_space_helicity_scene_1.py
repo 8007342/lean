@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_helicity as H  # noqa: E402  (the hero: its alcove, ribbon and glass)
+import courtyard as K  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -61,7 +62,9 @@ def build():
     print("linking", round(one, 3), round(two, 3))
     assert abs(abs(one) - 1) < 0.05 and abs(two) < 0.02, "the first pair is linked once, the second is not"
     assert min((a - b).length for a in p["a"][::4] for b in p["b"][::4]) > 0.045, "the rings do not touch"
-    C.tla((0.12, 0.62, 0), 1.36, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    S.box("step", (0.05, 1.0, 0.45), (1.5, 0.46, 0.9), H.OAK, bevel=0.012)
+    C.tla((0.05, 0.98, 0.9), 0.8, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    K.tail_out(-1, 1.4)
     body = bpy.data.objects["tla-body"]
     for k in range(2):
         o = C.torus(f"tla-scarf{k}", (0, -0.03, 0.735 - 0.055 * k), 0.155 + 0.012 * k, 0.042, H.SCARF if k else H.CREAM, rot=(8, 0, 0))

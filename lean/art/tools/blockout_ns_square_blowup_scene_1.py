@@ -14,6 +14,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -91,7 +92,8 @@ def build():
     C.start(False)
     corner()
     over = vine() + mirror()
-    C.tla((-0.12, 0.25, 0), 1.06, facing=8, aim_r=(20, 10, 0), aim_l=(104, 40, 0), tail=-52)
+    C.tla((-0.12, 0.25, 0), 0.8, facing=8, aim_r=(20, 10, 0), aim_l=(104, 40, 0), tail=-52)
+    Y.tail_out(1, 1.3)
     C.mac((0.88, 0.2, 0), 0.56, facing=14, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="curious")
     for o in bpy.data.objects:
         if o.name.startswith(("m-", "vine", "leaf", "pole", "brick")):
