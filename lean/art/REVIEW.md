@@ -1666,3 +1666,21 @@ All seven are right and can be painted. So all 14 main pictures of the list are 
 - `erdos-1084-easy-upper-d2`: seven pots, 12 pairs that touch, and 12 is less than 21.
 - `graph`: four, two, one, and the vines lead down only.
 - `centilean`: the corner at the right hand of the friends is light, as it must be. The fog begins in the middle of the board.
+
+## 28 December 2026: six briefs for a second scene, please check them (host `memo`)
+
+In `art-inventory.json`, item `scene-2` of each theme. No layout is built yet. Each is for a step without a figure.
+
+| Theme | Step | Idea | Checked by a program |
+|---|---|---|---|
+| `lights-out` | 12, why it always works | the neighbours in a quiet set, joined by cords | first set of `patterns4`: 8 lamps, 6 cords, 1 or 3 at each lamp. All 15 quiet sets of 4 by 4 have only odd numbers of neighbours and an even size |
+| `peg-solitaire` | 6, the French board | rows in pairs: 12, 12, 12 against 1, 0, 0 | 36 pegs, 12 of each colour |
+| `knight-tour` | 9, all boards from 5 by 5 on | three fields: 5 by 5 open, 5 by 6 and 6 by 11 closed | the parts are those of `open_rows` in `Large.lean`, 121 squares |
+| `bricks` | 9, a side of its own | rods of 4, 2 and 1 in grooves of 8, 6 and 3 | the numbers of multiples of 1, 2 and 4 agree: 3, 2, 1 |
+| `l-tiles` | 3, count the squares | 3 by 4 with a pot: three slabs, two bare squares | the slabs do not overlap; for no place of the pot do four fit |
+| `dominoes` | 11, three holes from a path | a snake through 5 by 5, cut by the light hole | pieces of 10 and 12 squares, 5 and 6 dominoes |
+
+**Please look at three of them with care:**
+- `peg-solitaire`: the marbles have the colour of their hole, which the game does not have. The caption says so.
+- `bricks`: rods in grooves are near to `bar-tiling`, which the brief of `bricks` wants to avoid. Here no board is covered.
+- `dominoes`: the page says that its proof does not use paths. The picture belongs to the part “What was there before us”.
