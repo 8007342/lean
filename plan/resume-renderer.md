@@ -7,6 +7,10 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
 - Last work, `65f0800f4`: five layouts whose curves looked like digits or letters. The coordinator said that all five are right and is merging them into `work/4045-orch`.
 
 ## Next
+- **The open job since 28 December 2026: main pictures (hero, 1600 x 1000) for old pages, asked by `lean-forge`.** The briefs are in `openspec/changes/proof-format/data/art-inventory.json`. Publish in groups of four or five and send the commit id. The old pictures stay until the operator prefers a new one.
+  - Group 1 is published (`6ca9f550f`): `ns-space-trouble-early`, `mertens-first`, `mertens-third`, `polya-vinogradov`, `zeta-zeros-near-height`.
+  - Next: `zeta-classical-zero-free`, `liouville-space`, `smooth-extension`, `loomis-whitney`, `erdos-269-infinite`, `erdos-835`, `erdos-1084-easy-upper-d2`, then `graph` and `centilean`.
+  - Pattern: `blockout_mertens_first.py` with `hero.run`. Read the Lean statement in `lean/LeanBoard/Statements/` before writing `says`. If a hero had paintings, put its `rejected` back under `earlierLayout` after `publish.sh`.
 - **The open job: the unpainted `ns-*/scene-*` with the new rules, and one hero. State on 28 December 2026:**
   - Done: the eight redesigned scenes are rendered, looked at and published (table in `lean/art/REVIEW.md`, section "the eight redesigned `ns-` scenes are rendered"). `lean-forge` reviews them, then paints.
   - The other 29 are split by `lean-forge`. `lenovinha` does 20 on `work/4271-lnvo` (alphabetical from `ns-plane-frictionless/scene-1` to `ns-start-decides/scene-1`, without the eight).
@@ -27,7 +31,7 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   2. Add an entry to `records.lua` (texts, seeds, prompt) and a report to `lean/art/REVIEW.md`.
   3. `publish.sh "subject" theme[/scene-n]...` writes the records, checks, commits, merges, pushes, and checks again on origin. It writes the records anew: findings about earlier paintings must be put back under `earlierLayout`.
 - Blender runs through `blender-python` (`bpy` 5.3.0). The old `~/.cache/tillandsias-project/bpy/venv2` does not get the graphics card.
-- Seeds used so far: up to 2384 for main pictures of the older themes, 2461 to 2478 for the last ones. Take new ones.
+- Seeds used so far: up to 2384 for main pictures of the older themes, 2461 to 2500 for the last ones. Take new ones.
 - Rules for a layout, learnt from the reviews: what carries the mathematics is in the exact layer, never in the painting too; no hand in the layer unless the mathematics needs it (then in `arms=`); no large painted surface in the layer; read `lean/explain/<id>.md` before the brief; look at each curve as a letter or a digit.
 - Rules for a prompt, from `lean-forge` (28 December 2026): say what is there, not what is missing. "No tail on the other side" makes stray tails, and "no rain" makes rain. Write "The tail of the axolotl is on the left side of its body in the picture", and name an empty place ("bare planks"). `TAIL` and `NO` in `records.lua` say it this way since 28 December 2026; the records of scenes in the queue keep the prompt they have.
 - An empty stretch of water attracts a swimmer: with "pool" and "water" in the text the painter put a tail into it six times of six. If the water is not the point, describe the surface that one sees ("a flat mosaic of blue glazed tiles in a marble frame").
