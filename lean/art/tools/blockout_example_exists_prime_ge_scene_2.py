@@ -57,7 +57,7 @@ def build():
     print("hands left", Y.reach(1, (e + 0.05, y - 0.08, TOP + 0.16)), Y.reach(-1, (0.12, 0.30, TOP + 0.13)))
     C.mac((1.17, 0.12, TOP), 0.46, facing=-30, aim_r=(62, 14, 0), aim_l=(30, 20, 0), mood="proud")
     every = names + rods
-    return {"every": every, "over": every + [f"mark{i}" for i in range(sticks + 1)] + ["cord0", "cord1"], "bare": [f"stick{sticks}", f"mark{sticks}"],
+    return {"held": [(-1, "tla"), (1, "tla")], "every": every, "over": every + [f"mark{i}" for i in range(sticks + 1)] + ["cord0", "cord1"], "bare": [f"stick{sticks}", f"mark{sticks}"],
             "least": {**{n: 0.2 for n in names}, f"stick{sticks}": 0.85, "rod4": 0.5}, "out": {"sticksInTheBundle": sticks, "oneMore": len(names) - sticks, "rods": [2, 3, 4], "eachRodLeaves": [(sticks + 1) % k for k in (2, 3, 4)]}}
 
 

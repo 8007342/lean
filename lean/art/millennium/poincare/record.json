@@ -1,0 +1,143 @@
+{
+ "theme": "millennium",
+ "item": "poincare",
+ "date": "2026-12-27",
+ "status": "painted, all rejected; needs a new layout",
+ "says": "The Poincaré conjecture. Perelman solved it, and Clay marks it as solved. It is the only one of the seven.",
+ "standsFor": {
+  "the rope": "a loop that is drawn together, to a point in the end",
+  "the round hill": "the sphere",
+  "the open gate and the path": "others have been there"
+ },
+ "source": [
+  "site/millennium/poincare/index.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_millennium_poincare.py",
+  "sha256": "aca54783e4369d05ff253e3314f41282c21c06d56b196b4608c562a86d3de5d6",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_millennium_poincare.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/millennium/poincare/layout.webp",
+    "sha256": "96bdc0f2ce79bcb3a4193fba6e80c5c9c656d23b7a2325aecd472284d7324c25"
+   },
+   "layout-bare": {
+    "file": "lean/art/millennium/poincare/layout-bare.webp",
+    "sha256": "cbe9e714be064298bcb822ea3cfba6f72eac3ce02558aa65090413e97ad2b2f1"
+   },
+   "overlay": {
+    "file": "lean/art/millennium/poincare/overlay.webp",
+    "sha256": "4af93bee8f0781d46a4566cf029cec295470ee464a3ed9320e8d6954156e1ac7"
+   },
+   "mask": {
+    "file": "lean/art/millennium/poincare/mask.webp",
+    "sha256": "a16bfd19f0e36048a89b79021461e5225b5e4cdbe7da66cc7ffd4e0ad7ae6936"
+   }
+  }
+ },
+ "counts": {
+  "hills": 1,
+  "ropes": 1,
+  "gates": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "hills": 1,
+  "ropes": 1,
+  "ropeIsClosed": true,
+  "piecesOfTheRope": 64,
+  "gateOpen": true,
+  "friendsAt": "the lookout",
+  "seen": {
+   "hill": 0.894
+  },
+  "centre_px": {
+   "hill": [
+    954.7,
+    516.3
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "One round hill",
+   "layout": "yes",
+   "painting": null
+  },
+  {
+   "what": "The rope is one closed loop",
+   "layout": "yes: 64 pieces, the last one ends where the first begins",
+   "painting": null
+  },
+  {
+   "what": "The friends are still at the lookout",
+   "layout": "yes, both are on the garden side of the wall",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting: hill, rope, path and gate are in it. Nobody may be on the path or on the hill.",
+ "overlay": {
+  "what": "the hill, the rope, the path and the open gate",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/poincare/overlay.webp -composite OUT",
+  "limits": "The hill is a surface, one dimension lower than the question of the page: that is about three-dimensional shapes. The caption should say so. We did not solve it, and the caption must say that others did.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/millennium/poincare/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone, with one gap in the middle of the wall. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide empty plain green land up to the horizon. The land is empty. No hill, no rope, no ring, no path, no road, no gate, no posts, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "hill, rope, ring, path, road, gate, posts, houses, trees, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/poincare/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [],
+ "rejected": {
+  "all": "the hill of the layer is a flat disc, and the robot has lost its spyglass"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

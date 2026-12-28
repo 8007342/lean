@@ -124,6 +124,12 @@ def world(name):
     return bpy.data.objects[name].matrix_world.translation.copy()
 
 
+def arm(side, prefix="tla"):
+    """The names of all parts of one arm with its hand (side -1: his right, 1: his left)."""
+    top = bpy.data.objects[f"{prefix}-arm_{'l' if side > 0 else 'r'}"]
+    return [o.name for o in top.children_recursive if o.type == "MESH"]
+
+
 def look_down(deg):
     bpy.data.objects["tla-head"].rotation_euler.x += math.radians(deg)
 

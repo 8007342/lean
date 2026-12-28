@@ -58,10 +58,11 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over, times = build()
+    hands = [C.holding("mac", -1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.WALL_D
     bpy.context.scene.display.light_direction = Vector((0.4, 0.2, 0.89)).normalized()
     C.shot(NAME, (0.05, -2.7, 1.62), (0.05, 0.1, 0.95), 35)
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["thimble-cup", "thimble-honey", "honey"], over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["thimble-cup", "thimble-honey", "honey"], over + hands, bare=over).items()}
     print(seen)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump({"jars": 1, "thimbles": 1, "honeyInJarOverHoneyInThimble": round(times), "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)

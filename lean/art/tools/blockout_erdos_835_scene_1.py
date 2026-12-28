@@ -52,7 +52,7 @@ def build():
     picked = T.upright("picked", g.x, g.y, g.z, blocks[hit[0]])
     print("mac hands", Y.reach(-1, g + Vector((-0.10, 0.04, 0.05)), "mac"), Y.reach(1, g + Vector((0.14, 0.04, 0.05)), "mac"))
     every = trays + card + picked
-    return {"every": every, "over": every, "bare": every, "least": {n: 0.4 for n in every}, "out": {"traysOfTheClass": len(blocks), "traysOnTheShelf": 13, "seedsInEachTray": 4, "threeSeeds": THREE, "traysThatHoldThem": 1, "picked": blocks[hit[0]], "blocks": blocks}}
+    return {"held": [(1, "tla"), (-1, "mac"), (1, "mac")], "every": [n for n in every if "hole" not in n], "over": every, "bare": every, "least": {n: 0.0 if "hole" in n else 0.4 for n in every}, "out": {"traysOfTheClass": len(blocks), "traysOnTheShelf": 13, "seedsInEachTray": 4, "threeSeeds": THREE, "traysThatHoldThem": 1, "picked": blocks[hit[0]], "blocks": blocks}}
 
 
 if __name__ == "__main__":

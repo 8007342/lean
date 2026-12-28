@@ -1,0 +1,220 @@
+{
+ "theme": "kings",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 7 of the page: the third king has beaten the second, and the first has lost to the second. So the third is not the first.",
+ "standsFor": {
+  "the post at the left": "x, the first king (A of the page)",
+  "the post in front": "y, the second king (D)",
+  "the post at the right": "z, the third king (B)",
+  "the post behind": "C, which is no king",
+  "a pennant": "it points to the loser",
+  "the two broad red ribbons": "the two games of this step",
+  "the four narrow pale ribbons": "the other games"
+ },
+ "source": [
+  "lean/explain/kings.md",
+  "lean/figures/kings-three.html",
+  "lean/figures/kings-league.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_kings_scene_1.py",
+  "sha256": "fdf60459f2d4951e2108bd0fed96081306937585413d680929d64f236f2dbb11",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_kings_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/kings/scene-1/layout.webp",
+    "sha256": "bacc0b780a41d7509f4a8e2c39b02f2823a4b1adb84497e9e420d0c8f195a584"
+   },
+   "layout-bare": {
+    "file": "lean/art/kings/scene-1/layout-bare.webp",
+    "sha256": "352afea351f90dea36b9dcde121c47c406fae48d68313952b2fb34475957620f"
+   },
+   "overlay": {
+    "file": "lean/art/kings/scene-1/overlay.webp",
+    "sha256": "f2b428a97692c26586f078b33026847b1c1266f9fa8d8e958f918bc7898abfa6"
+   },
+   "mask": {
+    "file": "lean/art/kings/scene-1/mask.webp",
+    "sha256": "49caf1011a33b3cf08983fe77b7fd3308d406da11778ce97e86b7224dbe60616"
+   }
+  }
+ },
+ "counts": {
+  "posts": 4,
+  "ribbons": 6,
+  "pennants": 6,
+  "wreaths": 3,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "posts": 4,
+  "ribbons": 6,
+  "wreaths": 3,
+  "kings": [
+   "A",
+   "D",
+   "B"
+  ],
+  "noKing": "C",
+  "games": [
+   "A beat B",
+   "A beat C",
+   "B beat C",
+   "B beat D",
+   "C beat D",
+   "D beat A"
+  ],
+  "seen": {
+   "postA": 0.886,
+   "postD": 0.908,
+   "postB": 0.897,
+   "postC": 0.939,
+   "ribbonAB": 0.802,
+   "ribbonAC": 0.935,
+   "ribbonBC": 0.812,
+   "ribbonBD": 0.784,
+   "ribbonCD": 0.663,
+   "ribbonDA": 0.729,
+   "pennantAB": 1.0,
+   "pennantAC": 1.0,
+   "pennantBC": 1.0,
+   "pennantBD": 0.987,
+   "pennantCD": 0.965,
+   "pennantDA": 0.983
+  },
+  "centre_px": {
+   "postA": [
+    264.4,
+    360.4
+   ],
+   "postD": [
+    534.9,
+    527.0
+   ],
+   "postB": [
+    864.6,
+    360.3
+   ],
+   "postC": [
+    685.3,
+    216.0
+   ],
+   "ribbonAB": [
+    564.8,
+    397.0
+   ],
+   "ribbonAC": [
+    482.8,
+    292.6
+   ],
+   "ribbonBC": [
+    766.4,
+    289.9
+   ],
+   "ribbonBD": [
+    728.8,
+    414.9
+   ],
+   "ribbonCD": [
+    633.7,
+    342.5
+   ],
+   "ribbonDA": [
+    388.1,
+    424.2
+   ],
+   "pennantAB": [
+    692.3,
+    392.6
+   ],
+   "pennantAC": [
+    579.4,
+    256.5
+   ],
+   "pennantBC": [
+    728.4,
+    255.4
+   ],
+   "pennantBD": [
+    641.8,
+    455.8
+   ],
+   "pennantCD": [
+    588.8,
+    432.0
+   ],
+   "pennantDA": [
+    331.0,
+    384.9
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Three wreaths on three different posts",
+   "layout": "yes: A, D, B. The fourth post, C, stands behind and has none",
+   "painting": null
+  },
+  {
+   "what": "The second beat the first, and the third beat the second",
+   "layout": "yes: D beat A, and B beat D, read from the league of the page. A pennant points to the loser",
+   "painting": null
+  },
+  {
+   "what": "Every two posts have one ribbon",
+   "layout": "yes: 4 posts and 6 ribbons, each with one pennant",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting: posts, ribbons, pennants and wreaths are all in it. The painted lawn must be empty.",
+ "overlay": {
+  "what": "four posts, six ribbons, six pennants and three wreaths",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/kings/scene-1/overlay.webp -composite OUT",
+  "limits": "The posts do not stand as in the hero, but the league is the same. The caption must say that a pennant points to the loser.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/kings/scene-1/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a courtyard on a windy bright afternoon, with a plain empty green lawn and a low cream wall with a brick red foot behind it. At the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a white shirt with a brick red sash. At the lower left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; both arms are held a little to the front. The lawn between them is empty. No posts, no poles, no ribbons, no ropes, no flags, no pennants, no wreaths, no trees, no cup, no medals, no throne, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "posts, poles, ribbons, ropes, flags, pennants, wreaths, trees, cup, medals, throne, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/kings/scene-1/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

@@ -75,7 +75,7 @@ def build():
     Y.prism("pointer", [(c.x + x, c.y + y) for x, y in ((-0.05, -0.008), (0.07, -0.008), (0.07, -0.028), (0.125, 0), (0.07, 0.028), (0.07, 0.008), (-0.05, 0.008))], c.z + 0.020, c.z + 0.028, TEAL, bevel=0)
     C.mac((-1.22, 0.02, 0.01), 0.52, facing=50, aim_r=(20, 16, 0), aim_l=(66, 8, 0), mood="happy")
     every = arrows + marks
-    return {"every": every, "over": every + ["ball", "dial", "dial-face", "pointer", "dial-handle"], "bare": arrows + ["ball"], "least": {**{n: 0.5 for n in arrows}, **{n: 0.3 for n in marks}, "mark0": 0.1},
+    return {"held": [(-1, "tla")], "every": every, "over": every + ["ball", "dial", "dial-face", "pointer", "dial-handle"], "bare": arrows + ["ball", "dial", "dial-face", "pointer", "dial-handle"] + marks, "least": {**{n: 0.5 for n in arrows}, **{n: 0.3 for n in marks}, "mark0": 0.1},
             "out": {"arrows": N, "lengthOfEach": STEP, "turnDegrees": round(360 / N, 4), "endsWhereItBegan": True, "marksOnTheDial": N}}
 
 

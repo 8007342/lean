@@ -68,10 +68,11 @@ def build():
 if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
+    hands = [C.holding("mac", -1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     bpy.context.scene.display.light_direction = Vector((-0.1, 0.3, 0.95)).normalized()
     C.SKY = E.OVERCAST
     C.shot(NAME, (0.02, -3.0, 2.0), (0.02, 0.25, 0.72), 40)
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over + hands, bare=over).items()}
     print(seen)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump({"wheels": 1, "axles": 1, "paddles": PADDLES, "wheel": "flat", "axle": "upright", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)

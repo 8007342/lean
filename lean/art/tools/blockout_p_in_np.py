@@ -42,12 +42,13 @@ def build():
             x = x0 + 0.05 + 0.052 * i if i < left else x1 - 0.05 - 0.052 * (6 - i)
             S.sphere(f"bead{r}{i}", (x, y, z), (0.024, 0.024, 0.026), R.BRASS if r % 2 == 0 else (0.72, 0.36, 0.20))
             beads.append(f"bead{r}{i}")
-    C.mac((0.32, 0.20, h), 0.62, facing=-6, aim_r=(50, 16, 0), aim_l=(112, 62, 0))
+    C.mac((0.32, 0.20, h), 0.62, facing=-6, aim_r=(6, 14, 0))
+    print("mac hand", Y.reach(1, (0.66, 0.12, h + 0.36), "mac"))
     p = Y.world("mac-hand_l")
-    o = S.cyl("token", p + Vector((0.05, -0.05, 0.07)), 0.075, 0.02, (0.22, 0.66, 0.34), verts=40)
+    o = S.cyl("token", p + Vector((0.035, -0.012, 0.070)), 0.075, 0.02, (0.22, 0.66, 0.34), verts=40)
     o.rotation_euler = (math.radians(82), 0, 0)
     every = env + ["token"] + beads
-    return {"every": every, "least": {"envelope": 0.2, "envelope-flap": 0.4}, "out": {"envelopes": 1, "tokens": 1, "beads": len(beads), "desks": 1}}
+    return {"every": every, "held": [(1, "mac")], "least": {"envelope": 0.2, "envelope-flap": 0.4}, "out": {"envelopes": 1, "tokens": 1, "beads": len(beads), "desks": 1}}
 
 
 if __name__ == "__main__":
