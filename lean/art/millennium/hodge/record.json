@@ -1,8 +1,8 @@
 {
  "theme": "millennium",
  "item": "hodge",
- "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layout",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
  "says": "Shapes inside shapes: the page asks which classes of a shape come from smaller shapes inside it.",
  "standsFor": {
   "the island": "a shape",
@@ -13,7 +13,7 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_millennium_hodge.py",
-  "sha256": "9450832bee607711f80998fe8e12abf10877e1757645d181c77e4c53aaab658e",
+  "sha256": "45aa476f0fa54caeb2ae586d599b18f5ce523be174ff01fef7139828eab281d4",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
    "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
@@ -22,19 +22,19 @@
   "files": {
    "layout": {
     "file": "lean/art/millennium/hodge/layout.webp",
-    "sha256": "096bb1b6d976820f75ffe8bc1623815ded2c47057cfb63a7608104833f332d32"
+    "sha256": "c3976638c45ebc4bc2272028ca543787dc82c2665bdf27520894827e6ced5930"
    },
    "layout-bare": {
     "file": "lean/art/millennium/hodge/layout-bare.webp",
-    "sha256": "d3b1b482a8d7e76a2c5e1b39e3de370a030c790ea5f863d6303c56d12f6d5a0b"
+    "sha256": "3592b1a69adba3381d88303978002ce424163bee4aa29d425a3f643c13f65d7b"
    },
    "overlay": {
     "file": "lean/art/millennium/hodge/overlay.webp",
-    "sha256": "8ac01cf34a57cac5c184819925b690d6ef74ce0eb9f47a21180a0ebfbe651c3f"
+    "sha256": "004939fa35217c32e9ca77d4d6c97ac5d09bb548804197d5be6bd44b64a84168"
    },
    "mask": {
     "file": "lean/art/millennium/hodge/mask.webp",
-    "sha256": "ddae710fab5c2ce7ff8c54cd149e680f3d1324b929e102d1c64580e788cb9bfe"
+    "sha256": "379f28f18f78800f8f9df23c2bcd8f9b1c56bccc03ba885ccf0dcc14379c1919"
    }
   }
  },
@@ -55,14 +55,21 @@
   "walls": 1,
   "stones": 72,
   "seen": {
-   "island": 0.741
+   "island": 0.781
   },
   "centre_px": {
    "island": [
-    888.5,
-    584.6
+    854.9,
+    508.2
    ]
-  }
+  },
+  "gapToTheFriends_px": 118,
+  "layerBox_px": [
+   538,
+   420,
+   1169,
+   535
+  ]
  },
  "mustBeTrue": [
   {
@@ -76,9 +83,9 @@
    "painting": null
   }
  ],
- "checkThePainting": "Lay the overlay over the painting: lake, island and wall are in it. No painted island and no painted wall.",
+ "checkThePainting": "Lay the overlay over the painting. The island must be a complete ring, the wall must be on grass all the way round, and no second wall may be there.",
  "overlay": {
-  "what": "the lake, the island and the wall",
+  "what": "the wall of 72 stones",
   "how": [
    "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
    "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
@@ -86,7 +93,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/hodge/overlay.webp -composite OUT",
-  "limits": "Only a picture for \"a shape inside a shape\". The wall is no algebraic subvariety, and the island is no example of the conjecture. The caption must not say so.",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). Lake and island are for the painter. The whole wall must stand on the grass of the ring. Only a picture for \"a shape inside a shape\". The wall is no algebraic subvariety, and the island is no example of the conjecture. The caption must not say so.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [
@@ -105,8 +112,8 @@
     1704
    ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide empty plain green land up to the horizon. The land is empty. No lake, no water, no island, no wall in the distance, no ring, no road, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
-   "negative_prompt": "lake, water, island, ring, road, houses, trees, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large calm blue lake in the middle. In the lake lies one flat green island in the shape of a ring with a narrow beach, and in the middle of the ring one sees the water again. The island is a complete ring of plain grass. No wall on the island, no stones, no road, no houses, no trees, no boats, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "wall on the island, stones, road, houses, trees, boats, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
   },
   {
@@ -115,20 +122,23 @@
   }
  ],
  "candidates": [],
- "rejected": {
-  "all": "the lake of the layer cuts through the head of the axolotl, the telescope and the robot"
- },
- "painted": {
-  "date": "2026-12-28",
-  "by": "orchestrator, on macuahuitl",
-  "workflow": "lean/art/workflows/qwen-edit-layout.json",
-  "size_px": [
-   1408,
-   880
-  ],
-  "shipped_px": [
-   1600,
-   1000
-  ]
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "the lake of the layer cuts through the head of the axolotl, the telescope and the robot"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
  }
 }

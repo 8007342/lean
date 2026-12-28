@@ -12,7 +12,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402,F401  (before mathutils)
 from mathutils import Vector  # noqa: E402
 import courtyard as Y  # noqa: E402
-import hero  # noqa: E402
 import lookout as L  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -21,7 +20,7 @@ NAME, WATER, NEAR = "millennium-navier-stokes", (0.42, 0.62, 0.78), (0.74, 0.82,
 
 def build():
     L.ground()
-    mid = lambda t: Vector((-6 + 15 * t + 5.5 * math.sin(2.6 * math.pi * t), 26 + 52 * t))
+    mid = lambda t: Vector((-6 + 15 * t + 5.5 * math.sin(2.6 * math.pi * t), 26 + 72 * t))
     v, n = [], 80
     for i in range(n + 1):
         t = i / n
@@ -38,15 +37,18 @@ def build():
     bpy.context.view_layer.objects.active = river[0]
     bpy.ops.object.join()
     river[0].name = "river"
+    k = 2 * round(0.42 * n)                                 # its near part once more, for the painter: there the layer has faded out, above the wall
+    Y.mesh("river-near", [(x, y, z - 0.01) for x, y, z in v[:k + 2]], [(i, i + 1, i + 3, i + 2) for i in range(0, k, 2)], WATER)
     for i, (x, y, r, h) in enumerate(((-27, 62, 17, 9), (-44, 72, 20, 12), (35, 64, 15, 9), (49, 74, 20, 12))):
         S.sphere(f"rise{i}", (x, y, L.LAND - 1), (r, 10, h), ((0.56, 0.68, 0.60), (0.60, 0.71, 0.70))[i % 2])
-    haze = L.mist("haze", 66, 82, 1.6, 15.0, NEAR, (0.87, 0.91, 0.93))
+    L.flat("haze-low", [(-90, 62), (90, 62), (90, 90), (-90, 90)], NEAR, 0.005)      # the haze begins here, so the river fades inside it
+    haze = L.mist("haze", 86, 104, 1.6, 17.0, NEAR, (0.87, 0.91, 0.93))
     end = mid(1)
-    assert end.y > 70, "the river ends inside the haze"
+    assert end.y > 90, "the river ends inside the haze"
     L.friends((6, 60, L.LAND))
     assert haze                                             # it is not in the layer: soft mist is for the painter
     return {"every": ["river"], "over": ["river"], "bare": ["river"], "least": {"river": 0.2}, "out": {"rivers": 1, "endsInTheHaze": True, "behindTheHaze": "not shown"}}
 
 
 if __name__ == "__main__":
-    hero.run(NAME, build, L.CAM, L.LIGHT)
+    L.run(NAME, build, fade=[(478, 540), (655, 615)])

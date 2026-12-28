@@ -12,13 +12,12 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy  # noqa: E402,F401  (before mathutils)
 import courtyard as Y  # noqa: E402
-import hero  # noqa: E402
 import lookout as L  # noqa: E402
 import scene as S  # noqa: E402
 
 from fractions import Fraction  # noqa: E402
 
-NAME, UX, UY, X0, Y0 = "millennium-bsd", 8.0, 13.0, 0.5, 60.0
+NAME, UX, UY, X0, Y0 = "millennium-bsd", 8.0, 13.0, -0.3, 60.0
 WATER, SAND, HULL, SAIL = (0.36, 0.58, 0.76), (0.92, 0.85, 0.66), (0.62, 0.30, 0.20), (0.98, 0.96, 0.90)
 
 
@@ -42,7 +41,7 @@ def build():
     n = 60
     xs = [-0.5 - 0.5 * math.cos(math.pi * i / n) for i in range(n + 1)]
     loop = [at(x, -f(x)) for x in xs] + [at(x, f(x)) for x in reversed(xs[1:-1])]
-    ys = [-1.7 + 4.7 * i / 120 for i in range(121)]        # the bay: for every y the one x from 1 on
+    ys = [-1.7 + 7.6 * i / 190 for i in range(191)]        # the bay: for every y the one x from 1 on
 
     def root(y):
         a, b = 1.0, 6.0
@@ -56,10 +55,13 @@ def build():
     for k, pts in (("lake", loop), ("bay", bay)):
         cx = 60.0
         body = pts if k == "lake" else pts + [(cx + 60, pts[-1][1]), (cx + 60, pts[0][1])]
-        names.append(L.flat(k, body, WATER, 0.03))
+        L.flat(k, body, WATER, 0.03)                        # the water is for the painter
         m = pts + pts[:1] if k == "lake" else pts
         for i, (p, q) in enumerate(zip(m, m[1:])):          # the shore: a strip of pale sand along the curve
-            names.append(S.capsule(f"shore-{k}{i}", (*p, L.LAND), (*q, L.LAND), 0.34, SAND).name)
+            names.append(S.capsule(f"shore-{k}{i}", (*p, L.LAND), (*q, L.LAND), 0.42, SAND).name)
+        if k == "bay":                                      # its near part once more, for the painter: there the layer has faded out, above the wall
+            for i, (p, q) in enumerate(zip(m[:26], m[1:])):
+                S.capsule(f"near{i}", (*p, L.LAND - 0.02), (*q, L.LAND - 0.02), 0.42, SAND)
     boats = []
     for i, (x, y) in enumerate(P):
         px, py = at(float(x), float(y))
@@ -68,8 +70,8 @@ def build():
         boats.append(Y.front(f"sail{i}", [(px, L.LAND + 0.8), (px + s * 0.95, L.LAND + 1.0), (px, L.LAND + 3.0)], py - 0.05, py + 0.05, SAIL).name)
     L.friends((0, 60, L.LAND))
     every = names + boats
-    return {"every": ["lake"] + boats, "over": every, "bare": every, "out": {"curve": "y^2 = x^3 - x", "partsOfTheShore": 2, "boats": 3, "boatsAt": [[int(x), int(y)] for x, y in P]}}
+    return {"every": boats, "over": every, "bare": every, "out": {"curve": "y^2 = x^3 - x", "partsOfTheShore": 2, "boats": 3, "boatsAt": [[int(x), int(y)] for x, y in P]}}
 
 
 if __name__ == "__main__":
-    hero.run(NAME, build, L.CAM, L.LIGHT)
+    L.run(NAME, build, fade=[(625, 580)])

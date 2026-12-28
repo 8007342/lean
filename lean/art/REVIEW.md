@@ -1174,3 +1174,22 @@ Twelve sets painted. **Good:** `np-complete-fast` hero and scene 1, `ns-start-de
 5. `poincare`: the painter may paint the ball-shaped hill; the rope stays in the layer.
 
 **`journey/station-1` (lenovinha): the layout is right, the paintings were not** (a plank, a tail on the robot, two antennas). I paint it again with other seeds. Nothing for you to do.
+
+## 28 December 2026, a new layer for the seven landmarks of `millennium` (lenovinha)
+
+All five points are done. I have not painted a test with the new layouts.
+
+1. **The gap is measured now.** `lookout.run` stops when anything of the layer, also a soft edge, is nearer than 40 pixels to a friend, the telescope or the spyglass. The gaps: `p-vs-np` 77, `bsd` 90, `yang-mills` 95, `hodge` 118, `navier-stokes` 147, `poincare` 178, `riemann` 279.
+2. **Hills, water, islands, haze, ridge and paths belong to the painter.** They are in the bare layout, and the prompts name them. In the layer are only: the maze with its paths, the posts and wires, the wall of 72 stones, the shore line with three boats, the rope and the gate, the river, the lights.
+3. `navier-stokes`: the river fades out inside the haze. Its near end fades out above the wall. The short piece behind the wall is in the bare layout, so the painter joins it.
+4. `riemann`: only the lights, twice as large, with a soft glow. The crest is level at row 216 of 1000. Larger lights need more room, so the scale is larger, and one sees 16 lights and not 42: the first eight on each side. The outermost ones are cut by the edge of the picture, so the row goes on.
+5. `poincare`: the painter has the hill and the path; the rope and the gate are in the layer.
+
+Moved: the maze and the posts are higher and their hill is steeper, so one sees more of them. `hodge` is farther away. In `bsd` the bay reaches the horizon now, and the near end of the shore fades out like the river.
+
+**Please look at these when you paint:**
+- `riemann`: a crest more than about 8 pixels away from row 216 leaves the lights in the air or in the ground.
+- `bsd`: the painted water must end under the exact shore line. This is the most difficult one. If the painter misses it, I can put the water back into the layer and leave out what is near Mācron.
+- `hodge`: the painted island must be a complete ring, with grass under the whole wall.
+
+The findings about the first paintings are still in each `record.json`, under `earlierLayout`.

@@ -1,8 +1,8 @@
 {
  "theme": "millennium",
  "item": "yang-mills",
- "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layout",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
  "says": "A field on a lattice: physicists often put a field on the lines of a grid.",
  "standsFor": {
   "the posts": "the points of a lattice",
@@ -14,7 +14,7 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_millennium_yang_mills.py",
-  "sha256": "40865ed55c3061cf91cbc364f3710b9adde878c79eec183c216e77c768a21dca",
+  "sha256": "ad02fd23ad4bc3ad8c679061751b1edb17c6b69882ce13d44352917e65713eb1",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
    "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
@@ -23,19 +23,19 @@
   "files": {
    "layout": {
     "file": "lean/art/millennium/yang-mills/layout.webp",
-    "sha256": "436a97ad0f4fd092cf47874ab892ca58644f2c2f142db0bdc95b4b28cb9e0e9b"
+    "sha256": "898172f4d471f58773b2103cf04c9a886a43c742e9dde49c24a3b1f36627ae2b"
    },
    "layout-bare": {
     "file": "lean/art/millennium/yang-mills/layout-bare.webp",
-    "sha256": "0b5527dd34c5877ca1af01e399ee3c77203d9b274b7a9d01c365c6ec6c0a4694"
+    "sha256": "e3a542a9345a29f2db5b29f56f17fb2ce6c1c64d0d33aa1a8df4b859eaf876fc"
    },
    "overlay": {
     "file": "lean/art/millennium/yang-mills/overlay.webp",
-    "sha256": "dfc3c613cd8b186f396096ef3cf01bcfb8239d72ac455385c833c10d87a16c9a"
+    "sha256": "4675a87f3700299bfcf4a7a5f42e30bbab5fad4c6ec8b25e61f2442b9a3d16a0"
    },
    "mask": {
     "file": "lean/art/millennium/yang-mills/mask.webp",
-    "sha256": "16444bcc8badbade838de6455a884b0d168c1d696c7e3dcb88d5c86602bbe1b6"
+    "sha256": "eab04f71e0ca7c0376f7c160862aab38252346249007a888619eca3b8fefb551"
    }
   }
  },
@@ -58,29 +58,36 @@
   "wires": 136,
   "litWires": 4,
   "seen": {
-   "wire6-2-7-2": 0.941,
-   "wire6-2-6-3": 0.816,
-   "wire6-3-7-3": 0.877,
-   "wire7-2-7-3": 0.797
+   "wire6-2-7-2": 0.962,
+   "wire6-2-6-3": 0.856,
+   "wire6-3-7-3": 0.885,
+   "wire7-2-7-3": 0.844
   },
   "centre_px": {
    "wire6-2-7-2": [
-    1097.7,
-    404
+    968.2,
+    340.0
    ],
    "wire6-2-6-3": [
-    1060.7,
-    382
+    933.8,
+    313.9
    ],
    "wire6-3-7-3": [
-    1090.1,
-    365.9
+    964.7,
+    292.9
    ],
    "wire7-2-7-3": [
-    1124.7,
-    382
+    998.0,
+    313.7
    ]
-  }
+  },
+  "gapToTheFriends_px": 95,
+  "layerBox_px": [
+   530,
+   159,
+   1218,
+   482
+  ]
  },
  "mustBeTrue": [
   {
@@ -96,7 +103,7 @@
  ],
  "checkThePainting": "Lay the overlay over the painting. No painted fence, post or wire may be beside the exact ones.",
  "overlay": {
-  "what": "the hill with all posts and wires",
+  "what": "the posts and the wires",
   "how": [
    "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
    "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
@@ -104,7 +111,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/yang-mills/overlay.webp -composite OUT",
-  "limits": "The lattice of the picture is flat, and the question of the page is about four dimensions. The page does not speak of lattices, so the caption must say that this is only a picture. The bright square is no answer and no mass gap.",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). The hill is for the painter; all posts must stand on its grass. The lattice of the picture is flat, and the question of the page is about four dimensions. The page does not speak of lattices, so the caption must say that this is only a picture. The bright square is no answer and no mass gap.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [
@@ -123,7 +130,7 @@
     1704
    ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large plain bare green hill. The hill is bare. No fence, no posts, no wires, no vineyard, no net, no fields, no road, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large grassy hill in the middle. Its broad smooth side leans towards us. The hill has soft grass, light and shade, and nothing stands on it. No fence, no posts, no wires, no vineyard, no net, no fields, no road, no houses, no trees, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
    "negative_prompt": "fence, posts, wires, vineyard, net, fields, road, houses, trees, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
   },
@@ -133,20 +140,23 @@
   }
  ],
  "candidates": [],
- "rejected": {
-  "all": "the hill of the layer covers the end of the telescope and the spyglass; 2562 a second robot"
- },
- "painted": {
-  "date": "2026-12-28",
-  "by": "orchestrator, on macuahuitl",
-  "workflow": "lean/art/workflows/qwen-edit-layout.json",
-  "size_px": [
-   1408,
-   880
-  ],
-  "shipped_px": [
-   1600,
-   1000
-  ]
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "the hill of the layer covers the end of the telescope and the spyglass; 2562 a second robot"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
  }
 }
