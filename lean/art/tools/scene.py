@@ -21,6 +21,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Euler, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import need_gpu  # noqa: E402,F401  (stops here on a computer without a graphics card)
 
 WOOD, WOOD_D, POT, POT_RIM, SOIL = (0.36, 0.22, 0.12), (0.26, 0.15, 0.08), (0.78, 0.42, 0.26), (0.86, 0.52, 0.34), (0.16, 0.1, 0.06)
 LEAF, GLASS, WALL, FLOOR, BEAM = (0.35, 0.55, 0.3), (0.8, 0.9, 0.92), (0.88, 0.93, 0.88), (0.9, 0.84, 0.72), (0.6, 0.42, 0.25)
