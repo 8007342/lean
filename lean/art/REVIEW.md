@@ -1815,3 +1815,13 @@ Built from the checked briefs, after the operator had answered on the pictures. 
 - `conway-soldiers`: the brightness of the tiles has the right order, but it is not to scale. With the true scale the last tiles would be dark. The tubes are to scale.
 - `bonse`: all stones are the same size, but too small to be counted at a glance. The caption has to give the numbers 30 and 17.
 - Left out against the briefs' theme: the rain cape in `bonse`, which cannot be seen from above.
+
+### The check of these six against the proofs (orchestrator, 28 December 2026)
+
+All six are right and wait for the next painting window. The numbers were worked out again by hand: the ring of three kings, 8 + 3 with the limits 2 and 4, the areas 3 and 5, 23r² − 86r − 145 = 0 with the root 5, the weight 0.700, and 17 of 30 rows.
+
+- `conway-soldiers`: brightness in the right order is enough. The caption says that brighter means heavier, and gives no scale.
+- `anning-erdos`: the caption must say that a bead belongs to the ring of its colour, and that only the red one lies on its own ring.
+- `lattice-polygons`: the square may touch the parallelogram. They share a rod, and that is the point.
+- `bonse`: the caption gives 30 and 17. Leaving out the rain cape is fine.
+- `fibonacci-nim`: the prompt of `3da4df2e7` is the one to use.
