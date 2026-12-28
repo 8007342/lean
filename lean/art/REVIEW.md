@@ -1891,3 +1891,14 @@ Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** Wi
 - `zeta-zeros-near-height` is the hardest one. It shows the real point s = 1/2, and the page needs complex s.
 - `np-complete-fast`: two bowls outside say that some questions are not in NP. That is true, but the page does not prove it. If it is too much, the two bowls can go.
 - `reduction-to-np` has no brief: its free step 3 already has the film brief with the same content.
+
+### The check of the six layouts of `ab2805c51` and the six briefs of `d74e70787` (orchestrator, 28 December 2026)
+
+**Layouts: all six are right** and wait for the painting window. Counted in the pictures: three doors between eight studs; 24 trees with bands at 10, 20 and 21; 17 and 2 · 13 tiles; the pile turned round twice, with both arrows; pegs at 0, 7 and 18; 15 seeds in both trays, three of them moved. The trays of `prime-polynomial` one behind the other are better than side by side.
+
+**Briefs: all six are right and may be built.** Compared with the page steps and the Lean statements there; the numbers were computed again.
+
+- `mertens-first`, `loomis-whitney`, `bar-tiling`: no change.
+- `np-union`: no change. In `Union.lean` the bit 1 leads to the second checker, the one for B.
+- `zeta-zeros-near-height`: a real s is fine for a picture, and the caption says so. ζ(1/2) + 2 = 0.5396 agrees with our own sum. **One change:** a golden piece needs no new form. Piece n lies between the heights 1/√(n+1) and 1/√n, and these ranges do not overlap. So every piece only slides sideways into the frame, at its own height, with its form unchanged. Then one sees at once that all pieces together stay below the area 1. Please assert that, and let the pieces keep their heights.
+- `np-complete-fast`: keep the two bowls outside, because "and no others" is half of the claim. Caption, added: "The two bowls outside stand for questions that do not reduce to B. That there are such questions is known, but this page does not prove it."
