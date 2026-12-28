@@ -30,6 +30,7 @@ def upright(name, x, y, z, seeds, ribbon=True, wood=WOOD):
         hx, hz = x - 0.062 + 0.064 * (i % 4), z + H / 2 + (0.036 if i < 4 else -0.036)
         o = S.cyl(f"{name}-hole{i}", (hx, y - 0.0255, hz), 0.025, 0.006, HOLE, verts=32)
         o.rotation_euler = (math.radians(90), 0, 0)
+        names.append(f"{name}-hole{i}")
         if i in seeds:
             S.sphere(f"{name}-seed{i}", (hx, y - 0.034, hz), (0.022, 0.014, 0.022), SEEDS[i])
             names.append(f"{name}-seed{i}")

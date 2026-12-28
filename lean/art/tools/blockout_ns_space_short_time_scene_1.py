@@ -52,7 +52,7 @@ def ribbon(n, x):
     if n == "gentle":
         f = lambda s: (0.52 * (s - 0.5), 0.03 * math.sin(2 * math.pi * s), 0.05 * math.sin(2 * math.pi * s + 0.5))
     else:
-        w = lambda s: 2 * math.pi * (1.9 * s + 0.75 * s * s)   # faster and faster, so that it looks like no letter
+        w = lambda s: 2 * math.pi * (4.2 * s + 0.8 * s * s)   # a coil of five turns: with two loops it looked like the letters "ll"
         f = lambda s: (0.42 * (s - 0.5) - 0.075 * math.sin(1.0 * w(s) + 0.5), 0.07 * math.cos(w(s)), 0.02 + 0.13 * math.cos(w(s) + 0.3) * (1 - 0.35 * s))
     c = Vector((x, 0, TOP + 0.02 + 0.5 * LEVEL))
     m = 240

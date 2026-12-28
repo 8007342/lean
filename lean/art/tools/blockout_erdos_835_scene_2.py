@@ -55,7 +55,7 @@ def build():
     Y.lathe("cup", (c.x, c.y, c.z + 0.008), [(0, 0), (0.034, 0), (0.05, 0.03), (0.052, 0.085), (0.046, 0.085), (0.044, 0.07), (0, 0.07)], (0.90, 0.94, 0.95), 32)
     S.cyl("tea", (c.x, c.y, c.z + 0.080), 0.044, 0.004, (0.62, 0.36, 0.16), verts=32)
     extra = [n + e for n in names for e in ("-soil",)]
-    return {"every": names, "over": names + extra, "bare": names + extra, "least": {n: 0.3 for n in names}, "out": {"traysToDo": TODO, "traysDone": DONE, "inHisHands": 1}}
+    return {"held": [(-1, "mac"), (1, "mac")], "every": names, "over": names + extra, "bare": names + extra, "least": {n: 0.3 for n in names}, "out": {"traysToDo": TODO, "traysDone": DONE, "inHisHands": 1}}
 
 
 if __name__ == "__main__":

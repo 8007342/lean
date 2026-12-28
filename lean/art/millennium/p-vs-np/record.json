@@ -1,0 +1,186 @@
+{
+ "theme": "millennium",
+ "item": "p-vs-np",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The question of the page: can every problem whose answers are quick to check also be solved quickly?",
+ "standsFor": {
+  "the maze": "a problem",
+  "a way through it": "an answer: quick to check, once somebody shows it"
+ },
+ "source": [
+  "site/millennium/p-vs-np/index.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_millennium_p_vs_np.py",
+  "sha256": "a362900d4ee8bad0dd7fd37b6ed74e11265cb9e05d88929a0005b8565f4dcbc9",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_millennium_p_vs_np.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/millennium/p-vs-np/layout.webp",
+    "sha256": "669656749064bd1c7ee98131a6d8d56a2d1c61bc3b1911a0e72f0c57db708930"
+   },
+   "layout-bare": {
+    "file": "lean/art/millennium/p-vs-np/layout-bare.webp",
+    "sha256": "abf4505a773a116dfaa1d4d9c828970f68aef6428e31c53cb371142c25770317"
+   },
+   "overlay": {
+    "file": "lean/art/millennium/p-vs-np/overlay.webp",
+    "sha256": "bdba757cd833188569ab913674a0eea182157839f59bbdd3e21ce87207fa38d8"
+   },
+   "mask": {
+    "file": "lean/art/millennium/p-vs-np/mask.webp",
+    "sha256": "beb08c2d8bfefa41cf5cc25cfa6e8456ac867745998af57b656efc591d4a8de7"
+   }
+  }
+ },
+ "counts": {
+  "mazes": 1,
+  "gates": 2,
+  "markedPaths": 0,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "places": 126,
+  "hedges": 148,
+  "gates": 2,
+  "markedPaths": 0,
+  "peopleInTheMaze": 0,
+  "seen": {
+   "hill": 0.518
+  },
+  "centre_px": {
+   "hill": [
+    885,
+    437.5
+   ]
+  },
+  "hillRoundTheLayer_px": 54,
+  "gapToTheFriends_px": 77,
+  "layerBox_px": [
+   519,
+   160,
+   1228,
+   498
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "The maze is far and empty",
+   "layout": "yes",
+   "painting": null
+  },
+  {
+   "what": "No path through it is marked",
+   "layout": "yes. The program only checks that every place can be reached: 126 places, 148 pieces of hedge and 2 gates",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. No footprints, thread or line may be on the paths.",
+ "overlay": {
+  "what": "the maze: its hedges and its paths",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/p-vs-np/overlay.webp -composite OUT",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). The hill is for the painter; the whole maze must lie on its grass. In the layout at least 40 pixels of the hill are round the layer (measured: hillRoundTheLayer_px). A maze is a picture and not an example: a way through a maze like this one can be found quickly. The caption must say so, or must not say that this maze is hard. It must not say anything about the answer.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/millennium/p-vs-np/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, in very clear air in the late afternoon. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance through a small brass spyglass. Beyond the wall, far below, lies a wide plain green land with one large grassy hill in the middle. Its broad smooth side leans towards us. The hill has soft grass, light and shade, and nothing stands on it. No maze, no hedges, no bushes, no paths, no road, no fields, no houses, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "maze, hedges, bushes, paths, road, fields, houses, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/p-vs-np/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2663,
+   "verdict": "recommended",
+   "checked": "the whole maze lies on the hill (exact layer), no way is marked",
+   "render": "a7c77d5622373fd64f21e62385cc33dcb6d1b28539d4d641e4e75f9b569896cf",
+   "overlay": "overlay.webp",
+   "overlaySha256": "bdba757cd833188569ab913674a0eea182157839f59bbdd3e21ce87207fa38d8",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "7c0734bfb331df36ef888f7e42476f838dec3a32144e38134fbeeb8aeceb00da"
+  },
+  {
+   "n": 2,
+   "seed": 2662,
+   "verdict": "right",
+   "checked": "as candidate 1; one sees one eye of the robot",
+   "render": "5033708abd49352d13ed936209df17ba38157621a3496ee753931980b0bec55e",
+   "overlay": "overlay.webp",
+   "overlaySha256": "bdba757cd833188569ab913674a0eea182157839f59bbdd3e21ce87207fa38d8",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "38d53a743ebc5614a3dea3d3ce2f189fd3bfc504332d75021e647732033382b3"
+  }
+ ],
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "the hill of the layer covers the end of the telescope, the spyglass and the antenna of the robot"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "rejected": {
+  "2661": "the lowest hedge stands at the foot of the hill, and the robot is white"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

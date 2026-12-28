@@ -121,12 +121,15 @@ def hold(obj, joint, offset=(0, 0, 0)):
     return obj
 
 
+HELD = {}                                                   # name of a part -> its arm: an arm of the exact layer stays apart from the body
+
+
 def seamless(prefix):
-    """Joins the parts of a figure that have the same colour, so that no outline runs across a face or a sleeve."""
+    """Joins the parts of a figure that have the same colour, so that no outline runs across a face or a sleeve. An arm in HELD is joined only with itself."""
     groups = {}
     for o in list(bpy.data.objects):
         if o.name.startswith(prefix + "-") and o.type == "MESH":
-            groups.setdefault(o.data.materials[0].name, []).append(o)
+            groups.setdefault((o.data.materials[0].name, HELD.get(o.name)), []).append(o)
     for key, parts in groups.items():
         bpy.ops.object.select_all(action="DESELECT")
         for o in parts:
@@ -135,6 +138,23 @@ def seamless(prefix):
         if len(parts) > 1:
             bpy.ops.object.convert(target="MESH")
             bpy.ops.object.join()
+
+
+def holding(prefix, side):
+    """Makes the hand of a figure an object of its own, for the exact layer: a hand that holds a thing of the layer belongs into the layer too.
+
+    side: -1 or 1, as in the names of the joints. Call it before `shot`; returns the name of the object."""
+    new = f"hold-{prefix}{side}"
+    kinds = tuple(f"{prefix}-{k}{side}" for k in ("mitt", "palm", "finger", "thumb"))
+    parts = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(kinds)]
+    assert parts, "the figure has this hand"
+    for i, o in enumerate(parts):
+        o.name = f"{new}-{i}"
+    seamless(new)
+    left = [o for o in bpy.data.objects if o.name.startswith(new + "-")]
+    assert len(left) == 1, "one hand, one colour"
+    left[0].name = new
+    return new
 
 
 def shot(name, loc, target, lens=35, shadows=True):

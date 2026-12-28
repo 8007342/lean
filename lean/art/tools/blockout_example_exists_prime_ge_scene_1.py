@@ -69,7 +69,7 @@ def build():
     hand = Y.world("mac-hand_r")
     S.sphere("lamp", hand + Vector((0.03, -0.01, 0)), (0.030,) * 3, (0.45, 0.95, 0.92))
     every.append("pebble")
-    return {"every": every, "over": every + [f"halo{k}" for k in glowing if k <= 13], "bare": ["pebble"],
+    return {"held": [(-1, "tla")], "every": every, "over": every + [f"halo{k}" for k in glowing if k <= 13], "bare": ["pebble"],
             "least": {**{f"stone{k}": 0.5 for k in range(1, 14)}, "stone8": 0.4, "pebble": 0.5},
             "out": {"pebbles": 1, "pebbleOnStone": PICK, "glows": False, "nextGlowing": nxt, "glowingUpTo13": [k for k in glowing if k <= 13]}}
 

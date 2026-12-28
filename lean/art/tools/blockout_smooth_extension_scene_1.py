@@ -57,7 +57,7 @@ def build():
     o.rotation_euler = (math.radians(90), 0, 0)
     S.capsule("reel-string", e + Vector((-0.08, 0, 0)), (e.x - 0.14, 0.0, 0.026), 0.006, CHALK)
     every = patches + boards
-    return {"every": every, "over": every + ["line", "roller", "roller-stick", "roller-axle", "reel-string"], "bare": every, "least": {"patch0": 0.5, "board0": 0.4},
+    return {"held": [(1, "mac")], "every": every, "over": every + ["line", "roller", "roller-stick", "roller-axle", "reel-string"], "bare": every + ["roller", "roller-stick", "roller-axle"], "least": {"patch0": 0.5, "board0": 0.4},
             "out": {"patches": COUNT, "areaOfEachToTheLast": 0.5, "boards": len(boards)}}
 
 

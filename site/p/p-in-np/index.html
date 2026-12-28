@@ -32,15 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A box inside a larger, dashed one. All that is in the inner box is in the outer one too. Whether the outer box has more in it is not settled." focusable="false">
-<rect class="si" x="10" y="8" width="140" height="84" rx="10" stroke-dasharray="4 4"/>
-<rect class="sa" x="24" y="24" width="66" height="54" rx="8"/>
-<circle class="ft" cx="42" cy="42" r="3.5"/>
-<circle class="ft" cx="70" cy="50" r="3.5"/>
-<circle class="ft" cx="48" cy="64" r="3.5"/>
-</svg></div><div>
-<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>What is quick to answer is quick to check: P lies inside NP</h1></div></div>
+<figure class="scene"><img src="/art/p-in-np-800.webp" srcset="/art/p-in-np-800.webp 800w, /art/p-in-np.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A post room in the evening, with a wall of pigeonholes full of paper. The small robot stands on a green desk behind a frame with beads and holds up a round green token. A sealed envelope lies unopened on the desk, and the pink axolotl looks on."></figure><div class="under"><p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>What is quick to answer is quick to check: P lies inside NP</h1></div>
 <section aria-label="The result in words"><p class="lead">Some questions have an answer that a computer can find quickly. For others we only know that a yes can be checked quickly, if somebody gives us the right hint. A filled-in Sudoku is such a hint: hard to find, easy to check. This theorem says that every question of the first kind is also of the second. That is no surprise: if you can find the answer yourself, you need no hint. It is the easy direction. It does not say whether the two kinds are the same. That is the famous problem of P versus NP, and it is not settled.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -178,7 +171,13 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (11 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#p-in-np">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#p-in-np">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A box inside a larger, dashed one. All that is in the inner box is in the outer one too. Whether the outer box has more in it is not settled." focusable="false">
+<rect class="si" x="10" y="8" width="140" height="84" rx="10" stroke-dasharray="4 4"/>
+<rect class="sa" x="24" y="24" width="66" height="54" rx="8"/>
+<circle class="ft" cx="42" cy="42" r="3.5"/>
+<circle class="ft" cx="70" cy="50" r="3.5"/>
+<circle class="ft" cx="48" cy="64" r="3.5"/>
+</svg></div><figcaption class="small">A box inside a larger, dashed one. All that is in the inner box is in the outer one too. Whether the outer box has more in it is not settled.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a yes-or-no question <math><mi>L</mi></math> about strings of bits. Suppose that a machine <math><mi>M</mi></math> answers it in polynomial time. We must show that a yes can be checked in polynomial time, with the help of a second string <math><mi>w</mi></math>.</p>
 <p>The idea is one sentence: the checker ignores <math><mi>w</mi></math> and finds the answer by itself. In the official text for Clay, <button type="button" class="ref" popovertarget="pv-ref-paper-cook-pvsnp" title="Paper or source: Cook’s text on P versus NP">Stephen Cook</button> calls this trivial. On paper nothing more is needed. A proof in Lean must also build the machine that ignores <math><mi>w</mi></math>, and count its steps.</p>
 <p>This is the easy direction. It says nothing about whether P and NP are equal, and that is the prize problem.</p>
@@ -1762,5 +1761,5 @@ lua scripts/check_proofs.lua</code></pre>
       Computability.encodingBoolBool.encode
       (fun pair : List Bool × List Bool =&gt; f pair.1) := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pairTM" title="Lean definition: pairTM"><code>pairTM</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-pairTM_outputsInTime" title="Lean definition: pairTM_outputsInTime"><code>pairTM_outputsInTime</code></button></p><p><a href="#decl-pairTM_firstProjectionInPolyTime">Full code, in step 4</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>
