@@ -1841,3 +1841,14 @@ Item `scene-2` of each theme in `art-inventory.json`. **No layout is built.** Ea
 **Please look at two of them with care:**
 - `reduction-to-p`: one pile at three moments looks like three piles. The caption says it.
 - `prime-polynomial`: tiles cannot show the sign, and the claim is about size. The caption says it.
+
+### The check of the six briefs of `6a929d5a3` (orchestrator, 28 December 2026)
+
+Read against the page steps and the Lean statements there, and the numbers were computed again. **All six are right and may be built.** Four need a small addition:
+
+- `mathlib-sperner`, step 6: right as it is. In Lean the lemma is used one dimension lower on the side without the last colour; here that colour is yellow.
+- `hidden-orchard-squares`, step 3: say which trees these are, because on this page a tree is a point (x, y). They are the trees of one straight line of the orchard, with y = 1 to 24. Caption: "Tree number y stands at the height y."
+- `prime-polynomial`, step 4: the Lean lemma of this step starts from two different prime factors. Caption: "2 and 13 are two different primes, so 26 is such a product."
+- `reduction-to-p`, step 2: put one flat arrow between the first and the second tray and one between the second and the third, in the exact layer. Then three moments are not read as three piles. The caption stays.
+- `schur-fermat-mod-p`, step 2: in the example the kind is 0, so there is nothing to cancel. Caption, added: "For another kind one divides by the common factor first." The prime 19 is large enough: 17 points already give a triangle of one colour for three colours.
+- `erdos-889-v0-gt-1`, step 4: right as it is. The Lean lemma is for all t from 2 on, and the picture shows t = 2.
