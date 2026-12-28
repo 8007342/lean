@@ -26,7 +26,8 @@ def signs : List Bool → List Token
   | a :: b :: x => Token.ofBits a b :: signs x
   | _ => []
 
-/-- One entry of the list in the certificate: `10` and `11` end a name. -/
+/-- One sign of the list in the certificate: `00` and `01` are the bits 0 and 1, and `10` and `11` are the mark that
+stands in front of a name. (The checker reads the list from the back, so there the mark comes after the name.) -/
 def itemOfBits (a b : Bool) : Option Bool := if a then none else some b
 
 /-- The list in the certificate. -/
