@@ -13,6 +13,7 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   - Done too: the nine scenes of `memo` (table in the last section of `REVIEW.md`). `lean-forge` checks five of them against the pages, because the camera or a holder changed.
   - Those nine are approved too; all 37 `ns-` scenes have a right layout.
   - The mound of `ns-ladyzhenskaya`: the repaired layout is a separate item, `ns-ladyzhenskaya/hero-clean`. **Waits for the operator:** the chosen picture 45 is from the older layout; keep it, or paint and compare the repaired one.
+  - `ns-comes-to-rest/scene-1` is repaired after the first paintings (both glasses in the layer) and waits for the next painting window.
   - Then nothing more until `lean-forge` has judged the paintings.
 - **Pushing:** the operator said on 28 December 2026 that work branches are to be committed and pushed often. No separate yes is needed; `main` is not covered.
 - **Rendering on `memo` works:** `need_gpu.py` accepts the AMD Radeon 780M through `blender-python`. Seven scenes take three minutes, three at a time. Scripts must be inside the project.
@@ -26,6 +27,8 @@ The session renders block-outs (layouts) in Blender for the pictures of the site
   2. Add an entry to `records.lua` (texts, seeds, prompt) and a report to `lean/art/REVIEW.md`.
   3. `publish.sh "subject" theme[/scene-n]...` writes the records, checks, commits, merges, pushes, and checks again on origin. It writes the records anew: findings about earlier paintings must be put back under `earlierLayout`.
 - Blender runs through `blender-python` (`bpy` 5.3.0). The old `~/.cache/tillandsias-project/bpy/venv2` does not get the graphics card.
-- Seeds used so far: up to 2384 for main pictures of the older themes, 2461 to 2467 for the last ones. Take new ones.
+- Seeds used so far: up to 2384 for main pictures of the older themes, 2461 to 2478 for the last ones. Take new ones.
 - Rules for a layout, learnt from the reviews: what carries the mathematics is in the exact layer, never in the painting too; no hand in the layer unless the mathematics needs it (then in `arms=`); no large painted surface in the layer; read `lean/explain/<id>.md` before the brief; look at each curve as a letter or a digit.
+- Rules for a prompt, from `lean-forge` (28 December 2026): say what is there, not what is missing. "No tail on the other side" makes stray tails, and "no rain" makes rain. Write "The tail of the axolotl is on the left side of its body in the picture", and name an empty place ("bare planks"). `TAIL` in `records.lua` still has the old sentence.
+- A thing that carries a part of the exact layer (a glass with streaks) belongs in the layer as a whole: the painter moves it by some pixels.
 - This computer makes layouts only. The host refused local painting for lack of memory; the coordinator paints on another host.

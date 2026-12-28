@@ -1447,3 +1447,13 @@ The prompts and the checks of these scenes say the same as the layouts now. A br
 - Now nothing stands before a mound. Of the low mound 99 % is seen (the tall one hides the rest), of the tall one all (asserted). Tlatoāni with the rake keeps 42 pixels and Mācron with the trowel 40, at 1600 x 1000; what a friend holds is measured too.
 - The mounds are the same. Tlatoāni is smaller and stands farther left and farther back, with the tail on the right. The camera is 0.13 m further left.
 - Mācron holds the trowel beside the mound and does not pat it. If this layout is painted and chosen, the alt text must change: it says "pats the tall one".
+
+## 28 December 2026: `ns-comes-to-rest/scene-1`, both glasses in the exact layer (host `memo`)
+
+`lean-forge` found in the first paintings: the painter moves the glass by some pixels and the streaks stick out of it, the tea has two colours, and the rails turn towards the viewer.
+
+- Both glasses with their tea are in the layer now, with the streaks in the first and a plain level surface in the second. The tea is the same colour in both. `layout-bare` has two empty places on the trolleys.
+- Gaps from the whole glass and the strip, in pixels: Tlatoāni 41 and 46, Mācron 63 and 79. Seen from the camera, Tlatoāni would stand behind the second glass, so in the second half the place is 38 cm further right on the step. All else is the same in both (asserted).
+- The second group stands 7 cm nearer to the strip than before.
+- The prompt names no glass and no tea, says what the empty place is ("bare smooth planks"), and says that the rails run along the picture. New seeds: 2475 to 2478.
+- `NO` still says "No writing, no digits, no marks, no arrows, no crown"; I did not change it, because all scenes share it.
