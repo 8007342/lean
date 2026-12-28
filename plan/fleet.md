@@ -523,7 +523,7 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 ## 28 December 2026, state after two releases
 
 - **Live:** 66 theorems (`734ba696`). `np_complete_fast` was attacked by Antigravity, not by Codex as planned: no gap.
-- **Pictures on trial:** the page `/pictures/` shows every candidate and both films. 40 theorem pages have the suggested picture, marked `trial` in `lean/art/pictures.json`. Numbers 60 to 76 are on `work/4045-orch` and go out with the next release.
+- **Pictures on trial:** the page `/pictures/` shows every candidate and both films. 40 theorem pages have the suggested picture, marked `trial` in `lean/art/pictures.json`. Numbers 60 to 76 are live too (`fb7f2e03`).
 - **The operator still decides:** which pictures stay, and whether the style of the two films is right. No third film before that.
 
 | Task | Who | Where |
