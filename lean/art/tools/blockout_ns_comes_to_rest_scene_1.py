@@ -98,6 +98,7 @@ if __name__ == "__main__":
     S.camera = _camera
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["strip", "first-swirl"], ["strip", "first-swirl"], bare=["strip", "first-swirl"]).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME, ("first-tla", "first-mac", "later-tla", "later-mac"))
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"moments": 2, "trolleys": "one, shown twice", "streaksFirst": streaks, "streaksLater": 0, "sticks": 0, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"moments": 2, "trolleys": "one, shown twice", "streaksFirst": streaks, "streaksLater": 0, "sticks": 0, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

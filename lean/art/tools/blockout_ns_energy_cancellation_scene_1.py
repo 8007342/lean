@@ -112,6 +112,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
     least = min(v for k, v in seen.items() if "petal" in k)
     print("beam", seen["b-beam"], "least petal", least)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"balances": 1, "pans": 2, "petalsInEachPan": PETALS, "beam": "level", "leastPetalSeen": least, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"balances": 1, "pans": 2, "petalsInEachPan": PETALS, "beam": "level", "leastPetalSeen": least, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

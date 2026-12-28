@@ -110,6 +110,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["gentle-ribbon", "wild-ribbon", "gentle-sand-up", "wild-sand-up"], over, bare=over).items()}
     print({k: round(v, 3) for k, v in size.items()}, "glasses", round(big, 5), round(small, 5), seen)
     assert min(seen["gentle-ribbon"], seen["wild-ribbon"]) > 0.8
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"tanks": 2, "sandglasses": 2, "ribbons": 2, "secondDerivativesSquared": {k: round(v, 2) for k, v in size.items()}, "largeGlassOverSmall": round(big / small, 1), "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"tanks": 2, "sandglasses": 2, "ribbons": 2, "secondDerivativesSquared": {k: round(v, 2) for k, v in size.items()}, "largeGlassOverSmall": round(big / small, 1), "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

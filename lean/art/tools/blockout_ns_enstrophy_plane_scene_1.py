@@ -45,19 +45,21 @@ def build():
     C.start(False)
     E.garden()
     E.basin()
-    # Mācron on the rim at the right holds a short rod; the wheel hangs from its tip by a string, well above the water
-    b = math.radians(-2)
-    C.mac(((E.R + E.RIM / 2) * math.cos(b), (E.R + E.RIM / 2) * math.sin(b), E.TOP + 0.005), 0.6, facing=-58, aim_r=(122, 2, 0), aim_l=(20, 18, 0), mood="happy")
-    h = E.world("mac-hand_r")
-    tip = h + Vector((-0.42, -0.16, 0.13))
+    # a post on the rim, behind on the right, has an arm; the wheel hangs from its end by a string, well above the water
+    b = math.radians(-20)
+    C.mac(((E.R + E.RIM / 2) * math.cos(b), (E.R + E.RIM / 2) * math.sin(b), E.TOP + 0.005), 0.6, facing=-58, aim_r=(20, 18, 0), aim_l=(20, 18, 0), mood="happy")
+    a = math.radians(40)
+    foot = Vector(((E.R + E.RIM / 2) * math.cos(a), (E.R + E.RIM / 2) * math.sin(a), E.TOP))
+    head, tip = foot + Vector((0, 0, 0.5)), Vector((0.42, 0, 0.92))
     c = Vector((tip.x, tip.y, tip.z - 0.34))
     over, top = wheel(c)
-    S.capsule("w-rod", h + (h - tip) * 0.12, tip, 0.011, OAK)
+    S.capsule("w-post", foot, head, 0.018, OAK)
+    S.capsule("w-rod", head, tip, 0.011, OAK)
     S.capsule("w-string", tip, top, 0.005, (0.95, 0.92, 0.84))
-    over += ["w-string", "w-rod"]
+    over += ["w-string", "w-rod", "w-post"]
     C.tla((-0.78, 1.02, 0), 1.3, facing=20, aim_r=(22, 12, 0), aim_l=(104, 0, 0), tail=-52)
     E.cape()
-    print("hand", [round(v, 2) for v in h], "wheel", [round(v, 2) for v in c], "water", E.WATER_Z)
+    print("wheel", [round(v, 2) for v in c], "water", E.WATER_Z)
     assert c.z - 0.09 > E.WATER_Z + 0.02, "out of the water"
     for o in bpy.data.objects:
         if o.name.startswith(("w-", "strap", "rush")):
@@ -68,12 +70,12 @@ def build():
 if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
-    hands = [C.holding("mac", -1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     bpy.context.scene.display.light_direction = Vector((-0.1, 0.3, 0.95)).normalized()
     C.SKY = E.OVERCAST
     C.shot(NAME, (0.02, -3.0, 2.0), (0.02, 0.25, 0.72), 40)
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over + hands, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"wheels": 1, "axles": 1, "paddles": PADDLES, "wheel": "flat", "axle": "upright", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"wheels": 1, "axles": 1, "paddles": PADDLES, "wheel": "flat", "axle": "upright", "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

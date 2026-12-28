@@ -107,6 +107,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["vine", "m-vine", "m-pole", "m-glass"], over, bare=over).items()}
     print(seen)
     assert min(seen["m-vine"], seen["vine"]) > 0.7
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"vines": 1, "mirrors": 1, "poles": 1, "lineInTheMirror": "straight, meets the floor at the pole", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"vines": 1, "mirrors": 1, "poles": 1, "lineInTheMirror": "straight, meets the floor at the pole", "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

@@ -85,6 +85,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
     print(min(seen.values()))
     assert min(seen.values()) > 0.75
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"pairs": 3, "curvesOnEachMap": CURVES, "distanceM": spans, "smallestPartSeen": min(seen.values()), "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"pairs": 3, "curvesOnEachMap": CURVES, "distanceM": spans, "smallestPartSeen": min(seen.values()), "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

@@ -101,6 +101,7 @@ if __name__ == "__main__":
     C.shot(NAME, (0.0, -2.9, 1.65), (0.0, 0.2, 0.5), 37)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["tea0", "tea1", "tea2", "streaks0", "streaks1"], over, bare=over).items()}
     print(lengths, seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"bowls": 3, "stirring": [s for _, s in BOWLS], "streakLengthM": lengths, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"bowls": 3, "stirring": [s for _, s in BOWLS], "streakLengthM": lengths, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

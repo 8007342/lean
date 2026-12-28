@@ -78,6 +78,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, [f"flag{k}" for k in range(4)] + ["trace"], over, bare=over).items()}
     print(seen)
     assert min(v for k, v in seen.items() if k != "trace") > 0.9
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"flagsOnTheIce": 3, "flagsOnTheStone": 1, "traces": 1, "stones": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"flagsOnTheIce": 3, "flagsOnTheStone": 1, "traces": 1, "stones": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

@@ -63,6 +63,7 @@ if __name__ == "__main__":
     ask = [f"{n}-water{k}" for n in LEVELS for k in range(4)]
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"boxes": 2, "compartmentsInEach": 4, "levelsM": {n: v[1] for n, v in LEVELS.items()}, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"boxes": 2, "compartmentsInEach": 4, "levelsM": {n: v[1] for n, v in LEVELS.items()}, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

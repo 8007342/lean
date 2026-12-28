@@ -79,6 +79,7 @@ if __name__ == "__main__":
     C.shot(NAME, (0.08, -3.2, 1.75), (0.08, 0.2, 0.52), 37)
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["mound"], over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"directions": 2, "linesInEach": LINES, "angleDegrees": 90, "mounds": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"directions": 2, "linesInEach": LINES, "angleDegrees": 90, "mounds": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

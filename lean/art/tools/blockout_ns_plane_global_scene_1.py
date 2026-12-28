@@ -130,6 +130,7 @@ if __name__ == "__main__":
     seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
     print(seen)
     assert min(seen[f"c-wide{k}"] for k in range(WAVES)) > 0.6 and max(seen[f"c-fine{k}"] for k in range(12)) == 0, "five teeth are seen, no fine one"
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"waves": crests, "openTeeth": WAVES, "coveredTeeth": 12, "trays": 1, "combs": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"waves": crests, "openTeeth": WAVES, "coveredTeeth": 12, "trays": 1, "combs": 1, "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

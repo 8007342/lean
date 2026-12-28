@@ -96,23 +96,14 @@ def build():
     assert len(sides) == 5 and fits == [True, True, True, False, True], "four tiles fit into a compartment, one is too large"
     assert all(f for f, t in zip(fits, TILES) if t[2]) and sum(t[2] for t in TILES) == 3, "three stamps, all on tiles that fit"
     assert all(b[0] - a[0] > (p + q) / 2 + 0.02 for a, b, p, q in zip(TILES, TILES[1:], sides, sides[1:]))
-    C.tla((-0.72, 0.8, 0), 1.3, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
-    # Mācron at the right end of the tray holds the stamp over the next tile
-    C.mac((0.74, 0.08, TOP), 0.58, facing=-58, aim_r=(80, -6, 0), aim_l=(20, 16, 0), mood="happy")
-    m = world("mac-hand_r")
-    d = Vector((TILES[4][0] + 0.09, TRAY_Y + 0.03, 0)) - Vector((m.x, m.y, 0))
-    for o in bpy.data.objects:
-        if o.name.startswith("mac") and o.parent is None:
-            o.location += d
-    m = world("mac-hand_r")
-    print("hand", [round(v, 3) for v in m])
-    S.cyl("stamp-foot", (m.x, m.y - 0.012, m.z - 0.055), 0.034, 0.03, WAX)
-    S.cyl("stamp-neck", (m.x, m.y - 0.012, m.z - 0.02), 0.014, 0.05, SHELF)
-    S.sphere("stamp-knob", (m.x, m.y - 0.012, m.z + 0.02), (0.026, 0.026, 0.026), SHELF)
-    feet = min((o.matrix_world @ v.co).x for o in bpy.data.objects if o.name.startswith("mac-foot") for v in o.data.vertices)
-    print("feet", round(feet, 3))
-    assert feet > -0.215 + 0.83, "Mācron stands beside the tray, not in it"
-    assert m.z - 0.07 > TOP + 0.075, "the stamp has not touched the tile yet"
+    C.tla((-1.15, 0.8, 0), 1.0, facing=14, aim_r=(20, 12, 0), aim_l=(20, 12, 0), tail=58)
+    # the stamp stands beside the tray, ready for the next tile; no hand holds it
+    C.mac((1.08, 0.22, TOP), 0.58, facing=-30, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
+    x, y = 0.8, -0.36
+    S.cyl("stamp-foot", (x, y, TOP + 0.015), 0.034, 0.03, WAX)
+    S.cyl("stamp-neck", (x, y, TOP + 0.05), 0.014, 0.05, SHELF)
+    S.sphere("stamp-knob", (x, y, TOP + 0.09), (0.026, 0.026, 0.026), SHELF)
+    assert x - 0.034 > -0.215 + 0.83 + 0.03, "the stamp stands beside the tray, not on a tile"
     for o in bpy.data.objects:
         if o.name.startswith(("wtile", "jug", "shelf", "tile", "stamp", "tray")):
             o.display.show_shadows = False
@@ -123,13 +114,13 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
-    hand = C.holding("mac", -1)                              # in the layer, and in the bare layout too
     C.SKY = WALL
     bpy.context.scene.display.light_direction = Vector((0.2, 0.2, 0.96)).normalized()
     C.shot(NAME, (-0.05, -2.7, 2.05), (-0.05, 0.05, 0.75), 37)
     ask = [f"tile{k}" for k in range(5)] + [f"stamped{k}" for k in range(3)]
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over + [hand], bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ask, over, bare=over).items()}
     print(seen)
+    gap = exact.apart(C.OUT, NAME)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"tiles": 5, "stamped": 3, "fit": 4, "tooLarge": 1, "compartments": 4, "sideOfACompartmentM": HOLE, "sidesOfTheTilesM": [TILE, BIG], "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"tiles": 5, "stamped": 3, "fit": 4, "tooLarge": 1, "compartments": 4, "sideOfACompartmentM": HOLE, "sidesOfTheTilesM": [TILE, BIG], "partSeen": seen, "gapToTheFriends_px": gap, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

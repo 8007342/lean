@@ -209,14 +209,22 @@ def _rim(m):
     return np.argwhere(m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])).astype(np.float32)
 
 
-def gaps(out, name):
-    """After `layers`: how many pixels each friend, as it is seen, keeps from the layer."""
+def gaps(out, name, who=("tla", "mac")):
+    """After `layers`: how many pixels each friend, as it is seen, keeps from the layer. `who`: the names of the figures."""
     a = _pixels(os.path.join(out, f"{name}-mask.png"))[..., 0]
     P, got, tmp = _rim(a > 0.02), {}, os.path.join(out, f"{name}-who.png")
-    for who in ("tla", "mac"):
-        root = bpy.data.objects[f"{who}-root"]
+    for one in who:
+        root = bpy.data.objects[f"{one}-root"]
         parts = {o.name: (1, 1, 1) for o in root.children_recursive}
         Q = _rim(_flat(tmp, parts, "OFF")[..., 0] > 0.5)
-        got[who] = round(min(float(np.sqrt(((P[i:i + 500, None] - Q[None]) ** 2).sum(2).min())) for i in range(0, len(P), 500)))
+        got[one] = round(min(float(np.sqrt(((P[i:i + 500, None] - Q[None]) ** 2).sum(2).min())) for i in range(0, len(P), 500)))
     os.remove(tmp)
+    return got
+
+
+def apart(out, name, who=("tla", "mac"), least=40):
+    """After `layers`: stops when a friend is nearer to the layer than `least` pixels, because a painter moves the figures a little."""
+    got = gaps(out, name, who)
+    print("gaps", got)
+    assert min(got.values()) >= least, f"{name}: a friend is too near to the layer: {got}, at least {least} pixels"
     return got
