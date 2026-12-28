@@ -1753,3 +1753,13 @@ All eight are right and can be painted. With the 14 main pictures that makes 22 
 - A wide bare place beside small friends attracts a third figure (`l-tiles`, `dominoes`). It helped in `dominoes` to say that the two are the only figures, and that the place down to the lower edge is one even area. "Stands far back near the wall, small" made a tiny second axolotl.
 - "A smooth machine with a round back" became a wheel on the back in `graph`. Try "a smooth plain back".
 - `ns-space-trouble-early`: an oar in the water is wrong here, because nobody may push the boat.
+## 28 December 2026: `knight-tour/scene-2`, the robot stands behind the fields (host `memo`)
+
+In six of six paintings the robot had a tail. Seen from high above it shows its top and its back.
+
+- Mācron stands behind the fields now, at the upper edge, and faces the viewer. The camera is a little lower and farther back. Tlatoāni stands a little nearer.
+- Fields, tours and cords are the same. Gaps: Tlatoāni 102, Mācron 61. The tail is on the right.
+- The prompt names what one sees of the robot (face, light on the chest, arms, legs) and has the two sentences that helped in `dominoes`. It does not speak of its back. New seeds: 2569 to 2572.
+- If the robot still gets a tail, the next step is to put it into the exact layer.
+
+The new layout of `knight-tour/scene-2` is right: the same fields and cords, and the robot is seen from the front. It waits for the next window.
