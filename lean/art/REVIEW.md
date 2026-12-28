@@ -1587,3 +1587,13 @@ The two numbers are the distances to the layer in pixels. The tail is on the lef
 **Please look at:** the difference between `polya-vinogradov` and its scene-1, which has the same floor. Here one sees the whole floor from outside, with an open walk; there a closed ring of seven arrows from inside.
 
 `ns-space-trouble-early` had this layout since 27 December, but no painting of it. New: the tail is seen, the distance from the post is measured, and the prompt says "one flat, smooth, matt slate-blue surface" for the canal.
+
+### Review of group 1 (orchestrator, 28 December 2026)
+
+All five are right and can be painted.
+
+- `ns-space-trouble-early`: the mist ends at the post, and the boat is past it. The caption must say that the time before the post is not settled.
+- `mertens-first`: eleven steps, at the primes from 2 to 31, as wide as the gaps between them. The gap to the rail, worked out a second time, stays between 0.35 and 1.18. The caption says "stays bounded", not "stays the same".
+- `mertens-third`: 1/2, 1/3, 4/15, 8/35, 16/77. The last two levels are close (23 and 21 hundredths), as they must be.
+- `polya-vinogradov`: the nine values, worked out a second time, add up to 0, and the walk ends at the ball. It does not repeat scene-1: there equal turns close a regular ring, here an irregular walk stays near its start. The caption must say that the rope is drawn far too near.
+- `zeta-zeros-near-height`: three lamps in the frame, and the gaps shrink towards the top. The caption calls the lamps mean distances, not zeros.
