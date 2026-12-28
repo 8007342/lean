@@ -557,3 +557,14 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | `sat-in-np` (SAT is in NP) | attack open: Codex, Antigravity or Big Pickle | As before: everything is ready on `work/4291-satr` (`5db3dac44`), only the attack by an AI of another make is missing |
 | Layouts | `memo`, `lenovinha` | Every scene of the inventory that had a layout is painted. The prompts in `records.lua` agree with the records |
 | Third film | nobody yet | Waits for the operator's answer on style and speed of the first two |
+
+## 17:35 UTC, 28 December: pictures 110 to 173 are chosen
+
+The operator approved the recommendations. Number 45 stays, and 153 is closed (`closed` in `lean/art/choices.json`: shown nowhere). No picture waits for a choice.
+
+| Task | Who | State |
+|---|---|---|
+| Six layouts, all `scene-2`: kings, fibonacci-nim, lattice-polygons, anning-erdos, conway-soldiers, bonse | `memo` | Free to start; the briefs are checked |
+| Next painting window | orchestrator, after asking the host | knight-tour/scene-2 is ready, the six above follow. A window needs about 20 sets |
+| `sat-in-np` | attack open: Codex, Antigravity or Big Pickle | Only the attack by an AI of another make is missing |
+| Third film | nobody yet | The operator has not answered on style and speed |
