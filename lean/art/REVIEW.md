@@ -1421,3 +1421,19 @@ In the other five scenes the layer did not move or shrink. I did not change the 
 | `ns-space-same-height/scene-1` | 93 | 43 | Tlatoāni stands farther back. The prompt does not say "rain" any more. |
 
 I did not change the briefs.
+
+## 28 December 2026: the `ns-` scenes, group 3 (lenovinha)
+
+**Ready for painting: 7 scenes.** With these, all 20 scenes of this host are done. I looked at each layout and each bare layout. No layer moved or shrank.
+
+| Scene | Gap to Tlatoāni (px) | Gap to Mācron (px) | Tail | What is different |
+|---|---|---|---|---|
+| `ns-space-short-time/scene-1` | 89 | 53 | left | Tlatoāni stands on a chest behind the table, above the tanks. |
+| `ns-space-short-time/scene-2` | 86 | 47 | left | Tlatoāni stands on a low bench behind the table. The brief says that both stand before the tank. |
+| `ns-space-slow/scene-1` | 56 | 87 | left | Tlatoāni stands on a low bench behind the counter, left of the balance. |
+| `ns-space-trouble-early/scene-1` | 116 | 68 | left | Mācron stands nearer to the end of the boat. The prompt does not say "rain" any more. |
+| `ns-spin-grows-smooth/scene-1` | 84 | 41 | left | Tlatoāni stands farther back, and its feet are seen. |
+| `ns-square-blowup/scene-1` | 43 | 79 | right | Tlatoāni is smaller and stands between the pole and the mirror. It still points at the mirror. |
+| `ns-start-decides/scene-1` | 48 | 63 | left | Tlatoāni stands on a chest before the window, above the maps. The prompt does not say "rain" any more. |
+
+I did not change the briefs.
