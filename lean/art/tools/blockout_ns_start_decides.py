@@ -103,19 +103,11 @@ def build():
     gap = min(curve(k + 1, i / 60) - curve(k, i / 60) for k in range(CURVES - 1) for i in range(61))
     print("change", round(lo, 4), round(hi, 4), "smallest distance between two curves of one map", round(gap, 4), "hands", [round(v, 2) for v in a])
     assert 0 < lo and hi < 0.4 * gap, "close everywhere, equal nowhere, and it is clear which two curves belong together"
-    # Mācron at the open door holds the wind meter with three cups outside
+    # Mācron at the open door waves with one hand and holds nothing
     S.box("step", (1.72, 1.35, 0.06), (0.5, 0.4, 0.12), OAK, bevel=0.01)
-    C.mac((1.72, 1.35, 0.12), 0.56, facing=-10, aim_r=(20, 18, 0), aim_l=(122, 36, 0), mood="happy")
-    m = world("mac-hand_l")
-    top = m + Vector((0.02, 0, 0.24))
-    S.capsule("meter-stick", m + Vector((0, 0, -0.05)), top, 0.009, OAK_D)
-    for k in range(3):
-        t = math.radians(20 + 120 * k)
-        e = top + Vector((0.1 * math.cos(t), 0.1 * math.sin(t), 0))
-        S.capsule(f"meter-arm{k}", top, e, 0.005, BRASS)
-        S.sphere(f"meter-cup{k}", e, (0.034, 0.034, 0.034), BRASS)
+    C.mac((1.72, 1.35, 0.12), 0.56, facing=-10, aim_r=(20, 18, 0), aim_l=(152, -42, 0), mood="happy")
     for o in bpy.data.objects:
-        if o.name.startswith(("map", "line", "leaf", "meter", "hill", "front", "frame", "lamp", "slope", "door", "wall")):
+        if o.name.startswith(("map", "line", "leaf", "hill", "front", "frame", "lamp", "slope", "door", "wall")):
             o.display.show_shadows = False
     return over, round(lo * H, 4), round(hi * H, 4)
 
@@ -123,13 +115,14 @@ def build():
 if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
     over, lo, hi = build()
+    hands = [C.holding("tla", -1), C.holding("tla", 1)]      # they are in the layer, and in the bare layout too
     C.SKY = SKY
     bpy.context.scene.display.light_direction = Vector((0.3, 0.25, 0.92)).normalized()
     C.shot(NAME, (0.1, -3.1, 1.5), (0.08, 0.4, 0.95), 37)
     things = ["map1"] + [f"line{n}{k}" for n in (0, 1) for k in range(CURVES)]
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, things, over + hands, bare=over).items()}
     print(seen)
     assert min(v for k, v in seen.items() if k.startswith("line")) > 0.8
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
-        json.dump({"maps": 2, "curvesOnEach": CURVES, "smallestDistanceM": lo, "largestDistanceM": hi, "windMeters": 1, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
+        json.dump({"maps": 2, "curvesOnEach": CURVES, "smallestDistanceM": lo, "largestDistanceM": hi, "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

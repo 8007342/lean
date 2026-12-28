@@ -79,10 +79,11 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
+    hands = [C.holding("tla", 1), C.holding("mac", -1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.SKY
     bpy.context.scene.display.light_direction = Vector((-0.3, 0.25, 0.92)).normalized()
     C.shot(NAME, (-0.07, -3.3, 1.5), (-0.07, 0.4, 0.94), 38.5)
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["ring0", "ring1", "ring2"], over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["ring0", "ring1", "ring2"], over + hands, bare=over).items()}
     print(seen)
     assert min(seen.values()) > 0.9
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:

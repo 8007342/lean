@@ -74,11 +74,12 @@ if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
+    hands = [C.holding("tla", 1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.SKY
     bpy.context.scene.display.light_direction = Vector((-0.3, 0.25, 0.92)).normalized()
     C.shot(NAME, (0.08, -3.4, 1.42), (0.08, 0.4, 0.98), 37)
     three = [f"wheel-{w[0]}" for w in WHEELS]
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, three + ["ribbon"], over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, three + ["ribbon"], over + hands, bare=over).items()}
     print(seen)
     assert min(seen.values()) > 0.93, "no wheel is hidden"
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:

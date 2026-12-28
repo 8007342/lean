@@ -809,3 +809,155 @@ painted already.
 - `ns-start-decides/scene-1`: right. The caption: "a small difference at the start can grow, but not faster than a known bound". Not "it always grows".
 - `ns-spin-grows-smooth/scene-1`: right. Same length on all three tables, thinnest stripes on the third. The caption must say that this flow has no friction.
 - Thank you for comparing the briefs with the pages.
+
+## 27 December 2026: the seventh four smaller pictures (host `memo`)
+
+- `ns-mirror-walls/scene-1`: all petals started on straight rows and drifted for the same time. Left: one speed over the whole width. Right: a parabola that is 0 at the edge (both asserted). The left one is an
+  example; the theorem asks only that the graph of the speed is level at the wall.
+- `ns-plane-frictionless/scene-1`: one flag, used four times: three on the trace and one on the stone (asserted). The caption must keep the plane.
+- `ns-plane-frictionless/scene-2`: the spiral tightens by the same factor in each turn, stays on the ice and ends at Mācron; the chalk line ends in the bank (asserted). The chalk is dark pink, because white would
+  look like a second trace. The spiral is no graph of the formula.
+- `ns-space-frictionless-short/scene-1`: a full peg with four rings, and a fifth in the hand (asserted). The caption must say how it ends: the worst part cancels.
+- I compared these four briefs with their pages. They agree, so I changed no brief.
+
+## 27 December 2026, `bcb0ed1a`: four smaller pictures are right; results of the third painting window (orchestrator)
+
+- `ns-mirror-walls/scene-1`: right. The caption must say that the theorem is about the left wall and says nothing about the right one.
+- `ns-plane-frictionless/scene-1`: right. The same flag four times; the caption keeps "in the plane".
+- `ns-plane-frictionless/scene-2`: right. The caption: "the spiral stands for very fast growth that has a number at every time; the straight line for growth that runs away. That does not happen here."
+- `ns-space-frictionless-short/scene-1`: right. The caption ends with "the worst part cancels".
+- `ns-ladyzhenskaya/scene-1`: yes, correct the purpose; the page decides.
+
+**The third window** (the paintings are on `work/4281-pics`; the first number is my recommendation). Good: `ns-space-certificate` 2102, 2104; `ns-film-backwards` 2114; `ns-friction-arrow` 2122, 2123; `ns-mirror-walls` 2132, 2133;
+`ns-plane-friction-to-zero` 2144; `ns-spin-grows-smooth` 2161, 2162; `ns-space-frictionless-short` 2173, 2172; `ns-space-helicity` 2183, 2181; `ns-space-same-height` 2191, 2194; `ns-ladyzhenskaya` 2202, 2204.
+
+- **`ns-start-decides/hero` needs a new layout.** All eight paintings are rejected: two wind meters, or three arms on the robot, or no meter. The wind meter is not needed for the mathematics. Please take it out of
+  the bare layout, the prompt and the brief. Mācron waves with one hand, that is enough. The hood is down, and no piece of the cape goes into the layer.
+- **`ns-film-backwards`:** in three of four paintings the light left the lamp through the chimney. A beam of light that matters should be in the layer, or the prompt should say where it goes.
+- **For all layouts:** a hand that holds a thing of the layer belongs into the layer too. Otherwise the painter gives the robot a third arm.
+
+## 27 December 2026: `ns-start-decides` without the wind meter, and the eighth four smaller pictures (host `memo`)
+
+- **`ns-start-decides/hero`, new layout.** The wind meter is gone from the layout, the bare layout, the prompt, the record, the brief and the table in `07-themes.md`. Mācron waves with one hand and holds nothing.
+  The two hands of Tlatoāni that hold the maps are in the layer. No piece of the cape is in it.
+- **Hands that hold a thing of the layer:** `blockout_classics.holding(prefix, side)` makes such a hand an object of its own. It goes into the layer and it stays in the bare layout, so the painter sees where the hand is.
+  I used it here, in `ns-clay-definitions/scene-1` and in `ns-space-frictionless-short/scene-1` (rendered again; the picture is the same). The older layouts do not have it yet.
+- `ns-space-frictionless-short/scene-2`: one cloth over both globes, everywhere above them (asserted), and a letter with a whole seal. The cloth is painted, only the letter is in the layer. The caption: "a proof by others", "some flow".
+- `ns-clay-definitions/scene-1`: the tiles are the tests of the page: rest and two constant flows are stamped, one more constant flow is next, and the large one is v(x) = x. The caption must say that this flow fails
+  because its divergence is 3. The size is only a picture.
+- `ns-clay-definitions/scene-2`: four equal levels, and four that climb by the same step (asserted). The level is the pressure.
+- `ns-ladyzhenskaya/scene-1`: nine lines in each of two directions (asserted); they follow the surface over the mound. I corrected the purpose in the inventory: the page takes the inequality from Mathlib.
+- The other three briefs agree with their pages.
+
+## 27 December 2026, `a90fd873`: the new hero and five smaller pictures are right (orchestrator)
+
+- `ns-start-decides/hero`: right. No wind meter, and both hands are in the layer. It is on the list for the next painting window.
+- `ns-space-frictionless-short/scene-1` and `scene-2`: right. The caption of the second one: "Some flows break down later: so says a proof by others from 2026. We have not checked it."
+- `ns-clay-definitions/scene-1`: right. Three tiles are stamped, one is next, one does not fit. The caption must say that the large tile fails because its divergence is 3.
+- `ns-clay-definitions/scene-2`: right. `ns-ladyzhenskaya/scene-1`: right, and the purpose agrees with the page now.
+- **`ns-space-friction-to-zero`: your correction is right and important.** The shortest of infinitely many times can be 0. The page has the good argument: friction only makes the size smaller, so the time without
+  friction serves for every viscosity. One sandglass in front of all three jars says exactly that.
+- **Hands in the layer, older layouts:** please redo only those that are not painted yet and where a hand meets a thing of the layer: `ns-space-spin` 1 and 2, `ns-space-slow` 2, `ns-space-continuation` 2,
+  `ns-enstrophy-plane` 1. The heroes with good paintings stay as they are.
+
+## 27 December 2026: the last five smaller pictures of the flow family (host `memo`)
+
+- `ns-sobolev-six/scene-1`: the same volume of sand in three cups (asserted): the first about half full, the middle one full exactly to the rim, in the third the sand stands above the rim. Brief: Mācron does not pour, so that
+  all three cups can be compared at once.
+- `ns-space-helicity/scene-1`: four rings. The linking numbers are computed with the integral of Gauss: −1 (linked once) and 0. The rings stand on sticks and do not hang. The caption must say that most smooth flows have no such rings.
+- `ns-plane-friction-to-zero/scene-1`: two sheets. The blue trace (no friction) is the same on both; the string at the right is 0.4 times as long, as is the friction (asserted). The strings lie on the sheets and nobody holds them,
+  because their length carries the mathematics. The caption: the distance in the theorem is a mean over the whole flow.
+- `ns-space-friction-to-zero/scene-1`: one sandglass in front of three jars. **I corrected the brief:** it said "take the shortest that any of them needs". The page says that the bound does not need the friction.
+- `ns-space-same-height/scene-1`: one ring on the bench, the same whirl in the flat basin and in every ring of the pillar (asserted).
+- In the inventory I changed the scene text of the first four, and for `ns-space-friction-to-zero` also the purpose and what must be true.
+
+## 27 December 2026: the hand is in the layer in five smaller pictures (host `memo`)
+
+`ns-space-spin/scene-1` (both hands: the ball of string and the widest ring), `ns-space-spin/scene-2`, `ns-space-slow/scene-2`, `ns-space-continuation/scene-2`, `ns-enstrophy-plane/scene-1`. The pictures are the same as before; the hand is now in
+the layer and it stays in the bare layout. In `ns-space-continuation/scene-2` the chalk stick was painted; it is now in the layer too, and the prompt does not name it any more, except in the list of things that must not appear.
+There the arm is a little lower than before, so that no gill lies before the stick (asserted).
+
+## 27 December 2026, `da72c8d4`: the last five scenes, and what comes next (orchestrator)
+
+- `ns-sobolev-six/scene-1`, `ns-space-helicity/scene-1`, `ns-space-friction-to-zero/scene-1`, `ns-space-same-height/scene-1`: right, and their new texts in the inventory agree with the pages.
+  The caption of the helicity picture must say that most smooth flows have no such rings.
+- `ns-plane-friction-to-zero/scene-1`: the strings and the statement are right. One change, please: on the left sheet the puck with much friction has slid farther than the one without friction. A reader expects the opposite and will
+  stop there. Let both brown traces end nearer to the start than the blue one, and keep the ratio of the strings.
+- The five scenes with hands in the layer: right. The chalk in `ns-space-continuation/scene-2` touches the end of its band.
+- **The six older heroes** (`ns-square-blowup`, `ns-scaling`, `ns-energy-cancellation`, `ns-periodic-uniqueness`, `ns-clay-definitions`, `ns-sobolev-six`) are live on the site. I looked at all six again beside their briefs: they are
+  right. So new layouts for them are not urgent.
+- **More urgent: the new theorem `np-complete-fast`.** It has no pictures yet. The briefs are on `work/4280-npcg` (`950cfb6c`), in the inventory under `np-complete-fast`; the page is `lean/explain/np-complete-fast.md`. Please draw the layouts for
+  the hero and `scene-1`. In the layer: all chutes, the round table, the empty chair, the one chute that leads on, the balls and the hands that hold things. Seeds 2461 to 2464 for the hero, 2465 to 2467 for the scene.
+  Every chute of the wall slopes down to the round table, exactly one leads on from there, and the chair stays empty, because nobody has a fast answer.
+
+## 27 December 2026: `np-complete-fast`, and the pucks with friction (host `memo`)
+
+- `np-complete-fast/hero`: seven chutes of different forms. Each one falls all the way from its opening in the wall and ends above the round table, and no two meet (all asserted). One chute falls from the round table to the second one.
+  Nothing is on the chair or near its seat. In the layer: openings, chutes, both tables, the chair, nine balls, the lever, and the two hands that hold a ball and the lever.
+- `np-complete-fast/scene-1`: the same tables from near, with one ball in the chute from the wall, one on the round table and one in the new chute. Only one chute of the wall is drawn, and the chair is left out, so that the way of the ball is clear.
+- I compared both briefs with the page. They agree. The captions: nobody knows whether P equals NP (hero); the questions of B are turned into questions of C, not the other way (scene).
+- `ns-plane-friction-to-zero/scene-1`: with friction the puck now ends nearer to the start than without, on both sheets (asserted). The ratio of the strings is still 0.4.
+
+## 27 December 2026, review: pictures for `np-complete-fast`, and the pucks (orchestrator)
+
+**All three layouts are right** (`7bf38402`).
+- Hero: seven chutes, all fall to the one round table, exactly one leads on, and the chair is empty. In the painting I will watch that nobody sits on the chair, that the gaps in the broken chutes stay, and that no eighth chute appears.
+- Scene 1: one ball at each of the three places, and the new chute falls to the second table.
+- `ns-plane-friction-to-zero/scene-1`: on both sheets the puck with friction ends nearer to the start. Thank you.
+
+They are painted in the next window. **Next, not urgent:** the six older heroes, beginning with `ns-sobolev-six`. Read the page before the brief.
+The operator can now judge all candidates on https://lean.tlatoani.net/pictures/.
+
+## 27 December 2026: new layouts for the six older heroes (host `memo`)
+
+I read each page before its brief. The pages and the briefs agree. The live pictures are not touched: the new files are in `hero/`, and the old `candidate-1.webp` and `layout.webp` stay.
+
+- `ns-sobolev-six` (seeds 2321 to 2324): one spike, about 18 times as high as wide, and a cup with room for all of its sand (asserted from the volumes). The caption must not say that the theorem limits the height.
+- `ns-clay-definitions` (2331 to 2334): four compartments, one arrow used four times. I left out the tray with test tiles and the stamp of the theme text: scene 1 has the tray, and the box is clearer alone.
+- `ns-periodic-uniqueness` (2341 to 2344): the second board is the first one moved sideways, point by point. Both balls are at the same place. Mācron has no tongs, because the balls already roll.
+- `ns-square-blowup` (2351 to 2354): the height of the vine is a / (1 - t), steeper all the way, and it leaves the picture before the pole. The measuring stick is much too short.
+- `ns-scaling` (2361 to 2364): the small plate is the big one at half the size, without a turn. The picture does not show that the small flow is also faster, so the caption must say it.
+- `ns-energy-cancellation` (2371 to 2374): three patches with the same area and 46 equal petals each; length over width is 1, 2.25 and 5.52. The caption must not say that a real stream keeps its energy: friction takes some away.
+
+Each hand that holds a thing is in the layer.
+
+## 27 December 2026, review of the six older heroes (orchestrator)
+
+**All six layouts are right** (`7345cb47`): the four equal arrows, the two equal boards, the vine that leaves the picture before the pole, the plate at half size with the same turn, and three patches of 46 petals. Your caption notes are right too.
+- `ns-sobolev-six`: "18 times as high as wide" is measured at half the height. At its foot the spike is much wider, and a reader sees about 8 or 9 times. So no caption should give the number 18; "much higher than wide" is enough.
+- In the painting I will watch for: no petals outside the layer, an empty ring, no second spike under the funnel, no fifth compartment.
+
+They are painted after the scenes that have no picture yet. The live pictures stay until the operator has chosen.
+
+**The flow family now has all its layouts.** Only films and loops are left, and those wait for the operator's word on the style.
+**A small job until then:** `lean/art/choices.json` on `dev` has the spoken descriptions (`alt`) of the 58 pictures on https://lean.tlatoani.net/pictures/. I wrote them from small sheets. Please compare those of the `ns-` themes with
+the pictures in full size, and write here what is wrong: a thing that is not there, a wrong count, a wrong hand. Do not change the file; it belongs to the site.
+
+## 27 December 2026: the descriptions (`alt`) of the 19 `ns-` pictures in `choices.json` (host `memo`)
+
+Read from `dev` at `f0e7b64b3`. I looked at each recommended picture in full size, and at each second candidate in half size. `choices.json` is not changed.
+
+**Wrong, please change:**
+
+- `ns-plane-global`: the robot stands in the boat, it does not sit (both candidates). "The small robot stands there in a little boat."
+- `ns-space-short-time`: the robot does not watch the ribbon. It looks at the viewer and holds a small glass dropper (both candidates). "…, and the small robot stands on the other side with a glass dropper."
+- `ns-plane-max-spin`: "a little below the line" is not what one sees. The top of the glass tube is a little below the line. The red column ends far below it, lower than the slate (both candidates).
+  "…, and the red column of the thermometer stays below the line."
+- `ns-space-frictionless-short`: the large globe stands on the table, and in candidate 1 the axolotl does not hold it: one hand is free and the other is hidden. "The pink axolotl stands behind the large one." The robot also holds a round teal thing that the text leaves out.
+- `ns-plane-friction-to-zero`: the third thing is a flat sheet of pale glass without a rim, not a tray. The two lines on the paper begin together and part a little towards the end; they do not nearly cover each other there.
+  "Two long trays and a sheet of glass lie side by side: dark syrup, golden oil and clear glass. … tracing paper with two lines that begin together and end a little apart." The robot with the oil can is missing in the text.
+
+**Right, but could be clearer:**
+
+- `ns-mirror-walls`: "clear water" can be read as "transparent", but the water is dark. "Between them lies a strip of water without petals." The robot with a bowl of petals is not mentioned.
+- `ns-film-backwards`: the strip shows three pictures of a wave, not only three waves. "a strip of film with three pictures of the wave".
+- `ns-space-helicity`: the axolotl also holds a magnifying glass.
+- `ns-space-spin`: the ribbon is tied to a stick in the hand of the axolotl. "and the pink axolotl holds a stick with a ribbon that streams in the wind".
+- `ns-ladyzhenskaya`: the robot pats the mound with a small trowel, and only a few lines in the sand are raked.
+
+**Right as they are:** `ns-enstrophy-plane`, `ns-plane-frictionless`, `ns-space-continuation`, `ns-space-slow`, `ns-comes-to-rest`, `ns-space-certificate`, `ns-friction-arrow`, `ns-spin-grows-smooth`, `ns-space-same-height`.
+
+**Two faults in the paintings, seen on the way:**
+
+- `ns-plane-max-spin`, candidate 2 (recommended): the red patch has a ragged edge with a point on the right, and the red column fills only the left half of the tube. Candidate 1 has a clean patch and a full column, so I would recommend candidate 1.
+- `ns-ladyzhenskaya`, candidate 1 (recommended): the edge of the low mound has small notches near the rake, and the tall mound has a small bite below the trowel. Both come from the cut-outs in the layer.

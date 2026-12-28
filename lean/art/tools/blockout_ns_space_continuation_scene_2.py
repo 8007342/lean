@@ -59,10 +59,10 @@ def build():
     C.start(False)
     wall()
     deck()
-    C.tla((-0.62, 0.26, DECK), 1.2, facing=16, aim_r=(16, 12, 0), aim_l=(128, -46, 0), tail=-54, head_tilt=-8)
+    C.tla((-0.62, 0.26, DECK), 1.2, facing=16, aim_r=(16, 12, 0), aim_l=(118, -72, 0), tail=-54, head_tilt=-8)
     H.boots()
     h = H.world("tla-hand1")
-    tip = Vector((h.x + 0.2, WALL_Y - 0.035, BANDS[2]))
+    tip = Vector((h.x + 0.3, WALL_Y - 0.035, BANDS[2]))
     over = bands(tip.x)
     S.capsule("chalk-holder", h + (h - tip) * 0.12, h.lerp(tip, 0.86), 0.013, H.OAK_D)
     S.capsule("chalk", h.lerp(tip, 0.86), tip, 0.016, CHALK)
@@ -71,20 +71,22 @@ def build():
     for o in bpy.data.objects:
         if o.name.startswith(("band", "chalk", "stone", "fern")):
             o.display.show_shadows = False
-    return over
+    return over + ["chalk-holder", "chalk"]
 
 
 if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
+    hands = [C.holding("tla", 1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.SKY
     bpy.context.scene.display.light_direction = Vector((0.25, 0.1, 0.96)).normalized()
     C.shot(NAME, (0.02, -3.2, 1.3), (0.02, 0.4, 0.98), 37)
     sc = bpy.context.scene
     assert world_to_camera_view(sc, sc.camera, Vector((0, WALL_Y, WALL_TOP))).y > 1.2, "the wall has no top in the picture"
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over + hands, bare=over).items()}
     print(seen)
+    assert min(seen["chalk"], seen["chalk-holder"]) > 0.8, "no gill lies before the stick"
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump({"bands": 3, "heightsM": BANDS, "waterM": WATER, "wallTop": "not in the picture", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)
     print("ok:blockout", NAME)

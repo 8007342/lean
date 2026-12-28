@@ -1,0 +1,85 @@
+{
+ "theme": "np-complete-fast",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says, for any NP-complete question B: B is fast exactly when P and NP are equal; a question is in NP exactly when it reduces to B; and if B reduces to a question C in NP, then C is NP-complete too. It begins with 'if': no fast answer to B is known, and no NP-complete question is shown here.",
+ "standsFor": {
+  "a chute of the wall": "a rule that quickly turns each question of one A in NP into a question of B with the same answer; each A may have its own rule",
+  "the round table": "B",
+  "the empty chair": "the fast answer that nobody has",
+  "the chute to the small table": "a reduction from B to C"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_np_complete_fast.py",
+  "sha256": "e87bbc5c246344e6415b97c443a7acba33890439dab64c1ac19912d33c361a32",
+  "run": "blender-python lean/art/tools/blockout_np_complete_fast.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/np-complete-fast/hero/layout.webp", "sha256": "162b4826dd3ce28082b2dd2e478dba45f62086b178501b5d46e953be2de6c100"},
+   "layout-bare": {"file": "lean/art/np-complete-fast/hero/layout-bare.webp", "sha256": "f0052119fd821e2509e1652a32f5dea7c75cf9f84e5e7443e1fb5b6d03981778"},
+   "overlay": {"file": "lean/art/np-complete-fast/hero/overlay.webp", "sha256": "78c55e4ac596e5ff39bc9995c9b1d384a2bd62daa056cafca2c60ee873a1b667"},
+   "mask": {"file": "lean/art/np-complete-fast/hero/mask.webp", "sha256": "c514b2c0de01b8dfeeb598b844b8d07535b8b1b9bea504f8e8d7dc4a117e7bac"}
+  }
+ },
+ "counts": {
+ "chutesOnTheWall": 7,
+ "endAboveTheRoundTable": 7,
+ "chutesFromTheRoundTable": 1,
+ "chairs": 1,
+ "onTheChair": 0,
+ "balls": 9,
+ "nearestTwoChutesM": 0.201,
+ "partSeen": {
+  "chute0-0": 0.967,
+  "chute1-0": 0.969,
+  "chute1-1": 0.986,
+  "chute2-0": 0.977,
+  "chute3-0": 1.0,
+  "chute3-1": 1.0,
+  "chute3-2": 1.0,
+  "chute3-3": 1.0,
+  "chute3-4": 0.942,
+  "chute4-0": 0.942,
+  "chute4-1": 0.952,
+  "chute4-2": 1.0,
+  "chute5-0": 0.914,
+  "chute6-0": 0.995,
+  "onward": 0.993,
+  "chair-seat": 0.825,
+  "ball0": 1.0,
+  "ball1": 1.0,
+  "ball2": 1.0,
+  "ball-way0": 0.988,
+  "ball-way1": 1.0,
+  "ball-way2": 0.505,
+  "ball-way3": 0.905,
+  "ball-way4": 1.0,
+  "ball-hand": 0.953
+ },
+ "size_px": [
+  1600,
+  1000
+ ]
+},
+ "mustBeTrue": [
+  {"what": "Every chute on the wall slopes down to the round table, and none ends anywhere else", "layout": "yes, asserted: seven chutes; each falls all the way and ends above the round table, and no two meet", "painting": null},
+  {"what": "Exactly one chute leads away from it, down to the second table", "layout": "yes, asserted", "painting": null},
+  {"what": "The chair is empty", "layout": "yes, asserted: no ball is near the seat; no figure touches it", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the wall is plain and both tables and the chair are missing, and lay overlay.webp over the painting: the seven openings with their chutes, both tables, the chute between them, the chair, the nine balls, the lever, and the two hands that hold a thing. The painted arms must end at these hands; there is no third arm. Nothing may be painted on the chair. The caption must say: nobody knows whether P equals NP.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/np-complete-fast/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/np-complete-fast/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2461, 2462, 2463, 2464],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the sorting room of an old greenhouse post office on a frosty morning, with a wall of pale blue-grey planks, a floor of dark brown boards, one window with frost flowers on its panes at the upper left, a small black iron stove with a warm orange glow behind the axolotl, and a small shelf with two plain brown parcels at the upper right; clear low winter light. In front on the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and a terracotta wool shawl round its shoulders; it holds one empty open hand forward, the other arm hangs down. On the right on a brown wooden crate stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it has exactly two arms: it stretches one empty hand to the left, the other hangs down. No writing, no digits, no marks, no arrows, no crown. The wall between the window and the shelf is bare, and the floor in the middle is empty: no chutes, no pipes, no openings in the wall, no table, no chair, no stool, no balls, no stick.",
+   "negative_prompt": "chutes, slides, pipes, shelves full of letters, holes in the wall, table, chair, stool, balls, stick, lever, third arm, envelope, trophy, key, brass door, person on a chair, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}
