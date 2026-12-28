@@ -15,6 +15,7 @@ import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
 import blockout_ns_space_slow as L  # noqa: E402  (its lathe)
+import courtyard as Y  # noqa: E402
 import exact  # noqa: E402
 import scene as S  # noqa: E402
 
@@ -68,7 +69,9 @@ def build():
     C.start(False)
     shed()
     over, facts = cups()
-    C.tla((-0.42, 0.62, 0), 1.36, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    S.box("step", (-0.85, 1.2, 0.33), (1.5, 0.46, 0.66), OAK_D, bevel=0.012)
+    C.tla((-0.85, 1.18, 0.66), 0.95, facing=8, aim_r=(20, 10, 0), aim_l=(20, 10, 0), tail=58)
+    Y.tail_out(-1, 1.4)
     C.mac((0.96, -0.02, TOP), 0.5, facing=-30, aim_r=(20, 16, 0), aim_l=(20, 16, 0), mood="happy")
     for o in bpy.data.objects:
         if o.name in over or o.name.startswith(("shelf", "plank", "lamp")):
