@@ -1216,3 +1216,15 @@ Every painting was looked at in detail; the findings are in each `record.json`.
   flat wave from the left to the right, the same on both boards. Everything else stays.
 - **Lesson:** look at each curve in a layout also as a letter or a digit. And in a picture about holes, look for holes that the painter added: one hill of `poincare` had a small tunnel.
 - **Next painting window:** the host asks for 20 or more sets at once. There are enough scenes for that. It opens after the operator has said something about the pictures.
+
+## 28 December 2026: curves that look like letters or digits (host `memo`)
+
+**`ns-periodic-uniqueness` hero has a new groove** (new seeds 2381 to 2384): one flat wave from left to right, the same on both boards, asserted point by point. The boards, the balls and the friends stand where they stood. The findings about the first paintings are in `record.json`, under `earlierLayout`.
+
+I looked at the curves in all 70 of my layouts, from contact sheets, and at the doubtful ones in a larger size. Four more had to change. None of them is painted yet, and the prompts and the seeds are the same:
+
+- `ns-space-friction-to-zero`, hero and `scene-1`: each ribbon had two wide turns and looked like the digit 3, so the jars said "3 3 3". Now each has about three narrow turns. The same start and the distances between the ribbons are asserted as before.
+- `ns-square-blowup/scene-1`: the line in the mirror and the pole looked like a part of the letter N. The line is less steep now and has leaves, like the vine. It is still straight and still meets the floor at the pole.
+- `ns-space-short-time/scene-1`: the wild ribbon looked like the letters "ll". Now it is a coil of five turns.
+
+**For you to judge, not changed:** in `ns-space-short-time`, hero, which is painted already, the one ribbon is a long hook and can be read as a J. It stands alone, so I do not think that a visitor will look for a letter there. If you want another ribbon, tell me.

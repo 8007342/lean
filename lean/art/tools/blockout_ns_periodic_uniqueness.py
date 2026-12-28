@@ -25,8 +25,8 @@ BOARD, EDGE, GROOVE, GROOVE_L, YELLOW, TEAL = (0.88, 0.74, 0.52), (0.72, 0.55, 0
 
 
 def way(t):
-    """The groove on a board, seen from its middle: from the back edge to the front, without a fork."""
-    return Vector((0.27 * math.sin(2 * math.pi * 1.25 * t) * (0.75 + 0.25 * t), 0.44 - 0.88 * t, 0))
+    """The groove on a board, seen from its middle: one flat wave from left to right, without a fork. Not from back to front: that looked like the digit 2."""
+    return Vector((-0.34 + 0.68 * t, 0.085 * math.sin(2 * math.pi * 1.5 * t), 0))
 
 
 def strip(name, at, half, z, color):
