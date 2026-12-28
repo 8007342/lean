@@ -409,7 +409,8 @@ test('every chosen picture is in the gallery and at its place, and no film start
     assert.equal(p.candidate, `${c.place}:${c.chosen}`);
     for (const end of ['', scene ? '-600' : '-800']) assert.ok(existsSync(join(ROOT, `site/art/${key}${end}.webp`)), key);
     assert.ok(html.includes(`src="/art/${key}-${scene ? 600 : 800}.webp"`), key);
-    if (scene) {
+    if (c.theme === 'centilean') assert.ok(read('site/centilean/index.html').split('id="next"')[1].includes(`src="/art/${key}-600.webp"`) && c.caption, key);
+    else if (scene) {
       const at = read(`site/p/${c.theme}/index.html`).split(`id="proof-${c.step}"`)[1].split('class="pstep"')[0];
       assert.ok(at.includes(`src="/art/${key}-600.webp"`), `${key} is not at step ${c.step}`);
       assert.ok(at.indexOf('/art/') < at.indexOf('class="inlean"') && c.caption, key);

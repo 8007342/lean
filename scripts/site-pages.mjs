@@ -2,7 +2,7 @@
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
 import { centileanTop, centileanAround } from './site-measures.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, groupItem, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, groupItem, stepPictures, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
@@ -187,6 +187,7 @@ ${drawing('centilean', tree)}
 <p class="small">None of this is a chance of success. One open lemma can hold all the difficulty, and nothing here measures that.</p>
 
 <h2 id="next">Choosing what to do next</h2>
+${stepPictures('centilean')}
 ${paras([
     'The same record gives advice: attack a suspect lemma first, write a new plan when every plan has died, stop when the budget is spent, and otherwise work on the lemma that looks cheapest and has failed least.',
     'That last rule is fair, and Lean has checked the proof. However badly the other lemmas go, no open lemma is left waiting for ever. Fair does not mean clever: the rule cannot promise to pick the best lemma.'])}
