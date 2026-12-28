@@ -1,0 +1,645 @@
+{
+ "id": "sat-in-np",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A decision problem",
+   "math": "A decision problem gives [[b|an answer, yes or no,]] to [[a|every finite string of bits.]]",
+   "lean": {
+    "from": "DecisionProblem",
+    "mark": {
+     "a": "List Bool",
+     "b": "→ [[Bool]]"
+    }
+   },
+   "explain": "A bit is 0 or 1. Lean calls the two values of `Bool` `false` and `true`. A `List Bool` is a finite string of them, such as 1011. The arrow means: for every such string there is one answer. Here `true` is yes and `false` is no.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "1011",
+     "0",
+     "",
+     "110"
+    ]
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Every finite string is allowed, also the empty one.",
+     "here": "A question about numbers or pictures must first be written in bits. That is not part of this definition."
+    }
+   ],
+   "ask": "Does this give exactly one answer, yes or no, to every finite string of bits, also to the empty one?"
+  },
+  {
+   "kind": "definition",
+   "title": "The name of a variable",
+   "math": "A variable is known by its name. The name is [[a|a finite string of bits.]]",
+   "lean": {
+    "from": "VarName",
+    "mark": {
+     "a": "List Bool"
+    }
+   },
+   "explain": "A variable is a thing that can be true or false. We say “x” or “y”. A machine needs a name in bits. `List Bool` is a finite string of bits.",
+   "picture": {
+    "type": "satnames"
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Two names are the same only if every bit is the same.",
+     "here": "So 1 and 01 are two different variables. The empty string is a name too."
+    }
+   ],
+   "ask": "Is a variable known only by a string of bits?"
+  },
+  {
+   "kind": "definition",
+   "title": "A literal",
+   "math": "[[a|A literal is made of two things:]] [[b|the name of a variable]] and [[c|a sign, yes for the variable itself and no for its opposite.]]",
+   "lean": {
+    "from": "Literal",
+    "mark": {
+     "a": [
+      "structure Literal where",
+      "deriving DecidableEq"
+     ],
+     "b": "name : VarName",
+     "c": "positive : Bool"
+    }
+   },
+   "explain": "`structure` puts several things together, here a name and a sign. The lines between `/--` and `-/` are notes for people. `deriving DecidableEq` says that Lean can compare two literals.",
+   "picture": {
+    "type": "satliteral"
+   },
+   "miss": [
+    {
+     "words": "positive : Bool",
+     "text": "The sign says nothing about the value of the variable.",
+     "here": "It only says if the literal is “y” or “not y”."
+    }
+   ],
+   "ask": "Is a literal a variable or its opposite, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "A clause",
+   "math": "A clause is [[a|a finite list of literals.]]",
+   "lean": {
+    "from": "Clause",
+    "mark": {
+     "a": "List Literal"
+    }
+   },
+   "explain": "A clause is meant as an “or” of its literals. This line only says what it is made of. What “or” means comes on a later card.",
+   "picture": {
+    "type": "satformula",
+    "show": "clause"
+   },
+   "miss": [
+    {
+     "words": "List Literal",
+     "text": "The list may be empty.",
+     "here": "A clause may also have only one literal, or a hundred."
+    }
+   ],
+   "ask": "May a clause have any finite number of literals?"
+  },
+  {
+   "kind": "definition",
+   "title": "A formula",
+   "math": "A formula is [[a|a finite list of clauses.]]",
+   "lean": {
+    "from": "CNF",
+    "mark": {
+     "a": "List Clause"
+    }
+   },
+   "explain": "A formula is meant as an “and” of its clauses. `CNF` stands for conjunctive normal form. That is the usual name for this form, an “and” of “or”s.",
+   "picture": {
+    "type": "satformula",
+    "show": "formula"
+   },
+   "miss": [
+    {
+     "words": "CNF",
+     "text": "Only formulas of this form are covered, an “and” of “or”s.",
+     "here": "A formula such as “(x and y) or z” must be rewritten first. This form is common, but it is a restriction.",
+     "level": "changes"
+    },
+    {
+     "words": "List Clause",
+     "text": "The list may be empty.",
+     "here": "The formula without clauses is allowed."
+    }
+   ],
+   "ask": "Is a formula here always an “and” of “or”s?"
+  },
+  {
+   "kind": "definition",
+   "title": "When a literal is true",
+   "math": "Let $v$ choose true or false for each variable. A literal is true if [[a|the value of its variable]] is [[b|its sign.]]",
+   "lean": {
+    "from": "Literal.IsTrue",
+    "mark": {
+     "a": "v l.name",
+     "b": "= [[l.positive]]"
+    }
+   },
+   "explain": "`v` gives a value for each name. So “y” is true when $v$ makes y true. And “not y” is true when $v$ makes y false.",
+   "picture": {
+    "type": "satcases"
+   },
+   "miss": [
+    {
+     "words": "v : VarName → Bool",
+     "text": "The choice belongs to the name, not to the place in the formula.",
+     "here": "If y occurs five times, it has the same value five times."
+    }
+   ],
+   "ask": "Is “not y” true exactly when y is false?"
+  },
+  {
+   "kind": "definition",
+   "title": "When a formula is true",
+   "math": "Under the choice $v$ a formula is true if [[a|every clause]] [[b|contains a literal that is true.]]",
+   "lean": {
+    "from": "CNF.IsTrue",
+    "mark": {
+     "a": "∀ c ∈ φ,",
+     "b": "∃ l ∈ c, l.IsTrue v"
+    }
+   },
+   "explain": "The sign ∀ reads “for every”, and ∃ reads “there is”. So the clauses are joined by “and”, and the literals of a clause by “or”.",
+   "picture": {
+    "type": "satchoice"
+   },
+   "miss": [
+    {
+     "words": "∀ c ∈ φ",
+     "text": "A formula without clauses is true under every choice.",
+     "here": "There is no clause that could be false."
+    },
+    {
+     "words": "∃ l ∈ c",
+     "text": "A formula with an empty clause is never true.",
+     "here": "An empty clause has no literal that could be true."
+    }
+   ],
+   "ask": "Must every clause have at least one true literal?"
+  },
+  {
+   "kind": "definition",
+   "title": "Satisfiable",
+   "math": "A formula is satisfiable if [[a|there is a choice $v$]] [[b|that makes it true.]]",
+   "lean": {
+    "from": "CNF.Satisfiable",
+    "mark": {
+     "a": "∃ v : VarName → Bool,",
+     "b": "φ.IsTrue v"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”. One choice is enough. Nothing is said about how to find it.",
+   "picture": {
+    "type": "satall"
+   },
+   "miss": [
+    {
+     "words": "v : VarName → Bool",
+     "text": "The choice gives a value to every name, also to names that are not in the formula.",
+     "here": "Those other values change nothing."
+    }
+   ],
+   "ask": "Is one good choice enough?"
+  },
+  {
+   "kind": "definition",
+   "title": "Four signs",
+   "math": "[[a|There are exactly four signs:]] [[b|the bits 0 and 1,]] and [[c|the end of a literal and the end of a clause.]]",
+   "lean": {
+    "from": "Token",
+    "mark": {
+     "a": [
+      "inductive Token",
+      "deriving DecidableEq, Fintype"
+     ],
+     "b": "bit (b : Bool)",
+     "c": [
+      "| endLiteral",
+      "| endClause"
+     ]
+    }
+   },
+   "explain": "The word `inductive` lists all the signs that there are. `bit` stands for two of them, one for each bit. The last line says that Lean can compare signs, and that there are finitely many.",
+   "picture": {
+    "type": "satsigns",
+    "show": "signs"
+   },
+   "miss": [
+    {
+     "words": "Bool",
+     "text": "The bits have two uses.",
+     "here": "They write the name of a variable, and also the sign of a literal."
+    }
+   ],
+   "ask": "Are these four signs all that a formula is written with?"
+  },
+  {
+   "kind": "definition",
+   "title": "Two bits for each sign",
+   "math": "[[a|Each sign becomes a string of bits.]] [[b|A bit $b$ becomes $0b$.]] [[c|The end of a literal becomes 10, and the end of a clause becomes 11.]]",
+   "lean": {
+    "from": "Token.bits",
+    "mark": {
+     "a": "Token.bits : Token → List Bool",
+     "b": ".bit b => [false, b]",
+     "c": [
+      ".endLiteral => [true, false]",
+      ".endClause => [true, true]"
+     ]
+    }
+   },
+   "explain": "The machine reads only bits, so each sign becomes two bits. `false` is 0 and `true` is 1.",
+   "picture": {
+    "type": "satsigns",
+    "show": "bits"
+   },
+   "miss": [
+    {
+     "words": "[false, b]",
+     "text": "A first bit 0 says that a bit follows. A first bit 1 says that something ends.",
+     "here": "So no two signs have the same code."
+    }
+   ],
+   "ask": "Does each of the four signs get its own two bits?"
+  },
+  {
+   "kind": "definition",
+   "title": "How a literal is written",
+   "math": "A literal is written as [[a|the bits of its name,]] then [[b|its sign,]] then [[c|the end of the literal.]]",
+   "lean": {
+    "from": "Literal.tokens",
+    "mark": {
+     "a": "l.name.map .bit",
+     "b": ".bit l.positive",
+     "c": ".endLiteral"
+    }
+   },
+   "explain": "`++` puts two lists one after the other. `map .bit` makes a sign of each bit of the name. The sign is 1 for the variable itself, and 0 for its opposite.",
+   "picture": {
+    "type": "satcode",
+    "show": "literal"
+   },
+   "miss": [
+    {
+     "words": ".bit l.positive",
+     "text": "The last bit before the end does not belong to the name.",
+     "here": "It is the sign. So a literal with the empty name still has one bit."
+    }
+   ],
+   "ask": "Is the last bit before the end the sign of the literal?"
+  },
+  {
+   "kind": "definition",
+   "title": "How a clause is written",
+   "math": "A clause is written as [[a|its literals, one after the other,]] and then [[b|the end of the clause.]]",
+   "lean": {
+    "from": "Clause.tokens",
+    "mark": {
+     "a": "c.flatMap Literal.tokens",
+     "b": "[.endClause]"
+    }
+   },
+   "explain": "`flatMap` writes each literal, and puts the pieces one after the other.",
+   "picture": {
+    "type": "satcode",
+    "show": "clause"
+   },
+   "miss": [
+    {
+     "words": "[.endClause]",
+     "text": "The empty clause is written too.",
+     "here": "It is only the end sign, and its code is 11."
+    }
+   ],
+   "ask": "Does every clause close with its own end sign?"
+  },
+  {
+   "kind": "definition",
+   "title": "How a formula is written",
+   "math": "A formula is written as [[a|its clauses, one after the other.]]",
+   "lean": {
+    "from": "CNF.tokens",
+    "mark": {
+     "a": "φ.flatMap Clause.tokens"
+    }
+   },
+   "explain": "Again `flatMap` puts the pieces one after the other. Nothing is written at the end of the formula.",
+   "picture": {
+    "type": "satcode",
+    "show": "formula"
+   },
+   "miss": [
+    {
+     "words": "φ.flatMap",
+     "text": "The formula without clauses has no signs at all.",
+     "here": "So its code is the empty string."
+    }
+   ],
+   "ask": "Are the clauses written one after the other, with nothing added?"
+  },
+  {
+   "kind": "definition",
+   "title": "The code of a formula",
+   "math": "The code of a formula is [[a|its signs,]] [[b|each written with two bits.]]",
+   "lean": {
+    "from": "CNF.encode",
+    "mark": {
+     "a": "φ.tokens",
+     "b": "flatMap Token.bits"
+    }
+   },
+   "explain": "The result is a string of bits, and a machine can read it. The length counts later: time and certificates are measured by it.",
+   "picture": {
+    "type": "satcode",
+    "show": "bits"
+   },
+   "miss": [
+    {
+     "words": "flatMap Token.bits",
+     "text": "A large number in a name does not make the code long.",
+     "here": "Variable number 1000 can have the name 1111101000, with 10 bits. Nothing is counted out in strokes."
+    }
+   ],
+   "ask": "Is the code the signs of the formula, with two bits for each?"
+  },
+  {
+   "kind": "definition",
+   "title": "The problem SAT",
+   "math": "The answer of SAT for a string $x$ is yes exactly when [[a|$x$ is the code of some formula]] and [[b|this formula is satisfiable.]]",
+   "lean": {
+    "from": "SAT",
+    "mark": {
+     "a": "∃ φ : CNF, φ.encode = x",
+     "b": "φ.Satisfiable"
+    }
+   },
+   "explain": "`decide` makes yes or no out of a claim that is true or false. `noncomputable` says that this line gives no way to compute the answer. No two formulas have the same code; that is proved in Lean.",
+   "picture": {
+    "type": "satanswers"
+   },
+   "miss": [
+    {
+     "words": "φ.encode = x",
+     "text": "A string that is no code gets the answer no.",
+     "here": "It is not an error, and it is not left open."
+    },
+    {
+     "words": "∃ φ : CNF",
+     "text": "The empty string gets the answer yes.",
+     "here": "It is the code of the formula without clauses, and that formula is true. The string 11 is one empty clause, and gets no."
+    }
+   ],
+   "ask": "Does a string get yes only if it is the code of a satisfiable formula?"
+  },
+  {
+   "kind": "definition",
+   "title": "A question about two strings",
+   "math": "The checker $R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "c": "Computability.encodingBoolBool.encode",
+     "a": "[[(Computability.encodingList Bool) (Computability.encodingList Bool)]]).encode",
+     "b": "Computability.encodingProd"
+    }
+   },
+   "explain": "`encodingProd` writes the two strings one after the other. Each bit gets a mark that says from which string it is. So the machine always knows where $x$ ends.",
+   "picture": {
+    "type": "pairing",
+    "x": "1011",
+    "w": "010"
+   },
+   "miss": [
+    {
+     "words": "encodingProd",
+     "text": "With the marks there are four symbols: 0 and 1 from $x$, 0 and 1 from $w$.",
+     "here": "Without marks, 1 and 01 would look the same as 10 and 1."
+    }
+   ],
+   "ask": "Can the machine always tell which bits are from x and which are from w?"
+  },
+  {
+   "kind": "definition",
+   "title": "The time for two strings",
+   "math": "[[a|There is one machine]] that answers [[b|$R$]] for every $x$ and $w$. Its steps are at most [[c|a polynomial]] in the length of $x$ plus the length of $w$.",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "a": "Nonempty",
+     "c": "Turing.TM2[[ComputableInPolyTime]]",
+     "b": "Computability.encodingBoolBool.encode [[R]]"
+    }
+   },
+   "explain": "This is the same condition as for one string. Only the input is longer now: it holds both strings. The machine must stop for every pair, also if $w$ is of no use. The answer is again one bit.",
+   "picture": {
+    "type": "pairing",
+    "x": "10110",
+    "w": "0111"
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "The time is counted in both lengths together, not in the length of $x$ alone.",
+     "here": "In the definition of NP the length of $w$ is limited. So there the time is also a polynomial in the length of $x$."
+    }
+   ],
+   "ask": "Is the time counted in the sum of both lengths, for every pair of strings?"
+  },
+  {
+   "kind": "definition",
+   "title": "A certificate",
+   "math": "[[a|There is a string $w$]] such that [[b|the checker $R$ accepts $x$ together with $w$.]] We call $w$ a certificate.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∃ [[w : List Bool]]",
+     "b": "R (x, w) = true"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”. `R (x, w) = true` says that the checker answers yes for $x$ and $w$. Nothing is said about how to find $w$. It only has to exist.",
+   "picture": {
+    "type": "sudoku",
+    "puzzle": "0400 1000 0030 0002",
+    "filled": "2413 1324 4231 3142"
+   },
+   "miss": [
+    {
+     "words": "∃ w : List Bool",
+     "text": "The certificate is not computed by anybody.",
+     "here": "NP is about how quick it is to check a certificate, not how quick it is to find one."
+    }
+   ],
+   "ask": "Does the certificate only have to exist, with nothing said about how to find it?"
+  },
+  {
+   "kind": "definition",
+   "title": "Certificates are short",
+   "math": "The length of $w$ is [[a|at most $p(n)$, where $n$ is the length of $x$]] and [[b|$p$ is a polynomial.]]",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "w.length ≤ p.eval x.length",
+     "b": "∃ [[p : Polynomial ℕ]]"
+    }
+   },
+   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The coefficients of $p$ are natural numbers, 0, 1, 2 and so on: that is the ℕ.",
+   "picture": {
+    "type": "limit",
+    "x": "1011",
+    "lengths": [
+     0,
+     5,
+     8,
+     10
+    ]
+   },
+   "miss": [
+    {
+     "words": "p.eval x.length",
+     "text": "The limit is taken at the length of $x$, not of $w$.",
+     "here": "Without a limit, a very long $w$ would give the checker as much time as it likes. Then NP would be far too large."
+    }
+   ],
+   "ask": "Is the length of w limited by a polynomial in the length of x, and not in its own length?"
+  },
+  {
+   "kind": "definition",
+   "title": "Yes exactly when",
+   "math": "[[a|For every $x$,]] [[b|the answer $L(x)$ is yes exactly when]] such a $w$ exists.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∀ x,",
+     "b": "L x = true ↔"
+    }
+   },
+   "explain": "The sign ↔ reads “exactly when”. So it says two things. If the answer is yes, the checker accepts some $w$. If the answer is no, the checker accepts no $w$ at all.",
+   "picture": {
+    "type": "divisors",
+    "yes": 15,
+    "no": 13
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "Yes and no are not treated in the same way.",
+     "here": "A yes needs one accepted $w$. For a no, every $w$ must be refused, and nothing short has to show it."
+    }
+   ],
+   "ask": "Must a yes have a certificate that is accepted, and must a no have none?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class NP",
+   "math": "NP is the set of all [[a|decision problems $L$]] with [[b|a checker $R$]] [[c|that runs in polynomial time,]] and one polynomial $p$. What they must do was on the last three cards.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "∃ [[R : (List Bool × List Bool) → Bool]]",
+     "c": "IsPolyTimeVerifier R"
+    }
+   },
+   "explain": "`(List Bool × List Bool) → Bool` is a yes-or-no question about two strings. In the Lean, $p$ and $R$ stand before `∀ x`. So the same polynomial and the same checker serve for all $x$.",
+   "picture": {
+    "type": "serve",
+    "strings": [
+     "1011",
+     "01",
+     "111"
+    ]
+   },
+   "miss": [
+    {
+     "words": "∃ p : Polynomial ℕ, ∃ R",
+     "text": "The order matters. First $p$ and $R$ are chosen, then comes “for every $x$”.",
+     "here": "If each $x$ could have its own $R$, every question would be in NP."
+    }
+   ],
+   "ask": "Do one polynomial and one checker have to work for all x?"
+  },
+  {
+   "kind": "piece",
+   "title": "SAT is in NP",
+   "math": "[[a|The problem SAT]] is [[b|in the class NP.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "SAT",
+     "b": "∈ NP"
+    }
+   },
+   "explain": "So there is one checker and one polynomial. If a formula is satisfiable, some short certificate makes the checker say yes. The statement does not say what a certificate looks like. In our proof it lists the variables that are true, each name with a mark in front.",
+   "picture": {
+    "type": "satcert"
+   },
+   "miss": [
+    {
+     "words": "∈ NP",
+     "text": "A bad certificate does no harm, and none is called badly formed.",
+     "here": "Each name has a mark in front of it. Bits before the first mark are ignored, not refused."
+    },
+    {
+     "words": "SAT",
+     "text": "A yes is quick to check. That does not say that it is quick to find.",
+     "here": "For three variables there are 8 choices. For 100 variables there are $2^{100}$.",
+     "level": "changes"
+    }
+   ],
+   "ask": "Does this say that a yes is quick to check, and not that it is quick to find?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|SAT is in NP:]] if a formula can be made true, a short certificate shows it, and one machine tests that in polynomial time.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "SAT ∈ NP"
+    }
+   },
+   "explain": "This is the whole theorem. There is no condition. What SAT and NP mean was on the cards before.",
+   "picture": {
+    "type": "sathalves"
+   },
+   "miss": [
+    {
+     "words": "SAT ∈ NP",
+     "text": "This is only the easy half of the theorem of Cook and Levin.",
+     "here": "The hard half says that every problem in NP reduces to SAT. It is not proved here.",
+     "level": "changes"
+    },
+    {
+     "words": "NP",
+     "text": "Nothing is said about whether P and NP are equal.",
+     "here": "That is the prize problem, and nobody knows."
+    }
+   ],
+   "ask": "Do our words say what the Lean says, and no more?"
+  },
+  {
+   "kind": "source",
+   "title": "A textbook fact",
+   "math": "Can a formula be made true by a choice of true or false for each variable? If so, a short certificate shows it, and one machine tests it in polynomial time.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is a textbook fact. Stephen Cook’s text for Clay gives the same reason: the certificate is a choice of values that makes the formula true. Cook speaks of formulas of any form, and we only of an “and” of “or”s. TODO: a search for earlier Lean proofs is running, and its result will stand here. The definitions were written for this project, by AI agents.",
+   "miss": [],
+   "ask": "Is this the usual problem SAT, for formulas that are an “and” of “or”s?",
+   "unsure": "If you have not met SAT before, “Not sure” is the right answer."
+  }
+ ]
+}

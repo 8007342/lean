@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 66 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 67 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 39 tested already, 7 need no test, 1 rests on a theorem that is not proved here.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 40 tested already, 7 need no test, 1 rests on a theorem that is not proved here.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -74,6 +74,7 @@ statement says what its title says.
 | `PrimePolynomial` | whole numbers `a 0`, …, `a d`; `d` at least 1; `a d` not 0 | tested before | `PrimePoly/Test.lean`: `n² + n + 41`, with the numbers 41, 1, 1 | without "not constant" it is false: the constant 2 gives a prime every time, proved |
 | `ReductionToNP` | `A` reduces to `B`; `B` in NP | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?”; `PNP/Test.lean`: the second is in NP | both are in P too, so this example needs no certificate. The trap of a certificate that is too long is tested in `PNP/ClosureTest.lean` |
 | `ReductionToP` | `A` reduces to `B`; `B` in P | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?” by leaving out every 0, and the second is in P | the reduction is a real condition: “always yes” does not reduce to “always no”, proved. Two rules that do not keep the answer are refused, proved |
+| `SATInNP` | none | tested before | `PNP/SATTest.lean`: a formula with the answer yes and one with the answer no; strings that are no code | the question has both answers, so it is not constant. The theorem has no condition that could be empty |
 | `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
 | `SmoothExtension` | smooth before `a`, all derivatives converge | tested here | `eˣ` before 0 and 0 from there on, which jumps at 0 | the function itself is not its own extension |
 | `SobolevSix` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
@@ -101,6 +102,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 66 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 67 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

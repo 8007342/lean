@@ -232,6 +232,17 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `twocases` | nothing | P = NP with B inside, or P inside NP with B outside of P. Nobody knows which one is right |
 | `sameset` | nothing | What is in NP has an arrow to B, and what is not in NP has none |
 | `handon` | nothing | From A to B and on to C: two rules in a row |
+| `satnames` | nothing | The three variables of the example and their names in bits |
+| `satliteral` | nothing | "y" and "not y": the same name, another sign |
+| `satformula` | `show`: `clause` or `formula` | One clause as an "or", or both clauses joined by "and" |
+| `satcases` | nothing | The four cases of a value and a sign, and when the literal is true |
+| `satchoice` | nothing | The formula under two choices: one leaves a clause without a true literal |
+| `satall` | nothing | All eight choices for three variables, and those that make the formula true |
+| `satsigns` | `show`: `signs` or `bits` | The four signs, alone or with their two bits |
+| `satcode` | `show`: `literal`, `clause`, `formula` or `bits` | How a part of the example is written |
+| `satanswers` | nothing | Five strings and the answer of SAT, with the empty string and the empty clause |
+| `satcert` | nothing | Three certificates, the variables that they list, and which one is accepted |
+| `sathalves` | nothing | The easy half of Cook and Levin, claimed here, and the hard half, not claimed |
 | `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
 | `toolong` | | A certificate that is too long, without the cut and with it |
 | `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |

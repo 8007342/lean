@@ -54,6 +54,7 @@
 - [x] 2b.36 Cards and pictures for bricks in boxes: `brickturned`, `brickfill`, `brickrows`, `brickchain`, `bricksides`, `brickboth`, `brickcube`, `bricksome`
 - [x] 2b.37 Cards and pictures for dominoes and missing squares: `domboard`, `dompair`, `domcover`, `domcolour`, `domthree`, `domiff`, `domeven`, `domfour`
 - [x] 2b.38 Cards and pictures for NP-complete problems: `manyone`, `halves`, `never`, `relay`, `twocases`, `sameset`, `handon`; the example kind `known`
+- [x] 2b.39 Cards and pictures for SAT: `satnames`, `satliteral`, `satformula`, `satcases`, `satchoice`, `satall`, `satsigns`, `satcode`, `satanswers`, `satcert`, `sathalves`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

@@ -818,6 +818,39 @@
    ]
   },
   {
+   "id": "sat-in-np",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what NP is, and how to read “and”, “or” and “not”",
+   "words": "SAT is this question about a finite string of bits: is it the code of a formula that some choice of true or false for the variables makes true? A formula here is an “and” of clauses, and a clause is an “or” of variables and opposites of variables. The theorem says that SAT is in NP: there is a polynomial $p$ and a checker that runs in polynomial time. For a string $x$ the answer is yes exactly when the checker accepts $x$ together with some string $w$ of at most $p(|x|)$ bits.",
+   "bridge": "“A right choice” is a choice of true or false for each variable that makes the formula true. “Quick to check” means that SAT is in NP. The title is about formulas that are an “and” of “or”s, and about nothing else.",
+   "tex": "\\mathrm{SAT} \\in \\mathrm{NP}",
+   "lines": [
+    [
+     "theorem sat_mem_np :",
+     "The claim has a name and no condition."
+    ],
+    [
+     "SAT ∈ NP",
+     "The problem SAT is in the class NP."
+    ]
+   ],
+   "traps": [
+    "SAT covers only formulas that are an “and” of “or”s. This form is common, but it is a restriction.",
+    "The empty string is the code of the formula without clauses, and its answer is yes. The string 11 is one empty clause, and its answer is no.",
+    "A string that is not the code of any formula gets the answer no.",
+    "The statement does not say what a certificate looks like. That is in the proof. There, each name has a mark in front of it, and bits before the first mark are ignored, not refused.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It is the easy half of the theorem of Cook and Levin. That every problem in NP reduces to SAT is not proved here.",
+    "It does not say that a good choice can be found fast.",
+    "It says nothing about whether P and NP are equal.",
+    "Formulas of other forms are not covered.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -2899,6 +2932,20 @@
   "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.",
   "NPComplete:NPHard": "Every problem $A$ in NP reduces to $B$ in polynomial time. Each $A$ may have its own rule. $B$ need not be in NP.",
   "NPComplete:NPComplete": "The problem $B$ is in NP, and it is NP-hard: every problem in NP reduces to $B$.",
+  "SAT:VarName": "The name of a variable: a finite string of bits. Two variables are the same exactly when their names are.",
+  "SAT:Literal": "A literal: the name of a variable and a sign. The sign yes stands for the variable itself, and no for its opposite.",
+  "SAT:Clause": "A clause: a finite list of literals. It is meant as an “or”, and it may be empty.",
+  "SAT:CNF": "A formula: a finite list of clauses. It is meant as an “and”, and it may be empty. No other formulas are covered.",
+  "SAT:Literal.IsTrue": "Under the choice $v$ a literal is true when the value of its variable is equal to its sign.",
+  "SAT:CNF.IsTrue": "Under the choice $v$ a formula is true when every clause contains a literal that is true.",
+  "SAT:CNF.Satisfiable": "Some choice of true or false for the variables makes the formula true.",
+  "SAT:Token": "The four signs for writing a formula: the bits 0 and 1, the end of a literal, and the end of a clause.",
+  "SAT:Token.bits": "Each sign takes two bits: 00 and 01 for the bits 0 and 1, 10 for the end of a literal, 11 for the end of a clause.",
+  "SAT:Literal.tokens": "A literal is written as the bits of its name, then its sign, 1 or 0, then the end of the literal.",
+  "SAT:Clause.tokens": "A clause is written as its literals, one after the other, then the end of the clause.",
+  "SAT:CNF.tokens": "A formula is written as its clauses, one after the other.",
+  "SAT:CNF.encode": "The code of a formula: its signs, each with two bits.",
+  "SAT:SAT": "The answer for a string $x$ is yes exactly when $x$ is the code of a satisfiable formula. A string that is no code gets the answer no.",
   "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too.",
   "BarTiling:IsBar": "The set $B$ is a bar of $k$ squares. It lies in one row, in $k$ columns that follow each other. Or it stands in one column, in $k$ rows that follow each other.",
   "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$.",

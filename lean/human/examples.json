@@ -357,6 +357,20 @@
    "kind": "known",
    "words": "Yes, but Lean does not check it here. Cook and Levin showed that there is an NP-complete question, and we have not proved their theorem. Without it, nothing here shows that the condition can be met."
   },
+  "sat-in-np": {
+   "kind": "tested",
+   "words": "Yes: SAT is a real question, with both answers. The formula “(x or not y) and (y or z)” gets a yes. For the formula “x and not x” the checker accepts no certificate.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/SATTest.lean",
+     "at": "example : SAT exampleFormula.encode = true"
+    },
+    {
+     "file": "LeanBoard/PNP/SATTest.lean",
+     "at": "example (w : List Bool)"
+    }
+   ]
+  },
   "ns-space-certificate": {
    "kind": "tested",
    "words": "Yes: three crossed waves of strength 3/10, with viscosity 1. In the approximate flow each wave fades by itself, so it is not exact. The left side of the inequality is below 1, and 16 is allowed.",
