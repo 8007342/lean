@@ -2,9 +2,11 @@ by: Claude
 
 SAT asks one question about a formula. Can we choose true or false for each variable, so that the whole formula becomes true? This page shows that a right choice is quick to check.
 
-This is a textbook fact, and [Stephen Cook’s text for Clay](ref:paper-sat-cook) gives the same reason. TODO: a search for earlier Lean proofs is running. Its result will stand here.
+This is a textbook fact, and [Stephen Cook’s text for Clay](ref:paper-sat-cook) gives the same reason. It has also been proved by machine many times before. Lennard Gäher and Fabian Kunze [proved it in Rocq](ref:paper-sat-rocq), and Frank J. Balbach [proved it in Isabelle](ref:paper-sat-isabelle) in 2023. We found it in at least 14 Lean projects, and eight of them use the same machines of Mathlib as we do. One of these is [lean-complexity-theory](ref:paper-sat-mcmorrod) by mcmorrod-web. [Our search](ref:paper-sat-search) lists them all.
 
-Three things first. **It is the easy half of the theorem of Cook and Levin.** The hard half says that every question in NP reduces to SAT, and it is not proved here. **It does not say that a right choice can be found fast.** And it says nothing about whether P and NP are equal.
+What we add is small: a proof on the definitions of this site, and an explanation that a person can check step by step.
+
+Three things first. **It is the easy half of the theorem of Cook and Levin.** The hard half says that every question in NP reduces to SAT, and it is not proved here. Others have proved it, also in Lean. **It does not say that a right choice can be found fast.** And it says nothing about whether P and NP are equal.
 
 A formula here is an “and” of clauses. Each clause is an “or” of literals. A literal is a variable, or its opposite. Our example has two clauses:
 
@@ -68,6 +70,6 @@ SAT is now the “and” of two questions. Is the string the code of a formula? 
 ## What it says, and what it does not
 
 - **Quick to check is not quick to find.** Our example has 8 choices, and 4 of them are right. A formula with 100 variables has $2^{100}$ choices, a number with 31 digits. Nobody knows a method for SAT that is always fast.
-- **It is the easy half.** Cook and Levin also showed that every question in NP reduces to SAT. We have not proved that.
+- **It is the easy half.** Cook and Levin also showed that every question in NP reduces to SAT. We have not proved that. Others have, and [lean-complexity-theory](ref:paper-sat-mcmorrod) has the whole theorem in Lean.
 - **P and NP.** Nothing here says whether they are equal.
 - **Only an “and” of “or”s.** A formula of another form is no formula for us, and we do not say how to rewrite it.

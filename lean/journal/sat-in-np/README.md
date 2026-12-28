@@ -4,8 +4,10 @@ Written after the run, on 2026-12-28, from the git history and `plan/sat-in-np.m
 recorded, not how long it took. The theorem is on the board as `sat-in-np`.
 
 - **Known before starting:** yes, a textbook fact. Stephen Cook's text for Clay gives the reason.
-- **Proved in a prover before us:** TODO. A search is running, and its result will stand here. We do not claim to be first.
-- **The easy half.** That every problem in NP reduces to SAT is the hard half of the theorem of Cook and Levin. It is not proved here.
+- **Proved in a prover before us:** yes, many times: in Rocq (Lennard Gäher and Fabian Kunze), in Isabelle (Frank J. Balbach, 2023) and in at least 14
+  Lean projects, eight of them with Mathlib's stack machines. The list is in `research/lean/sat-in-np-prior-art.md`.
+- **The easy half.** That every problem in NP reduces to SAT is the hard half of the theorem of Cook and Levin. It is not proved here. Others have proved it, for example
+  mcmorrod-web in lean-complexity-theory.
 - **Not the prize problem.** The theorem says nothing about whether P and NP are equal.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
@@ -29,6 +31,8 @@ Claude, an AI agent, did all of it.
 | `240822b5f` | 2026-12-28, 01:50 | the machine that puts the values in |
 | `c4dd50da9` | 2026-12-28, 01:50 | the checker and the proof |
 | `c33f7936a` | 2026-12-28, 01:52 | a comment and a test about certificates, corrected |
+
+The search for earlier proofs was recorded at 02:23 (`357be76f7`), after the proof.
 
 ## A mistake in a comment
 

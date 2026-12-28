@@ -92,9 +92,10 @@ export function distinct(files) {
 }
 // A very long proof would make a page that a telephone cannot load. Then the declarations that no step shows stand there
 // with their statements only, and so do those of the steps whose proofs are LONG. Each such proof is a link to its file. The length is in characters of Lean.
-// Many short declarations make a page long too: each has a box of its own, its links and its preview. So more than 100 of them count as very long.
+// Many short declarations make a page long too: each has a box of its own, its links and its preview. So more than 90 of them,
+// with the definitions of the statement (`defs`), count as very long.
 const DECLARATION = /^(?:@\[[^\]]*\] )?(?:private |noncomputable )*(?:theorem|lemma|def|instance|structure|inductive|abbrev)\b/gm;
-export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 60000 || sources.reduce((n, s) => n + (s.match(DECLARATION) ?? []).length, 0) > 100;
+export const isLong = (sources, defs = []) => sources.reduce((n, s) => n + s.length, 0) > 60000 || [...sources, ...defs].reduce((n, s) => n + (s.match(DECLARATION) ?? []).length, 0) > 90;
 
 // Every Lean file of a problem, in the order of the page.
 function leanFiles(module) {
@@ -159,7 +160,7 @@ export class ProofPage {
     this.level = p.check?.level;
     this.files = module ? leanFiles(module) : [];
     distinct(this.files.filter((f) => f.role !== 'stmt'));
-    this.long = isLong(this.files.filter((f) => f.role === 'main' || f.role === 'lemma').map((f) => f.src));
+    this.long = isLong(this.files.filter((f) => f.role === 'main' || f.role === 'lemma').map((f) => f.src), this.files.filter((f) => f.role === 'defs').map((f) => f.src));
     this.queue = []; // previews to write, in the order the page first asks for them
     this.asked = new Set();
     this.all = new Map();
@@ -264,7 +265,8 @@ export class ProofPage {
   where(d) { return d.home === 'claim' ? 'with the statement' : d.home === 'file' ? `in ${d.file.id}.lean` : `in step ${d.home}`; }
   // A private declaration can be used in its own file only.
   seen(f) { return (x) => x.file === f || !/^(?:@\[[^\]]*\]\s*)*private /.test(x.file.lines[x.at]); }
-  uses(d) { return this.named(d.file, d.at, d.split ?? d.end, d.name, false); }
+  // The search is by names, so `.IsTrue` can look like another one of ours. Nothing can use what stands after it in its own file.
+  uses(d) { return this.named(d.file, d.at, d.split ?? d.end, d.name, false).filter((x) => x.file !== d.file || x.at < d.at); }
   named(f, from, to, self, inProof) { const code = f.lines.slice(from, to).join('\n'); return meant(named(code, this.all, self, inProof).filter(this.seen(f)), f, code, this.all, self); }
 
   // A declaration of a very long proof that no step shows: its statement, or the whole definition, without colours.
