@@ -1744,3 +1744,12 @@ All eight are right and can be painted. With the 14 main pictures that makes 22 
 - `dominoes`, step 4: brief and layout are right. I counted 9 and 14 dominoes; the orange ones across the cut have become two each, and the holes are at (0, 2) and (3, 2), then at (0, 2) and (5, 2). My "one hole on each side" makes the number across the cut odd, as memo says.
 - `bricks`: the coloured edges of the brick make the picture clear.
 - `knight-tour`: the cords can be followed. The rounded colours of the exact layer are fine.
+
+### The paintings of 28 December 2026, second window (orchestrator)
+
+22 sets, 90 paintings. 21 places have at least one right painting, and 19 of them wait for the choice of the operator, numbers 155 to 173. The two of `sat-in-np` wait for the release of that page. The verdict for each seed stands in the `record.json` files.
+
+- `knight-tour/scene-2` has none: the robot has a tail six times of six. Seen from so high above, it has to come from the exact layer.
+- A wide bare place beside small friends attracts a third figure (`l-tiles`, `dominoes`). It helped in `dominoes` to say that the two are the only figures, and that the place down to the lower edge is one even area. "Stands far back near the wall, small" made a tiny second axolotl.
+- "A smooth machine with a round back" became a wheel on the back in `graph`. Try "a smooth plain back".
+- `ns-space-trouble-early`: an oar in the water is wrong here, because nobody may push the boat.

@@ -2,7 +2,7 @@
  "theme": "loomis-whitney",
  "item": "hero",
  "date": "2026-12-28",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The inequality of Loomis and Whitney, for functions: the square of the integral of f(x,y) g(y,z) h(x,z) over space is at most the product of the three plane integrals of the squares. For a body and its three shadows: the volume squared is at most the product of the three areas.",
  "standsFor": {
   "the body of eight blocks": "a set in space, with the volume 8",
@@ -13,82 +13,153 @@
   "sha256": "383bf377aff7990f1256c5443ba41aa93e3b09876ab63d7cdd7438d34abaa3cc",
   "run": "blender-python lean/art/tools/blockout_loomis_whitney.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/loomis-whitney/hero/layout.webp", "sha256": "f6cd142afe0ed90896e3907b0afa6bba10e08e107f92a19dde84acd6836b8295"},
-   "layout-bare": {"file": "lean/art/loomis-whitney/hero/layout-bare.webp", "sha256": "0931de0a5d686bd7654224444daa27bb37782d90e5c63e921531a19f2204a31e"},
-   "overlay": {"file": "lean/art/loomis-whitney/hero/overlay.webp", "sha256": "466cab1c10212c281cf20a4c9cf7ded69b854a7991f12aa552d6c734b67ecb81"},
-   "mask": {"file": "lean/art/loomis-whitney/hero/mask.webp", "sha256": "2058d1a5533b2628bd1adf7accf14489cb48ec319935e89429b86b82b9d8b3ca"}
+   "layout": {
+    "file": "lean/art/loomis-whitney/hero/layout.webp",
+    "sha256": "f6cd142afe0ed90896e3907b0afa6bba10e08e107f92a19dde84acd6836b8295"
+   },
+   "layout-bare": {
+    "file": "lean/art/loomis-whitney/hero/layout-bare.webp",
+    "sha256": "0931de0a5d686bd7654224444daa27bb37782d90e5c63e921531a19f2204a31e"
+   },
+   "overlay": {
+    "file": "lean/art/loomis-whitney/hero/overlay.webp",
+    "sha256": "466cab1c10212c281cf20a4c9cf7ded69b854a7991f12aa552d6c734b67ecb81"
+   },
+   "mask": {
+    "file": "lean/art/loomis-whitney/hero/mask.webp",
+    "sha256": "2058d1a5533b2628bd1adf7accf14489cb48ec319935e89429b86b82b9d8b3ca"
+   }
   }
  },
  "counts": {
- "size_px": [
-  1600,
-  1000
- ],
- "blocks": 8,
- "squaresOfTheShadows": {
-  "floor": 5,
-  "back": 6,
-  "left": 4
+  "size_px": [
+   1600,
+   1000
+  ],
+  "blocks": 8,
+  "squaresOfTheShadows": {
+   "floor": 5,
+   "back": 6,
+   "left": 4
+  },
+  "blocksSquared": 64,
+  "productOfTheShadows": 120,
+  "gapToTheFriends_px": {
+   "tla": 102,
+   "mac": 70
+  },
+  "seen": {
+   "shadow-left": 1,
+   "shadow-back": 1,
+   "shadow-floor": 1,
+   "board-floor": 0.802,
+   "board-left": 0.799,
+   "board-back": 0.761
+  },
+  "centre_px": {
+   "shadow-left": [
+    391,
+    452.9
+   ],
+   "shadow-back": [
+    837.7,
+    401
+   ],
+   "shadow-floor": [
+    606.5,
+    745
+   ],
+   "board-floor": [
+    648.3,
+    738.6
+   ],
+   "board-left": [
+    396.8,
+    399.6
+   ],
+   "board-back": [
+    846.2,
+    362.8
+   ]
+  }
  },
- "blocksSquared": 64,
- "productOfTheShadows": 120,
- "gapToTheFriends_px": {
-  "tla": 102,
-  "mac": 70
- },
- "seen": {
-  "shadow-left": 1.0,
-  "shadow-back": 1.0,
-  "shadow-floor": 1.0,
-  "board-floor": 0.802,
-  "board-left": 0.799,
-  "board-back": 0.761
- },
- "centre_px": {
-  "shadow-left": [
-   391.0,
-   452.9
-  ],
-  "shadow-back": [
-   837.7,
-   401.0
-  ],
-  "shadow-floor": [
-   606.5,
-   745.0
-  ],
-  "board-floor": [
-   648.3,
-   738.6
-  ],
-  "board-left": [
-   396.8,
-   399.6
-  ],
-  "board-back": [
-   846.2,
-   362.8
-  ]
- }
-},
  "mustBeTrue": [
-  {"what": "One body", "layout": "yes", "painting": null},
-  {"what": "Exactly three shadows, one on each board", "layout": "yes, asserted: each is computed from the body. 8 * 8 = 64 is at most 5 * 6 * 4 = 120", "painting": null}
+  {
+   "what": "One body",
+   "layout": "yes",
+   "painting": null
+  },
+  {
+   "what": "Exactly three shadows, one on each board",
+   "layout": "yes, asserted: each is computed from the body. 8 * 8 = 64 is at most 5 * 6 * 4 = 120",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, where the courtyard is empty, and lay overlay.webp over the painting: the three boards with their shadows, the body and its cord. The painting must have no other shadow on or near the boards. The caption: this is the case of a body; the theorem is about functions.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/loomis-whitney/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/loomis-whitney/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/loomis-whitney/hero/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/loomis-whitney/hero/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [2513, 2514, 2515, 2516],
+   "seeds": [
+    2513,
+    2514,
+    2515,
+    2516
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet courtyard in the evening, with a plain wall of soft violet plaster behind and a smooth floor of dark violet-grey stone. On the left on the floor stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the right. On the right on the floor stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose dusk-violet tunic with teal stepped trim; its arms hang down, and it looks to the left. The tail of the axolotl is on the right side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked. Between the two friends there is only the bare smooth stone floor.",
    "negative_prompt": "boxes, blocks, boards, screens, panels, lantern, lamp, crates, shadows on the wall, tower, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3953,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "be78e84d087ee1502170a849c8cadae2640b98a007481a711dda1cbcc7aafe68",
+   "overlay": "overlay.webp",
+   "overlaySha256": "466cab1c10212c281cf20a4c9cf7ded69b854a7991f12aa552d6c734b67ecb81",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "9200f39fdc1644454858e16f38f4f64944e476f765ef942b0fc2bcaf012c13ab"
+  },
+  {
+   "n": 2,
+   "seed": 3952,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "413222b705b41fc26abef5d17524ac793d96f35f41ea8e2d8fc14d281e8b361c",
+   "overlay": "overlay.webp",
+   "overlaySha256": "466cab1c10212c281cf20a4c9cf7ded69b854a7991f12aa552d6c734b67ecb81",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "82fcbbe59df483993baafced741d042a62398491f05aa054a413453743a328a5"
+  }
+ ],
+ "rejected": {
+  "3951": "pale patches on the wall",
+  "3954": "the robot has brown feet"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
