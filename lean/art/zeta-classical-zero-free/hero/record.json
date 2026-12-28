@@ -11,13 +11,13 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_zeta_classical_zero_free.py",
-  "sha256": "6e78ecabe45aa756e05be70184d915b97606c115ba77f1a198103b64ca453fce",
+  "sha256": "0ceebf12148d959b22574ee973b3e9df2179edcbcd034302ed141fea9ef7a68d",
   "run": "blender-python lean/art/tools/blockout_zeta_classical_zero_free.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/zeta-classical-zero-free/hero/layout.webp", "sha256": "4f86dbe14da1c24d76ffd4a5d8339634c58a16f5369de7afd388d446b350fa96"},
+   "layout": {"file": "lean/art/zeta-classical-zero-free/hero/layout.webp", "sha256": "1cce0432b0a76ea5d879dca201557a5b9fa80ea4c94938abcfb4eb1ce43be256"},
    "layout-bare": {"file": "lean/art/zeta-classical-zero-free/hero/layout-bare.webp", "sha256": "34a6dd3debd81df1cba8d5fbbc9ddd5b3d6cc0105b14493987bdb07ef59b5fc5"},
-   "overlay": {"file": "lean/art/zeta-classical-zero-free/hero/overlay.webp", "sha256": "ba104b4b10d75b2c4b51c5e70bc353ca3de587f9c0452f3b8d96c584182f07e4"},
-   "mask": {"file": "lean/art/zeta-classical-zero-free/hero/mask.webp", "sha256": "f57fad37e2a1176bfb935e0dcb76a247b45f39440c8eb8ad3059c17bf6721382"}
+   "overlay": {"file": "lean/art/zeta-classical-zero-free/hero/overlay.webp", "sha256": "14c4c39f7198ca86f958f7d4f2e8ca7c30ed53059cf664b301ff6047479d6ce1"},
+   "mask": {"file": "lean/art/zeta-classical-zero-free/hero/mask.webp", "sha256": "96b5288204310cdaa133d5c15f2d70a444529071810e8dd78843d0f27ff17328"}
   }
  },
  "counts": {
@@ -37,7 +37,7 @@
  "law": "c / log t, t = 10 ** (1 + z / 1.25)",
  "gapToTheFriends_px": {
   "tla": 107,
-  "mac": 118
+  "mac": 75
  },
  "seen": {
   "strip": 1.0,
@@ -173,7 +173,7 @@
   {"what": "Nothing grows in the strip", "layout": "yes, asserted: no flower is in it or on its edge", "painting": null},
   {"what": "It is thinner at the top than at the bottom and does not close", "layout": "yes, asserted: it only gets thinner, and it is never 0", "painting": null}
  ],
- "checkThePainting": "Paint over layout-bare.webp, where leaves cover the whole wall, and lay overlay.webp over the painting: the bare strip and the flowers. The right edge of the strip must meet the right edge of the painted wall; reject a painting whose wall has moved. The caption: the flowers are not at the true places of zeros. The theorem says only where there are none.",
+ "checkThePainting": "Paint over layout-bare.webp, where leaves cover the whole wall, and lay overlay.webp over the painting: the bare strip, the flowers, and the dark post along the right edge. The post must cover the painted edge of the wall. The caption: the flowers are not at the true places of zeros. The theorem says only where there are none.",
  "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/zeta-classical-zero-free/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
  "steps": [
   {

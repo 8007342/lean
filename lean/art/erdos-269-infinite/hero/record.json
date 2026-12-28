@@ -1,0 +1,133 @@
+{
+ "theme": "erdos-269-infinite",
+ "item": "hero",
+ "date": "2026-12-28",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: let P be an infinite set of primes, and a(0) < a(1) < ... the numbers with all prime factors in P. The sum of 1 / lcm(a(0), ..., a(n-1)) over n is irrational.",
+ "standsFor": {
+  "a crate": "the least common multiple so far, for P = all primes: 1, 2, 6, 12, 60, 60, ...; its width grows with the logarithm",
+  "the drop over it": "1 over that number; this is the volume of the drop",
+  "the light in the jar": "the sum from n = 1 on: exactly the volume of all the drops together"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_erdos_269_infinite.py",
+  "sha256": "e14ff4f1e36ce360b19a5b2de8394c7cf75c637ac054c865406c6d2873b97a2a",
+  "run": "blender-python lean/art/tools/blockout_erdos_269_infinite.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/erdos-269-infinite/hero/layout.webp", "sha256": "75c6b0061d8b600b9ed17114e56aa504740acab856b992c2a0cb436cc262cf7a"},
+   "layout-bare": {"file": "lean/art/erdos-269-infinite/hero/layout-bare.webp", "sha256": "6825acbb12eda20031db66f664dd08d21f16127285c5ac17d1136534fbe68501"},
+   "overlay": {"file": "lean/art/erdos-269-infinite/hero/overlay.webp", "sha256": "a6efec19878ab418e8c5be36fed155c46370901dbfb9b1407a84d7b545b6fbc8"},
+   "mask": {"file": "lean/art/erdos-269-infinite/hero/mask.webp", "sha256": "de0c8ee79482226a51892513cfdc41a8d0df920c78c877b778fafc87dc47820a"}
+  }
+ },
+ "counts": {
+ "size_px": [
+  1600,
+  1000
+ ],
+ "lcm": [
+  1,
+  2,
+  6,
+  12,
+  60,
+  60,
+  420
+ ],
+ "dropVolumes": [
+  "1/1",
+  "1/2",
+  "1/6",
+  "1/12",
+  "1/60",
+  "1/60",
+  "1/420"
+ ],
+ "lightInTheJar": 1.78778,
+ "cratesSeenWhole": 5,
+ "gapToTheFriends_px": {
+  "tla": 164,
+  "mac": 47
+ },
+ "seen": {
+  "drop1": 1.0,
+  "drop2": 1.0,
+  "drop3": 1.0,
+  "drop4": 1.0,
+  "drop5": 1.0,
+  "crate1-side0": 0.821,
+  "crate2-side0": 0.841,
+  "crate3-side0": 0.897,
+  "crate4-side0": 0.918,
+  "crate5-side0": 0.934,
+  "light": 0.996
+ },
+ "centre_px": {
+  "drop1": [
+   852.8,
+   368.3
+  ],
+  "drop2": [
+   958.3,
+   378.0
+  ],
+  "drop3": [
+   1086.6,
+   389.2
+  ],
+  "drop4": [
+   1238.1,
+   394.5
+  ],
+  "drop5": [
+   1418.9,
+   402.8
+  ],
+  "crate1-side0": [
+   851.5,
+   561.1
+  ],
+  "crate2-side0": [
+   956.7,
+   559.0
+  ],
+  "crate3-side0": [
+   1087.1,
+   555.9
+  ],
+  "crate4-side0": [
+   1242.5,
+   553.9
+  ],
+  "crate5-side0": [
+   1435.4,
+   547.9
+  ],
+  "light": [
+   697.2,
+   527.3
+  ]
+ }
+},
+ "mustBeTrue": [
+  {"what": "Crates only grow", "layout": "yes, asserted for the five that are seen whole. The sixth is as wide as the fifth, because the least common multiple stays 60; the edge of the picture cuts it", "painting": null},
+  {"what": "Drops only shrink", "layout": "yes, asserted: the volumes are 1, 1/2, 1/6, 1/12 and 1/60", "painting": null},
+  {"what": "The row does not end", "layout": "yes: it leaves the picture on the right", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the jar with its light, the crates and the drops. The caption: a crate holds all numbers before it as divisors. That the sum is no fraction cannot be seen in the picture.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/erdos-269-infinite/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/erdos-269-infinite/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2517, 2518, 2519, 2520],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright greenhouse with white posts and pale green glass behind, and a plain sand-coloured floor, in clear morning light. In front stands one long table of light brown wood, which runs out of the picture on the right; its whole top is bare smooth planks. On the left beside the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a light brown packing apron with one pocket; its arms hang down, and it looks to the right. On the left end of the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the right. The tail of the axolotl is on the left side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked.",
+   "negative_prompt": "crates, boxes, jars, glasses, drops, lamps, bottles, seeds, fruit, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

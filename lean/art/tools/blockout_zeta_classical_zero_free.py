@@ -35,6 +35,7 @@ def build():
     assert all(0 < b < a for a, b in zip(ws, ws[1:])), "thinner and thinner, and never closed"
     v = [q for z, w in zip(zs, ws) for q in ((RIGHT - w, FRONT - 0.03, z), (RIGHT, FRONT - 0.03, z))]
     Y.mesh("strip", v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(60)], G.BARE)
+    S.box("post", (RIGHT + 0.105, FRONT + 0.05, TOP / 2), (0.21, 0.30, TOP), (0.36, 0.25, 0.18), bevel=0.012)     # it marks the line with real part 1, and hides the edge of a painted wall
     rnd = random.Random(11)
     for n, colour in ((0, G.LEAF2), (1, G.LEAF3)):          # leaves over the whole wall, one object for each colour; the strip lies in front of them
         v, f = [], []
@@ -61,7 +62,7 @@ def build():
     C.F.ring("belt", bpy.data.objects["tla-body"], (0, 0, 0.42), 0.235, 0.022, (0.50, 0.34, 0.22))
     C.mac(mac, 0.66, facing=-30, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
     every = ["strip"] + [n for n in flowers if not n.endswith("-heart")]
-    return {"gap": 40, "every": every, "over": ["strip"] + flowers, "bare": ["strip"] + flowers,
+    return {"gap": 40, "every": every, "over": ["strip", "post"] + flowers, "bare": ["strip", "post"] + flowers,
             "out": {"flowers": len(spots), "flowersInTheStrip": 0, "stripWidths": {str(z): round(G.width(z), 3) for z in (0, 1, 2, 3, 4)}, "law": "c / log t, t = 10 ** (1 + z / 1.25)"}}
 
 

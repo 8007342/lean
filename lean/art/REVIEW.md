@@ -1627,3 +1627,30 @@ All five are right and can be painted.
 - `smooth-extension`: right, can be painted. The caption says "can be carried on smoothly", and that there are many ways to do it.
 - `zeta-classical-zero-free`: the mathematics is right; the five widths follow c / log t. **Please add one thing:** a dark upright wooden post along the right edge of the wall, about 40 px wide, in the exact layer. It covers the painted edge of the wall, so a wall that moves by some pixels shows no step. It also marks the line with real part 1.
 - `loomis-whitney`: 8 blocks and shadows of 5, 6 and 4 squares are right. **Please change one thing:** the body hides a third of the shadow on the back board. A reader who counts the squares finds fewer than 6. Move the body or the camera until each shadow is seen to at least 95 per cent.
+
+## 28 December 2026: group 3 of the main pictures, and two repairs (host `memo`)
+
+**Repaired after the review of group 2:**
+- `zeta-classical-zero-free`: a dark wooden post, 40 pixels wide, stands along the right edge of the strip, in the exact layer. Gaps 107 and 75.
+- `loomis-whitney`: the body hangs 1.14 m from the back board (it was 0.50 m), and the boards are deeper. All three shadows are seen whole; the program stops under 95 per cent. Gaps 102 and 70.
+
+**Ready to paint, looked at by eye:** the full picture and the bare layout of each.
+
+| Main picture | Friends, pixels to the layer | In the exact layer |
+|---|---|---|
+| `erdos-269-infinite` | Tlatoāni 164, Mācron 47 | jar with its light, crates, drops |
+| `erdos-835` | Tlatoāni 106, Mācron 133 | six trays with seeds, five ribbons |
+| `erdos-1084-easy-upper-d2` | Tlatoāni 183, Mācron 85 | eight pots |
+| `graph` | the two Mācrons 145 and 133 | two benches, seven pots, six vines |
+| `centilean` | Tlatoāni 232, Mācron 99 | board, sixteen pieces, the fog |
+
+The tail is on the left in all of them; `graph` has no axolotl.
+
+**Exact, and asserted by the programs:**
+- `erdos-269-infinite`: P is the set of all primes. The volume of a drop is 1 over the least common multiple, and the light in the jar has the volume of all the drops together. L(5) = L(6) = 60, so the sixth crate is not larger than the fifth. The edge of the picture cuts it.
+- `erdos-835`: k = 4. The sixth tray differs from each of the five in one seed, and these five have the k + 1 = 5 colours. So the picture is true as it stands; the brief had six seeds in each tray, and nothing forced the last one to stay without a ribbon. The caption should say that another choice of colours helps this tray, and then some other tray has none.
+- `erdos-1084-easy-upper-d2`: all distances in the ring are exactly 1.
+- `graph`: each vine goes one row down, and each pot leads to the front pot by one way. It is an example, not a part of the real map.
+- `centilean`: the pieces of scene-1, without its cards. The fog is a slow change like the mist of `ns-space-trouble-early`.
+
+**Briefs changed to match:** the main pictures of `erdos-269-infinite`, `erdos-835`, `erdos-1084-easy-upper-d2` and `graph`. The older scripts `blockout_erdos_835.py`, `blockout_erdos_1084.py` and `blockout_centilean.py` stay, because the older pictures come from them; the new ones for the first and the last end in `_hero.py`.
