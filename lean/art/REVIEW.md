@@ -1228,3 +1228,23 @@ I looked at the curves in all 70 of my layouts, from contact sheets, and at the 
 - `ns-space-short-time/scene-1`: the wild ribbon looked like the letters "ll". Now it is a coil of five turns.
 
 **For you to judge, not changed:** in `ns-space-short-time`, hero, which is painted already, the one ribbon is a long hook and can be read as a J. It stands alone, so I do not think that a visitor will look for a letter there. If you want another ribbon, tell me.
+
+## 28 December 2026: the fifth painting window, 24 sets (orchestrator)
+
+**Good, numbers 77 to 89, waiting for the choice of the operator:** the heroes of `ns-periodic-uniqueness` and `ns-space-friction-to-zero`, and scenes of `anning-erdos`, `bonse`, `conway-soldiers`, `erdos-1084-easy-upper-d2` (both),
+`erdos-269-infinite` (both), `erdos-835` (scene 2), `example-exists-prime-ge` (scene 2), `l-tiles` and `lattice-polygons`. The mathematics was right in all 24 sets.
+
+**Only a new layer, no new painting (lenovinha).** The painting is good, but the arm in the layer is grey, pale, and has no outline, so it looks like a part of another picture. Please give it a dark outline of about 3 pixels and the clear colours of
+the painting (cream sleeve, pink hand, cream robot arm), and keep its place:
+`erdos-835/scene-1` (seed 2821), `erdos-889-v0-gt-1/scene-1` (2843), `example-exists-prime-ge/scene-1` (2852), `fibonacci-nim/scene-1` (2883).
+
+**A new layout (lenovinha).** The layer collides with a figure, because the painter draws the figures a little larger or a little beside their place:
+- `kings/scene-1`: a post goes through the face of the axolotl. Move the axolotl at least 120 pixels away from the posts.
+- `bar-tiling/scene-1`: the tiles lie on the arm and the face. Move the axolotl to the left, or the small pieces to the right.
+- `bricks/scene-1`: the arm of the layer comes out of the face. Let the ruler lean at the box alone; then no arm is needed.
+- `dominoes/scene-1`: the arm comes out of the screen of the robot. Lay the spare domino on the ground; no arm.
+- `hidden-orchard-squares/scene-1`: a loose hand beside the head. No hand; the tags hang already.
+- `fermat-right-triangle/scene-1`: a loose arm. Lay the plane on the table; no arm. And no wood curls in the prompt.
+- `knight-tour/scene-1`: the robot holds the stick at its ear, with no arm. Lower the stick, so that a painted arm can reach it, or let two pegs hold the cords.
+
+**The rule for all open scenes:** an arm in the layer only when the mathematics needs the hand. A thing that can lie, lean or hang needs no hand. Where an arm must be in the layer, it has an outline and the colours of the painting.
