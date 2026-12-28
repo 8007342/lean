@@ -20,6 +20,7 @@ import hero  # noqa: E402
 import scene as S  # noqa: E402
 
 NAME, WEIGHTS = "zeta-classical-zero-free-scene-2", (3, 4, 1)
+CAM = (0.10, -4.6, 1.55)
 
 
 def build():
@@ -28,7 +29,7 @@ def build():
     C.start(False)
     S.box("grass", (0, -2, -0.1), (30, 14, 0.2), (0.58, 0.66, 0.38), bevel=0)
     bz, by, xs = 1.72, 0.52, (-0.52, 0.06, 0.64)
-    flowers, strip = G.wall([(x, 1.35, 0.42) for x in xs], count=20, seed=9)
+    flowers, strip = G.wall([(x, 1.35, 0.42) for x in xs], count=20, seed=9, friends=[G.behind(CAM, p, r) for p, r in (((-1.2, -0.2, 0.82), 0.72), ((-1.2, -0.2, 0.31), 0.48), ((0.4, -0.3, 0.27), 0.49))])
     S.box("beam", (0.06, by, bz), (1.62, 0.09, 0.10), (0.56, 0.38, 0.23), bevel=0.012)
     for k, x in enumerate((-0.66, 0.78)):                   # the brackets on the wall, under the beam
         S.box(f"bracket{k}", (x, (by + G.FRONT) / 2 - 0.03, bz - 0.068), (0.07, G.FRONT - by + 0.13, 0.036), (0.30, 0.31, 0.36), bevel=0.006)
@@ -43,19 +44,14 @@ def build():
             z = bz - 0.20 - 0.185 * i
             Y.lathe(f"weight{j}{i}", (x, y, z - 0.065), [(0, 0), (0.088, 0), (0.094, 0.012), (0.094, 0.10), (0.08, 0.118), (0.03, 0.124), (0, 0.124)], (0.88, 0.68, 0.32), 40)
             weights.append(f"weight{j}{i}")
-    C.tla((-1.18, -0.20, 0), 1.08, facing=20, tail=-72)
+    C.tla((-1.20, -0.20, 0), 1.02, facing=20, tail=-72)
     F.ring("belt", bpy.data.objects["tla-body"], (0, 0, 0.42), 0.235, 0.022, (0.50, 0.34, 0.22))
-    print("hand left", Y.reach(1, (-0.74, -0.42, 0.74)))
-    h = Y.world("tla-hand1")
-    tip = Vector((xs[0] - 0.13, by - 0.10, 1.40))
-    S.capsule("cane", h - 0.25 * (tip - h), tip, 0.013, (0.84, 0.72, 0.42))
-    C.mac((0.86, 0.02, 0), 0.68, facing=-24, aim_r=(24, 16, 0), aim_l=(24, 16, 0), mood="curious")
-    print("mac hand", Y.reach(-1, (0.66, -0.02, 0.62), "mac"))
+    C.mac((0.40, -0.30, 0), 0.54, facing=-24, aim_r=(24, 16, 0), aim_l=(24, 16, 0), mood="curious")
     every = weights + ["beam"]
-    return {"every": every, "over": every + hooks + ["bracket0", "bracket1", "strip"] + flowers, "bare": weights + hooks + flowers, "least": {n: 0.85 for n in weights},
+    return {"gap": 40, "every": every, "over": every + hooks + ["bracket0", "bracket1", "strip"] + flowers, "bare": weights + hooks + flowers, "least": {n: 0.85 for n in weights},
             "out": {"hooks": 3, "weights": WEIGHTS, "beamIsLevel": True, "leastValueOfTheSum": 0, "at": "180 degrees"}}
 
 
 if __name__ == "__main__":
     C.SKY = (0.97, 0.88, 0.72)
-    hero.run(NAME, build, ((0.10, -4.6, 1.55), (0.10, 0.3, 1.02), 37), (-0.7, -0.5, 0.5), size=hero.SCENE)
+    hero.run(NAME, build, (CAM, (0.10, 0.3, 1.02), 37), (-0.7, -0.5, 0.5), size=hero.SCENE)

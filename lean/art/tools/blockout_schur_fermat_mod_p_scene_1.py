@@ -64,13 +64,12 @@ def build():
         name = S.capsule(f"thread{i}{j}", P[i] + up, P[j] + up, 0.0145 if mine else 0.0065, RED if r else BLUE).name
         (tight if mine else threads).append(name)
     q = P[2] + Vector((0, 0, 0.10))
-    C.mac((q.x + 0.305, q.y + 0.09, h), 0.56, facing=-40, aim_l=(20, 14, 0), mood="happy")
-    print("mac hand", Y.reach(-1, q + Vector((0.075, 0.01, 0.0)), "mac"))
-    C.tla((-0.98, 1.02, 0), 1.08, facing=20, tail=-66)
+    C.mac((q.x + 0.52, q.y + 0.10, h), 0.56, facing=-36, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="happy")
+    C.tla((-1.10, 1.08, 0), 1.08, facing=20, tail=-66)
     Y.dress((0.93, 0.88, 0.78))
     Y.look_down(-8)
     every = pegs + threads + tight
-    return {"every": every, "over": every + ["rim", "face"], "bare": every, "held": [(-1, "mac")], "least": {n: 0.45 for n in pegs + threads},
+    return {"every": every, "over": every + ["rim", "face"], "bare": every, "gap": 40, "least": {n: 0.45 for n in pegs + threads},
             "out": {"pegs": N, "threads": len(red), "red": sum(red.values()), "blue": N * (N - 1) // 2 - sum(red.values()), "tight": TIGHT, "otherOfOneColour": other, "redThreads": [e for e in red if red[e]]}}
 
 

@@ -6,6 +6,8 @@
 `build()` draws the scene and returns a dict: `every` (names that are measured), `over` and `bare` (as in exact.layers, `every` if left out),
 `held` lists the arms that hold a thing of the layer, as (side, prefix): they go into the layer and out of the bare render, so that a painter does
 not add a third arm. A hand that touches a thing of the layer and is not in `held` is printed.
+They are for hands that the mathematics needs. A thing that can lie, lean or hang needs no hand.
+`gap` is the smallest distance in pixels between the layer and both friends (checked; 40 for a scene without an arm in the layer).
 `frames`, `out` (what goes to counts.json) and `least` ({name: smallest part that must be seen}; 0.6 for the others).
 """
 import json
@@ -68,7 +70,11 @@ def run(name, build, cam, light, after=None, size=(1600, 1000)):
         print("NOTE: a hand at a thing of the layer, and not in held:", free)
     arms = [n for n in C.HELD if n in bpy.data.objects]     # some parts are joined now
     assert len({C.HELD[n] for n in arms}) == len(held), "every held arm is in the layer"
-    seen = exact.layers(C.OUT, name, every, over + arms, bare + arms, got.get("frames", ()))
+    seen = exact.layers(C.OUT, name, every, over + arms, bare + arms, got.get("frames", ()), arms)
+    if "gap" in got:                                        # a painter never draws a friend exactly where the layout has it
+        got["out"]["gapToTheFriends_px"] = near = exact.gaps(C.OUT, name)
+        print("gap", near)
+        assert min(near.values()) >= got["gap"], "the layer is too near to a friend"
     out = {"size_px": [S.W, S.H], **got["out"], "seen": {n: seen[n]["part_seen"] for n in every}, "centre_px": {n: seen[n]["centre_px"] for n in every}}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(out, f, indent=1)

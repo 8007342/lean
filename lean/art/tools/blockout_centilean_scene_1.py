@@ -76,9 +76,9 @@ def build():
     C.tla((-1.22, 0.74, 0), 1.04, facing=48, tail=-50)
     Y.dress((0.93, 0.88, 0.78))
     Y.look_down(-6)
-    C.mac((-0.80, -0.50, TOP), 0.50, facing=52, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
+    C.mac((-0.86, -0.50, TOP), 0.50, facing=52, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
     every = squares + pieces + cards
-    return {"every": pieces + cards, "over": every + ["board"], "bare": every + ["board"], "least": {**{n: 0.25 for n in pieces}, **{n: 0.95 for n in cards}},
+    return {"gap": 40, "every": pieces + cards, "over": every + ["board"], "bare": every + ["board"], "least": {**{n: 0.25 for n in pieces}, **{n: 0.95 for n in cards}},
             "out": {"squares": 64, "pieces": len(start), "cards": len(cards), "plan": ["e2-e4", "g1-f3", "f1-c4"], "opposite": 0}}
 
 

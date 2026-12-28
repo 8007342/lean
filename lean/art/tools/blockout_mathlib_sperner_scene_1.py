@@ -64,9 +64,9 @@ def build():
     assert count == {"one": 1, "two": 2, "none": 0}, count
     C.tla((-0.62, 1.10, 0), 1.18, facing=8, tail=-70)
     Y.look_down(-7)
-    C.mac((0.66, 0.72, 0), 0.58, facing=-8, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
+    C.mac((0.66, 0.80, 0), 0.58, facing=-8, aim_r=(20, 14, 0), aim_l=(20, 14, 0), mood="curious")
     every = studs + doors
-    return {"every": every + slabs, "over": every + slabs, "bare": every, "least": {n: 0.15 for n in doors} | {n: 0.5 for n in slabs},
+    return {"gap": 40, "every": every + slabs, "over": every + slabs, "bare": every, "least": {n: 0.15 for n in doors} | {n: 0.5 for n in slabs},
             "out": {"tiles": 3, "doors": count, "studs": {t: c for t, (_, c) in TILES.items()}}}
 
 
