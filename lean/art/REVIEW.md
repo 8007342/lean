@@ -1926,3 +1926,17 @@ Built from the checked briefs, with the two changes of `lean-forge`. Not painted
 **All six are right.** Counted in the pictures: 19 pebbles in rows of 6, 4, 3, 2, 1, 1, 1, 1; 16 of 25 places filled, with stairs 1, 2 and 2, 1; the pointer to the right box, which holds three beads and the rest of the hint; six cords to B inside the rope and two bowls outside; eight golden pieces at their own heights in the frame; the same six bars as bars and as sets of four squares. Boards that lie flat (`zeta-zeros-near-height`) and lower blocks (`loomis-whitney`) are better than in the briefs.
 
 19 sets wait for the next painting window.
+
+## 28 December 2026: the 19 second scenes are painted (orchestrator, on `macuahuitl`)
+
+32 candidates for 19 scenes, numbers 174 to 192 in `lean/art/choices.json`. The operator chooses. Seeds, reasons and the prompts that were really used are in each `record.json`; `paintedOver` says which drawing the painter got when it was not `layout-bare.webp`.
+
+**What we learned, for the next layouts and prompts:**
+
+- **An empty floor or lawn in front** often makes the painter enlarge the axolotl until it stands in the mathematics, or add a second one. Ten of the 19 scenes had to be painted again for this. A table, bench or counter in front usually prevents it; fibonacci-nim is the exception.
+- **Where there is no table, draw a plain shape at the place of the exact things**: a cloth, a bed of earth, a slab, in one colour, without any detail. The prompt names it. This gave good paintings in six scenes of seven (anning-erdos, erdos-889-v0-gt-1, bar-tiling, prime-polynomial, hidden-orchard-squares, bonse), and not in fibonacci-nim.
+- **Painting over the full layout** keeps the friends right, but the painter draws thin or small things again, a few pixels beside the exact layer. It works for large, simple things (lattice-polygons, mathlib-sperner, mertens-first). In fibonacci-nim the painting was right by itself, counted by eye, and is used without the exact layer.
+- **Do not write about the feet of the axolotl.** With the words "both feet" we got loose feet at the edges of the picture; without them there were none. "Stands well behind it" is enough.
+- Look for a second antenna on the robot, or two balls on one antenna. This was the most frequent small fault.
+
+**For `memo`:** please put such a plain shape into the layout itself, and into `layout-bare.webp`, for every scene without a table.

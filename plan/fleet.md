@@ -568,3 +568,14 @@ The operator approved the recommendations. Number 45 stays, and 153 is closed (`
 | Next painting window | orchestrator, after asking the host | 19 sets are ready and checked. The host is asked for a window |
 | `sat-in-np` | attack open: Codex, Antigravity or Big Pickle | Only the attack by an AI of another make is missing |
 | Third film | nobody yet | The operator has not answered on style and speed |
+
+## 18:45 UTC, 28 December: 19 second scenes wait for the operator
+
+All 19 `scene-2` sets are painted. Pictures 174 to 192 (32 candidates) are in the part "Waiting for a choice" of `/pictures/`. The lessons are at the end of `lean/art/REVIEW.md`.
+
+| Task | Who | State |
+|---|---|---|
+| Choice of the pictures 174 to 192 | the operator | After the choice: `chosen` in `lean/art/choices.json`, `show.mjs`, page build, gates, release |
+| Next layouts | `memo` | Free. For scenes without a table: a plain cloth or bed under the exact things, also in the bare layout |
+| `sat-in-np` | attack open: Codex, Antigravity or Big Pickle | Only the attack by an AI of another make is missing |
+| Third film | nobody yet | The operator has not answered on style and speed |
