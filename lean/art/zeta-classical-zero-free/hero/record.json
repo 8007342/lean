@@ -1,0 +1,262 @@
+{
+ "theme": "zeta-classical-zero-free",
+ "item": "hero",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: there is a c > 0 such that zeta has no zero s with |Im s| >= 3 and Re s >= 1 - c / log |Im s|.",
+ "standsFor": {
+  "the tall wall": "a part of the critical strip, standing up; its right edge is the line with real part 1",
+  "the bare strip of stone": "the region without zeros. It is c / log t wide, and the height in the picture is the logarithm of t",
+  "a white flower": "a zero; the places of the flowers are invented"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_zeta_classical_zero_free.py",
+  "sha256": "0ceebf12148d959b22574ee973b3e9df2179edcbcd034302ed141fea9ef7a68d",
+  "run": "blender-python lean/art/tools/blockout_zeta_classical_zero_free.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/zeta-classical-zero-free/hero/layout.webp",
+    "sha256": "1cce0432b0a76ea5d879dca201557a5b9fa80ea4c94938abcfb4eb1ce43be256"
+   },
+   "layout-bare": {
+    "file": "lean/art/zeta-classical-zero-free/hero/layout-bare.webp",
+    "sha256": "34a6dd3debd81df1cba8d5fbbc9ddd5b3d6cc0105b14493987bdb07ef59b5fc5"
+   },
+   "overlay": {
+    "file": "lean/art/zeta-classical-zero-free/hero/overlay.webp",
+    "sha256": "14c4c39f7198ca86f958f7d4f2e8ca7c30ed53059cf664b301ff6047479d6ce1"
+   },
+   "mask": {
+    "file": "lean/art/zeta-classical-zero-free/hero/mask.webp",
+    "sha256": "96b5288204310cdaa133d5c15f2d70a444529071810e8dd78843d0f27ff17328"
+   }
+  }
+ },
+ "counts": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "flowers": 24,
+  "flowersInTheStrip": 0,
+  "stripWidths": {
+   "0": 0.62,
+   "1": 0.344,
+   "2": 0.238,
+   "3": 0.182,
+   "4": 0.148
+  },
+  "law": "c / log t, t = 10 ** (1 + z / 1.25)",
+  "gapToTheFriends_px": {
+   "tla": 107,
+   "mac": 75
+  },
+  "seen": {
+   "strip": 1,
+   "flower1": 0.932,
+   "flower2": 0.933,
+   "flower3": 0.939,
+   "flower4": 0.941,
+   "flower5": 0.941,
+   "flower6": 0.933,
+   "flower7": 0.938,
+   "flower8": 0.939,
+   "flower9": 0.937,
+   "flower10": 0.932,
+   "flower11": 0.931,
+   "flower12": 0.94,
+   "flower13": 0.935,
+   "flower14": 0.94,
+   "flower15": 0.939,
+   "flower16": 0.935,
+   "flower17": 0.942,
+   "flower18": 0.935,
+   "flower19": 0.935,
+   "flower20": 0.939,
+   "flower21": 0.938,
+   "flower22": 0.935,
+   "flower23": 0.931,
+   "flower24": 0.934
+  },
+  "centre_px": {
+   "strip": [
+    1094.3,
+    547.6
+   ],
+   "flower1": [
+    1007.3,
+    80.2
+   ],
+   "flower2": [
+    1043.4,
+    197.1
+   ],
+   "flower3": [
+    646.5,
+    589.9
+   ],
+   "flower4": [
+    989,
+    435.1
+   ],
+   "flower5": [
+    769.5,
+    738.7
+   ],
+   "flower6": [
+    693.4,
+    119.2
+   ],
+   "flower7": [
+    568.1,
+    251.8
+   ],
+   "flower8": [
+    722.6,
+    386.1
+   ],
+   "flower9": [
+    1026.9,
+    317.7
+   ],
+   "flower10": [
+    210.1,
+    252
+   ],
+   "flower11": [
+    467.6,
+    105.4
+   ],
+   "flower12": [
+    766.9,
+    625.4
+   ],
+   "flower13": [
+    886.7,
+    778.5
+   ],
+   "flower14": [
+    955.4,
+    683.5
+   ],
+   "flower15": [
+    846.3,
+    452.7
+   ],
+   "flower16": [
+    196.6,
+    453.8
+   ],
+   "flower17": [
+    517.5,
+    424.7
+   ],
+   "flower18": [
+    325.5,
+    279.9
+   ],
+   "flower19": [
+    749.9,
+    264.1
+   ],
+   "flower20": [
+    889.4,
+    281.5
+   ],
+   "flower21": [
+    286.1,
+    396.9
+   ],
+   "flower22": [
+    828.7,
+    130.2
+   ],
+   "flower23": [
+    249.4,
+    89.1
+   ],
+   "flower24": [
+    663.1,
+    725.7
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Nothing grows in the strip",
+   "layout": "yes, asserted: no flower is in it or on its edge",
+   "painting": null
+  },
+  {
+   "what": "It is thinner at the top than at the bottom and does not close",
+   "layout": "yes, asserted: it only gets thinner, and it is never 0",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where leaves cover the whole wall, and lay overlay.webp over the painting: the bare strip, the flowers, and the dark post along the right edge. The post must cover the painted edge of the wall. The caption: the flowers are not at the true places of zeros. The theorem says only where there are none.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/zeta-classical-zero-free/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/zeta-classical-zero-free/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    2501,
+    2502,
+    2503,
+    2504
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a garden in warm evening sun from the left. A very tall old garden wall fills the left two thirds of the picture up to the top edge; it is covered from edge to edge with plain dense green leaves, and its right edge is straight and upright. Right of the wall one sees a golden evening sky, round green bushes far off and smooth grass. On the grass on the left before the wall stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, and a brown gardener's belt; its arms hang down, and it looks to the right. On the grass on the right beside the wall stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks at the wall. The tail of the axolotl is on the left side of its body in the picture. Picture 1 shows only the style and how the two friends look. In the finished picture each friend appears exactly once: one pink axolotl and one small robot, at the places where picture 2 has them. Everywhere else the picture is free of living things. The robot is a smooth machine with a round back. Every surface is plain and unmarked. The wall is one even carpet of green leaves.",
+   "negative_prompt": "flowers, blossoms, bare stone, crack, door, window, ladder, stool, lamps, ivy in a pot, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 3943,
+   "verdict": "recommended",
+   "checked": "the exact layer fits; one axolotl with one tail, one robot; nothing extra",
+   "render": "b93105f4338d7e2be0fd2ecdda512ab2c1db73ef1e35131fdc17143b7da8171f",
+   "overlay": "overlay.webp",
+   "overlaySha256": "14c4c39f7198ca86f958f7d4f2e8ca7c30ed53059cf664b301ff6047479d6ce1",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "2c5200583b495312fabee6d0c8581a58a3fba032b8b93ce19b4c59a46b447f58"
+  },
+  {
+   "n": 2,
+   "seed": 3941,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "f45cee1b03a9daa879ffdeb7bc22d70411ab0a79b958ec48183b27675bf7f6ce",
+   "overlay": "overlay.webp",
+   "overlaySha256": "14c4c39f7198ca86f958f7d4f2e8ca7c30ed53059cf664b301ff6047479d6ce1",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "baf7c15501ed6d69f35132c6be569bf5a112a0505becbbeef91a864a5a4a1945"
+  }
+ ],
+ "rejected": {
+  "3942, 3944": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}
