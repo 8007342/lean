@@ -32,17 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Many small circles, the questions of NP, each with a line to one box, the question B. The box is dashed: nobody knows if it has a fast answer." focusable="false">
-<path class="si" d="M28 14 L84 50 M28 38 L84 50 M28 62 L84 50 M28 86 L84 50"/>
-<path class="sa" d="M84 50 L97 50 M89 42 L97 50 L89 58"/>
-<circle class="ft" cx="22" cy="14" r="4"/>
-<circle class="ft" cx="22" cy="38" r="4"/>
-<circle class="ft" cx="22" cy="62" r="4"/>
-<circle class="ft" cx="22" cy="86" r="4"/>
-<rect class="sa" x="102" y="28" width="46" height="44" rx="8" stroke-dasharray="4 4"/>
-</svg></div><div>
-<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>One fast answer to an NP-complete problem is enough for all of NP</h1></div></div>
+<figure class="scene"><img src="/art/np-complete-fast-800.webp" srcset="/art/np-complete-fast-800.webp 800w, /art/np-complete-fast.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Seven wooden chutes of different forms come down a wall and all end above one round table. Some balls roll in them, and three lie on the table. One more chute leads from there down to a smaller table. The chair at the round table is empty. The pink axolotl holds a ball, and the small robot holds the last chute with a hook."><figcaption>Nobody knows whether P equals NP. The chair is empty, because nobody has a fast answer.</figcaption></figure><div class="under"><p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>One fast answer to an NP-complete problem is enough for all of NP</h1></div>
 <section aria-label="The result in words"><p class="lead">NP is the class of questions where a yes is quick to check, once somebody gives you a hint. For many of them nobody knows a fast way to find the answer. Some questions in NP have a special place, and are called NP-complete. Every question in NP can be turned into one of them, quickly and with the same answer. So one is enough: if a single NP-complete question had a fast answer, every question in NP would have one. The theorem says “if”. It does not say that there is such an answer, and nobody knows. We also show no NP-complete question here. That there are some is a theorem of Stephen Cook and Leonid Levin, and we have not proved it. “Fast” has an exact meaning: the time is at most a polynomial in the length of the question. In practice that can still be far too long.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -143,7 +134,15 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (3 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#np-complete-fast">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#np-complete-fast">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Many small circles, the questions of NP, each with a line to one box, the question B. The box is dashed: nobody knows if it has a fast answer." focusable="false">
+<path class="si" d="M28 14 L84 50 M28 38 L84 50 M28 62 L84 50 M28 86 L84 50"/>
+<path class="sa" d="M84 50 L97 50 M89 42 L97 50 L89 58"/>
+<circle class="ft" cx="22" cy="14" r="4"/>
+<circle class="ft" cx="22" cy="38" r="4"/>
+<circle class="ft" cx="22" cy="62" r="4"/>
+<circle class="ft" cx="22" cy="86" r="4"/>
+<rect class="sa" x="102" y="28" width="46" height="44" rx="8" stroke-dasharray="4 4"/>
+</svg></div><figcaption class="small">Many small circles, the questions of NP, each with a line to one box, the question B. The box is dashed: nobody knows if it has a fast answer.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>This is a textbook fact, and others proved it in a prover before us. Two of the three parts are in <button type="button" class="ref" popovertarget="pv-ref-paper-npc-cook" title="Paper or source: Cook’s Proposition 1">Stephen Cook’s text for Clay</button>. Frank J. Balbach proved the first and the third part <button type="button" class="ref" popovertarget="pv-ref-paper-npc-isabelle" title="Paper or source: The proof in Isabelle">in Isabelle</button>, in January 2023. The project pvsnp has <button type="button" class="ref" popovertarget="pv-ref-paper-npc-makefun" title="Paper or source: All three parts in Lean, by make.fun">all three parts in Lean</button>, with the same machines as ours. The collection open-math-agents has <button type="button" class="ref" popovertarget="pv-ref-paper-npc-oma" title="Paper or source: The first part for 3-SAT, in Lean">the first part for one fixed question, 3-SAT</button>. Ours is a further proof, for our own definitions.</p>
 <p>Two things first. <strong>We show no NP-complete question here.</strong> That there is one is the theorem of Cook and Levin, which we have not proved. <strong>And nobody knows whether P and NP are equal.</strong> The theorem begins with “if”, and it does not answer this.</p>
 <p><math><mi>A</mi></math>, <math><mi>B</mi></math> and <math><mi>C</mi></math> are yes-or-no questions about strings of bits. P is the class of questions that one machine answers in <button type="button" class="ref" popovertarget="pv-ref-polynomial-time" title="Term: Polynomial time">polynomial time</button>. We call them fast. NP is the class of questions where a yes can be checked in polynomial time, with the help of <button type="button" class="ref" popovertarget="pv-ref-certificate" title="Term: Certificate">a certificate</button>.</p>
@@ -541,5 +540,5 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-npc-test-h" tabindex="-1" autofocus>Why the condition is needed, in Lean</h3>
 
 <p>Our own file of tests. <code>emptyLanguage</code> is the question that always says no. It is in P and in NP, and <code>emptyLanguage_not_npComplete</code> says that it is not NP-complete. For this question the second and the third part are false. The file is not part of the proof.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/FastTest.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

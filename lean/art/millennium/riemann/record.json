@@ -1,0 +1,216 @@
+{
+ "theme": "millennium",
+ "item": "riemann",
+ "date": "2026-12-28",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The question of the page: does every non-trivial zero of the zeta function have the real part one half?",
+ "standsFor": {
+  "the crest": "the line with real part one half",
+  "a light": "one of the first zeros on this line, above or below the real axis",
+  "the gap in the middle": "there is no zero near the real axis",
+  "the mist": "the picture does not say what is beside the line"
+ },
+ "source": [
+  "site/millennium/riemann/index.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_millennium_riemann.py",
+  "sha256": "00e494eda8266f9368e7fe3a3313c9b5ba07ac53bc09370c61bd2dd519431536",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_millennium_riemann.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/millennium/riemann/layout.webp",
+    "sha256": "95e4d1de72772f97765ec4da854415ed098c07ac5554399cab92493ab1cae6cf"
+   },
+   "layout-bare": {
+    "file": "lean/art/millennium/riemann/layout-bare.webp",
+    "sha256": "a8b826a74629670912140f3313ca0e1b1c574a060668b9de43b6cd02714bbbd4"
+   },
+   "overlay": {
+    "file": "lean/art/millennium/riemann/overlay.webp",
+    "sha256": "2ef5b36937d166461fe7dd36f037db2a7ade09369ebada6a1fce2d46781e8d2a"
+   },
+   "mask": {
+    "file": "lean/art/millennium/riemann/mask.webp",
+    "sha256": "b09bc0067f8e08a82779f26141c8f7544ac5fad84eb03ae2e1157c06537f72d9"
+   }
+  }
+ },
+ "counts": {
+  "rowsOfLights": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "zeros": [
+   14.13,
+   21.02,
+   25.01,
+   30.42,
+   32.94,
+   37.59,
+   40.92,
+   43.33,
+   48.01,
+   49.77,
+   52.97,
+   56.45,
+   59.35,
+   60.83,
+   65.11,
+   67.08,
+   69.55,
+   72.07,
+   75.7,
+   77.14,
+   79.34,
+   82.91,
+   84.74,
+   87.43
+  ],
+  "lights": 48,
+  "scale": 0.8,
+  "crest": "straight",
+  "crestAtRow_px": 216,
+  "lightsInThePicture": 16,
+  "seen": {
+   "ridge": 0.537
+  },
+  "centre_px": {
+   "ridge": [
+    823,
+    309.2
+   ]
+  },
+  "gapToTheFriends_px": 279,
+  "layerBox_px": [
+   0,
+   156,
+   1599,
+   245
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "Every visible light is on the crest",
+   "layout": "yes: 16 lights are in the picture, at the heights of the first zeros, in one scale",
+   "painting": null
+  },
+  {
+   "what": "The row leaves the picture on both sides",
+   "layout": "yes, checked",
+   "painting": null
+  },
+  {
+   "what": "Nothing says that the question is answered or not answered",
+   "layout": "the mist hides the slopes. The picture shows some zeros only",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. No painted light may be anywhere: not on the slopes, not in the sky, not in the mist.",
+ "overlay": {
+  "what": "the lights with their soft glow; the ridge is not in it",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/riemann/overlay.webp -composite OUT",
+  "limits": "The layer keeps at least 40 pixels from both friends, the telescope and the spyglass (measured: gapToTheFriends_px). The painted crest must be level and at the row of the layout (crestAtRow_px); a crest more than about 8 pixels away leaves the lights in the air or in the ground. Fewer zeros are in the picture than before, because the lights are larger: the eight nearest on each side. The numbers of the zeros were calculated for this picture and are rounded to two places. The mist is painted. The caption must not say that all zeros lie on the line, and also not that some do not; it may say: \"The first zeros, in one scale. The page says what others have released, and what it means.\"",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/millennium/riemann/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout at the edge of a garden, at dusk under a plain soft rose sky without stars. In front is a plain sandy terrace and a low wall of pale stone. At the left on the terrace stands the pink axolotl exactly as drawn in picture 1: smooth round head, long soft feathery coral gills with frilled edges, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed travel satchel; it is seen from the side and looks through a brass telescope on a wooden stand. On the wall at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna; it looks out into the distance and lifts one hand to count. Beyond the wall, far below, lies one long dark blue ridge with a perfectly straight, level crest from the left edge of the picture to the right edge, and soft violet mist on its lower slopes. No lights, no lamps, no windows, no stars, no moon, no sun, no fires, no houses, no trees on the ridge, no road, no people, no flag, no trophy, no medal, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "lights, lamps, windows, stars, moon, sun, fires, houses, trees on the ridge, road, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/riemann/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2612,
+   "verdict": "recommended",
+   "checked": "all 16 lights stand on the level crest (exact layer)",
+   "render": "4f680e355e00a6aea38553c4175f45d273ce460480d38bfdf82b9edea0955a2c",
+   "overlay": "overlay.webp",
+   "overlaySha256": "2ef5b36937d166461fe7dd36f037db2a7ade09369ebada6a1fce2d46781e8d2a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "b17968a4ff05811b1d99abeffe3adc6dce939bd39e4a967a5cb53fcbcd173a33"
+  },
+  {
+   "n": 2,
+   "seed": 2613,
+   "verdict": "right",
+   "checked": "as candidate 1; more mist, one sees one eye of the robot",
+   "render": "63a77e73d0c12a62af809762fca307d2fa73394a3440779365f9b4ef12534b9d",
+   "overlay": "overlay.webp",
+   "overlaySha256": "2ef5b36937d166461fe7dd36f037db2a7ade09369ebada6a1fce2d46781e8d2a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "6c06588dd83a6ea0e62b54b57c7ee732cfe2b93dda16a173b595d2c2b78efab3"
+  }
+ ],
+ "earlierLayout": {
+  "note": "These paintings were made with an earlier layout.",
+  "rejected": {
+   "all": "right in the mathematics, but flat: the ridge of the layer is one plain band; 2532 the robot shows one eye only"
+  },
+  "painted": {
+   "date": "2026-12-28",
+   "by": "orchestrator, on macuahuitl",
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "size_px": [
+    1408,
+    880
+   ],
+   "shipped_px": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "rejected": {
+  "2611": "the ridge is too low, so the lights hang in the sky"
+ },
+ "painted": {
+  "date": "2026-12-28",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

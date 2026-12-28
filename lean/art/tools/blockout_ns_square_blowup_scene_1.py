@@ -21,7 +21,7 @@ NAME = "ns-square-blowup-scene-1"
 S.W, S.H = 1200, 750
 A, X0, SPAN, WALL_Y = 0.15, -1.72, 0.92, 1.1                 # height of the vine at t = 0; its place; way from t = 0 to t = 1; the wall
 MIRROR, R = Vector((1.08, WALL_Y - 0.09, 1.5)), 0.62         # the mirror
-FLOOR_M, X0_M, SPAN_M, HIGH_M = -0.3, -0.34, 0.62, 0.62      # in the mirror: its floor, place of t = 0, way to t = 1, height of the line at t = 0
+FLOOR_M, X0_M, SPAN_M, HIGH_M = -0.3, -0.4, 0.68, 0.3      # in the mirror: its floor, place of t = 0, way to t = 1, height of the line at t = 0
 BRICK, BRICK_D, MORTAR, FLAG, FLAG_D, GLASS, GLASS_D, FRAME, APRON, VINE, VINE_L = (0.85, 0.66, 0.54), (0.79, 0.59, 0.47), (0.88, 0.8, 0.71), (0.78, 0.75, 0.68), (0.72, 0.69, 0.62), (0.88, 0.94, 0.94), (0.76, 0.83, 0.82), (0.5, 0.36, 0.22), (0.5, 0.62, 0.42), (0.18, 0.42, 0.2), (0.33, 0.6, 0.28)
 
 
@@ -75,10 +75,16 @@ def mirror():
     x1 = X0_M + SPAN_M
     top = math.sqrt(R * R - x1 * x1) - 0.03
     S.capsule("m-pole", at(x1, FLOOR_M), at(x1, top), 0.012, S.WOOD)
+    leaves = []                                              # with leaves and a flat slope it is a vine, not a part of the letter N
+    for i in range(3, 46, 6):
+        for e in (-1, 1):
+            o = S.sphere(f"m-leaf{i}{e}", at(line[i][0] + 0.012 * e, FLOOR_M + line[i][1] + 0.03 * e, -0.03), (0.028, 0.007, 0.015), VINE_L)
+            o.rotation_euler = (0, math.radians(-50 if e > 0 else -40), 0)
+            leaves.append(o.name)
     assert abs(line[-1][0] - x1) < 1e-12 and line[-1][1] == 0, "it meets the floor at the foot of the pole"
     assert all(math.hypot(x, z + FLOOR_M) < R - 0.03 for x, z in line)
     S.capsule("m-vine", at(line[0][0], FLOOR_M + line[0][1], -0.034), at(line[-1][0], FLOOR_M, -0.034), 0.014, VINE)
-    return ["m-frame", "m-glass", "m-floor", "m-floorline", "m-pole", "m-vine"]
+    return ["m-frame", "m-glass", "m-floor", "m-floorline", "m-pole", "m-vine"] + leaves
 
 
 def build():

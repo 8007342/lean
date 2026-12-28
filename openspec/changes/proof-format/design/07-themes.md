@@ -121,7 +121,7 @@ again in the quality of the new one is decision D2.
 | ns-plane-max-spin | A shallow warm pool in the bath house, with a floor of small square tiles. (snowy-noon) | A slate with one chalk line: the highest reading so far. | A long thermometer. | warm-patch-in-a-pool | ns-enstrophy-plane, ns-space-spin, ns-plane-global |
 | ns-film-backwards | A dark room beside the bath house, with a white wall and a lantern that throws pictures on it. (film-night) | A strip of film against the light, with three pictures on it. | A small crank. | film-strip-and-lantern | ns-comes-to-rest, ns-plane-frictionless, ns-space-helicity |
 | ns-friction-arrow | A bare hill top with a row of windsocks, above the bath house. (steady-wind-day) | A closed film can under one arm. | A small wind vane. | row-of-windsocks | ns-film-backwards, ns-comes-to-rest, ns-plane-max-spin |
-| ns-start-decides | A small weather hut on a slope, with a wide window. (front-coming-in) | A weather map drawn on glass, against the window. | A small wind meter with three cups. | two-glass-weather-maps | ns-periodic-uniqueness, ns-plane-frictionless, ns-friction-arrow |
+| ns-start-decides | A small weather hut on a slope, with a wide window. (front-coming-in) | A weather map drawn on glass, against the window. | Nothing: Mācron waves with one hand. | two-glass-weather-maps | ns-periodic-uniqueness, ns-plane-frictionless, ns-friction-arrow |
 | ns-spin-grows-smooth | The felt maker’s corner beside the bath house, with a long low table. (quiet-forenoon) | A striped scarf, pulled long between both hands. | A flat wooden pusher. | sliding-felt-strips | ns-plane-max-spin, ns-space-same-height, ns-space-spin |
 | ns-mirror-walls | The inner court of the bath house, with one square basin sunk into the floor, seen from a gallery above. (windless-evening) | A sheet of paper folded once, with half a leaf cut out at the fold. | A small sieve full of flower petals. | two-petal-whirls | ns-space-helicity, ns-start-decides, ns-energy-cancellation |
 | ns-plane-frictionless | The garden pond, frozen flat, with a smooth curling stone and curved traces on the ice. (winter-morning) | A second curling stone, by its handle. | A small ice brush. | curling-stone-on-ice | ns-space-frictionless-short, ns-plane-global, liouville-space |
@@ -421,7 +421,7 @@ Rendered pictures missing: 145. Loops missing: 12. Stepped pictures missing: 67.
 | findings | hero | hero | E hq | /findings/ | Two kinds of result, kept apart. |
 | graph | hero | hero | E old | /graph/ | What rests on what. |
 | centilean | hero | hero | E old | /centilean/ | We play against what we do not know. |
-| centilean | scene-1 | scene | M | /centilean/, at the outline of a proof | An outline: the moves are planned, and each still has to be played. |
+| centilean | scene-1 | scene | M | /centilean/, at “Choosing what to do next” | An outline: the moves are planned, and each still has to be played. |
 | fermat-margin | hero | hero | E hq | /fermat-margin/ | The workbench as a whole. |
 | fermat-margin | library | hero | E hq | /fermat-margin/library/ | What the era library holds, and what it leaves out. |
 | fermat-margin | checker | hero | E hq | /fermat-margin/checker/ | The check that lets only old tools through. |

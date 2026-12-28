@@ -31,9 +31,9 @@ END = 1.0
 
 
 def still(s):
-    """The ribbon without friction: down in a loosening screw, seen from the front as a sway."""
-    a = 0.4 + 2 * math.pi * 1.55 * s
-    r = 0.022 + 0.085 * math.sin(math.pi * min(1, 0.62 * s + 0.02))
+    """The ribbon without friction: down in a loosening screw, seen from the front as a sway. Many narrow turns: with two wide ones it looked like the digit 3."""
+    a = 0.4 + 2 * math.pi * 3.1 * s
+    r = 0.022 + 0.05 * math.sin(math.pi * min(1, 0.62 * s + 0.02))
     return Vector((r * math.sin(a) - 0.022 * math.sin(0.4), 0.5 * r * math.cos(a), -0.5 * s))
 
 
